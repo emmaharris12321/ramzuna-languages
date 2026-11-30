@@ -17,7 +17,7 @@ servicesGrid:
       features:
         - Five CEFR levels, A1 to C1
         - Small group by default (2-3 students); one-to-one for exam prep or special needs
-        - 90-minute weekly lessons, or fully asynchronous
+        - 2-hour weekly lessons, or fully asynchronous
         - Flexible scheduling around your week
     - icon: longDistance
       title: French Lessons
@@ -25,7 +25,7 @@ servicesGrid:
       features:
         - Five CEFR levels, A1 to C1
         - Small group by default (2-3 students); one-to-one for exam prep or special needs
-        - 90-minute weekly lessons, or fully asynchronous
+        - 2-hour weekly lessons, or fully asynchronous
         - Grammar, vocabulary & real conversation
         - DELF/DALF exam preparation available
     - icon: commercial
@@ -34,7 +34,7 @@ servicesGrid:
       features:
         - Five CEFR levels, A1 to C1
         - Small group by default (2-3 students); one-to-one for exam prep or special needs
-        - 90-minute weekly lessons, or fully asynchronous
+        - 2-hour weekly lessons, or fully asynchronous
         - Speaking-focused, structured curriculum
         - Goethe-Institut exam preparation available
     - icon: storage
