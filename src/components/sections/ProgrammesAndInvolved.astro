@@ -2,32 +2,34 @@
 interface Props {
   showTeach?: boolean;
   showInvolved?: boolean;
+  showHub?: boolean;
 }
 
-const { showTeach = true, showInvolved = true } = Astro.props;
+import HomeLearningHub from "./HomeLearningHub.astro";
+const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 ---
 
-<style>
+<style is:global>
   /* How We Teach: three vertical cards on wider screens */
   @container (min-width: 880px) {
-    .ramzuna-programmes .rz-section:first-child .rz-card {
+    .ramzuna-programmes .rz-section:is(:first-child, .rz-hub) .rz-card {
       min-height: 440px;
       padding: 28px 36px;
     }
 
-    .ramzuna-programmes .rz-section:first-child .rz-icon {
+    .ramzuna-programmes .rz-section:is(:first-child, .rz-hub) .rz-icon {
       width: 56px;
       height: 56px;
       font-size: 30px;
       margin-bottom: 18px;
     }
 
-    .ramzuna-programmes .rz-section:first-child h3 {
+    .ramzuna-programmes .rz-section:is(:first-child, .rz-hub) h3 {
       font-size: var(--rz-text-card);
       margin-bottom: 14px;
     }
 
-    .ramzuna-programmes .rz-section:first-child .rz-description {
+    .ramzuna-programmes .rz-section:is(:first-child, .rz-hub) .rz-description {
       font-size: var(--rz-text-body);
     }
   }
@@ -390,6 +392,8 @@ const { showTeach = true, showInvolved = true } = Astro.props;
       </div>
     </section>
   )}
+
+  {showHub && <HomeLearningHub />}
 
   {showInvolved && (
     <section class="rz-section" aria-label="Get involved">

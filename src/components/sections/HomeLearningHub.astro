@@ -24,21 +24,21 @@ function openingLines(body: string = '') {
   return { lines: lines.slice(0, count), more: lines.length > count };
 }
 ---
-<section class="hub py-12 lg:py-16" aria-label="Learning resources, scholarships and Palestinian voices">
-  <div class="container mx-auto px-4 lg:px-8">
-    <header class="hub-heading"><span>Explore Ramzunā</span><h2>Learning, opportunities and Palestinian voices</h2></header>
-    <div class="hub-grid">
-      <article class="panel plans">
-        <h3><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14M8 7h8M8 11h8"/></svg></span>Resource Plans by Level</h3>
-        <p class="kicker">Language learning pathways</p>
+<section class="rz-section rz-hub" aria-label="Learning resources, scholarships and Palestinian voices">
+  <div class="rz-wrap">
+    <header class="rz-head"><p class="rz-eyebrow">Explore Ramzunā</p><h2>Learning, opportunities and Palestinian voices</h2></header>
+    <div class="rz-grid">
+      <article class="rz-card rz-green plans">
+        <div class="rz-icon" aria-hidden="true">📚</div><h3>Resource Plans by Level</h3>
+        <p class="rz-description">Language learning pathways</p>
         <div class="entries">
           {levels.map(([level, label]) => <details class="entry level"><summary><span><strong>{level}</strong> <span class="level-label">{label}</span></span><span class="plus" aria-hidden="true">+</span></summary><p class="pending">Coming soon — resource plans are not yet available.</p></details>)}
         </div>
         <a class="footer-link" href="/resources">Explore existing resources <span aria-hidden="true">→</span></a>
       </article>
-      <article class="panel scholarships">
-        <h3><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/></svg></span>Scholarships &amp; Opportunities</h3>
-        <p class="kicker">Upcoming deadlines &amp; opportunities</p>
+      <article class="rz-card scholarships">
+        <div class="rz-icon" aria-hidden="true">🎓</div><h3>Scholarships &amp; Opportunities</h3>
+        <p class="rz-description">Upcoming deadlines &amp; opportunities</p>
         <div class="entries">
           {opportunities.slice(0, 3).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div><h4>{item.title}</h4><p>{item.note}</p><span class="read-link">Official details <span aria-hidden="true">↗</span></span></a>)}
         </div>
@@ -50,9 +50,9 @@ function openingLines(body: string = '') {
         </details>}
         <p class="scholarship-note">Checked 30 November 2026. Confirm deadlines and eligibility with the official provider.</p>
       </article>
-      <article class="panel voices">
-        <h3><span class="symbol quote-symbol" aria-hidden="true">“</span>Palestinian Voices</h3>
-        <p class="kicker">Poetry from our collection</p>
+      <article class="rz-card voices">
+        <div class="rz-icon" aria-hidden="true">📢</div><h3>Palestinian Voices</h3>
+        <p class="rz-description">Poetry from our collection</p>
         <div class="entries">
           {featured.map(poem => { const opening = openingLines(poem.body); return <a class="entry poem" href={`/voices/${poem.id}`}><h4>{poem.data.title}</h4><blockquote>{opening.lines.map(line => <span class="poem-line">{line}</span>)}{opening.more && <span class="continuation" aria-label="Poem continues">…</span>}</blockquote><div class="attribution"><strong>{poem.data.author}</strong><span>Read poem →</span></div></a>; })}
         </div>
@@ -62,31 +62,18 @@ function openingLines(body: string = '') {
   </div>
 </section>
 <style>
-  .hub{font-family:var(--rz-font-body);font-size:var(--rz-text-body);color:#2a2622;background:#f7f1e8}
-  .hub .container{max-width:1024px}
-  .hub-heading{text-align:center;margin:0 0 28px}
-  .hub-heading>span{display:inline-block;background:#d9e6da;color:#38664f;border-radius:9999px;padding:4px 12px;font-size:var(--rz-text-small);font-weight:500;margin-bottom:16px}
-  .hub-heading h2{font-family:var(--rz-font-heading);font-size:var(--rz-text-heading);font-weight:600;color:#38664f;line-height:1.25;margin:0}
-  .hub-heading::after{content:"";display:block;width:42px;height:2px;margin:18px auto 0;background:#7a222b;opacity:.35}
-  @media(min-width:640px){.hub-heading h2{font-size:var(--rz-text-title)}}
-  .hub-grid{display:grid;gap:20px;grid-template-columns:1fr;align-items:start}
-  @media(min-width:1024px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .panel{--tone:#38664f;--edge:#ded8cf;--surface:#fffdfa;min-width:0;padding:20px;border:1px solid var(--edge);border-radius:16px;background:var(--surface);box-shadow:0 4px 14px rgba(42,38,34,.035)}
-  .scholarships,.voices{--tone:#7a222b}
-  h3{font-family:var(--rz-font-heading);font-size:var(--rz-text-card);font-weight:600;line-height:1.35;color:var(--tone);margin:0 0 8px;overflow-wrap:anywhere}
-  .symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(122,34,43,.08);color:var(--tone);margin-bottom:16px}
-  .plans .symbol{background:#d9e6da}.symbol svg{width:23px;height:23px}.quote-symbol{font-size:2rem;line-height:1}
-  .kicker{font-size:var(--rz-text-small);line-height:1.5;color:#514b44;margin:0 0 16px}
-  .entries{display:grid;gap:0}.entry{display:block;min-width:0;padding:16px 0;border-top:1px solid var(--edge);color:inherit;text-decoration:none;overflow-wrap:anywhere}
-  .entry h4{font-family:var(--rz-font-heading);font-size:var(--rz-text-body);font-weight:600;line-height:1.35;color:var(--tone);margin:0 0 8px}
+  .entries{display:grid;gap:0}.entry{display:block;min-width:0;padding:16px 0;border-top:1px solid rgba(122,34,43,.12);color:inherit;text-decoration:none;overflow-wrap:anywhere}
+  .entry h4{font-family:var(--rz-font-body);font-size:var(--rz-text-body);font-weight:600;line-height:1.35;color:var(--rz-accent);margin:0 0 8px}
   .level{padding:0}.level summary,.more-opportunities summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;cursor:pointer;list-style:none;padding:10px 0}.level summary::-webkit-details-marker,.more-opportunities summary::-webkit-details-marker{display:none}
-  .level strong,.plus{color:var(--tone)}.level strong{margin-right:8px}.level[open] .plus{transform:rotate(45deg)}.pending{font-size:var(--rz-text-body);margin:0 0 12px;line-height:1.65}
-  .opportunity-meta{display:flex;flex-direction:column;gap:3px;font-size:var(--rz-text-small);line-height:1.5;margin-bottom:8px}.opportunity-meta span:first-child{color:var(--tone);font-weight:600}
-  .opportunity p,blockquote{font-size:var(--rz-text-body);line-height:1.65;margin:0 0 10px}.poem-line,.continuation{display:block}.continuation{color:var(--tone)}
-  .attribution{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:var(--rz-text-small);line-height:1.5}.attribution span,.read-link{color:var(--tone);font-weight:600}.read-link{font-size:var(--rz-text-small)}
-  .footer-link,.more-opportunities summary{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--tone);font-size:var(--rz-text-body);font-weight:600;text-decoration:none;min-height:44px;border-top:1px solid var(--edge);padding:12px 0 0}
+  .level strong,.plus{color:var(--rz-accent)}.level strong{margin-right:8px}.level[open] .plus{transform:rotate(45deg)}.pending{font-size:var(--rz-text-body);margin:0 0 12px;line-height:1.65}
+  .opportunity-meta{display:flex;flex-direction:column;gap:3px;font-size:var(--rz-text-small);line-height:1.5;margin-bottom:8px}.opportunity-meta span:first-child{color:var(--rz-accent);font-weight:600}
+  .opportunity p,blockquote{font-size:var(--rz-text-body);line-height:1.65;margin:0 0 10px}.poem-line,.continuation{display:block}.continuation{color:var(--rz-accent)}
+  .attribution{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:var(--rz-text-small);line-height:1.5}.attribution span,.read-link{color:var(--rz-accent);font-weight:600}.read-link{font-size:var(--rz-text-small)}
+  .footer-link,.more-opportunities summary{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--rz-accent);font-size:var(--rz-text-body);font-weight:600;text-decoration:none;min-height:44px;border-top:1px solid rgba(122,34,43,.12);padding:12px 0 0}
   .more-opportunities summary{padding:12px 0}.more-opportunities .show-less{display:none}.more-opportunities[open] .show-more{display:none}.more-opportunities[open] .show-less{display:inline}.more-opportunities[open] .expand-chevron{transform:rotate(180deg)}
   .scholarship-note{font-size:var(--rz-text-small);line-height:1.5;margin:12px 0 0;color:#514b44}
-  .entry:hover h4,.footer-link:hover,.more-opportunities summary:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:2px solid var(--tone);outline-offset:3px}
-  :global(.dark) .hub{background:#171a18;color:#f1f5f2}:global(.dark) .panel{--surface:#202522;--edge:#414943;--tone:#a9d0b7}:global(.dark) .scholarships,:global(.dark) .voices{--tone:#efb2ba}:global(.dark) .hub-heading h2{color:#a9d0b7}:global(.dark) .kicker,:global(.dark) .scholarship-note{color:#c5ccc7}
+  .entry:hover h4,.footer-link:hover,.more-opportunities summary:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:2px solid var(--rz-accent);outline-offset:3px}
+  .footer-link{margin-top:auto}
+  .entries{margin-bottom:12px}
+  .scholarship-note{color:#514b44}
 </style>
