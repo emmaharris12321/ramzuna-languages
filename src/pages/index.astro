@@ -3,6 +3,7 @@ import Base from '@/layouts/Base.astro';
 import Hero from '@/components/sections/Hero.astro';
 import ImpactStats from '@/components/sections/ImpactStats.astro';
 import ProgrammesAndInvolved from '@/components/sections/ProgrammesAndInvolved.astro';
+import HomeLearningHub from '@/components/sections/HomeLearningHub.astro';
 import HowItWorks from '@/components/sections/HowItWorks.astro';
 import Terms from '@/components/sections/Terms.astro';
 import TestimonialsCarousel from '@/components/sections/TestimonialsCarousel.astro';
@@ -23,6 +24,7 @@ const page = await getHomepage();
     </svg>
   </div>
   <ProgrammesAndInvolved />
+  <HomeLearningHub />
 
   {page.howItWorks && <HowItWorks {...page.howItWorks} />}
   {page.terms && <Terms badge={page.terms.badge} title={page.terms.title} description={page.terms.description} terms={page.terms.items} />}
