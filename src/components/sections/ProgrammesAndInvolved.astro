@@ -12,24 +12,24 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 <style is:global>
   /* How We Teach: three vertical cards on wider screens */
   @container (min-width: 880px) {
-    .ramzuna-programmes .rz-section:first-child .rz-card {
+    .ramzuna-programmes .rz-section.rz-teaching .rz-card {
       min-height: 440px;
       padding: 28px 36px;
     }
 
-    .ramzuna-programmes .rz-section:first-child .rz-icon {
+    .ramzuna-programmes .rz-section.rz-teaching .rz-icon {
       width: 56px;
       height: 56px;
       font-size: 30px;
       margin-bottom: 18px;
     }
 
-    .ramzuna-programmes .rz-section:first-child h3 {
+    .ramzuna-programmes .rz-section.rz-teaching h3 {
       font-size: var(--rz-text-card);
       margin-bottom: 14px;
     }
 
-    .ramzuna-programmes .rz-section:first-child .rz-description {
+    .ramzuna-programmes .rz-section.rz-teaching .rz-description {
       font-size: var(--rz-text-body);
     }
   }
@@ -350,7 +350,7 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 
 <div class="ramzuna-programmes">
   {showTeach && (
-    <section class="rz-section" aria-label="How we teach">
+    <section class="rz-section rz-teaching" aria-label="How we teach">
       <div class="rz-wrap">
         <header class="rz-head">
           <p class="rz-eyebrow">Language Lab</p>
