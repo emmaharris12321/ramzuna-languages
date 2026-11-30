@@ -23,8 +23,8 @@ const page = await getHomepage();
       <path d="M0 40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0V40Z" fill="currentColor" />
     </svg>
   </div>
-  <ProgrammesAndInvolved />
   <HomeLearningHub />
+  <ProgrammesAndInvolved />
 
   {page.howItWorks && <HowItWorks {...page.howItWorks} />}
   {page.terms && <Terms badge={page.terms.badge} title={page.terms.title} description={page.terms.description} terms={page.terms.items} />}
