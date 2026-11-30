@@ -8,7 +8,7 @@ hero:
   badge: 100% Free, Always
   title: "Ramzunā Languages"
   titleHighlight: "Language Access Should Cross Every Border"
-  description: "Ramzunā Languages is a non-profit that is dedicated to providing free and personalised English, French and German lessons to Palestinian students."
+  description: "Ramzunā Languages is a non-profit that is dedicated to providing free and online English, French and German lessons to Palestinian students."
   primaryCta:
     text: Our Programmes
     url: "/services"
@@ -37,9 +37,9 @@ impact:
       label: Nationalities
       note: Represented in our community
       icon: globe
-    - value: "1:3"
-      label: Teacher-Student Ratio
-      note: Small groups, so every student is heard
+    - value: "3"
+      label: Languages
+      note: English, French, and German
       icon: group
   link:
     text: Read what 700+ hours really means
@@ -52,33 +52,44 @@ services:
   description: Three ways we bring free language access and Palestinian voices to students, wherever they are and whatever their connection allows.
   items:
     - icon: graduation
-      title: Language Lessons
-      description: Empowering Palestinian students through general, conversation, academic and business language lessons.
+      title: Drop-in Group Lessons
+      description: Empowering Palestinian students through general, conversation, academic and        
+      creative lessons.
       links:
+        - text: General Language Classes
+          url: /services
+        - text: Exam-Preparation Classes
+          url: /services
+        - text: Conversation Sessions
+          url: /services
+        - text: Book/Cinema Club 
+          url: /services
+        - text: Creative Writing Lessons
+          url: /services
+
+    - icon: chat
+      title: One-to-One Language Lessons
+      description: One-to-one language lessons.
+      highlight: true
+      links:
+       
+        links:
         - text: English Classes
           url: /services
         - text: French Classes
           url: /services
         - text: German Classes
           url: /services
-    - icon: chat
-      title: Asynchronous Learning
-      description: Asynchronous learning for students whose internet does not enable them to join live lessons.
-      highlight: true
-      links:
-       
-        - text: Asynchronous Learning
-          url: /services
-        - text: Resources
-          url: /resources
+      
     - icon: megaphone
-      title: Palestinian Poetry & Storytelling
-      description: Publishing Palestinian literature, poetry and art from our students and wider community.
+      title: Palestinian Poetry & Language Resources
+      description: Publishing Palestinian literature and poetry from our students and Language   
+      Resources.
       links:
-        - text: Storytelling Classes
-          url: /services
         - text: Palestinian Voices
           url: /palestinian-voices
+        - text: Resources
+          url: /resources
 
 # How It Works Section
 howItWorks:
@@ -86,17 +97,14 @@ howItWorks:
   title: From Sign-Up to Fluency in 4 Steps
   steps:
     - number: "01"
-      title: Sign Up Free
+      title: Apply
       description: Tell us your language goals, current level, and availability. 
     - number: "02"
       title: Get Assessed
       description: We assess your level to match you with the right course. 
     - number: "03"
-      title: Be Matched
-      description: We pair you with a vetted volunteer educator based on your language, level, and schedule. 
-    - number: "04"
       title: Start Learning
-      description: Meet online for regular lessons — in a small group by default, one-to-one sessions, or asynchronously on your own schedule.
+      description: Meet online for regular lessons — either drop-in or one-to-one lessons. 
 
 # Terms Section
 terms:
