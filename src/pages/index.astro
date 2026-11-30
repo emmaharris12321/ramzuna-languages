@@ -22,11 +22,12 @@ const page = await getHomepage();
       <path d="M0 40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0V40Z" fill="currentColor" />
     </svg>
   </div>
-  <ProgrammesAndInvolved />
+  <ProgrammesAndInvolved showInvolved={false} />
 
   {page.howItWorks && <HowItWorks {...page.howItWorks} />}
-  <ProgrammesAndInvolved showTeach={false} showInvolved={false} showHub={true} />
   {page.terms && <Terms badge={page.terms.badge} title={page.terms.title} description={page.terms.description} terms={page.terms.items} />}
+  <ProgrammesAndInvolved showTeach={false} showInvolved={false} showHub={true} />
+  <ProgrammesAndInvolved showTeach={false} />
   <TestimonialsCarousel />
   <BlogTeaser />
   {page.cta && <CTA {...page.cta} />}
