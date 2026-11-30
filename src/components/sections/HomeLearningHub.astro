@@ -40,12 +40,12 @@ function openingLines(body: string = '') {
         <div class="hub-heading"><div class="rz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg></div><h3>Scholarships &amp; Opportunities</h3></div>
         <p class="rz-description">Upcoming deadlines &amp; opportunities</p>
         <div class="entries">
-          {opportunities.slice(0, 3).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
+          {opportunities.slice(0, 6).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
         </div>
-        {opportunities.length > 3 && <details class="more-opportunities">
+        {opportunities.length > 6 && <details class="more-opportunities">
           <summary><span class="show-more">View all opportunities ({opportunities.length})</span><span class="show-less">Show fewer opportunities</span><span class="expand-chevron" aria-hidden="true">⌄</span></summary>
           <div class="entries extra-opportunities">
-          {opportunities.slice(3).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
+          {opportunities.slice(6).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
           </div>
         </details>}
         
