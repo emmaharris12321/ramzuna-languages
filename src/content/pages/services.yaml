@@ -1,76 +1,82 @@
-# ============================================
-# Programmes Page Content
-# Edit this file to update the Programmes page
-# ============================================
-
 title: Our Programmes
-description: Free English, French, and German lessons for Palestinian students, taught by vetted volunteer educators worldwide.
-
-# Programmes Grid
+description: Free level-specific drop-in sessions and one-to-one English, French and
+  German lessons for Palestinian students.
 servicesGrid:
-  title: Language Programmes for Every Level
-  description: Every programme is free, flexible, and matched to your goals and schedule.
+  title: Find the Right Learning Opportunity
+  description: Drop-in sessions are our main teaching format. Individual lessons complement
+    them, and free resources support learning beyond the classroom.
   items:
-    - icon: local
-      title: English Lessons
-      description: "Conversational and academic English from beginner (A1) to near-native fluency (C1), with a focus on real, usable confidence — not just grammar rules."
-      features:
-        - Five CEFR levels, A1 to C1
-        - Small group by default (2-3 students); one-to-one for exam prep or special needs
-        - 2-hour weekly lessons, or fully asynchronous
-        - Flexible scheduling around your week
-    - icon: longDistance
-      title: French Lessons
-      description: "Structured French instruction from first words (A1) to near-native mastery (C1), taught by native and fluent volunteer speakers."
-      features:
-        - Five CEFR levels, A1 to C1
-        - Small group by default (2-3 students); one-to-one for exam prep or special needs
-        - 2-hour weekly lessons, or fully asynchronous
-        - Grammar, vocabulary & real conversation
-        - DELF/DALF exam preparation available
-    - icon: commercial
-      title: German Lessons
-      description: "Step-by-step German instruction from the alphabet (A1) to advanced, near-native conversation (C1)."
-      features:
-        - Five CEFR levels, A1 to C1
-        - Small group by default (2-3 students); one-to-one for exam prep or special needs
-        - 2-hour weekly lessons, or fully asynchronous
-        - Speaking-focused, structured curriculum
-        - Goethe-Institut exam preparation available
-    - icon: storage
-      title: Asynchronous Lessons
-      description: "For students without reliable internet for live classes, or when live courses are fully booked — engaging, flexible lessons on your own schedule."
-   
-    - icon: packing
-      title: Exam Preparation
-      description: "Focused, one-on-one coaching to prepare for IELTS, TOEFL, DELF, DALF, and Goethe-Institut certification exams."
-      features:
-        - Practice tests 
-        - Experienced teachers
-        - Available from Intermediate (B1) level upward
-
-# Process Section
+  - icon: specialty
+    title: Conversation Sessions
+    description: Build confidence speaking with learners at a similar level.
+    features:
+    - Guided discussions
+    - Vocabulary and speaking practice
+  - icon: specialty
+    title: Exam Preparation
+    description: Develop exam skills through level-appropriate group practice.
+    features:
+    - Practice tasks and exam strategies
+    - IELTS, TOEFL, DELF, DALF and Goethe-Institut preparation
+  - icon: specialty
+    title: Creative Writing Classes
+    description: Explore language through imaginative writing and constructive feedback.
+    features:
+    - Writing prompts
+    - Vocabulary and expression
+  - icon: specialty
+    title: Book and Film Language Clubs
+    description: Explore stories and films through guided language activities.
+    features:
+    - Reading and listening comprehension
+    - Discussion and cultural exchange
+  - icon: longDistance
+    title: French Lessons
+    description: Personalised one-to-one French instruction, subject to educator availability.
+    features:
+    - Five CEFR levels, A1 to C1
+    - Grammar, vocabulary & real conversation
+    - DELF/DALF exam preparation available
+  - icon: local
+    title: English Lessons
+    description: Personalised one-to-one English instruction, subject to educator
+      availability.
+    features:
+    - Five CEFR levels, A1 to C1
+  - icon: commercial
+    title: German Lessons
+    description: Personalised one-to-one German instruction, subject to educator availability.
+    features:
+    - Five CEFR levels, A1 to C1
+    - Speaking-focused, structured curriculum
+    - Goethe-Institut exam preparation available
+  - icon: packing
+    title: Palestinian Voices
+    description: Explore Palestinian literature, poetry and art from our community.
+  - icon: storage
+    title: Language Resources
+    description: Explore free learning materials to practise independently between
+      sessions.
 process:
   title: How It Works
-  description: Getting matched with a volunteer educator takes just a few simple steps.
+  description: Find sessions appropriate to your language level.
   steps:
-    - number: "1"
-      title: Sign Up Free
-      description: "Tell us your language, level, and availability."
-    - number: "2"
-      title: Get Matched
-      description: We pair you with a vetted volunteer educator who fits your goals and schedule.
-    - number: "3"
-      title: Start Lessons
-      description: Meet online for regular lessons, at a pace that works for you.
-    - number: "4"
-      title: Grow Your Fluency
-      description: "Build language skills."
-
-# CTA Section
+  - number: '1'
+    title: Sign Up Free
+    description: Tell us your language, level, and availability.
+  - number: '2'
+    title: Find Your Level
+    description: Explore suitable drop-in sessions.
+  - number: '3'
+    title: Start Lessons
+    description: Join available sessions or explore individual lessons.
+  - number: '4'
+    title: Grow Your Fluency
+    description: Build language skills.
 cta:
   title: Applications Are Currently Closed for the Autumn Term
-  description: "Enrolment and volunteer applications are currently closed for the autumn term. Thank you for your interest — you can still support our work with a donation."
+  description: Enrolment and volunteer applications are currently closed for the autumn
+    term. Thank you for your interest — you can still support our work with a donation.
   primaryCta:
     text: Make a Donation
     url: /donate
