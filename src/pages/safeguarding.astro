@@ -2,7 +2,7 @@
 import Base from '@/layouts/Base.astro';
 
 const principles = [
-  { title: 'Educator Vetting', description: 'Every volunteer completes an application, a language check, and an interview before leading classes or providing individual support.' },
+  { title: 'Educator Vetting', description: 'Every volunteer completes an application, a language check, and an interview before being matched with a student.' },
   { title: 'Ongoing Check-Ins', description: 'Coordinators regularly check in with students and educators to make sure lessons stay positive and productive.' },
   { title: 'Clear Reporting', description: 'Anyone can report a concern about a lesson, an educator, or the platform at any time, confidentially.' },
   { title: 'Fast Response', description: 'Safeguarding reports are reviewed by our coordination team within 48 hours.' },
@@ -97,7 +97,7 @@ const principles = [
 
         <p class="mt-6 text-gray-600 dark:text-gray-400"><strong class="text-gray-900 dark:text-white">Prevention.</strong> Ramzunā Languages shall take reasonable steps to prevent harm to students within its programmes and activities. These measures may include:</p>
         <ul class="mt-2 space-y-1.5 text-gray-600 dark:text-gray-400">
-          {['Safeguarding risk assessments', 'Volunteer screening and recruitment procedures', 'Criminal record checks or equivalent background screening for volunteers working with minors', 'Safeguarding training and guidance', 'Clear codes of conduct', 'Appropriate supervision and support of volunteers', 'The use of approved communication channels for interactions with students where reasonably practicable', 'Maintaining clear professional boundaries in one-to-one and group drop-in lessons', 'Ensuring that safeguarding concerns arising during lessons, messaging, email communications, or other online interactions can be reported and addressed appropriately', 'Promoting safe, respectful, and professional conduct in all educational activities'].map((item) => (
+          {['Safeguarding risk assessments', 'Volunteer screening and recruitment procedures', 'Criminal record checks or equivalent background screening for volunteers working with minors', 'Safeguarding training and guidance', 'Clear codes of conduct', 'Appropriate supervision and support of volunteers', 'The use of approved communication channels for interactions with students where reasonably practicable', 'Maintaining clear professional boundaries in one-to-one and small-group lessons', 'Ensuring that safeguarding concerns arising during lessons, messaging, email communications, or other online interactions can be reported and addressed appropriately', 'Promoting safe, respectful, and professional conduct in all educational activities'].map((item) => (
             <li class="flex items-start gap-2"><svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>{item}</li>
           ))}
         </ul>

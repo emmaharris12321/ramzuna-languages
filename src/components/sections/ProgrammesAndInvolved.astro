@@ -11,7 +11,7 @@ const { showTeach = true, showInvolved = true } = Astro.props;
   /* How We Teach: three vertical cards on wider screens */
   @container (min-width: 880px) {
     .ramzuna-programmes .rz-section:first-child .rz-card {
-      min-height: 440px;
+      min-height: 0;
       padding: 28px 36px;
     }
 
@@ -358,24 +358,12 @@ const { showTeach = true, showInvolved = true } = Astro.props;
         <div class="rz-grid">
           <article class="rz-card">
             <div class="rz-icon" aria-hidden="true">🎓</div>
-            <h3>Interactive Drop-in Classes</h3>
+            <h3>Level-specific Language Classes</h3>
             <p class="rz-description">
-              Weekly A1–B2 classes in general language, conversation, film/book clubs and exam preparation.
-              General classes follow a structured curriculum with materials provided.
+              Weekly interactive drop-ins, conversation and targeted learning support.
             </p>
             <div class="rz-links">
-              <a href="/english-classes" class="rz-link">
-                <span class="rz-link-label">English Classes</span>
-                <span class="rz-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="/french-classes" class="rz-link">
-                <span class="rz-link-label">French Classes</span>
-                <span class="rz-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="/german-classes" class="rz-link">
-                <span class="rz-link-label">German Classes</span>
-                <span class="rz-arrow" aria-hidden="true">→</span>
-              </a>
+              <a href="/services" class="rz-link"><span class="rz-link-label">Explore Our Programmes</span><span class="rz-arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
 
@@ -432,8 +420,8 @@ const { showTeach = true, showInvolved = true } = Astro.props;
             <div class="rz-icon" aria-hidden="true">👥</div>
             <h3>Teach with Us</h3>
             <p class="rz-description">
-              Lead interactive English, French or German drop-in classes for Palestinian students,
-              with dedicated individual support where appropriate. Applications are closed for the
+              Share your knowledge and teach English, French or German
+              to Palestinian students. Applications are closed for the
               autumn term — read about the role for when they reopen.
             </p>
             <a href="/teach-with-us" class="rz-button">

@@ -17,11 +17,9 @@ pricing:
       size: For students in Palestine
       price: "Free"
       features:
-        - text: Level-specific classes (A1–B2)
+        - text: Placed at your proficiency level
           included: true
-        - text: Weekly interactive drop-in classes
-          included: true
-        - text: One-to-one support subject to eligibility and availability
+        - text: Weekly level-specific drop-in lessons
           included: true
         - text: Flexible online scheduling
           included: true

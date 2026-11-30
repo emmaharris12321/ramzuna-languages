@@ -1,12 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
 
-interface Track {
-  icon: string;
-  title: string;
-  desc: string;
-}
-
 interface Level {
   code: string;
   label: string;
@@ -14,7 +8,6 @@ interface Level {
   blurb: string;
   skills: string[];
   topics: string[];
-  tracks: Track[];
 }
 
 const levels: Level[] = [
@@ -30,11 +23,6 @@ const levels: Level[] = [
       'Read and write simple notes, forms and short messages',
     ],
     topics: ['Alphabet & Pronunciation', 'Präsens', 'Everyday Phrases', 'Numbers & Time'],
-    tracks: [
-      { icon: '📖', title: 'General', desc: 'Structured curriculum and provided materials.' },
-      { icon: '💬', title: 'Conversation', desc: 'Interactive speaking and listening practice.' },
-      { icon: '🎬', title: 'Film & Book Club', desc: 'Explore stories and discuss them together.' },
-    ],
   },
   {
     code: 'A2',
@@ -48,11 +36,6 @@ const levels: Level[] = [
       'Write short, simple notes, messages and personal letters',
     ],
     topics: ['Perfekt', 'Daily Routines', 'Shopping & Travel', 'Family & Home'],
-    tracks: [
-      { icon: '📖', title: 'General', desc: 'Structured curriculum and provided materials.' },
-      { icon: '💬', title: 'Conversation', desc: 'Interactive speaking and listening practice.' },
-      { icon: '🎬', title: 'Film & Book Club', desc: 'Explore stories and discuss them together.' },
-    ],
   },
   {
     code: 'B1',
@@ -66,12 +49,6 @@ const levels: Level[] = [
       'Understand the main points of clear, standard speech on familiar topics',
     ],
     topics: ['Nebensätze', 'Past Tenses', 'Opinions & Debate', 'Work & Study'],
-    tracks: [
-      { icon: '📖', title: 'General', desc: 'Structured curriculum and provided materials.' },
-      { icon: '💬', title: 'Conversation', desc: 'Interactive speaking and listening practice.' },
-      { icon: '🎬', title: 'Film & Book Club', desc: 'Explore stories and discuss them together.' },
-      { icon: '🎓', title: 'Exam Prep', desc: 'Targeting Goethe B1.' },
-    ],
   },
   {
     code: 'B2',
@@ -85,34 +62,37 @@ const levels: Level[] = [
       'Follow extended speech and complex argumentation on unfamiliar topics',
     ],
     topics: ['Advanced Grammar', 'Debate & Argument', 'Media & Current Affairs', 'Formal Writing'],
-    tracks: [
-      { icon: '📖', title: 'General', desc: 'Structured curriculum and provided materials.' },
-      { icon: '💬', title: 'Conversation', desc: 'Interactive speaking and listening practice.' },
-      { icon: '🎬', title: 'Film & Book Club', desc: 'Explore stories and discuss them together.' },
-      { icon: '🎓', title: 'Exam Prep', desc: 'Targeting Goethe B2.' },
+  },
+  {
+    code: 'C1',
+    label: 'Advanced',
+    title: 'Advanced Conversation',
+    blurb: 'Precise, spontaneous expression in academic, professional and social settings.',
+    skills: [
+      'Understand a wide range of demanding, longer texts and implicit meaning',
+      'Express ideas fluently and spontaneously without obvious searching for words',
+      'Use language flexibly for social, academic and professional purposes',
+      'Discuss complex subjects with clarity, precision and nuance',
     ],
+    topics: ['Academic & Business German', 'Nuance & Idiom', 'Rhetoric & Persuasion', 'Formal Register'],
   },
 ];
 
-const formats = [
-  { title: 'Group Lessons', desc: 'Weekly, level-specific drop-ins' },
-  { title: 'One-to-One', desc: 'Specific needs; following-term consideration' },
-  { title: 'Asynchronous', desc: 'Self-paced with feedback' },
-];
+const sublevels: Record<string, string[]> = { A1: ['A1.1', 'A1.2'], A2: ['A2.1', 'A2.2'], B1: ['B1.1', 'B1.2', 'B1.3'], B2: ['B2.1', 'B2.2'] }; 
 ---
 
-<Base title="Free German Lessons for Palestinian Students" description="Free German lessons for Palestinian students, from beginner (A1) to upper intermediate (B2), taught by volunteer German teachers with Ramzunā Languages.">
+<Base title="Free German Lessons for Palestinian Students" description="Free German lessons for Palestinian students, from first words to near-native fluency, taught by volunteer German teachers with Ramzunā Languages.">
   <!-- Page Header -->
   <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">German Classes</h1>
       <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
-        Free German lessons for Palestinian students: four levels from first words to fluent, confident conversation, one clear path.
+        Free German lessons for Palestinian students: weekly level-specific drop-ins from A1.1 to B2.2, with advanced conversation at C1.
       </p>
       <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
         <a href="/" class="transition-colors hover:text-white">Home</a>
         <span>/</span>
-        <a href="/services" class="transition-colors hover:text-white">Services</a>
+        <a href="/services" class="transition-colors hover:text-white">Programmes</a>
         <span>/</span>
         <span class="text-white">German Classes</span>
       </nav>
@@ -127,10 +107,10 @@ const formats = [
           Find Your Level
         </div>
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
-          Four levels, one clear path
+          Five stages, one clear path
         </h2>
         <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-gray-600 dark:text-gray-400">
-          Weekly drop-in classes are organised by CEFR level, from A1 to B2. New students start in group classes during their first term. Individual support is reserved for specific needs and considered for the following term after consistent attendance, subject to a suitable volunteer and compatible schedule. Placement is not guaranteed.
+          Every learner starts with a free placement chat so you join exactly where you belong.
         </p>
       </div>
 
@@ -191,32 +171,20 @@ const formats = [
                     ))}
                   </div>
 
-                  <h4 class="mt-6 text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">Choose your focus</h4>
-                  <div class="mt-3 grid gap-3 sm:grid-cols-3">
-                    {level.tracks.map((track) => (
-                      <div class="rounded-xl border border-gray-200 bg-cream-100 p-3 dark:border-gray-700 dark:bg-gray-900/50">
-                        <div class="text-lg">{track.icon}</div>
-                        <p class="mt-1 font-semibold text-gray-900 dark:text-white">{track.title}</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">{track.desc}</p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <h4 class="mt-6 text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">Learning formats</h4>
-                  <div class="mt-3 space-y-2">
-                    {formats.map((format) => (
-                      <div class="flex items-center justify-between rounded-lg border border-gray-200 bg-cream-100 px-4 py-2.5 dark:border-gray-700 dark:bg-gray-900/50">
-                        <span class="font-semibold text-gray-900 dark:text-white">{format.title}</span>
-                        <span class="text-sm text-gray-500 dark:text-gray-400">{format.desc}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <h4 class="mt-6 text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">Available learning format</h4>
+                  {level.code === 'C1' ? (
+                    <p class="mt-3 text-gray-600 dark:text-gray-400">Advanced conversation drop-ins only. Individual exam preparation may be considered after a first term of consistent attendance, subject to volunteer availability and compatible schedules.</p>
+                  ) : (
+                    <><div class="mt-3 flex flex-wrap gap-2">{sublevels[level.code].map(sublevel => <span class="rounded-lg bg-primary-100 px-3 py-2 font-semibold text-primary-700 dark:bg-primary-900 dark:text-primary-200">{sublevel}</span>)}</div>
+                    <p class="mt-3 text-gray-600 dark:text-gray-400">Weekly general language drop-ins with a structured curriculum and provided materials. Complementary sessions depend on volunteer availability.{level.code === 'B2' ? ' Exam preparation is available for B2 and C1 students.' : ''}</p></>
+                  )}
+                  <a href="/services" class="mt-3 inline-flex text-sm font-semibold text-accent-600 hover:underline dark:text-accent-400">Explore the teaching programme →</a>
 
                   <a
-                    href="/contact"
+                    href="/study-with-us"
                     class="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-700"
                   >
-                    Enrol at {level.code} <span aria-hidden="true">→</span>
+                    Study with Us <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>
@@ -231,7 +199,7 @@ const formats = [
   <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">Not sure which level fits you?</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">Get in touch to learn about placement and available drop-in classes.</p>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">Get in touch and we will match you with a free placement chat before your first lesson.</p>
       <a href="/contact" class="mt-8 inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-medium text-primary-600 shadow-lg transition-all hover:bg-gray-100">
         Contact Us
       </a>
