@@ -31,9 +31,9 @@ const levels: Level[] = [
     ],
     topics: ['Alphabet & Pronunciation', 'Le Présent', 'Everyday Phrases', 'Numbers & Time'],
     tracks: [
-      { icon: '📖', title: 'General', desc: 'Balanced, all-round progress.' },
-      { icon: '🎓', title: 'Exam Prep', desc: 'Foundations for DELF A1.' },
-      { icon: '💼', title: 'Business', desc: 'Simple emails & introductions.' },
+      { icon: '📖', title: 'General', desc: 'Structured curriculum and provided materials.' },
+      { icon: '💬', title: 'Conversation', desc: 'Interactive speaking and listening practice.' },
+      { icon: '🎬', title: 'Film & Book Club', desc: 'Explore stories and discuss them together.' },
     ],
   },
   {
@@ -49,9 +49,9 @@ const levels: Level[] = [
     ],
     topics: ['Le Passé Composé', 'Daily Routines', 'Shopping & Travel', 'Family & Home'],
     tracks: [
-      { icon: '📖', title: 'General', desc: 'Balanced, all-round progress.' },
-      { icon: '🎓', title: 'Exam Prep', desc: 'Groundwork for DELF A2.' },
-      { icon: '💼', title: 'Business', desc: 'Everyday workplace French.' },
+      { icon: '📖', title: 'General', desc: 'Structured curriculum and provided materials.' },
+      { icon: '💬', title: 'Conversation', desc: 'Interactive speaking and listening practice.' },
+      { icon: '🎬', title: 'Film & Book Club', desc: 'Explore stories and discuss them together.' },
     ],
   },
   {
@@ -67,9 +67,10 @@ const levels: Level[] = [
     ],
     topics: ['Le Subjonctif', 'Past Tenses', 'Opinions & Debate', 'Work & Study'],
     tracks: [
-      { icon: '📖', title: 'General', desc: 'Balanced, all-round progress.' },
+      { icon: '📖', title: 'General', desc: 'Structured curriculum and provided materials.' },
+      { icon: '💬', title: 'Conversation', desc: 'Interactive speaking and listening practice.' },
+      { icon: '🎬', title: 'Film & Book Club', desc: 'Explore stories and discuss them together.' },
       { icon: '🎓', title: 'Exam Prep', desc: 'Targeting DELF B1.' },
-      { icon: '💼', title: 'Business', desc: 'Meetings, emails & clients.' },
     ],
   },
   {
@@ -85,45 +86,28 @@ const levels: Level[] = [
     ],
     topics: ['Advanced Grammar', 'Debate & Argument', 'Media & Current Affairs', 'Formal Writing'],
     tracks: [
-      { icon: '📖', title: 'General', desc: 'Balanced, all-round progress.' },
+      { icon: '📖', title: 'General', desc: 'Structured curriculum and provided materials.' },
+      { icon: '💬', title: 'Conversation', desc: 'Interactive speaking and listening practice.' },
+      { icon: '🎬', title: 'Film & Book Club', desc: 'Explore stories and discuss them together.' },
       { icon: '🎓', title: 'Exam Prep', desc: 'Targeting DELF B2.' },
-      { icon: '💼', title: 'Business', desc: 'Negotiations & presentations.' },
-    ],
-  },
-  {
-    code: 'C1',
-    label: 'Advanced',
-    title: 'Near-Native Mastery',
-    blurb: 'Precise, spontaneous expression in academic, professional and social settings.',
-    skills: [
-      'Understand a wide range of demanding, longer texts and implicit meaning',
-      'Express ideas fluently and spontaneously without obvious searching for words',
-      'Use language flexibly for social, academic and professional purposes',
-      'Produce clear, well-structured, detailed text on complex subjects',
-    ],
-    topics: ['Academic & Business French', 'Nuance & Idiom', 'Rhetoric & Persuasion', 'Formal Register'],
-    tracks: [
-      { icon: '📖', title: 'General', desc: 'Balanced, all-round progress.' },
-      { icon: '🎓', title: 'Exam Prep', desc: 'DALF C1 preparation.' },
-      { icon: '💼', title: 'Business', desc: 'Executive-level communication.' },
     ],
   },
 ];
 
 const formats = [
-  { title: 'Group Lessons', desc: 'Live, small groups' },
-  { title: 'One-to-One', desc: 'Exam prep & special needs' },
+  { title: 'Group Lessons', desc: 'Weekly, level-specific drop-ins' },
+  { title: 'One-to-One', desc: 'Specific needs; following-term consideration' },
   { title: 'Asynchronous', desc: 'Self-paced with feedback' },
 ];
 ---
 
-<Base title="Free French Lessons for Palestinian Students" description="Free French lessons for Palestinian students, from first words to near-native fluency, taught by volunteer French teachers with Ramzunā Languages.">
+<Base title="Free French Lessons for Palestinian Students" description="Free French lessons for Palestinian students, from beginner (A1) to upper intermediate (B2), taught by volunteer French teachers with Ramzunā Languages.">
   <!-- Page Header -->
-  <section class="page-hero py-16 lg:py-24">
+  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">French Classes</h1>
-      <p class="mx-auto mt-4 max-w-2xl text-lg text-primary-100">
-        Free French lessons for Palestinian students: five stages from first words to fluent, confident conversation, one clear path.
+      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
+        Free French lessons for Palestinian students: four levels from first words to fluent, confident conversation, one clear path.
       </p>
       <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
         <a href="/" class="transition-colors hover:text-white">Home</a>
@@ -143,10 +127,10 @@ const formats = [
           Find Your Level
         </div>
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
-          Five stages, one clear path
+          Four levels, one clear path
         </h2>
-        <p class="mx-auto mt-4 max-w-md text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-          Every learner starts with a free placement chat so you join exactly where you belong.
+        <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-gray-600 dark:text-gray-400">
+          Weekly drop-in classes are organised by CEFR level, from A1 to B2. New students start in group classes during their first term. Individual support is reserved for specific needs and considered for the following term after consistent attendance, subject to a suitable volunteer and compatible schedule. Placement is not guaranteed.
         </p>
       </div>
 
@@ -218,7 +202,7 @@ const formats = [
                     ))}
                   </div>
 
-                  <h4 class="mt-6 text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">Choose your format</h4>
+                  <h4 class="mt-6 text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">Learning formats</h4>
                   <div class="mt-3 space-y-2">
                     {formats.map((format) => (
                       <div class="flex items-center justify-between rounded-lg border border-gray-200 bg-cream-100 px-4 py-2.5 dark:border-gray-700 dark:bg-gray-900/50">
@@ -244,10 +228,10 @@ const formats = [
   </section>
 
   <!-- CTA -->
-  <section class="page-hero py-16 lg:py-24">
+  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">Not sure which level fits you?</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-lg text-primary-100">Get in touch and we will match you with a free placement chat before your first lesson.</p>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">Get in touch to learn about placement and available drop-in classes.</p>
       <a href="/contact" class="mt-8 inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-medium text-primary-600 shadow-lg transition-all hover:bg-gray-100">
         Contact Us
       </a>

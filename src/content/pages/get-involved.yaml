@@ -17,11 +17,11 @@ pricing:
       size: For students in Palestine
       price: "Free"
       features:
-        - text: Matched with a volunteer educator
+        - text: Level-specific classes (A1–B2)
           included: true
-        - text: Weekly small-group lessons (one-to-one for exam prep)
+        - text: Weekly interactive drop-in classes
           included: true
-        - text: Learning materials included
+        - text: One-to-one support subject to eligibility and availability
           included: true
         - text: Flexible online scheduling
           included: true
@@ -36,7 +36,7 @@ pricing:
       features:
         - text: Fluent or native in English, French, or German
           included: true
-        - text: As little as 1 hour a week
+        - text: As little as 2-hours a week
           included: true
         - text: Free onboarding & training
           included: true

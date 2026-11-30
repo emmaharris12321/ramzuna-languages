@@ -8,7 +8,7 @@ hero:
   badge: 100% Free, Always
   title: "Ramzunā Languages"
   titleHighlight: "Language Access Should Cross Every Border"
-  description: "Ramzunā Languages is a non-profit that is dedicated to providing free and personalised English, French and German lessons to Palestinian students."
+  description: "Ramzunā Languages is a non-profit that is dedicated to providing free, interactive and level-specific English, French and German lessons to Palestinian students."
   primaryCta:
     text: Our Programmes
     url: "/services"
@@ -16,7 +16,7 @@ hero:
     text: "Free Learning Resources"
     url: "/resources"
     icon: false
-  note: "Student enrolment and volunteer applications are currently closed for the autumn term. We are not accepting new student applications at present; please check our website for future enrolment announcements."
+ 
   image: "/assets/img/illustration-hero.svg"
 
 # Impact numbers band (shown directly under the hero)
@@ -25,11 +25,11 @@ impact:
   title: Free Lessons, Real Numbers
   description: Every figure below is a lesson taught by a volunteer to a Palestinian student, at no cost to them.
   items:
-    - value: "930"
+    - value: "1006"
       label: Hours Delivered
       note: Of free teaching by volunteer educators
       icon: clock
-    - value: "620"
+    - value: "671"
       label: Lessons Delivered
       note: Free lessons, taught one session at a time
       icon: book
@@ -37,9 +37,9 @@ impact:
       label: Nationalities
       note: Represented in our community
       icon: globe
-    - value: "1:4"
-      label: Teacher-Student Ratio
-      note: Small groups, so every student is heard
+    - value: "1:3"
+      label: Previous Teacher-Student Ratio
+      note: Under the previous teaching model
       icon: group
   link:
     text: Read what 700+ hours really means
@@ -53,7 +53,7 @@ services:
   items:
     - icon: graduation
       title: Language Lessons
-      description: Empowering Palestinian students through general, conversation, academic and business language lessons.
+      description: Interactive A1–B2 drop-in classes in general language, conversation, film/book clubs and exam preparation, with dedicated one-to-one support for specific needs.
       links:
         - text: English Classes
           url: /services
@@ -83,8 +83,7 @@ services:
 # How It Works Section
 howItWorks:
   badge: How It Works
-  title: From Sign-Up to Fluency in 4 Steps
-  description: We have made it simple to start learning — or to start teaching.
+  title: Your Learning Journey in 4 Steps
   steps:
     - number: "01"
       title: Sign Up Free
@@ -93,11 +92,11 @@ howItWorks:
       title: Get Assessed
       description: We assess your level to match you with the right course. 
     - number: "03"
-      title: Be Matched
-      description: We pair you with a vetted volunteer educator based on your language, level, and schedule. 
+      title: Join Drop-in Classes
+      description: Join weekly, level-specific group classes with our vetted volunteer educators during your first term. 
     - number: "04"
       title: Start Learning
-      description: Meet online for regular lessons — in a small group by default, one-to-one sessions, or asynchronously on your own schedule.
+      description: Build your skills through regular attendance. For specific needs, consistent attendees are prioritised for one-to-one support next term, subject to a suitable volunteer and compatible schedule; placement is not guaranteed.
 
 # Terms Section
 terms:
@@ -108,7 +107,7 @@ terms:
     - name: Autumn Term
       dates: 27 September – 20 December
     - name: Spring Term
-      dates: 2 February – 18 May
+      dates: 31 January – 11 May
     - name: Summer Term
       dates: Dates to be announced
       tbd: true
@@ -155,11 +154,13 @@ pricing:
       size: For students in Palestine
       price: "Free"
       features:
-        - text: Matched with a volunteer educator
+        - text: Level-specific classes (A1–B2)
           included: true
-        - text: Weekly small-group lessons (one-to-one for exam prep)
+        - text: Weekly interactive drop-in classes
           included: true
         - text: Learning materials included
+          included: true
+        - text: One-to-one support subject to eligibility and availability
           included: true
         - text: Flexible online scheduling
           included: true
@@ -235,7 +236,7 @@ testimonials:
 quote:
   badge: Get Started
   title: Sign Up for Free Lessons
-  description: Tell us about your language goals and we will match you with a volunteer educator within a few days.
+  description: Tell us about your language goals and availability so we can guide you towards suitable drop-in classes.
 
 # FAQ Section
 faq:
@@ -246,11 +247,11 @@ faq:
     - question: Is this really completely free?
       answer: "Yes. Every lesson, for every student, is entirely free — funded by donations and run by volunteer educators. There are no hidden fees at any stage."
     - question: How are volunteer educators vetted?
-      answer: "Every educator completes an application, a language proficiency check, and a short interview with our coordination team before being matched with students."
+      answer: "Every educator completes an application, a language proficiency check, and a short interview with our coordination team before leading classes or providing individual support."
     - question: Can I choose which language I learn?
       answer: "Yes — you can request English, French, or German when you sign up, along with your current level and learning goals."
     - question: How do I become a volunteer educator?
-      answer: "Visit our Get Involved page and fill out the volunteer application. We will walk you through a short onboarding process before matching you with a student."
+      answer: "Visit our Get Involved page and fill out the volunteer application. We will walk you through a short onboarding process before arranging your teaching sessions."
     - question: How is Ramzunā Languages funded?
       answer: "We are funded entirely by individual donations and partner organisations. Every donation goes toward coordination, learning materials, and reaching new students."
 

@@ -9,68 +9,66 @@ description: Free English, French, and German lessons for Palestinian students, 
 # Programmes Grid
 servicesGrid:
   title: Language Programmes for Every Level
-  description: Every programme is free, flexible, and matched to your goals and schedule.
+  description: Free, interactive, level-specific drop-in classes are at the heart of our programmes.
   items:
     - icon: local
       title: English Lessons
-      description: "Conversational and academic English from beginner (A1) to near-native fluency (C1), with a focus on real, usable confidence — not just grammar rules."
+      description: "Conversational and academic English from beginner (A1) to upper intermediate (B2), with a focus on real, usable confidence — not just grammar rules."
       features:
-        - Five CEFR levels, A1 to C1
-        - Small group by default (2-3 students); one-to-one for exam prep or special needs
-        - 90-minute weekly lessons, or fully asynchronous
-        - Flexible scheduling around your week
+        - Four CEFR levels, A1 to B2
+        - Weekly interactive, level-specific drop-in classes
+        - Structured general lessons with curriculum and materials
+        - Conversation and film/book club sessions
     - icon: longDistance
       title: French Lessons
-      description: "Structured French instruction from first words (A1) to near-native mastery (C1), taught by native and fluent volunteer speakers."
+      description: "Structured French instruction from beginner (A1) to upper intermediate (B2), taught by native and fluent volunteer speakers."
       features:
-        - Five CEFR levels, A1 to C1
-        - Small group by default (2-3 students); one-to-one for exam prep or special needs
-        - 90-minute weekly lessons, or fully asynchronous
-        - Grammar, vocabulary & real conversation
-        - DELF/DALF exam preparation available
+        - Four CEFR levels, A1 to B2
+        - Weekly interactive, level-specific drop-in classes
+        - Structured general lessons with curriculum and materials
+        - Conversation and film/book club sessions
+        - DELF exam preparation available
     - icon: commercial
       title: German Lessons
-      description: "Step-by-step German instruction from the alphabet (A1) to advanced, near-native conversation (C1)."
+      description: "Step-by-step German instruction from the alphabet (A1) to confident, independent communication (B2)."
       features:
-        - Five CEFR levels, A1 to C1
-        - Small group by default (2-3 students); one-to-one for exam prep or special needs
-        - 90-minute weekly lessons, or fully asynchronous
-        - Speaking-focused, structured curriculum
+        - Four CEFR levels, A1 to B2
+        - Weekly interactive, level-specific drop-in classes
+        - Structured general lessons with curriculum and materials
+        - Conversation and film/book club sessions
         - Goethe-Institut exam preparation available
     - icon: storage
       title: Asynchronous Lessons
       description: "For students without reliable internet for live classes, or when live courses are fully booked — engaging, flexible lessons on your own schedule."
-      features:
-        - Compressed, low-bandwidth PDFs and audio exercises
-        - Personalised feedback in a dedicated group chat
-        - Speaking circles — respond by voice message, on your schedule
-        - Available in English, French, and German
+   
     - icon: packing
       title: Exam Preparation
-      description: "Focused, one-on-one coaching to prepare for IELTS, TOEFL, DELF, DALF, and Goethe-Institut certification exams."
+      description: "Level-appropriate group drop-in sessions to prepare for IELTS, TOEFL, DELF and Goethe-Institut certification exams."
       features:
-        - Practice tests included
-        - Experienced exam tutors
-        - Personalised study plan
-        - Available from Intermediate (B1) level upward
+        - Practice tests 
+        - Experienced teachers
+        - Available at B1 and B2 levels
+    - icon: specialty
+      title: Dedicated One-to-One Support
+      description: "One-to-one lessons are reserved for specific learning needs. Students begin with weekly group drop-in classes during their first term. Those who attend consistently will be prioritised for individual support in the following term where their needs warrant it and a suitable volunteer is available at a compatible time. A one-to-one placement is neither automatic nor guaranteed."
 
 # Process Section
 process:
   title: How It Works
-  description: Getting matched with a volunteer educator takes just a few simple steps.
+  description: Begin with weekly drop-in classes and build your skills throughout the term.
   steps:
     - number: "1"
       title: Sign Up Free
-      description: "Tell us your language, level, and availability — it only takes a few minutes."
+      description: "Tell us your language, level, and availability."
     - number: "2"
-      title: Get Matched
-      description: We pair you with a vetted volunteer educator who fits your goals and schedule.
+      title: Find Your Level
+      description: We assess your level and guide you towards appropriate drop-in classes.
     - number: "3"
       title: Start Lessons
-      description: Meet online for regular lessons, at a pace that works for you.
+      description: Attend weekly group drop-in classes during your first term.
     - number: "4"
       title: Grow Your Fluency
-      description: "Build real, lasting language skills with consistent support along the way."
+      description: "Develop your skills through regular attendance. Individual support may be considered in the following term, subject to specific needs and volunteer availability."
 
 # CTA Section
 cta:
