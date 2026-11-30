@@ -96,4 +96,24 @@ function openingLines(body: string = '') {
 .rz-hub .extra-opportunities{max-height:300px;overflow-y:auto;padding:4px;overscroll-behavior:contain}
 .rz-hub .poem blockquote{line-height:1.55}
 .rz-hub .poem .continuation{display:inline}
+
+/* Restrained Ramzunā palette: neutral surfaces, green navigation, literary burgundy. */
+.ramzuna-programmes .rz-hub .rz-card {
+  --rz-accent: #38664f;
+  --hub-ink: #292d29;
+  --hub-border: #deded5;
+  --hub-icon: #e5eee6;
+  border-color: var(--hub-border);
+}
+.ramzuna-programmes .rz-hub .voices { --rz-accent: #7a222b; --hub-icon: #f1e8e5; }
+.ramzuna-programmes .rz-hub .rz-icon { background: var(--hub-icon); }
+.ramzuna-programmes .rz-hub .entry { border-color: var(--hub-border); }
+.ramzuna-programmes .rz-hub .entry h4 { color: var(--hub-ink); }
+.ramzuna-programmes .rz-hub .opportunity-meta span:first-child { color: var(--rz-accent); }
+.ramzuna-programmes .rz-hub .attribution,
+.ramzuna-programmes .rz-hub .footer-link,
+.ramzuna-programmes .rz-hub .more-opportunities summary { border-color: var(--hub-border); }
+.ramzuna-programmes .rz-hub .entry:hover { border-color: var(--rz-accent); }
+.dark .ramzuna-programmes .rz-hub .rz-card { --rz-accent: #a9cbb4; --hub-ink: #eeeae2; --hub-border: #55574f; --hub-icon: #34483b; }
+.dark .ramzuna-programmes .rz-hub .voices { --rz-accent: #e3a9ad; --hub-icon: #50383a; }
 </style>
