@@ -11,7 +11,7 @@ const { showTeach = true, showInvolved = true } = Astro.props;
   /* How We Teach: three vertical cards on wider screens */
   @container (min-width: 880px) {
     .ramzuna-programmes .rz-section:first-child .rz-card {
-      min-height: 0;
+      min-height: 440px;
       padding: 28px 36px;
     }
 
@@ -358,12 +358,24 @@ const { showTeach = true, showInvolved = true } = Astro.props;
         <div class="rz-grid">
           <article class="rz-card">
             <div class="rz-icon" aria-hidden="true">🎓</div>
-            <h3>Level-specific Language Classes</h3>
+            <h3>Language Lessons & Conversations</h3>
             <p class="rz-description">
-              Weekly interactive drop-ins, conversation and targeted learning support.
+              Empowering Palestinian students through general, conversation, academic
+              and business language lessons.
             </p>
             <div class="rz-links">
-              <a href="/services" class="rz-link"><span class="rz-link-label">Explore Our Programmes</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+              <a href="/english-classes" class="rz-link">
+                <span class="rz-link-label">English Classes</span>
+                <span class="rz-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="/french-classes" class="rz-link">
+                <span class="rz-link-label">French Classes</span>
+                <span class="rz-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="/german-classes" class="rz-link">
+                <span class="rz-link-label">German Classes</span>
+                <span class="rz-arrow" aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
 

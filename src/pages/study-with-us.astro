@@ -7,8 +7,8 @@ const perks = [
     description: 'Every lesson is free, always.',
   },
   {
-    title: 'Your proficiency level',
-    description: 'We assess your proficiency so you can join the appropriate level-specific drop-in classes.',
+    title: 'Matched to you',
+    description: 'We match you with a volunteer educator based on your language, level, and schedule, so lessons fit your goals.',
   
   },
   {
@@ -17,7 +17,7 @@ const perks = [
   },
   {
     title: 'Real materials, real support',
-    description: 'General language classes follow a structured curriculum, with learning materials provided.',
+    description: 'A textbook and curated resources are provided for every student, with your progress tracked throughout the term.',
   },
   {
     title: 'Built around your goals',
@@ -27,23 +27,23 @@ const perks = [
 
 const lessonTypes = [
   {
-    title: 'Weekly Drop-in Classes',
-    tag: 'Main teaching format',
-    description: 'Attend interactive online group classes at your proficiency level throughout your first term. General classes cover A1.1 to B2.2, with B1 divided into three sublevels. C1 regular classes are conversation only.',
+    title: 'Small Group Lessons',
+    tag: 'Most students',
+    description: 'Our default format. You learn alongside two or three other students at a similar level, with a volunteer educator, on a regular weekly schedule.',
     points: [
-      'Weekly level-specific group sessions',
-      'Structured curriculum and provided materials for general classes',
+      'Weekly 2-hour sessions',
+      'Textbook and learning materials included',
       'Built-in peer support and conversation practice',
     ],
   },
   {
-    title: 'One-to-One & Small-Group Lessons',
-    tag: 'Exceptional individual support',
-    description: 'Students with consistent first-term attendance and a specific learning need receive priority consideration for individual lessons the following term, subject to a suitable volunteer and compatible schedule. Individual lessons are not guaranteed. Small-group lessons also remain available without automatic allocation.',
+    title: 'One-to-One Lessons',
+    tag: 'Exam prep & special needs',
+    description: 'Individual lessons are reserved for students preparing for an official exam (IELTS, TOEFL, DELF, DALF, Goethe-Institut) or with special educational needs that require individual attention.',
     points: [
       'Focused, personalised coaching',
       'Practice tests for exam candidates',
-      'Exam preparation exclusively for B2 and C1; at C1, individual lessons are for exam preparation only',
+      'Available from Intermediate (B1) level upward for exam prep',
     ],
   },
   {
@@ -62,7 +62,7 @@ const lessonTypes = [
 const eligibility = [
   'Palestinian students based in Gaza, the West Bank, or displaced to Egypt',
   'Primarily aged 13–25, though every application is considered individually',
-  'Any starting level — from complete beginner to advanced — we assess and place you at the appropriate level',
+  'Any starting level — from complete beginner to advanced — we assess and place you accurately before matching',
   'Motivated to build language skills for further study, official exams, or remote work opportunities',
   'Access to an internet connection and a device for online lessons',
 ];
@@ -75,13 +75,13 @@ const steps = [
   },
   {
     number: '02',
-    title: 'Find Your Level',
-    description: 'We assess your proficiency and identify the appropriate classes.',
+    title: 'Get Matched',
+    description: 'We pair you with a vetted volunteer educator who fits your goals and schedule.',
   },
   {
     number: '03',
     title: 'Start Learning',
-    description: 'Join weekly online drop-ins for your language and level.',
+    description: 'Meet online for regular lessons, at a pace that works for you.',
   },
   {
     number: '04',
@@ -91,13 +91,13 @@ const steps = [
 ];
 ---
 
-<Base title="Free Lessons for Palestinian Students" description="Palestinian students can learn English, French or German for free through level-specific online classes.">
+<Base title="Free Lessons for Palestinian Students" description="Palestinian students can learn English, French, or German for free, matched with a volunteer teacher to their level and schedule.">
   <!-- Page Header -->
   <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">Study with Us</h1>
       <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
-        Free English, French and German lessons at your proficiency level.
+        Free English, French, and German lessons with a volunteer educator matched to your goals.
       </p>
       <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
         <a href="/" class="transition-colors hover:text-white">Home</a>
@@ -144,7 +144,7 @@ const steps = [
       <div class="mx-auto max-w-3xl text-center">
         <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">How Lessons Work</div>
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Three Ways to Learn</h2>
-        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">Weekly level-specific drop-ins are our main teaching format. Individual lessons are exceptional, and asynchronous learning remains available.</p>
+        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">We match you to the format that fits your circumstances — most students learn in a small group.</p>
       </div>
       <div class="mx-auto mt-16 grid max-w-6xl gap-8 lg:grid-cols-3">
         {
