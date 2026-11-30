@@ -16,7 +16,7 @@ hero:
     text: "Free Learning Resources"
     url: "/resources"
     icon: false
- 
+  note: "Student enrolment and volunteer applications are currently closed for the autumn term. We are not accepting new student applications at present; please check our website for future enrolment announcements."
   image: "/assets/img/illustration-hero.svg"
 
 # Impact numbers band (shown directly under the hero)
@@ -25,11 +25,11 @@ impact:
   title: Free Lessons, Real Numbers
   description: Every figure below is a lesson taught by a volunteer to a Palestinian student, at no cost to them.
   items:
-    - value: "1006"
+    - value: "930"
       label: Hours Delivered
       note: Of free teaching by volunteer educators
       icon: clock
-    - value: "671"
+    - value: "620"
       label: Lessons Delivered
       note: Free lessons, taught one session at a time
       icon: book
@@ -37,7 +37,7 @@ impact:
       label: Nationalities
       note: Represented in our community
       icon: globe
-    - value: "1:3"
+    - value: "1:4"
       label: Teacher-Student Ratio
       note: Small groups, so every student is heard
       icon: group
@@ -84,6 +84,7 @@ services:
 howItWorks:
   badge: How It Works
   title: From Sign-Up to Fluency in 4 Steps
+  description: We have made it simple to start learning — or to start teaching.
   steps:
     - number: "01"
       title: Sign Up Free
@@ -107,7 +108,7 @@ terms:
     - name: Autumn Term
       dates: 27 September – 20 December
     - name: Spring Term
-      dates: 31 January – 11 May
+      dates: 2 February – 18 May
     - name: Summer Term
       dates: Dates to be announced
       tbd: true

@@ -8,11 +8,6 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
-      fontSize: {
-        xs: ['0.875rem', { lineHeight: '1.5' }],
-        sm: ['0.875rem', { lineHeight: '1.5' }],
-        base: ['1rem', { lineHeight: '1.6' }],
-      },
       colors: {
         gray: {
           '50': '#f9fafb',
@@ -35,8 +30,8 @@ export default {
           '400': '#5c9377',
           '500': '#38664f',
           '600': '#38664f',
-          '700': '#38664f',
-          '800': '#38664f',
+          '700': '#2f5742',
+          '800': '#29503b',
           '900': '#38664f',
         },
         accent: {
@@ -46,9 +41,9 @@ export default {
           '300': '#cd8f92',
           '400': '#7a222b',
           '500': '#7a222b',
-          '600': '#7a222b',
-          '700': '#7a222b',
-          '800': '#7a222b',
+          '600': '#691d25',
+          '700': '#5a1920',
+          '800': '#4a141a',
           '900': '#7a222b',
         },
         cream: {
@@ -320,8 +315,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['var(--rz-font-body)'],
-        display: ['var(--rz-font-heading)'],
+        sans: ['Outfit', 'system-ui', 'sans-serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
       },
     },
   },

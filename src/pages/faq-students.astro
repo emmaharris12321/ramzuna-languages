@@ -21,7 +21,7 @@ const groups: FaqGroup[] = [
     title: 'Joining & Eligibility',
     description: 'Who can apply, what it costs, and what level you need to start.',
     items: [
-      { q: 'Who can apply to study with Ramzunā Languages?', a: ['Our programme is for Palestinian students based in Gaza, the West Bank, or displaced elsewhere because of the war. Students are primarily aged 13–25, though every application is considered individually.'] },
+      { q: 'Who can apply to study with Ramzunā Languages?', a: ['Our programme is for Palestinian students based in Gaza, the West Bank, or displaced elsewhere because of the war. Students are primarily aged 13–30, though every application is considered individually.'] },
       { q: 'Is there any cost to join?', a: ['No. Every lesson is completely free, always. There is no cost to you at any stage, for as long as you keep learning with us.'] },
       { q: 'What languages can I learn?', a: ['You can learn English, French, or German with a volunteer educator matched to your goals and schedule.'] },
       { q: 'What level do I need to start?', a: ['Any level. Whether you are a complete beginner or already advanced, we assess your level during the application process and match you accurately before lessons begin.'] },
@@ -50,7 +50,7 @@ const groups: FaqGroup[] = [
     description: 'How long the programme runs, group sizes, scheduling, and staying in touch.',
     items: [
       { q: 'How long does the programme last? Can I stay for more than one term?', a: ['Each term lasts a minimum of three months. You are welcome to keep learning with us beyond your first term, for as long as it is helpful to you.'] },
-      { q: 'Is it possible to have more than 2 hours of lessons a week?', a: ['No. Sessions are set at 60 or 90 minutes a week to keep the programme sustainable for our volunteer educators, so we are not able to offer additional weekly lesson time.'] },
+      { q: 'Is it possible to have more than 90 minutes of lessons a week?', a: ['No. Sessions are set at 60 or 90 minutes a week to keep the programme sustainable for our volunteer educators, so we are not able to offer additional weekly lesson time.'] },
       { q: 'How many students are typically in a small group?', a: ['Small groups usually have three or four other students learning alongside you, at a similar level.'] },
       { q: 'Can I request to be in a mini-group with a family member?', a: ['Yes. If you would like to learn alongside a sibling or other family member, mention this in your application or contact us, and we will try to place you together where possible.'] },
       { q: 'How are mini-groups structured? Are they really effective?', a: ['Mini-groups keep the same overall topic for everyone but let your teacher adjust the level of support and challenge for each student, using activities like debates, role-plays, and collaborative tasks to keep everyone engaged. It is a format that works well: it builds peer support and conversation practice while keeping lessons personalised to your level.'] },
@@ -153,10 +153,10 @@ const faqSchema = {
 <Base title="FAQs for Students" description="Answers to the questions students ask most often about learning with Ramzunā Languages.">
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
   <!-- Page Header -->
-  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+  <section class="page-hero py-16 lg:py-24">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">FAQs for Students</h1>
-      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">Everything you need to know about learning English, French, or German with us.</p>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-primary-100">Everything you need to know about learning English, French, or German with us.</p>
       <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
         <a href="/" class="transition-colors hover:text-white">Home</a>
         <span>/</span>
@@ -268,10 +268,10 @@ const faqSchema = {
   </section>
 
   <!-- CTA -->
-  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+  <section class="page-hero py-16 lg:py-24">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">Still have questions?</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">Our coordination team is happy to walk you through the details.</p>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-primary-100">Our coordination team is happy to walk you through the details.</p>
       <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
         <a href="/contact" class="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-medium text-primary-600 shadow-lg transition-all hover:bg-gray-100">
           Contact Us

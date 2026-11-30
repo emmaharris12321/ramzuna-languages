@@ -71,7 +71,7 @@ const groups: FaqGroup[] = [
     title: 'Time & Commitment',
     description: 'Weekly volunteering and what happens after the initial term.',
     items: [
-      { q: 'Can I volunteer for more than 2 hours a week?', a: ['Certainly. If you are available and can commit for three months, you may choose to volunteer for more than 2 hours each week.'] },
+      { q: 'Can I volunteer for more than 90 minutes a week?', a: ['Certainly. If you are available and can commit for three months, you may choose to volunteer for more than 90 minutes each week.'] },
       { q: 'What happens after three months?', a: ['Three months is the minimum period for which we ask teachers to volunteer. However, we would be delighted if you chose to continue teaching your student beyond the initial term.'] },
       { q: 'Can I pause or end my volunteering commitment early?', a: ['Volunteers are expected to complete the minimum commitment set out in the code of conduct. This consistency is important for students’ stability. If exceptional circumstances make this impossible, contact us as soon as possible.'] },
       { q: 'Can volunteers receive a reference or certificate?', a: ['Certificates and awards are provided when volunteers reach the relevant milestones. A certificate depends on completing the required number of weeks and, for teachers, fulfilling the student-assessment requirements. References are considered individually rather than issued automatically.'] },
@@ -194,10 +194,10 @@ const faqSchema = {
 <Base title="FAQs for Teachers" description="Answers to the questions we hear most often from volunteer teachers and conversation partners at Ramzunā Languages.">
   <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
   <!-- Page Header -->
-  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+  <section class="page-hero py-16 lg:py-24">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">FAQs for Teachers</h1>
-      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">Everything volunteer teachers and conversation partners need to know about applying, teaching, and volunteering with us.</p>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-primary-100">Everything volunteer teachers and conversation partners need to know about applying, teaching, and volunteering with us.</p>
       <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
         <a href="/" class="transition-colors hover:text-white">Home</a>
         <span>/</span>
@@ -309,10 +309,10 @@ const faqSchema = {
   </section>
 
   <!-- CTA -->
-  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+  <section class="page-hero py-16 lg:py-24">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">Still have questions?</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">Our coordination team is happy to walk you through the details.</p>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-primary-100">Our coordination team is happy to walk you through the details.</p>
       <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
         <a href="/contact" class="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-medium text-primary-600 shadow-lg transition-all hover:bg-gray-100">
           Contact Us

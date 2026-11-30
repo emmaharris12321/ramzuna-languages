@@ -10,49 +10,52 @@ type Principle = {
 };
 
 const principles: Principle[] = [
-
-  
   {
     number: '01',
-    title: 'Personalised',
-    tags: ['One-to-one design'],
+    title: 'Learner-Centred',
+    tags: ['Your goals lead'],
     description:
-      "Class sizes stay small, and pairings between student and educator are made deliberately, matching schedules, interests, and learning style.",
+      "Every course begins with a conversation about what the learner actually needs language for — a university application, a job interview, a scholarship exam, or simply the confidence to speak. Lessons are built around those goals, not a fixed syllabus.",
   },
-
-{
+  {
     number: '02',
     title: 'Decolonial',
     tags: ['Global languages', 'Every voice valid'],
     description:
-      "We teach English, French, and German as global languages that belong to everyone who speaks them.",
+      "We teach English, French, and German as global languages that belong to everyone who speaks them — not as symbols of a single culture to imitate. Arabic and Palestinian identity are never something to set aside in the classroom; every accent and every voice is treated as valid.",
   },
-
   {
     number: '03',
-    title: 'Communicative',
-    tags: ['Speak from day one'],
+    title: 'Personalised',
+    tags: ['One-to-one design'],
     description:
-      "Grammar and vocabulary are in service of real conversation. Learners are speaking, listening, and responding from their very first lesson, because confidence comes from use.",
+      "Class sizes stay small, and pairings between student and educator are made deliberately, matching schedules, interests, and learning style. Progress is tracked individually, so no learner is held to someone else's pace.",
   },
   {
     number: '04',
+    title: 'Communicative',
+    tags: ['Speak from day one'],
+    description:
+      "Grammar and vocabulary are always in service of real conversation. Learners are speaking, listening, and responding from their very first lesson, because confidence comes from use, not from memorising rules in isolation.",
+  },
+  {
+    number: '05',
     title: 'Trauma-Informed',
     tags: ['Safety first', 'Flexible by design'],
     description:
-      "We acknowledge that our students’ learning is influenced by displacement, blockade, and loss, and we adapt our lessons accordingly.  Educators receive trauma-informed training before they begin.",
+      "We recognise that our students are learning under circumstances shaped by displacement, blockade, and loss. Lessons can pause, reschedule, or shift focus without penalty. Educators are trained to hold space for that reality with patience, not urgency — safety and trust come before syllabus completion.",
     full: true,
   },
 ];
 ---
 
-<Base title="Our Approach" description="The four principles that guide every lesson at Ramzunā Languages.">
+<Base title="Our Approach" description="The five principles that guide every lesson at Ramzunā Languages.">
   <!-- Page Header -->
-  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+  <section class="page-hero py-16 lg:py-24">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">Our Approach</h1>
-      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
-        Four principles guide every lesson, and by the end of each term, they come together in a portfolio of the learner&rsquo;s own work.
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-primary-100">
+        Five principles guide every lesson, and by the end of each term, they come together in a portfolio of the learner&rsquo;s own work.
       </p>
       <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
         <a href="/" class="transition-colors hover:text-white">Home</a>
@@ -72,8 +75,11 @@ const principles: Principle[] = [
           Our Approach
         </div>
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
-          Four Principles, One Method
+          Five Principles, One Method
         </h2>
+        <p class="mx-auto mt-4 max-w-md text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+          These commitments shape how every volunteer educator plans, teaches, and adapts their lessons.
+        </p>
       </div>
 
       <div class="mx-auto mt-14 grid max-w-4xl gap-6 sm:grid-cols-2">
@@ -123,7 +129,7 @@ const principles: Principle[] = [
           </svg>
         </span>
         <h3 class="font-display text-2xl font-semibold text-white sm:text-3xl">End-of-Term Portfolio</h3>
-        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-primary-100">
+        <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-primary-100">
           Every term ends the same way: not with a test score, but with a portfolio of the learner&rsquo;s own work &mdash; writing, recordings, and projects that show how far they&rsquo;ve come, in their own words.
         </p>
         <a
@@ -140,7 +146,7 @@ const principles: Principle[] = [
   <section class="bg-cream-100 py-16 lg:py-24 dark:bg-gray-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h2 class="font-display text-3xl font-semibold text-gray-900 sm:text-4xl dark:text-white">More About Ramzunā Languages</h2>
-      <p class="mx-auto mt-4 max-w-2xl text-base text-gray-600 dark:text-gray-400">
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-400">
         Learn more about our mission, our values, and the story behind our name.
       </p>
       <a href="/about" class="mt-8 inline-flex items-center justify-center rounded-lg bg-primary-600 px-8 py-3 font-medium text-white shadow-lg transition-colors hover:bg-primary-700">
