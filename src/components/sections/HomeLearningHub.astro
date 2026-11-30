@@ -40,12 +40,12 @@ function openingLines(body: string = '') {
         <div class="hub-heading"><div class="rz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg></div><h3>Scholarships &amp; Opportunities</h3></div>
         <p class="rz-description">Upcoming deadlines &amp; opportunities</p>
         <div class="entries">
-          {opportunities.slice(0, 6).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
+          {opportunities.slice(0, 4).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
         </div>
-        {opportunities.length > 6 && <details class="more-opportunities">
+        {opportunities.length > 4 && <details class="more-opportunities">
           <summary><span class="show-more">View all opportunities ({opportunities.length})</span><span class="show-less">Show fewer opportunities</span><span class="expand-chevron" aria-hidden="true">⌄</span></summary>
           <div class="entries extra-opportunities">
-          {opportunities.slice(6).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
+          {opportunities.slice(4).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
           </div>
         </details>}
         
@@ -71,6 +71,9 @@ function openingLines(body: string = '') {
 .ramzuna-programmes .rz-hub .rz-description {font-size:var(--rz-text-small);margin:0 0 16px;color:inherit;opacity:.8;}
 .rz-hub .entries {display:grid;gap:10px;margin-bottom:16px;}
 .rz-hub .entry {display:block;min-width:0;padding:12px;border:1px solid var(--hub-border);border-radius:10px;color:inherit;text-decoration:none;background:transparent;overflow-wrap:break-word;}
+.rz-hub .scholarships .entries {gap:16px;}
+.rz-hub .scholarships .entry.opportunity {padding:18px 16px;}
+.rz-hub .scholarships .entry.opportunity h4 {margin-bottom:10px;}
 .rz-hub .entry h4 {font-family:var(--rz-font-heading);font-size:var(--rz-text-body);font-weight:600;line-height:1.35;color:var(--hub-ink);margin:0 0 7px;}
 .rz-hub .level {padding:0;}.rz-hub .level summary {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;cursor:pointer;list-style:none;}.rz-hub .level strong {color:var(--rz-accent);margin-right:8px;}.rz-hub .plus {color:var(--rz-accent);}.rz-hub .pending {padding:0 12px 12px;margin:0;font-size:var(--rz-text-small);}
 .rz-hub summary::-webkit-details-marker {display:none;}.rz-hub .opportunity-meta {display:flex;flex-wrap:wrap;gap:4px 10px;font-size:var(--rz-text-small);line-height:1.45;}.rz-hub .opportunity-meta span:first-child {color:var(--rz-accent);font-weight:600;}.rz-hub .external {font-family:var(--rz-font-body);font-size:var(--rz-text-small);color:var(--rz-accent);}
