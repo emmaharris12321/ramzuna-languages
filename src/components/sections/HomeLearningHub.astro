@@ -20,7 +20,7 @@ const featured = featuredIds.flatMap(id => poems.filter(poem => poem.id === id))
 function openingLines(body: string = '') {
   const english = body.split('poem-groups-en')[1]?.split('poem-col poem-ar')[0] ?? '';
   const lines = Array.from(english.matchAll(/<p>([\s\S]*?)<\/p>/g), match => match[1].replace(/<[^>]+>/g, '').trim());
-  const count = 3;
+  const count = 2;
   return { lines: lines.slice(0, count), more: lines.length > count };
 }
 ---
@@ -28,8 +28,8 @@ function openingLines(body: string = '') {
   <div class="rz-wrap">
     <header class="rz-head"><p class="rz-eyebrow">Explore Ramzunā</p><h2>Learning, opportunities and Palestinian voices</h2></header>
     <div class="rz-grid">
-      <article class="rz-card rz-green plans">
-        <div class="rz-icon" aria-hidden="true">📚</div><h3>Resource Plans by Level</h3>
+      <article class="rz-card plans">
+        <div class="hub-heading"><div class="rz-icon" aria-hidden="true">📚</div><h3>Resource Plans by Level</h3></div>
         <p class="rz-description">Language learning pathways</p>
         <div class="entries level-grid">
           {levels.map(([level, label]) => <details class="entry level"><summary><span><strong>{level}</strong> <span class="level-label">{label}</span></span><span class="plus" aria-hidden="true">+</span></summary><p class="pending">Coming soon</p></details>)}
@@ -37,21 +37,21 @@ function openingLines(body: string = '') {
         <a class="footer-link" href="/resources">Explore existing resources <span aria-hidden="true">→</span></a>
       </article>
       <article class="rz-card scholarships">
-        <div class="rz-icon" aria-hidden="true">🎓</div><h3>Scholarships &amp; Opportunities</h3>
+        <div class="hub-heading"><div class="rz-icon" aria-hidden="true">🎓</div><h3>Scholarships &amp; Opportunities</h3></div>
         <p class="rz-description">Upcoming deadlines &amp; opportunities</p>
         <div class="entries">
           {opportunities.slice(0, 3).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
         </div>
         {opportunities.length > 3 && <details class="more-opportunities">
           <summary><span class="show-more">View all opportunities ({opportunities.length})</span><span class="show-less">Show fewer opportunities</span><span class="expand-chevron" aria-hidden="true">⌄</span></summary>
-          <div class="entries">
+          <div class="entries extra-opportunities">
           {opportunities.slice(3).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
           </div>
         </details>}
-        <p class="scholarship-note">Confirm dates and eligibility with the provider.</p>
+        
       </article>
       <article class="rz-card voices">
-        <div class="rz-icon" aria-hidden="true">📢</div><h3>Palestinian Voices</h3>
+        <div class="hub-heading"><div class="rz-icon" aria-hidden="true">📢</div><h3>Palestinian Voices</h3></div>
         <p class="rz-description">Poetry from our collection</p>
         <div class="entries">
           {featured.slice(0, 2).map(poem => { const opening = openingLines(poem.body); return <a class="entry poem" href={`/voices/${poem.id}`}><h4>{poem.data.title}</h4><blockquote>{opening.lines.map(line => <span class="poem-line">{line}</span>)}{opening.more && <span class="continuation" aria-label="Poem continues">…</span>}</blockquote><div class="attribution"><strong>{poem.data.author}</strong><span>Read poem →</span></div></a>; })}
@@ -63,7 +63,7 @@ function openingLines(body: string = '') {
 </section>
 <style is:global>
 .ramzuna-programmes .rz-hub .rz-card{padding:20px;min-height:0;gap:0}
-.ramzuna-programmes .rz-hub .rz-grid{align-items:start}
+.ramzuna-programmes .rz-hub .rz-grid{align-items:stretch}
 .ramzuna-programmes .rz-hub .rz-icon{width:36px;height:36px;font-size:20px;margin-bottom:10px;border-radius:10px}
 .ramzuna-programmes .rz-hub .rz-description{margin-bottom:14px}
 .rz-hub .entries{display:grid;gap:8px;margin-bottom:12px}
@@ -78,4 +78,22 @@ function openingLines(body: string = '') {
 .rz-hub .footer-link,.rz-hub .more-opportunities summary{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--rz-accent);font-size:var(--rz-text-body);font-weight:600;text-decoration:none;min-height:44px;cursor:pointer;list-style:none}.rz-hub .show-less,.rz-hub .more-opportunities[open] .show-more{display:none}.rz-hub .more-opportunities[open] .show-less{display:inline}.rz-hub .more-opportunities[open] .expand-chevron{transform:rotate(180deg)}
 .rz-hub .scholarship-note{font-size:var(--rz-text-small);line-height:1.4;margin:4px 0 0}.rz-hub .entry:hover{border-color:var(--rz-accent)}.rz-hub a:focus-visible,.rz-hub summary:focus-visible{outline:2px solid var(--rz-accent);outline-offset:2px}
 .dark .rz-hub .entry{background:rgba(255,255,255,.04)}
+
+/* Keep the three panels aligned, with the same header and footer rhythm. */
+.ramzuna-programmes .rz-hub .rz-card{padding:22px;gap:0}
+.rz-hub .hub-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px;min-height:44px}
+.ramzuna-programmes .rz-hub .hub-heading h3{margin:0;line-height:1.25}
+.ramzuna-programmes .rz-hub .hub-heading .rz-icon{margin:0;flex:none}
+.rz-hub .footer-link,.rz-hub .more-opportunities{margin-top:auto}
+.rz-hub .footer-link,.rz-hub .more-opportunities summary{border-top:1px solid color-mix(in srgb,var(--rz-accent) 15%,transparent);padding-top:8px}
+.rz-hub .entry{padding:10px;background:transparent}
+.rz-hub .level{padding:0}
+.rz-hub .level-grid{grid-template-columns:1fr;gap:6px}
+.rz-hub .level summary{min-height:38px;padding:7px 10px}
+.rz-hub .level summary strong,.rz-hub .level-label{display:inline}
+.rz-hub .level-label{margin-left:6px}
+.rz-hub .opportunity-meta{display:grid;gap:2px}
+.rz-hub .extra-opportunities{max-height:300px;overflow-y:auto;padding:4px;overscroll-behavior:contain}
+.rz-hub .poem blockquote{line-height:1.55}
+.rz-hub .poem .continuation{display:inline}
 </style>
