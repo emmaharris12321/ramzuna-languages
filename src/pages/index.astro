@@ -28,8 +28,8 @@ const page = await getHomepage();
   {page.terms && <Terms badge={page.terms.badge} title={page.terms.title} description={page.terms.description} terms={page.terms.items} />}
   <ProgrammesAndInvolved showTeach={false} showInvolved={false} showHub={true} />
   <ProgrammesAndInvolved showTeach={false} />
-  <TestimonialsCarousel />
   <BlogTeaser />
+  <TestimonialsCarousel />
   {page.cta && <CTA {...page.cta} />}
 
   <!-- Closing Quote -->

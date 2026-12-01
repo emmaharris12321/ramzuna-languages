@@ -48,8 +48,6 @@ nav:
     url: /services
   - text: Study With Us
     url: /study-with-us
-  - text: Blog
-    url: /blog
   - text: Get Involved
     children:
       - text: Teach With Us
@@ -72,3 +70,5 @@ nav:
         url: /resources/learning-about-palestine
       - text: German Resources
         url: /resources/german-async
+  - text: Blog
+    url: /blog
