@@ -12,16 +12,18 @@ servicesGrid:
   items:
     - icon: local
       title: Level-Specific Group Language Lessons
-      description: Learn and improve your English in a structured and communicative way.
+      description: Learn and improve your English, French or German in a structured and communicative way.
       features:
-        - General English classes with clear learning objectives
-        - Practice of all English skills with a specific focus on conversation
+        - Four CEFR levels, A1 to B2
+        - General Language classes with clear learning objectives
+        - Practice of all Language skills with a specific focus on conversation
         - Set curriculum and homework
 
     - icon: specialty
       title: Conversation Sessions
       description: Build confidence speaking with learners at a similar level.
       features:
+        - Four CEFR levels, A2+ to C1
         - Guided and open discussions
         - Debates
         - Vocabulary and speaking practice
@@ -55,7 +57,7 @@ servicesGrid:
         Personalised one-to-one French instruction, subject to educator
         availability and after a term of drop-in sessions.
       features:
-        - Five CEFR levels, A1 to C1
+        - Four CEFR levels, A1 to B2
         - Grammar, vocabulary, conversation and homework
         - DELF/DALF exam preparation available upon request and teacher availability
 
@@ -63,7 +65,7 @@ servicesGrid:
       title: English Lessons
       description: Personalised one-to-one English instruction, subject to educator availability.
       features:
-        - Five CEFR levels, A1 to B2
+        - Four CEFR levels, A1 to B2
         - Curriculum and homework
         - Communicative approach
         - IELTS/Duolingo preparation available upon request and educator availability
@@ -72,7 +74,7 @@ servicesGrid:
       title: German Lessons
       description: Personalised one-to-one German instruction, subject to educator availability.
       features:
-        - Five CEFR levels, A1 to C1
+        - Four CEFR levels, A1 to B2
         - Communicative approach, structured curriculum, and homework
         - Goethe-Institut exam preparation available upon request and availability
 
