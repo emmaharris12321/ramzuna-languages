@@ -1,101 +1,101 @@
 title: Our Programmes
-description: Free level-specific drop-in sessions and one-to-one English, French and
-  German lessons for Palestinian students.
+description: Free level-specific drop-in sessions and one-to-one English, French and German lessons for Palestinian students.
+
 servicesGrid:
-title: Find the Right Learning Opportunity
-description: Our main teaching format is drop-in sessions complemented by individual lessons.    
-               One-to-one lessons are available to students with special needs or those who have 
-               demonstrated regular attendance to at least one drop-in language class for a 
-               whole term. Individual lessons are subject to teacher availability and we cannot 
-               guarantee them.    
-items:
+  title: Find the Right Learning Opportunity
+  description: >-
+    Our main teaching format is drop-in sessions complemented by individual
+    lessons. One-to-one lessons are available to students with special needs
+    or those who have demonstrated regular attendance to at least one drop-in
+    language class for a whole term. Individual lessons are subject to teacher
+    availability and we cannot guarantee them.
+  items:
+    - icon: local
+      title: Level-Specific Group Language Lessons
+      description: Learn and improve your English in a structured and communicative way.
+      features:
+        - General English classes with clear learning objectives
+        - Practice of all English skills with a specific focus on conversation
+        - Set curriculum and homework
 
- - icon: local
-    title: Level-Specific Group Language Lessons
-    description: Learn and improve your English in a structured and communicative way.
-    features:
-    - General English classes with clear learning objectives
-    - Practice of all English skills with a specific focus on conversation
-    - Set curriculum and homework
+    - icon: specialty
+      title: Conversation Sessions
+      description: Build confidence speaking with learners at a similar level.
+      features:
+        - Guided and open discussions
+        - Debates
+        - Vocabulary and speaking practice
 
-  - icon: specialty
-    title: Conversation Sessions
-    description: Build confidence speaking with learners at a similar level.
-    features:
-    - Guided and open discussions
-    - Debates
-    - Vocabulary and speaking practice
+    - icon: specialty
+      title: Exam Preparation (B2-C1)
+      description: Develop exam skills through group practice.
+      features:
+        - Practice tasks and exam strategies
+        - IELTS/Duolingo
 
-  - icon: specialty
-    title: Exam Preparation (B2-C1)
-    description: Develop exam skills through group practice.
-    features:
-    - Practice tasks and exam strategies
-    - IELTS/Duolingo
+    - icon: specialty
+      title: Creative Writing Classes
+      description: Explore language through imaginative writing and constructive feedback.
+      features:
+        - Poetry, memoirs and personal essays, literary journalism, or stage plays
+        - Focus on core techniques, such as plot and pacing, voice, tone, dialogue, setting, and figurative language.
+        - Vocabulary and expression
 
-  - icon: specialty
-    title: Creative Writing Classes
-    description: Explore language through imaginative writing and constructive feedback.
-    features:
-    - Poetry, memoirs and personal essays, literary journalism, or stage plays
-    - Focus on core techniques, such as plot and pacing, voice, tone, dialogue, setting, and  
-      figurative language. 
-    - Vocabulary and expression
+    - icon: specialty
+      title: Book or Film Language Clubs
+      description: Explore stories and films through guided language activities.
+      features:
+        - Reading/listening comprehension
+        - Discussion and cultural exchange
+        - Vocabulary and expression
 
-  - icon: specialty
-    title: Book or Film Language Clubs
-    description: Explore stories and films through guided language activities.
-    features:
-    - Reading/listening comprehension
-    - Discussion and cultural exchange
-    - Vocabulary and expression
+    - icon: longDistance
+      title: French Lessons
+      description: >-
+        Personalised one-to-one French instruction, subject to educator
+        availability and after a term of drop-in sessions.
+      features:
+        - Five CEFR levels, A1 to C1
+        - Grammar, vocabulary, conversation and homework
+        - DELF/DALF exam preparation available upon request and teacher availability
 
-  - icon: longDistance
-    title: French Lessons
-    description: Personalised one-to-one French instruction, subject to educator availability    
-    and after a term of drop-in sessions.
-    features:
-    - Five CEFR levels, A1 to C1
-    - Grammar, vocabulary, conversation and homework
-    - DELF/DALF exam preparation available upon request and teacher availability
+    - icon: local
+      title: English Lessons
+      description: Personalised one-to-one English instruction, subject to educator availability.
+      features:
+        - Five CEFR levels, A1 to B2
+        - Curriculum and homework
+        - Communicative approach
+        - IELTS/Duolingo preparation available upon request and educator availability
 
-  - icon: local
-    title: English Lessons
-    description: Personalised one-to-one English instruction, subject to educator
-      availability.
-    features:
-    - Five CEFR levels, A1 to B2
-    - Curriculum and homework
-    - Communicative approach
-    - IELTS/Duolingo preparation available upon request and educator availability
+    - icon: commercial
+      title: German Lessons
+      description: Personalised one-to-one German instruction, subject to educator availability.
+      features:
+        - Five CEFR levels, A1 to C1
+        - Communicative approach, structured curriculum, and homework
+        - Goethe-Institut exam preparation available upon request and availability
 
-  - icon: commercial
-    title: German Lessons
-    description: Personalised one-to-one German instruction, subject to educator availability.
-    features:
-    - Five CEFR levels, A1 to C1
-    - Communicative approach, structured curriculum, and homework
-    - Goethe-Institut exam preparation available upon request and availability
-  
 process:
-title: How It Works
-description: Find sessions appropriate to your language level.
-steps:
-  - number: '1'
-    title: Sign Up Free
-    description: Tell us your language, level, and availability.
-  - number: '2'
-    title: Find Your Level
-    description: Explore suitable drop-in sessions.
-  - number: '3'
-    title: Start Lessons
-    description: Join available sessions or explore individual lessons.
-  - number: '4'
-    title: Grow Your Fluency
-    description: Build language skills.
+  title: How It Works
+  description: Find sessions appropriate to your language level.
+  steps:
+    - number: '1'
+      title: Sign Up Free
+      description: Tell us your language, level, and availability.
+    - number: '2'
+      title: Find Your Level
+      description: Explore suitable drop-in sessions.
+    - number: '3'
+      title: Start Lessons
+      description: Join available sessions or explore individual lessons.
+    - number: '4'
+      title: Grow Your Fluency
+      description: Build language skills.
+
 cta:
-title: Applications Are Currently Closed for the Autumn Term
-description: Enrolment and volunteer applications are currently closed for the autumn term. Thank you for your interest — you can still support our work with a donation.
-primaryCta:
-text: Make a Donation
-url: /donate
+  title: Applications Are Currently Closed for the Autumn Term
+  description: Enrolment and volunteer applications are currently closed for the autumn term. Thank you for your interest — you can still support our work with a donation.
+  primaryCta:
+    text: Make a Donation
+    url: /donate
