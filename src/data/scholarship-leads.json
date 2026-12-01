@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Stipendium Hungaricum",
+    "country": "Hungary",
+    "url": "https://stipendiumhungaricum.hu/"
+  },
+  {
+    "title": "Erasmus Mundus",
+    "country": "Europe",
+    "url": "https://erasmus-plus.ec.europa.eu/"
+  },
+  {
+    "title": "DAAD",
+    "country": "Germany",
+    "url": "https://www.daad.de/en/"
+  },
+  {
+    "title": "Swedish Institute",
+    "country": "Sweden",
+    "url": "https://si.se/en/"
+  },
+  {
+    "title": "MEXT",
+    "country": "Japan",
+    "url": "https://www.studyinjapan.go.jp/en/"
+  },
+  {
+    "title": "Global Korea Scholarship",
+    "country": "South Korea",
+    "url": "https://www.studyinkorea.go.kr/"
+  },
+  {
+    "title": "Fulbright",
+    "country": "USA",
+    "url": "https://foreign.fulbrightonline.org/"
+  },
+  {
+    "title": "Chinese Government Scholarships",
+    "country": "China",
+    "url": "https://www.campuschina.org/"
+  },
+  {
+    "title": "Joint Japan / World Bank",
+    "country": "Multiple destinations",
+    "url": "https://www.worldbank.org/en/programs/scholarships"
+  },
+  {
+    "title": "Qatar Global Scholarships",
+    "country": "Multiple destinations",
+    "url": "https://www.qatarscholarships.qa/en-US/global-scholarships/"
+  },
+  {
+    "title": "Cara",
+    "country": "United Kingdom",
+    "url": "https://www.cara.ngo/"
+  },
+  {
+    "title": "Scholars at Risk",
+    "country": "Multiple destinations",
+    "url": "https://www.scholarsatrisk.org/"
+  },
+  {
+    "title": "Oxford Palestine Crisis Scholarship",
+    "country": "United Kingdom",
+    "url": "https://www.ox.ac.uk/"
+  },
+  {
+    "title": "Oxford–Sheikh Mohammed bin Rashid Al Maktoum Graduate Scholarship",
+    "country": "United Kingdom",
+    "url": "https://www.ox.ac.uk/"
+  },
+  {
+    "title": "Oxford Graduate Scholarships and funding search",
+    "country": "United Kingdom",
+    "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding"
+  },
+  {
+    "title": "Scholarships for Ghazza Initiative",
+    "country": "Multiple destinations",
+    "url": "https://scholarship-finder.fly.dev/"
+  }
+]

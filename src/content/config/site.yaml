@@ -60,6 +60,8 @@ nav:
     children:
       - text: All Resources
         url: /resources
+      - text: Scholarships & Opportunities
+        url: /resources/scholarships
       - text: Language Resources
         url: /resources/language-resources
       - text: Mental Health Resources

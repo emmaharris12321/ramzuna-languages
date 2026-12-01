@@ -1,22 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 
-const opportunities = [
-  { title: 'France Excellence Master’s Scholarships 2027–28', country: 'France', deadline: '25 Dec 2026 · 6 pm', note: 'For eligible Palestinian applicants; primarily Master 2.', url: 'https://dev.institutfrancais-jerusalem.org/wp-content/uploads/2026/10/France_Excellence_JER_Master_2027_EN.docx.pdf' },
-  { title: 'France Excellence Eiffel Scholarship', country: 'France', deadline: '6 Jan 2027 · institutional deadline', note: 'Master’s and PhD; apply through a French institution, whose deadline may be earlier.', url: 'https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program' },
-  { title: 'The Salam Scholarships 2027–28', country: 'Northern Ireland, UK', deadline: '15 Jan 2027 · 23:59 UK time', note: 'For eligible Palestinian women; separate course deadlines apply.', url: 'https://www.ulster.ac.uk/scholarships/the-salam-scholarships' },
-  { title: 'Science@Leuven Scholarship', country: 'Belgium', deadline: '15 Feb 2027', note: 'For eligible science Master’s programmes; open to all nationalities. €12,000 annual allowance for up to two years and a partial tuition fee waiver for non-EEA students, subject to conditions.', url: 'https://www.kuleuven.be/scholarships/year/2026-2027/science-leuven-scholarship' },
-  { title: 'The Dima Alhaj Scholarship 2027–28', country: 'Scotland, UK', deadline: '8 Apr 2027 · 23:45 BST', note: 'Opens 12 Jan 2027. Two awards for Palestinian nationals residing in Palestine (one undergraduate, one taught postgraduate): tuition, £9,010 annual stipend, university accommodation, visa and health surcharge costs, and flight. Postgraduate applicants need an unconditional offer by the deadline.', url: 'https://www.gla.ac.uk/scholarships/thedimaalhajscholarship/' },
-  { title: 'Gaza-Palestine Postgraduate Taught Scholarship 2027', country: 'United Kingdom', deadline: '18 May 2027 · 1 pm UK time', note: 'University of Sheffield; opens late March. For eligible students currently residing in Gaza.', url: 'https://sheffield.ac.uk/international/fees-and-funding/scholarships/postgraduate/gaza' },
-  { title: 'Bseisu Foundation Scholarships', country: 'Multiple countries', deadline: 'Varies by university', note: 'Partner university scholarships, primarily postgraduate STEM; some applications open.', url: 'https://www.bseisufoundation.org/scholarships' },
-  { title: 'Education Beyond Borders – Scholarships & Fellowships', country: 'Scotland, UK', deadline: 'Varies by programme', note: 'University of Edinburgh funding opportunities for displaced and at-risk students and academics.', url: 'https://edinburgh-global.ed.ac.uk/education-beyond-borders/scholarships-and-fellowships' },
-  { title: 'COMSTECH Scholarships & Research Fellowships', country: 'Pakistan and other OIC countries', deadline: 'Open year-round', note: 'For Palestinian nationals in science and technology.', url: 'https://comstech.org/comstech-scholarships-for-palestinian-nationals/' },
-  { title: 'Palestinian Students & Scholars at Risk (PSSAR)', country: 'Canada', deadline: 'Rolling applications', note: 'Matching with funded research-based Master’s and PhD positions; funding is provided by host institutions.', url: 'https://pssar.ca/' },
-  { title: 'COMSATS University Islamabad', country: 'Pakistan', deadline: 'Scholarship details not verified', note: 'University information and admissions; check funding directly.', url: 'https://www.comsats.edu.pk' },
-  { title: 'Palestine Foundation – Scholarship Directory', country: 'Multiple destinations', deadline: 'Directory · availability not verified', note: 'External resource; website could not be accessed when checked.', url: 'http://palestinefoundation.org.uk/resources/scholarships/' },
-  { title: 'Rhodes Scholarships – Syria, Jordan, Lebanon and Palestine', country: 'United Kingdom', deadline: 'Applications closed · next dates pending', note: 'Postgraduate study at Oxford; last deadline 27 August 2026.', url: 'https://www.rhodeshouse.ox.ac.uk/scholarships/applications/syria-jordan-lebanon-and-palestine/' },
-  { title: 'Chevening Scholarships – Palestine', country: 'United Kingdom', deadline: 'Applications closed · 2027–28', note: 'Fully funded one-year Master’s degrees. Next application dates to be announced.', url: 'https://www.chevening.org/scholarship/palestine/' },
-];
+import opportunities from '@/data/scholarships.json';
+const today = new Date().toISOString().slice(0, 10);
+const featuredOpportunities = opportunities.filter(item => item.date >= today && !['Unverified','Closed'].includes(item.status) && (!item.expiresAt || Date.parse(item.expiresAt) > Date.now())).sort((a,b) => a.date.localeCompare(b.date)).slice(0,5);
 const levels = [['A1', 'Beginner'], ['A2', 'Elementary'], ['B1', 'Intermediate'], ['B2', 'Upper intermediate'], ['C1', 'Advanced']];
 // Curated selection; previews use the opening lines of the English poem text.
 const featuredIds = ['mais-i-am-still-here', 'noor-grey', 'shams-a-spring-in-autumn'];
@@ -44,15 +31,10 @@ function openingLines(body: string = '') {
       <article class="rz-card scholarships">
         <div class="hub-heading"><div class="rz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg></div><h3>Scholarships &amp; Opportunities</h3></div>
         <p class="rz-description">Upcoming deadlines &amp; opportunities</p>
-        <div class="entries">
-          {opportunities.slice(0, 5).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
+        <div class="entries" id="featured-scholarships">
+          {featuredOpportunities.map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
         </div>
-        {opportunities.length > 5 && <details class="more-opportunities">
-          <summary><span class="show-more">View all opportunities ({opportunities.length})</span><span class="show-less">Show fewer opportunities</span><span class="expand-chevron" aria-hidden="true">⌄</span></summary>
-          <div class="entries extra-opportunities">
-          {opportunities.slice(5).map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span></div></a>)}
-          </div>
-        </details>}
+        <a class="footer-link" href="/resources/scholarships">View all opportunities ({opportunities.length}) <span aria-hidden="true">→</span></a>
         
       </article>
       <article class="rz-card voices">
@@ -86,3 +68,14 @@ function openingLines(body: string = '') {
 .rz-hub .footer-link,.rz-hub .more-opportunities {margin-top:auto;}.rz-hub .footer-link,.rz-hub .more-opportunities summary {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--rz-accent);font-size:var(--rz-text-body);font-weight:600;text-decoration:none;min-height:44px;cursor:pointer;list-style:none;border-top:1px solid var(--hub-border);padding-top:8px;}.rz-hub .show-less,.rz-hub .more-opportunities[open] .show-more {display:none;}.rz-hub .more-opportunities[open] .show-less {display:inline;}.rz-hub .extra-opportunities {max-height:300px;overflow-y:auto;padding:4px;overscroll-behavior:contain;}.rz-hub .entry:hover {border-color:var(--rz-accent);}.rz-hub a:focus-visible,.rz-hub summary:focus-visible {outline:2px solid var(--rz-accent);outline-offset:2px;}
 .dark .ramzuna-programmes .rz-hub .rz-card {background:#202a27;--hub-ink:#f5f5f4;--hub-border:#46534e;--rz-accent:#a9cbb4;}.dark .ramzuna-programmes .rz-hub .rz-icon {background:#34483b;}
 </style>
+
+<script>
+import opportunities from '@/data/scholarships.json';
+function refreshFeatured(){
+ const target=document.querySelector('#featured-scholarships'); if(!target)return;
+ const now=Date.now(); const today=new Date().toISOString().slice(0,10);
+ const items=opportunities.filter(i=>i.date>=today && !['Closed','Unverified'].includes(i.status) && (!i.expiresAt || Date.parse(i.expiresAt)>now)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
+ target.replaceChildren(...items.map(i=>{const a=document.createElement('a');a.className='entry opportunity';a.href=i.url;a.target='_blank';a.rel='noopener noreferrer';const h=document.createElement('h4');h.textContent=i.title+' ';const arrow=document.createElement('span');arrow.className='external';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';h.append(arrow);const meta=document.createElement('div');meta.className='opportunity-meta';for(const value of [i.deadline,i.country]){const span=document.createElement('span');span.textContent=value;meta.append(span);}a.append(h,meta);return a;}));
+}
+refreshFeatured(); setInterval(refreshFeatured,60000);
+</script>
