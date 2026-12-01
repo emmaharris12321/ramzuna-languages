@@ -816,24 +816,24 @@
   {
     "title": "MBZUAI Graduate Scholarships",
     "country": "United Arab Emirates",
-    "url": "https://mbzuai.ac.ae/study/graduate-admission/",
+    "url": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions/",
     "levels": [
       "Master’s",
       "PhD"
     ],
     "funding": "Fully funded",
     "eligibility": "International applicants",
-    "note": "Eligible research degrees; applied AI master’s excluded from standard full funding. Computational Biology deadline: 22 Jan 2027.",
+    "note": "Eligible research degrees: full tuition, international MSc stipend AED 15,500/month; applied AI professional master’s excluded. AED 200 fee after screening; waiver at 75% or higher, reimbursed upon enrolment. Computational Biology listed separately.",
     "date": "2026-12-15",
-    "status": "Check provider",
-    "deadline": "15 Dec 2026 · confirm programme deadline",
+    "status": "Open",
+    "deadline": "15 Dec 2026 · 17:00 UAE time",
     "kind": "Programme",
-    "review": "Check official provider for current eligibility and award conditions.",
+    "review": "Details from preceding admissions review; confirm programme-specific conditions.",
     "fields": [
       "Engineering and technology",
       "Medicine and health sciences"
     ],
-    "expiresAt": null
+    "expiresAt": "2026-12-15T17:00:00+04:00"
   },
   {
     "title": "MBZUAI Undergraduate Scholarships",
@@ -1300,5 +1300,131 @@
       "All disciplines"
     ],
     "expiresAt": null
+  },
+  {
+    "title": "KAIST International Undergraduate Scholarship",
+    "country": "South Korea",
+    "url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline",
+    "levels": [
+      "Undergraduate"
+    ],
+    "funding": "Full tuition + living support",
+    "eligibility": "International applicants",
+    "note": "Four years of tuition, KRW 350,000/month and medical insurance. Select scholarship in admission application; renewal GPA above 2.7/4.3 after first year. Airfare and full accommodation not guaranteed.",
+    "date": "2027-01-14",
+    "deadline": "14 Jan 2027 · 18:00 KST",
+    "status": "Open",
+    "fields": [
+      "Engineering and technology"
+    ],
+    "expiresAt": "2027-01-14T18:00:00+09:00",
+    "review": "Recommendation deadline 21 Jan 2027. Confirm international nationality and schooling criteria.",
+    "kind": "Programme"
+  },
+  {
+    "title": "MBZUAI Computational Biology Scholarships",
+    "country": "United Arab Emirates",
+    "url": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions/",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "note": "Eligible research degrees in computational biology; tuition and stipend. International MSc stipend AED 15,500/month. Apply through graduate admissions; only one application per cycle.",
+    "date": "2027-01-22",
+    "deadline": "22 Jan 2027 · 17:00 UAE time",
+    "status": "Open",
+    "fields": [
+      "Engineering and technology",
+      "Medicine and health sciences"
+    ],
+    "expiresAt": "2027-01-22T17:00:00+04:00",
+    "review": "Confirm programme-specific requirements and funding terms.",
+    "kind": "Programme"
+  },
+  {
+    "title": "Internet Society Fellowship 2027",
+    "country": "International / online",
+    "url": "https://www.internetsociety.org/fellowship/",
+    "levels": [
+      "Professional & community fellowships"
+    ],
+    "funding": "Project grant + travel support",
+    "eligibility": "International applicants",
+    "note": "Up to USD 5,000 for project implementation, mentoring and travel support; not a personal stipend. Prerequisite training enrolment closed 22 Nov 2026.",
+    "date": "2026-11-22",
+    "deadline": "18 Dec 2026 · existing applicants only",
+    "status": "Closed",
+    "fields": [
+      "Engineering and technology",
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": null,
+    "review": "Next recruitment cycle not announced; reliable internet and English proficiency required.",
+    "kind": "Programme"
+  },
+  {
+    "title": "Joint Japan/World Bank Graduate Scholarship 2027 — Window 2",
+    "country": "International",
+    "url": "https://thedocs.worldbank.org/en/doc/0d33194c7bbb3436f3c4cb24e8e3fa6f-0050052026/original/2027-Application-Guidelines-for-DevelopingCountryNationals-W2.pdf",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Unspecified",
+    "eligibility": "Palestinians eligible",
+    "note": "Normally three years of paid development work in the past six years, current paid full-time development employment, and admission to a participating Master’s abroad. West Bank and Gaza are eligible; conflict-related employment limitations are considered and unpaid-work references may qualify. No automatic waiver of employment requirements.",
+    "date": "2027-05-21",
+    "deadline": "21 May 2027 · noon EST (as stated)",
+    "status": "Upcoming",
+    "fields": [
+      "Law, politics and social sciences",
+      "Business and economics"
+    ],
+    "expiresAt": null,
+    "review": "Official Window 2 guidelines. Opening date and funding package not confirmed in this document; university admission deadlines may be earlier. See https://www.worldbank.org/en/programs/scholarships.",
+    "kind": "Programme"
+  },
+  {
+    "title": "Padua International Excellence Scholarship",
+    "country": "Italy",
+    "url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+    "levels": [
+      "Undergraduate",
+      "Master’s"
+    ],
+    "funding": "Full tuition + living support",
+    "eligibility": "International applicants",
+    "note": "Up to 76 awards; €8,000 gross per year plus tuition waiver, for up to two years for Master’s or three for Bachelor’s/single-cycle degrees. Regional fee and stamp duty remain payable. Automatic consideration for eligible English-taught degree applicants residing outside Italy. Awards mainly go to first-call applicants; second-call awards exceptional.",
+    "date": null,
+    "deadline": "Course-specific · second call unconfirmed",
+    "status": "Unverified",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null,
+    "review": "Official scholarship terms checked; 2027–28 course deadlines and second-call availability not confirmed. Check the admission notice; do not rely on a provisional March date.",
+    "kind": "Programme"
+  },
+  {
+    "title": "DAAD-EPOS International Education Management (INEMA) 2027",
+    "country": "Germany",
+    "url": "https://www.ph-ludwigsburg.de/fakultaet-1/institut-fuer-bildungsmanagement/international-educational-leadership-and-management/masters-program-international-education-management/admissions",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "note": "Six competitive full scholarships. Above-average Bachelor’s, two years of post-degree education or development work, current employment, employer reference and B2 English test (IELTS, TOEFL or Duolingo). Degree normally no older than six years. Apply by email to inema@ph-ludwigsburg.de.",
+    "date": "2027-03-15",
+    "deadline": "15 Mar 2027 · opens 2 Jan 2027",
+    "status": "Upcoming",
+    "fields": [
+      "Education",
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": null,
+    "review": "Official dates confirmed; Palestinian territories included in linked 2024–25 country list, but reconfirm 2027 eligibility and funding package.",
+    "kind": "Programme"
   }
 ]
