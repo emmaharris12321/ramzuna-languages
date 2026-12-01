@@ -24,6 +24,7 @@ const {
   image,
   note,
 } = Astro.props;
+const heritage = [["/assets/img/heritage/jerusalem.png", "Jerusalem — القدس", "", ""], ["/assets/img/heritage/poetry.png", "Poetry reading — قراءة شعرية", "", ""], ["/assets/img/heritage/ramallah.png", "Ramallah — رام الله", "", ""], ["/assets/img/heritage/old-street.png", "Historic stone street", "", ""], ["/assets/img/heritage/olives.png", "Olive branches — أغصان الزيتون", "", ""], ["/assets/img/heritage/dove.png", "Bethlehem — بيت لحم", "", ""]];
 ---
 
 <section
@@ -177,12 +178,19 @@ const {
             data-delay="300"
           >
             <div class="relative overflow-hidden rounded-2xl shadow-soft-xl ring-1 ring-black/5 dark:ring-white/10">
-              <img
-                src={image}
-                alt="Students learning languages online with volunteer educators"
-                class="h-auto w-full object-cover"
-                loading="eager"
-              />
+              <div class="heritage-gallery" data-heritage-gallery aria-label="Palestinian cultural photographs">
+                {heritage.map(([src, caption, credit, file], i) => (
+                  <figure class:list={["heritage-slide", { active: i === 0 }]} aria-hidden={i !== 0 ? 'true' : 'false'}>
+                    <img src={src} alt={caption} loading="eager" referrerpolicy="no-referrer" />
+                    <figcaption>{caption}{credit && <small>{file ? <a href={'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)}>{credit}</a> : credit}</small>}</figcaption>
+                  </figure>
+                ))}
+                <div class="heritage-controls" hidden>
+                  <button type="button" data-prev aria-label="Previous photograph">‹</button>
+                  <button type="button" data-pause aria-label="Pause slideshow">Pause</button>
+                  <button type="button" data-next aria-label="Next photograph">›</button>
+                </div>
+              </div>
             </div>
             <!-- Floating badge -->
             <div class="absolute -bottom-5 left-4 rounded-xl bg-white p-3.5 shadow-soft-lg ring-1 ring-black/5 sm:p-4 lg:-left-6 dark:bg-gray-800 dark:ring-white/10">
@@ -204,3 +212,35 @@ const {
     </div>
   </div>
 </section>
+
+<style>
+.heritage-gallery { position:relative; aspect-ratio:4/3; background:#252923; }
+.heritage-slide { position:absolute; inset:0; margin:0; opacity:0; visibility:hidden; transition:opacity .7s ease, visibility .7s; }
+.heritage-slide.active { opacity:1; visibility:visible; }
+.heritage-slide img { width:100%; height:100%; object-fit:cover; }
+.heritage-slide img[src$="/poetry.png"] { object-fit:contain; }
+.heritage-slide figcaption { position:absolute; top:0; left:0; right:0; padding:.7rem 1rem; color:white; background:linear-gradient(#000b,transparent); font-size:.9rem; }
+.heritage-slide small { display:block; font-size:.65rem; }
+.heritage-slide a { text-decoration:underline; }
+.heritage-controls { position:absolute; bottom:1rem; right:1rem; display:flex; gap:.35rem; z-index:2; }
+.heritage-controls[hidden] { display:none; }
+.heritage-controls button { background:#202720dd; color:white; padding:.35rem .6rem; border-radius:.3rem; font-size:.8rem; }
+@media(prefers-reduced-motion:reduce){ .heritage-slide {transition:none;} }
+</style>
+<script>
+for (const gallery of document.querySelectorAll<HTMLElement>('[data-heritage-gallery]')) {
+ const slides = Array.from(gallery.querySelectorAll<HTMLElement>('.heritage-slide'));
+ const controls = gallery.querySelector<HTMLElement>('.heritage-controls')!;
+ const pause = gallery.querySelector<HTMLButtonElement>('[data-pause]')!;
+ let index=0, paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ready = () => slides.map((s,i)=>({i,img:s.querySelector('img')!})).filter(s=>s.img.complete && s.img.naturalWidth>0).map(s=>s.i);
+ function update(){controls.hidden=ready().length<2; pause.textContent=paused?'Play':'Pause'; pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');}
+ function move(dir:number){const options=ready(); if(options.length<2)return; index=options[(options.indexOf(index)+dir+options.length)%options.length]; slides.forEach((s,i)=>{s.classList.toggle('active',i===index);s.setAttribute('aria-hidden',String(i!==index));});}
+ slides.forEach(s=>{s.querySelector('img')?.addEventListener('load',update);s.querySelector('img')?.addEventListener('error',update);});
+ gallery.querySelector('[data-prev]')?.addEventListener('click',()=>{paused=true;move(-1);update();});
+ gallery.querySelector('[data-next]')?.addEventListener('click',()=>{paused=true;move(1);update();});
+ pause.addEventListener('click',()=>{paused=!paused;update();});
+ setInterval(()=>{if(!paused&&!document.hidden&&!gallery.matches(':hover')&&!gallery.contains(document.activeElement))move(1);},6000);
+ update();
+}
+</script>
