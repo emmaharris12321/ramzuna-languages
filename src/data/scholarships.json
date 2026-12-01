@@ -2080,5 +2080,340 @@
     "status": "Open",
     "expiresAt": null,
     "kind": "Fellowship"
+  },
+  {
+    "title": "Stipendium Hungaricum",
+    "country": "Hungary",
+    "url": "https://stipendiumhungaricum.hu/",
+    "kind": "Scholarship programme",
+    "levels": [
+      "Bachelor’s",
+      "Master’s",
+      "PhD"
+    ],
+    "status": "Check provider",
+    "note": "Check current call and Palestinian nomination requirements.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Check provider",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Erasmus Mundus",
+    "country": "Europe",
+    "url": "https://erasmus-plus.ec.europa.eu/",
+    "kind": "Scholarship programme",
+    "levels": [
+      "Master’s"
+    ],
+    "status": "Directory",
+    "note": "Explore individual Erasmus Mundus joint master’s scholarships and their separate deadlines.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Varies by award",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "DAAD",
+    "country": "Germany",
+    "url": "https://www.daad.de/en/",
+    "kind": "Funding directory",
+    "levels": [
+      "Master’s",
+      "PhD",
+      "Research fellowship"
+    ],
+    "status": "Directory",
+    "note": "Search individual DAAD awards by nationality, academic level and subject.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Varies by award",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Swedish Institute",
+    "country": "Sweden",
+    "url": "https://si.se/en/",
+    "kind": "Funding directory",
+    "levels": [
+      "Master’s"
+    ],
+    "status": "Directory",
+    "note": "Check individual Swedish Institute schemes. The Global Professionals scholarship does not list Palestine as an eligible nationality; do not assume eligibility.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Varies by award",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "MEXT",
+    "country": "Japan",
+    "url": "https://www.studyinjapan.go.jp/en/",
+    "kind": "Scholarship programme",
+    "levels": [
+      "Bachelor’s",
+      "Master’s",
+      "PhD"
+    ],
+    "status": "Check provider",
+    "note": "Check embassy and university recommendation routes and current nationality requirements.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Check provider",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Global Korea Scholarship",
+    "country": "South Korea",
+    "url": "https://www.studyinkorea.go.kr/",
+    "kind": "Scholarship programme",
+    "levels": [
+      "Bachelor’s",
+      "Master’s",
+      "PhD"
+    ],
+    "status": "Check provider",
+    "note": "Check current country allocations and embassy or university application routes.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Check provider",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Fulbright",
+    "country": "USA",
+    "url": "https://foreign.fulbrightonline.org/",
+    "kind": "Scholarship programme",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "status": "Check provider",
+    "note": "Check the applicable country programme and current application cycle.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Check provider",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Chinese Government Scholarships",
+    "country": "China",
+    "url": "https://www.campuschina.org/",
+    "kind": "Scholarship programme",
+    "levels": [
+      "Bachelor’s",
+      "Master’s",
+      "PhD"
+    ],
+    "status": "Directory",
+    "note": "Explore government scholarship routes and individual university calls.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Varies by award",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Joint Japan / World Bank",
+    "country": "Multiple destinations",
+    "url": "https://www.worldbank.org/en/programs/scholarships",
+    "kind": "Funding directory",
+    "levels": [
+      "Master’s"
+    ],
+    "status": "Directory",
+    "note": "Explore participating programmes and application windows; the 2027 Window 2 award is listed separately.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Varies by award",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Qatar Global Scholarships",
+    "country": "Multiple destinations",
+    "url": "https://www.qatarscholarships.qa/en-US/global-scholarships/",
+    "kind": "Funding directory",
+    "levels": [
+      "Multiple levels"
+    ],
+    "status": "Directory",
+    "note": "Explore individual awards and confirm eligibility and funding.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Varies by award",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Cara",
+    "country": "United Kingdom",
+    "url": "https://www.cara.ngo/",
+    "kind": "Academic rescue",
+    "levels": [
+      "Academic rescue",
+      "Research fellowship"
+    ],
+    "status": "Check provider",
+    "note": "Academic support for scholars at risk; contact the provider for individual eligibility and placement arrangements.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Check provider",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Scholars at Risk",
+    "country": "Multiple destinations",
+    "url": "https://www.scholarsatrisk.org/",
+    "kind": "Academic rescue",
+    "levels": [
+      "Academic rescue",
+      "Research fellowship"
+    ],
+    "status": "Check provider",
+    "note": "Explore academic protection and placement support for threatened scholars.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Check provider",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Oxford Palestine Crisis Scholarship",
+    "country": "United Kingdom",
+    "url": "https://www.ox.ac.uk/",
+    "kind": "Scholarship",
+    "levels": [
+      "Multiple levels"
+    ],
+    "status": "Unverified",
+    "note": "Current award availability and eligibility are not confirmed; consult Oxford before applying.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Check provider",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Oxford–Sheikh Mohammed bin Rashid Al Maktoum Graduate Scholarship",
+    "country": "United Kingdom",
+    "url": "https://www.ox.ac.uk/",
+    "kind": "Scholarship",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "status": "Unverified",
+    "note": "Current award availability and Palestinian eligibility are not confirmed; consult Oxford before applying.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Check provider",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Oxford Graduate Scholarships and funding search",
+    "country": "United Kingdom",
+    "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding",
+    "kind": "Funding directory",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "status": "Directory",
+    "note": "Search Oxford graduate funding by course and eligibility.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Varies by award",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Scholarships for Ghazza Initiative",
+    "country": "Multiple destinations",
+    "url": "https://scholarship-finder.fly.dev/",
+    "kind": "Funding directory",
+    "levels": [
+      "Multiple levels"
+    ],
+    "status": "Directory",
+    "note": "Explore scholarship listings for Palestinian students; verify each award with its original provider.",
+    "funding": "Unspecified",
+    "eligibility": "Check provider",
+    "fields": [
+      "All disciplines"
+    ],
+    "date": null,
+    "expiresAt": null,
+    "deadline": "Varies by award",
+    "review": "Current award terms and eligibility must be confirmed with the provider."
   }
 ]
