@@ -48,3 +48,20 @@ Validation: `npm ci` and `npm run build` succeeded (89 pages); filters, deep lin
 Validation: `npm ci` and `npm run build` succeeded (89 pages); both pages checked in a headless browser with no script errors.
 
 - **Round 5 follow-up:** the French and German banners no longer show the Eiffel Tower or the Brandenburg Gate. French now shows accent letter tiles (é, ç, à) with "Bonjour" and "Salut !". German shows umlaut tiles (ä, ö, ü, ß) with "Hallo" and "Guten Tag". Files: `public/assets/img/lang-art/french.svg` and `german.svg`.
+
+---
+
+# Round: mobile suitability pass
+
+The layout was already responsive (no horizontal overflow on any of the 90 pages at 320, 360, 375, 768 or 844px wide). This pass fixes what remained: touch targets, small text, cookie banner overlap and image weight.
+
+- **Touch targets:** theme and menu buttons are now 44x44px; the homepage photo controls (previous / pause / next) are 44px; the top-bar email and "Get Involved" links, footer links, breadcrumbs, "Back to…" links, voices filter chips, accordion summaries and checkboxes get larger tap areas on touch screens only (`@media (pointer: coarse)` in `src/css/input.css`). Desktop is unchanged.
+- **Small text:** 10px and 11px labels (level labels on the class pages, the About page stat captions, photo credits) are now 12px or larger.
+- **Cookie banner:** its buttons are full width and 44px tall on phones, and the back-to-top button no longer sits on top of the banner text.
+- **Images (homepage gallery):** the six heritage PNGs (5.8 MB) are replaced by WebP versions (0.5 MB); `Hero.astro` points at the `.webp` files. The original PNGs are still in `public/assets/img/heritage/` and can be deleted.
+- **Images (rest of site):** 20 oversized photos and illustrations were recompressed in place (same file names), saving about 23 MB. Several `.jpg` files were actually PNGs; they are now real JPEGs. Largest wins: gaza.jpeg 6.3 MB to 0.35 MB, Independence.jpg 4 MB to 0.35 MB, street.jpg 2.2 MB to 0.3 MB.
+- **Safety nets:** long words and e-mail addresses wrap instead of pushing the page sideways; landscape phones with a notch keep content clear of it.
+
+Changed files: `src/css/input.css`, `src/components/Header.astro`, `src/components/sections/Hero.astro`, `src/pages/services.astro`, `src/pages/about.astro`, `src/pages/english-classes.astro`, `src/pages/french-classes.astro`, `src/pages/german-classes.astro`, `src/pages/voices/[...slug].astro`, plus images under `public/assets/img/`.
+
+Validation: `npm run build` succeeded (91 pages). Checked in a headless browser at 320, 360, 375, 768 and 844px wide.

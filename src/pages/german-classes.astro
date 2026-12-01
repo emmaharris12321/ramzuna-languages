@@ -155,7 +155,7 @@ const formats = [
         {
           levels.map((level) => (
             <div class="flex flex-1 flex-col items-center gap-2">
-              <div class="flex h-6 w-6 items-center justify-center rounded-full border-2 border-accent-600 bg-cream-50 text-[10px] font-bold text-accent-600 dark:bg-gray-900">
+              <div class="flex h-6 w-6 items-center justify-center rounded-full border-2 border-accent-600 bg-cream-50 text-xs font-bold text-accent-600 dark:bg-gray-900">
                 {level.code}
               </div>
               <span class="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{level.label}</span>
@@ -172,7 +172,7 @@ const formats = [
               <button type="button" data-faq-toggle class="flex w-full items-center gap-5 p-6 text-left">
                 <div class="flex-shrink-0 text-center">
                   <span class="font-display text-2xl font-semibold text-primary-600 dark:text-primary-400">{level.code}</span>
-                  <span class="block text-[10px] font-medium uppercase tracking-wider text-gray-400 dark:text-gray-500">{level.label}</span>
+                  <span class="block text-xs font-medium uppercase tracking-wider text-gray-400 dark:text-gray-500">{level.label}</span>
                 </div>
                 <div class="flex-1">
                   <h3 class="font-display text-lg font-semibold text-accent-600 dark:text-accent-400">{level.title}</h3>
