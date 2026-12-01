@@ -24,7 +24,7 @@ const filters = [ ['kind','Opportunity type',[...new Set(items.map(i=>i.kind))]]
       <h2>{item.title}</h2>
       <div class="deadline-block"><span>Application deadline</span><p class="deadline">{item.deadline}</p></div>
       <dl class="essentials"><dt>Funding</dt><dd>{item.funding}</dd><dt>Study level</dt><dd>{item.levels.join(' · ')}</dd><dt>Eligibility</dt><dd>{item.eligibility}</dd></dl>
-      <details class="listing-details"><summary>Eligibility &amp; application details</summary><p>{item.note}</p><p><strong>Field:</strong> {item.fields.join(', ')}</p><p class="review">{item.review}</p></details>
+      <details class="listing-details"><summary>Eligibility &amp; application details</summary><p>{item.note}</p><p><strong>Field:</strong> {item.fields.join(', ')}</p>{item.review && <p class="review">{item.review}</p>}</details>
       <a class="official" href={item.url} target="_blank" rel="noopener noreferrer">Official information <span aria-hidden="true">↗</span></a>
     </article>)}
   </div>

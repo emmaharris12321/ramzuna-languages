@@ -1104,7 +1104,7 @@
     "eligibility": "International applicants",
     "status": "Open",
     "kind": "Programme",
-    "review": "Based on prior research in this conversation; confirm current terms and deadline with provider.",
+    "review": "",
     "expiresAt": "2026-12-01T22:59:00Z"
   },
   {
@@ -1124,7 +1124,7 @@
     "eligibility": "International applicants",
     "status": "Open",
     "kind": "Programme",
-    "review": "Based on prior research in this conversation; confirm current terms and deadline with provider.",
+    "review": "",
     "expiresAt": "2026-12-01T22:59:00Z"
   },
   {
@@ -1144,7 +1144,7 @@
     "eligibility": "International applicants",
     "status": "Open",
     "kind": "Programme",
-    "review": "Based on prior research in this conversation; confirm current terms and deadline with provider.",
+    "review": "",
     "expiresAt": "2026-12-07T16:59:00Z"
   },
   {
@@ -1165,7 +1165,7 @@
     "eligibility": "International applicants",
     "status": "Check provider",
     "kind": "Programme",
-    "review": "Based on prior research in this conversation; confirm current terms and deadline with provider.",
+    "review": "",
     "expiresAt": null
   },
   {
@@ -1185,7 +1185,7 @@
     "eligibility": "International applicants",
     "status": "Check provider",
     "kind": "Programme",
-    "review": "Based on prior research in this conversation; confirm current terms and deadline with provider.",
+    "review": "",
     "expiresAt": null
   },
   {
@@ -1209,7 +1209,7 @@
     "eligibility": "International applicants",
     "status": "Open",
     "kind": "Programme",
-    "review": "Based on prior research in this conversation; confirm current terms and deadline with provider.",
+    "review": "",
     "expiresAt": "2027-01-10T22:59:00Z"
   },
   {
@@ -1230,7 +1230,7 @@
     "eligibility": "International applicants",
     "status": "Open",
     "kind": "Programme",
-    "review": "Based on prior research in this conversation; confirm current terms and deadline with provider.",
+    "review": "",
     "expiresAt": null
   },
   {
@@ -1250,7 +1250,7 @@
     "eligibility": "International applicants",
     "status": "Open",
     "kind": "Programme",
-    "review": "Based on prior research in this conversation; confirm current terms and deadline with provider.",
+    "review": "",
     "expiresAt": "2027-04-23T08:00:00Z"
   },
   {
@@ -1295,7 +1295,7 @@
     "status": "Open",
     "date": "2026-12-10",
     "kind": "Programme",
-    "review": "Based on prior research in this conversation; confirm current terms and eligible courses with provider. Primary deadline is for new applicants; scholarship deadline remains 1 February for those who applied for admission in time.",
+    "review": "Primary deadline is for new applicants; scholarship deadline remains 1 February for those who applied for admission in time.",
     "fields": [
       "All disciplines"
     ],
