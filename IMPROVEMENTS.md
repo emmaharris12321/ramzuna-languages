@@ -65,3 +65,5 @@ The layout was already responsive (no horizontal overflow on any of the 90 pages
 Changed files: `src/css/input.css`, `src/components/Header.astro`, `src/components/sections/Hero.astro`, `src/pages/services.astro`, `src/pages/about.astro`, `src/pages/english-classes.astro`, `src/pages/french-classes.astro`, `src/pages/german-classes.astro`, `src/pages/voices/[...slug].astro`, plus images under `public/assets/img/`.
 
 Validation: `npm run build` succeeded (91 pages). Checked in a headless browser at 320, 360, 375, 768 and 844px wide.
+
+- **Cards (follow-up):** the level cards on the English, French and German class pages now stack on phones (level and name on top, description at full width, "+" at the top right) instead of squeezing three columns side by side. Service-card tick icons no longer shrink on wrapped lines.
