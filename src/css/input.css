@@ -384,3 +384,83 @@ main, footer { overflow-wrap: break-word; }
   #cookie-consent .shrink-0 { width: 100%; }
   #cookie-consent .shrink-0 > button { flex: 1 1 0; min-height: 44px; }
 }
+
+/* ------------------------------------------------------------------
+   Tables on phones (lesson pages). Tables stay inside the screen:
+   1) tighter cells and slightly smaller text;
+   2) if a table still would not fit (long German words, 4 columns),
+      main.ts adds .is-stacked and each row becomes a small card with the
+      column heading as a label. Wide tables never stretch the page.
+   ------------------------------------------------------------------ */
+.table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+@media (max-width: 640px) {
+  .table-wrap { margin-block: 16px; }
+  .table-wrap table { table-layout: auto; width: 100%; }
+  .table-wrap table caption { font-size: 0.8125rem; margin-bottom: 8px; }
+  .table-wrap table th,
+  .table-wrap table td {
+    padding: 8px 5px;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+  }
+  .table-wrap table th:first-child,
+  .table-wrap table td:first-child { padding-left: 8px; }
+  .table-wrap table th:last-child,
+  .table-wrap table td:last-child { padding-right: 8px; }
+}
+
+.table-wrap table.is-stacked,
+.table-wrap table.is-stacked tbody,
+.table-wrap table.is-stacked tr,
+.table-wrap table.is-stacked th,
+.table-wrap table.is-stacked td { display: block; width: 100%; }
+.table-wrap table.is-stacked { background: transparent; }
+.table-wrap table.is-stacked thead {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.table-wrap table.is-stacked tr {
+  background: var(--paper, #fff);
+  border: 1px solid var(--line, #dce1d6);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  padding: 4px 0;
+  overflow: hidden;
+}
+.table-wrap table.is-stacked th,
+.table-wrap table.is-stacked td {
+  border: 0;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  text-align: right;
+}
+.table-wrap table.is-stacked td[data-label]::before,
+.table-wrap table.is-stacked th[data-label]::before {
+  content: attr(data-label);
+  flex: 0 0 auto;
+  max-width: 45%;
+  color: var(--muted, #58665d);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* First cell of each row is the card title */
+.table-wrap table.is-stacked tr > :first-child {
+  display: block;
+  text-align: left;
+  font-weight: 700;
+  padding: 8px 12px 6px;
+  border-bottom: 1px solid var(--line, #dce1d6);
+  margin-bottom: 2px;
+}
+.table-wrap table.is-stacked tr > :first-child::before { display: none; }
+
+/* Caption of a stacked table: full width, not squeezed into a column */
+.table-wrap table.is-stacked caption { display: block; width: 100%; text-align: left; }

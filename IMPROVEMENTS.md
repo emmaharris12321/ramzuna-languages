@@ -67,3 +67,20 @@ Changed files: `src/css/input.css`, `src/components/Header.astro`, `src/componen
 Validation: `npm run build` succeeded (91 pages). Checked in a headless browser at 320, 360, 375, 768 and 844px wide.
 
 - **Cards (follow-up):** the level cards on the English, French and German class pages now stack on phones (level and name on top, description at full width, "+" at the top right) instead of squeezing three columns side by side. Service-card tick icons no longer shrink on wrapped lines.
+- **Tables (follow-up):** tables no longer stretch past the screen on phones. Cells are tighter and slightly smaller at 640px and below. A table that still would not fit (the days of the week table, for example, with long German words in four columns) switches to a stacked layout: each row becomes a small card and the column heading becomes a label. This is decided per table by `initResponsiveTables()` in `src/scripts/main.ts` and re-checked on rotation or resize, so tables added later are covered too. Styles are in `src/css/input.css` under `.table-wrap`. Desktop tables are unchanged. Checked all 8 lesson pages with tables at 320px and 375px: none scroll sideways.
+
+---
+
+# Round: English B1 lesson plan (Palestinian cultural festivals)
+
+New interactive lesson plan at `/resources/english-b1-festivals`, with an index page at `/resources/english-lesson-plans`. The index is linked from the Resources page and from the B1 level on the English Classes page.
+
+- **Content:** the warm-up questions, reading text, comprehension questions A to E, Speaking Part and both Writing Tasks are kept word for word. Added: a vocabulary table (before the reading), a grammar section on Past Simple and Present Perfect with exercises, and an optional "highlight vocabulary" switch in the reading.
+- **Warm-up:** three pictures (Dabke, tatreez, festival) and three clickable questions. Each answer gives a tailored response and a sentence starter, with an optional box to write a sentence and get feedback.
+- **Questions A to E:** A is matching with feedback for the specific option chosen. B to E are open answers: the page checks for key ideas, shows which were covered and which are missing, and offers a model answer.
+- **Grammar:** explanation cards, a "quick test", a common-mistake box, a table of sentences from the reading text, an irregular verbs table, and three exercises (which tense, choose the form, complete the blog post). Wrong answers get an explanation specific to what was chosen or typed.
+- **Pictures:** three original SVG illustrations in `public/assets/english/` (`dabke.svg`, `tatreez.svg`, `festival.svg`), drawn for this lesson. Replace them with photographs by keeping the same file names if you prefer.
+- **Licence:** the lesson and its illustrations are credited to Ramzunā Languages under CC BY-NC-SA 4.0, the same licence used elsewhere on the site. To use a different Creative Commons licence, change `LICENCE_URL` and the wording in the licence box in the two new pages.
+- **Files:** `src/pages/resources/english-b1-festivals.astro`, `src/pages/resources/english-lesson-plans.astro`, `src/styles/english-lesson-b1.css`, `public/assets/english/lesson-b1-interactions.js`, plus small edits to `src/pages/resources.astro`, `src/pages/english-classes.astro` and `src/css/input.css` (caption of stacked tables).
+- **Mobile:** works at 320 to 844px with no sideways scrolling; the vocabulary and example tables switch to stacked cards on phones automatically.
+- **Text left as supplied (you may want to edit):** "introducing your Palestine"; "elderly women dressed in their traditional embroidered clothes, which blends the past and present" (an incomplete sentence); "Similarly every autumn" (no comma). The only change was adding a missing space in "text (Birzeit".
