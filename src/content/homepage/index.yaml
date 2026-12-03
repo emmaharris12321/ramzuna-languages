@@ -41,7 +41,8 @@ services:
   description: Flexible live learning, individual support and Palestinian creative expression.
   items:
 
- - icon: graduation
+  items:
+  - icon: graduation
     title: General and Exam-Preparation Language Classes
     description: English, French & German lessons.
     links:
@@ -53,6 +54,7 @@ services:
       url: /german-classes
     - text: Exam preparation
       url: /services#exam-preparation
+
 
   - icon: chat
     title: Creative Lessons
