@@ -4,29 +4,34 @@ description: Free level-specific drop-in sessions and one-to-one English, French
 servicesGrid:
   title: Find the Right Learning Opportunity
   description: >-
-    Our main teaching format is drop-in sessions complemented by individual
-    lessons. One-to-one lessons are available to students with special needs
-    or those who have demonstrated regular attendance to at least one drop-in
-    language class for a whole term. Individual lessons are subject to teacher
-    availability and we cannot guarantee them.
-  items:
-    - icon: local
-      title: Level-Specific Group Language Lessons
-      description: Learn and improve your English, French or German in a structured and communicative way.
+    Our main teaching format consists of structured sessions alongside drop-in sessions.
+  items: 
+
+   - icon: longDistance
+      title: General French Lessons
+      description: >-
+       Learn French through level-specific drop-in sessions. 
       features:
         - Four CEFR levels, A1 to B2
-        - General Language classes with clear learning objectives
-        - Practice of all Language skills with a specific focus on conversation
-        - Set curriculum and homework
+        - Grammar, vocabulary, conversation and homework
+        - DELF/DALF exam preparation available upon request and teacher availability
 
-    - icon: specialty
-      title: Conversation Sessions
-      description: Build confidence speaking with learners at a similar level.
+    - icon: local
+      title: General English Lessons
+      description: Personalised one-to-one/mini-group English instruction.
       features:
-        - Four CEFR levels, A2+ to C1
-        - Guided and open discussions
-        - Debates
-        - Vocabulary and speaking practice
+        - Four CEFR levels, A2 to B2
+        - Set curriculum and homework
+        - Communicative approach
+        - IELTS/Duolingo preparation available upon request and educator availability
+
+    - icon: commercial
+      title: General German Lessons
+      description: Learn Germah through level-specific drop-in sessions. 
+      features:
+        - Four CEFR levels, A1 to B2
+        - Communicative approach, structured curriculum, and homework
+        - Goethe-Institut exam preparation available upon request and availability
 
     - icon: specialty
       title: Exam Preparation (B2-C1)
@@ -34,6 +39,15 @@ servicesGrid:
       features:
         - Practice tasks and exam strategies
         - IELTS/Duolingo
+
+   - icon: specialty
+      title: Level-Specific Conversation Sessions (Drop-in Lessons)
+      description: Build confidence speaking with learners at a similar level. 
+      features:
+        - Four CEFR levels, A2+ to C1
+        - Guided and open discussions
+        - Debates
+        - Vocabulary and speaking practice
 
     - icon: specialty
       title: Creative Writing Classes
@@ -51,32 +65,6 @@ servicesGrid:
         - Discussion and cultural exchange
         - Vocabulary and expression
 
-    - icon: longDistance
-      title: French Lessons
-      description: >-
-        Personalised one-to-one French instruction, subject to educator
-        availability and after a term of drop-in sessions.
-      features:
-        - Four CEFR levels, A1 to B2
-        - Grammar, vocabulary, conversation and homework
-        - DELF/DALF exam preparation available upon request and teacher availability
-
-    - icon: local
-      title: English Lessons
-      description: Personalised one-to-one English instruction, subject to educator availability.
-      features:
-        - Four CEFR levels, A1 to B2
-        - Curriculum and homework
-        - Communicative approach
-        - IELTS/Duolingo preparation available upon request and educator availability
-
-    - icon: commercial
-      title: German Lessons
-      description: Personalised one-to-one German instruction, subject to educator availability.
-      features:
-        - Four CEFR levels, A1 to B2
-        - Communicative approach, structured curriculum, and homework
-        - Goethe-Institut exam preparation available upon request and availability
 
 process:
   title: How It Works
