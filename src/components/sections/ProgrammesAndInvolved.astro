@@ -50,9 +50,24 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     container-type: inline-size;
   }
 
+  /* Side padding keeps the cards off the screen edges on phones. */
   .ramzuna-programmes .rz-section {
     width: 100%;
-    padding: 36px 0;
+    padding: 36px 16px;
+  }
+
+  @media (min-width: 640px) {
+    .ramzuna-programmes .rz-section {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ramzuna-programmes .rz-section {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
   }
 
   .ramzuna-programmes .rz-wrap {
@@ -285,7 +300,8 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 
   @media (max-width: 600px) {
     .ramzuna-programmes .rz-section {
-      padding: 30px 0;
+      padding-top: 30px;
+      padding-bottom: 30px;
     }
 
     .ramzuna-programmes .rz-grid {

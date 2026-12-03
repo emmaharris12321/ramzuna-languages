@@ -8,7 +8,7 @@ const perks = [
   },
   {
     title: 'Learn at your level',
-    description: 'Choose level-specific drop-in sessions that fit your interests and availability.',
+    description: 'Get matched with a volunteer tutor for structured lessons, and join level-specific drop-in sessions that fit your interests and availability.',
   
   },
   {
@@ -26,14 +26,14 @@ const perks = [
 ];
 
 const lessonTypes = [
-  { title: 'Level-Specific Drop-in Lessons', tag: 'Main teaching format', description: 'Join live sessions designed for your language level. Choose activities that match your interests and learning goals, without being tied to a fixed group.', points: ['Conversation sessions', 'Exam preparation', 'Creative writing classes', 'Book and film language clubs'] },
-  { title: 'One-to-One Lessons', tag: 'Individual support', description: 'Personalised English, French and German lessons remain available, subject to educator availability and individual learning needs.', points: ['Individual guidance and feedback', 'Support for specific learning goals', 'Lessons tailored to your level'] },
+  { title: 'Lessons with Your Matched Tutor', tag: 'Main teaching format', description: 'Once your level is assessed, you are matched with a volunteer tutor for personalised, structured lessons, one-to-one or in a mini-group.', points: ['General English, French and German lessons', 'Exam preparation', 'Set curriculum and homework'] },
+  { title: 'Level-Specific Drop-in Sessions', tag: 'Alongside your lessons', description: 'Join live conversation and creative sessions designed for your language level. Choose activities that match your interests and learning goals, without being tied to a fixed group.', points: ['Conversation sessions', 'Creative writing classes', 'Book and film language clubs'] },
 ];
 
 const eligibility = [
   'Palestinian students based in Gaza, the West Bank, or displaced to Egypt',
   'Primarily aged 13–25, though every application is considered individually',
-  'Any starting level — from complete beginner to advanced — choose sessions appropriate to your level',
+  'Any starting level — from complete beginner to advanced — we assess your level and match you accordingly',
   'Motivated to build language skills for further study, official exams, or remote work opportunities',
   'Access to an internet connection and a device for online lessons',
 ];
@@ -46,13 +46,13 @@ const steps = [
   },
   {
     number: '02',
-    title: 'Find Your Level',
-    description: 'Identify your language level and explore suitable sessions.',
+    title: 'Get Assessed',
+    description: 'We assess your level based on the audio recording you submit with your application.',
   },
   {
     number: '03',
-    title: 'Start Learning',
-    description: 'Join available drop-in sessions or explore individual lessons.',
+    title: 'Be Matched with a Tutor & Access Drop-in Classes',
+    description: 'Start your personalised and structured lessons, and gain access to drop-in conversation and creative classes.',
   },
   {
     number: '04',
@@ -62,13 +62,13 @@ const steps = [
 ];
 ---
 
-<Base title="Free Lessons for Palestinian Students" description="Palestinian students can learn English, French, or German for free, through level-specific drop-in sessions and individual lessons.">
+<Base title="Free Lessons for Palestinian Students" description="Palestinian students can learn English, French, or German for free, through personalised lessons with a matched tutor and level-specific drop-in sessions.">
   <!-- Page Header -->
   <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">Study with Us</h1>
       <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
-        Free English, French, and German lessons through level-specific drop-in sessions and one-to-one lessons.
+        Free English, French, and German lessons through level-specific drop-in sessions and personalised one-to-one lessons.
       </p>
       <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
         <a href="/" class="transition-colors hover:text-white">Home</a>
@@ -115,7 +115,7 @@ const steps = [
       <div class="mx-auto max-w-3xl text-center">
         <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">How Lessons Work</div>
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Two Ways to Learn</h2>
-        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">Drop-in sessions are our main format, complemented by individual lessons.</p>
+        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">Structured lessons with your matched tutor are our main format, with drop-in sessions alongside.</p>
       </div>
       <div class="mx-auto mt-16 grid max-w-5xl gap-8 lg:grid-cols-2">
         {
