@@ -5,12 +5,11 @@ servicesGrid:
   title: Find the Right Learning Opportunity
   description: >-
     Our main teaching format consists of structured sessions alongside drop-in sessions.
-  items: 
-
-   - icon: longDistance
+  items:
+    - icon: longDistance
       title: General French Lessons
       description: >-
-       Learn French through level-specific drop-in sessions. 
+        Learn French through level-specific drop-in sessions.
       features:
         - Four CEFR levels, A1 to B2
         - Grammar, vocabulary, conversation and homework
@@ -27,7 +26,7 @@ servicesGrid:
 
     - icon: commercial
       title: General German Lessons
-      description: Learn Germah through level-specific drop-in sessions. 
+      description: Learn German through level-specific drop-in sessions.
       features:
         - Four CEFR levels, A1 to B2
         - Communicative approach, structured curriculum, and homework
@@ -40,9 +39,9 @@ servicesGrid:
         - Practice tasks and exam strategies
         - IELTS/Duolingo
 
-   - icon: specialty
+    - icon: specialty
       title: Level-Specific Conversation Sessions (Drop-in Lessons)
-      description: Build confidence speaking with learners at a similar level. 
+      description: Build confidence speaking with learners at a similar level.
       features:
         - Four CEFR levels, A2+ to C1
         - Guided and open discussions
@@ -64,7 +63,6 @@ servicesGrid:
         - Reading/listening comprehension
         - Discussion and cultural exchange
         - Vocabulary and expression
-
 
 process:
   title: How It Works
