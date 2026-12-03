@@ -2415,5 +2415,763 @@
     "expiresAt": null,
     "deadline": "Varies by award",
     "review": "Current award terms and eligibility must be confirmed with the provider."
+  },
+  {
+    "title": "Georgetown Qatar Palestinian Scholars Program",
+    "country": "Qatar",
+    "deadline": "Next call not confirmed",
+    "note": "Undergraduate foreign service pathway for Palestinian students; confirm admission, displacement criteria and funding with provider.",
+    "url": "https://www.secondchance.global/psp",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "INSEAD Saïd Foundation Scholarship",
+    "country": "France / Singapore",
+    "deadline": "Next call not confirmed",
+    "note": "MBA scholarship for Syrian and Palestinian applicants; up to full tuition, not necessarily living costs. Admission requirements apply.",
+    "url": "https://www.insead.edu/insead-said-foundation-scholarship-fund-syrian-and-palestinian-mba-students",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinians eligible",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "Business"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "UNRWA ESSP University Scholarships",
+    "country": "Jordan",
+    "deadline": "Next call not confirmed",
+    "note": "For eligible Palestine refugees; check Jordan-specific calls and funding terms.",
+    "url": "https://www.unrwa.org/unrwa-university-scholarships",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Refugees and displaced students",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "UNRWA Japanese Supplementary Scholarship Programme (JSSP)",
+    "country": "Jordan",
+    "deadline": "Next call not confirmed",
+    "note": "University support for eligible Palestine refugees; this is not a scholarship to study in Japan.",
+    "url": "https://www.unrwa.org/unrwa-university-scholarships",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Refugees and displaced students",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Hani Qaddumi Undergraduate Scholarships",
+    "country": "Palestine",
+    "deadline": "Next call not confirmed",
+    "note": "Previous call supported engineering, computing and IT students at participating Palestinian universities. Check next call.",
+    "url": "https://qaddumi.org/en/qaddumi-foundation-announces-its-undergraduate-scholarship-in-palestinian-universities-for-the-year-2025-2026/",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "Engineering",
+      "Computer science"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Taawon ISNAD",
+    "country": "Palestine",
+    "deadline": "Next call not confirmed",
+    "note": "Tuition support for enrolled Gaza university students through participating institutions; not an overseas admission scholarship.",
+    "url": "https://taawon.org/en/isnad",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Gaza-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Al-Quds Open University Financial Aid",
+    "country": "Palestine",
+    "deadline": "Next call not confirmed",
+    "note": "Institutional grants and financial aid; eligibility and award amounts vary.",
+    "url": "https://www.qou.edu/en/stud_Affiars/grantsAid.jsp",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Directory",
+    "date": null,
+    "kind": "Directory",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "KAS Sur Place Scholarship",
+    "country": "Middle East",
+    "deadline": "Next call not confirmed",
+    "note": "Postgraduate support for eligible Palestinians; academic merit, civic engagement and regional study conditions apply.",
+    "url": "https://www.kas.de/en/web/palaestinensische-gebiete/static-contents-detail/-/content/stipendien-4",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Mahmoud Darwish Scholarship Fund",
+    "country": "Palestine / Jordan",
+    "deadline": "Next call not confirmed",
+    "note": "Undergraduate tuition assistance through partner institutions. New intake not confirmed; previous applications were suspended.",
+    "url": "https://upaconnect.org/programs/education/mahmoud-darwish-scholarship-fund/",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Taawon Higher Education Funding",
+    "country": "Palestine / Lebanon",
+    "deadline": "Next call not confirmed",
+    "note": "General education and student sponsorship resource; see separate ISNAD listing for Gaza tuition support.",
+    "url": "https://www.taawon.org/en/what-we-do/programs",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Directory",
+    "date": null,
+    "kind": "Directory",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Durham Palestine Educational Trust Scholarship",
+    "country": "United Kingdom",
+    "deadline": "Next call not confirmed",
+    "note": "Master’s support for eligible Palestinian graduates; academic merit, financial need and return commitment apply.",
+    "url": "https://durhampalestine.webspace.durham.ac.uk/scholarships/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Qaddumi Foundation UK Master’s Scholarship",
+    "country": "United Kingdom",
+    "deadline": "Next call not confirmed",
+    "note": "Previous call supported postgraduate study in engineering, architecture, business and technology. Check next cycle.",
+    "url": "https://qaddumi.org/en/applications-now-open-for-the-uk-masters-scholarship-2026-2027/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "AMIDEAST Hope Fund",
+    "country": "United States",
+    "deadline": "Next call not confirmed",
+    "note": "Supplementary support for disadvantaged Palestinian students seeking US undergraduate education; admission and other aid requirements apply.",
+    "url": "https://www.amideast.org/our-work/find-a-scholarship/undergraduate-study/hope-fund/apply/apply",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "France Excellence Special Scholarship for Gaza",
+    "country": "France",
+    "deadline": "16 Aug 2024 (previous call)",
+    "note": "Historical special call for students from Gaza residing in Egypt or France. No renewal confirmed.",
+    "url": "https://www.campusfrance.org/en/actu/france-excellence-scholarship-students-gaza",
+    "levels": [
+      "Bachelor’s",
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Gaza-specific",
+    "status": "Closed",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Al-Azhar University Palestinian Scholarships",
+    "country": "Egypt",
+    "deadline": "Next call not confirmed",
+    "note": "Palestinian ministry nomination route; check subject quotas, residence and funding in next call.",
+    "url": "https://www.mohe.pna.ps/scholarships/Post/6145/",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Alberta Disrupted and Displaced Palestinian Student Tuition Support",
+    "country": "Canada",
+    "deadline": "Next call not confirmed",
+    "note": "Domestic tuition rate support for eligible conflict-affected Palestinian students; not a full tuition waiver.",
+    "url": "https://www.ualberta.ca/en/registrar/scholarships-awards-financial-support/bursaries-emergency-funding/disrupted-displaced-palestinian-student-tuition-support-program.html",
+    "levels": [
+      "Bachelor’s",
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "IUPALS – Italian Universities for Palestinian Students",
+    "country": "Italy",
+    "deadline": "Next call not confirmed",
+    "note": "Participating Italian universities offer study and living support; check institution-specific calls.",
+    "url": "https://crui.it/home-ri/iupals-italian-universities-for-palestinian-students.html",
+    "levels": [
+      "Bachelor’s",
+      "Master’s"
+    ],
+    "funding": "Full or partial",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "US/Algerian and US/Palestinian Community Scholarship",
+    "country": "United States",
+    "deadline": "Next call not confirmed",
+    "note": "Previous awards of $1,000 for eligible diaspora students; essay and subject requirements apply.",
+    "url": "https://bold.org/scholarships/scholarship-for-us-algerian-and-us-palestinian-community-members/",
+    "levels": [
+      "Bachelor’s",
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinians eligible",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "India ITEC Professional Training",
+    "country": "India",
+    "deadline": "Next call not confirmed",
+    "note": "Government-sponsored professional courses; nomination, qualifications and course-specific deadlines apply.",
+    "url": "https://www.itecgoi.in/upcoming_courses",
+    "levels": [
+      "Short course"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinians eligible",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "AUC Palestinian Endowed Scholarships",
+    "country": "Egypt",
+    "deadline": "Next call not confirmed",
+    "note": "Named funds for Palestinian students, including Gaza and science or engineering awards. Ask AUC about availability.",
+    "url": "https://www.aucegypt.edu/giving/named-scholarships",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Directory",
+    "date": null,
+    "kind": "Directory",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Bseisu – University of Edinburgh",
+    "country": "United Kingdom",
+    "deadline": "Next call not confirmed",
+    "note": "Science and engineering funding for eligible displaced students; check current award terms.",
+    "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-39",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Displaced or at risk",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Bseisu – Imperial College London",
+    "country": "United Kingdom",
+    "deadline": "Check 2027–28 admission and scholarship deadlines",
+    "note": "Full tuition for eligible one-year MSc applicants from Palestine and other eligible Levant countries; living costs not guaranteed.",
+    "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/bseisu---imperial-college-london-scholarshipschevening-bseisu-scholarship-20272028.php",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinians and other eligible Levant nationals",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Bseisu – UCL",
+    "country": "United Kingdom",
+    "deadline": "Next call not confirmed",
+    "note": "Previous award supported selected sustainable chemistry and advanced materials programmes; financial need and domicile or refugee criteria apply.",
+    "url": "https://www.ucl.ac.uk/scholarships/bseisu-ucl-scholarship",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinians eligible",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "UK–Levant Emergency Student Fund",
+    "country": "United Kingdom",
+    "deadline": "Next call not confirmed",
+    "note": "Emergency assistance for eligible enrolled students through university nomination; check participating institutions.",
+    "url": "https://www.iie.org/programs/uk-levant-emergency-student-fund/",
+    "levels": [
+      "Bachelor’s",
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinians and other eligible Levant nationals",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "UNHCR DAFI Scholarship",
+    "country": "Multiple countries",
+    "deadline": "Next call not confirmed",
+    "note": "Refugee tertiary education funding; Palestinian eligibility depends on host-country registration and programme rules.",
+    "url": "https://www.unhcr.org/dafi-scholarships",
+    "levels": [
+      "Bachelor’s"
+    ],
+    "funding": "Full or partial",
+    "eligibility": "Refugees and displaced students",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "IsDB Master of Science Scholarship",
+    "country": "Multiple countries",
+    "deadline": "Next call not confirmed",
+    "note": "Science and technology scholarship; check eligible country list and current programme conditions.",
+    "url": "https://www.isdb.org/scholarships",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinians eligible",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "IsDB Merit Scholarship for High Technology",
+    "country": "Multiple countries",
+    "deadline": "Next call not confirmed",
+    "note": "Advanced technology doctoral and postdoctoral funding; member-country and programme conditions apply.",
+    "url": "https://www.isdb.org/scholarships",
+    "levels": [
+      "PhD",
+      "Postdoctoral"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinians eligible",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Phoenix Space – Gaza Emergency Relief Fund",
+    "country": "Multiple countries",
+    "deadline": "Next call not confirmed",
+    "note": "Emergency assistance for students from Gaza with unconditional university offers; funding assessed individually.",
+    "url": "https://phoenixspace.org/home-2/leaphigher/",
+    "levels": [
+      "Bachelor’s",
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Phoenix Space – Interstellar Scholarship",
+    "country": "Multiple countries",
+    "deadline": "Next call not confirmed",
+    "note": "Merit and need-based international study funding; undergraduate priority. Check next round.",
+    "url": "https://phoenixspace.org/home-2/leaphigher/",
+    "levels": [
+      "Bachelor’s",
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Phoenix Space – Launchpad",
+    "country": "Multiple countries",
+    "deadline": "Next call not confirmed",
+    "note": "Admissions mentoring and possible examination or application fee support; not a degree scholarship.",
+    "url": "https://phoenixspace.org/home-2/leaphigher/",
+    "levels": [
+      "Pre-university"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "New University in Exile – Palestinian Student Initiative",
+    "country": "United States",
+    "deadline": "Next call not confirmed",
+    "note": "Academic access and support resource; no guaranteed placement or independent award competition.",
+    "url": "https://newuniversityinexileconsortium.org/palestinian-student-initiative/",
+    "levels": [
+      "Bachelor’s",
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Directory",
+    "date": null,
+    "kind": "Directory",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Czech Government Scholarships for Palestinians",
+    "country": "Czechia",
+    "deadline": "30 Sep 2026 (previous call)",
+    "note": "Government-funded study; previous priority areas included pharmaceutical sciences, water management and engineering.",
+    "url": "https://mzv.gov.cz/ramallah/en/development_cooperation/czech_government_scholarships_for.html",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinian-specific",
+    "status": "Closed",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Sussex Scholarships for Palestine",
+    "country": "United Kingdom",
+    "deadline": "Next call not confirmed",
+    "note": "Previous award covered tuition, living allowance and relocation-related expenses; renewal not confirmed.",
+    "url": "https://www.sussex.ac.uk/study/fees-funding/masters-scholarships/view/1946-Scholarships-for-Palestine",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Queen’s Belfast Copty Scholarships",
+    "country": "United Kingdom",
+    "deadline": "Next call not confirmed",
+    "note": "Previous awards covered tuition and accommodation; Palestinian degree, residence and experience criteria apply.",
+    "url": "https://www.qub.ac.uk/sites/institute-for-global-peace-security-justice/Study/sandb/copty/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Italian Government MAECI Scholarships",
+    "country": "Italy",
+    "deadline": "Next call not confirmed",
+    "note": "Government postgraduate funding; check next country-specific call, eligible degrees and award terms.",
+    "url": "https://studyinitaly.esteri.it/",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Palestinians eligible",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Milan UNIMI PATH",
+    "country": "Italy",
+    "deadline": "Next call not confirmed",
+    "note": "Previous Palestinian-specific call covered tuition, travel, accommodation, meals and study support; not conventional postgraduate master’s study.",
+    "url": "https://www.unimi.it/en/study/financial-support/unimi-path-scholarships",
+    "levels": [
+      "Bachelor’s",
+      "Integrated degree"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "McMaster Students at Risk Bursary",
+    "country": "Canada",
+    "deadline": "Next call not confirmed",
+    "note": "Admission and financial need required; assistance for forcibly displaced and at-risk students, including internally displaced applicants. Confirm current application window.",
+    "url": "https://registrar.mcmaster.ca/",
+    "levels": [
+      "Bachelor’s",
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "Displaced or at risk",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
   }
 ]
