@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PhotoPageHero from '@/components/sections/PhotoPageHero.astro';
 
 type Principle = {
   number: string;
@@ -48,24 +49,9 @@ const principles: Principle[] = [
 ---
 
 <Base title="Our Approach" description="The four principles that guide every lesson at Ramzunā Languages.">
-  <!-- Page Header -->
-  <section class="relative isolate overflow-hidden bg-primary-900 aspect-[16/9] min-h-[280px] flex items-center">
-    <img src="/assets/img/approach-hero.webp" alt="" width="1649" height="928" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-    <div class="absolute inset-0 -z-10 bg-black/15" aria-hidden="true"></div>
-    <div class="container mx-auto max-w-3xl px-4 py-8 text-center lg:px-8 [text-shadow:0_2px_8px_rgba(0,0,0,.85)]">
-      <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">Our Approach</h1>
-      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
-        Four principles guide every lesson, and by the end of each term, they come together in a portfolio of the learner&rsquo;s own work.
-      </p>
-      <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
-        <a href="/" class="transition-colors hover:text-white">Home</a>
-        <span>/</span>
-        <a href="/about" class="transition-colors hover:text-white">About</a>
-        <span>/</span>
-        <span class="text-white">Our Approach</span>
-      </nav>
-    </div>
-  </section>
+  <PhotoPageHero image="/assets/img/approach-hero.webp" alt="A sunflower growing in dry soil" title="Our Approach" description="Four principles guide every lesson, and by the end of each term, they come together in a portfolio of the learner’s own work." tone="earth">
+    <a href="/">Home</a><span>/</span><a href="/about">About</a><span>/</span><span aria-current="page">Our Approach</span>
+  </PhotoPageHero>
 
   <!-- Principles grid -->
   <section class="py-20 lg:py-28">
