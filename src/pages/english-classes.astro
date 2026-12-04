@@ -111,6 +111,51 @@ const levels: Level[] = [
   },
 ];
 
+const curriculum = [
+  {
+    q: 'Designing the English Programme Curriculum',
+    a: [
+      'The curriculum was developed by our curriculum design team, which consisted of an education teacher and a curriculum designer.',
+      'Juliette Delbarre, an education teacher, brought years of English and French teaching experience to the team. She was responsible for creating and adapting our current B2 resources and communication lesson plans.',
+      'Shereen developed the A2 and B1 levels.',
+    ],
+  },
+  {
+    q: 'Assessing Students before Joining the Programme',
+    a: [
+      'All new students accepted to the English programme must complete our placement exam before they meet with their tutor for the first time. Our curriculum design team grades these exams and places students into either semester one or two of our current curriculum levels: A1, A2, B1, and B2.',
+      'Speaking Classes supplement our one-on-one curriculum and are only open to the current one-on-one students who would like further practice in conversational English.',
+    ],
+  },
+  {
+    q: 'Sharing the English Programme Curriculum?',
+    a: [
+      'We do not share the curriculum itself because Ramzunā Languages has specifically developed our materials to serve our student audience. Therefore, it may not be suitable for other organisations or individuals who wish to use it for their instructional purposes.',
+    ],
+  },
+  {
+    q: 'Formal Exams',
+    a: [
+      'The current one-on-one curriculum utilises two formal exams: the midterm exam and the final exam. The Speaking Classes programme does not use formal exams since it is meant to provide further practice for skills learned through one-on-one lessons.',
+      'Our exams, created by our curriculum design team, are modelled after the IELTS exam, since most of our students report they intend to take the IELTS test shortly after completing the one-on-one programme. The midterm and final exams are divided into four sections: reading, writing, listening, and speaking. The reading and listening sections consist of multiple-choice and short-answer questions. The writing section includes short essay questions. The speaking section contains prompts which the student must answer with a five-minute recording.',
+    ],
+  },
+  {
+    q: 'Speaking Classes Curriculum',
+    a: [
+      'The current Speaking Classes curriculum consists of 16 lessons made up of conversation guides. These guides lead tutors and students through topics divided into five sections: vocabulary, icebreaker questions, video/article discussion questions, general discussion questions, and scenario practice questions.',
+    ],
+  },
+  {
+    q: 'Speaking Classes Curriculum Purpose',
+    a: [
+      'The new Speaking Classes curriculum is divided into four levels based on the CEFR levels: A1, A2, B1, and B2.',
+      'The primary purpose of the A1 and A2 levels is to supplement the new vocabulary being learned in the one-on-one curriculum. Each level consists of nine units with three tutor-led lessons, student worksheets, and an exit ticket. Each exit ticket consists of up to five speaking prompts to test the student’s knowledge and speaking skills related to each unit.',
+      'The primary purpose of the B1 and B2 levels is to introduce students to the nuances of speaking etiquette. The topics discussed in these lessons include learning how to order food and deliveries, how to navigate a new city, and how to participate in an interview.',
+    ],
+  },
+];
+
 const formats = [
   { title: 'Matched Tutor Lessons', desc: 'Personalised, structured, one-to-one or mini-group' },
   { title: 'Drop-in Sessions', desc: 'Level-specific conversation and creative classes' },
@@ -240,6 +285,43 @@ const formats = [
                   >
                     Enrol at {level.code} <span aria-hidden="true">→</span>
                   </a>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Curriculum -->
+  <section class="bg-cream-100 py-20 lg:py-28 dark:bg-gray-900/50" id="curriculum">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Curriculum</h2>
+        <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-gray-600 dark:text-gray-400">
+          Read on to understand how our English programme curriculum was designed to meet the needs of our students.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-14 max-w-2xl space-y-4">
+        {
+          curriculum.map((item) => (
+            <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-800">
+              <button type="button" data-faq-toggle class="flex w-full items-center justify-between gap-4 p-4 text-left sm:p-6">
+                <h3 class="font-display text-lg font-semibold text-gray-900 dark:text-white">{item.q}</h3>
+                <span
+                  data-faq-icon
+                  class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700 transition-transform duration-200 sm:h-8 sm:w-8 dark:bg-primary-900/50 dark:text-primary-300"
+                >
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12M6 12h12" />
+                  </svg>
+                </span>
+              </button>
+              <div class="overflow-hidden transition-all duration-300" style="max-height: 0px; opacity: 0;">
+                <div class="space-y-4 border-t border-gray-100 px-4 pb-6 pt-5 text-gray-600 sm:px-6 sm:pb-8 sm:pt-6 dark:border-gray-700 dark:text-gray-400">
+                  {item.a.map((para) => <p class="leading-relaxed">{para}</p>)}
                 </div>
               </div>
             </div>
