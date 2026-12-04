@@ -28,15 +28,21 @@ const iconMap: Record<string, string> = {
 ---
 
 <Base title={page.title} description={page.description}>
-  <!-- Illustrated page hero: artwork is kept intact, without superimposed text. -->
-  <section class="programme-hero">
-    <div class="programme-art">
-      <img src="/assets/img/voices-hero.webp" alt="Ramzunā illustration celebrating Palestinian heritage and the pursuit of knowledge" width="1624" height="912" fetchpriority="high" />
+  <!-- Page Header -->
+  <section class="overflow-hidden bg-white dark:bg-primary-900">
+    <div class="bg-white">
+      <img src="/assets/img/voices-hero.webp" alt="Ramzunā: each letter reflects Palestinian heritage and the pursuit of knowledge, illustrated with books, olive branches, and Palestinian cultural motifs" width="1624" height="912" fetchpriority="high" class="mx-auto block h-auto w-full max-w-6xl" />
     </div>
-    <div class="programme-title">
-      <h1 class="font-display text-3xl font-semibold text-primary-900 dark:text-white sm:text-4xl lg:text-5xl">{page.title}</h1>
-      <p class="mx-auto mt-3 max-w-2xl text-base text-gray-700 dark:text-primary-100">{page.description}</p>
-      <nav class="mt-4 flex items-center justify-center gap-2 text-sm text-primary-700 dark:text-primary-200" aria-label="Breadcrumb"><a href="/" class="hover:underline">Home</a><span>/</span><span aria-current="page">Our Programmes</span></nav>
+    <div class="bg-primary-600 py-10 lg:py-14 dark:bg-primary-900">
+      <div class="container mx-auto px-4 text-center lg:px-8">
+        <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">{page.title}</h1>
+        <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">{page.description}</p>
+        <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
+          <a href="/" class="transition-colors hover:text-white">Home</a>
+          <span>/</span>
+          <span class="text-white">Our Programmes</span>
+        </nav>
+      </div>
     </div>
   </section>
 
@@ -102,11 +108,3 @@ const iconMap: Record<string, string> = {
   </section>
 
 </Base>
-
-<style>
-.programme-hero { background:#fff; text-align:center; min-height:353px; display:flex; flex-direction:column; justify-content:center; }
-.programme-art { display:flex; justify-content:center; align-items:center; padding:8px 16px 0; }
-.programme-art img { display:block; width:auto; max-width:100%; height:auto; max-height:210px; object-fit:contain; }
-.programme-title { padding:4px 20px 20px; }
-:global(.dark) .programme-title { background:#233a30; }
-</style>

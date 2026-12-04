@@ -1,6 +1,5 @@
 ---
 import Base from '@/layouts/Base.astro';
-import PhotoPageHero from '@/components/sections/PhotoPageHero.astro';
 
 const perks = [
   {
@@ -64,9 +63,25 @@ const steps = [
 ---
 
 <Base title="Free Lessons for Palestinian Students" description="Palestinian students can learn English, French, or German for free, through personalised lessons with a matched tutor and level-specific drop-in sessions.">
-  <PhotoPageHero image="/assets/img/study-hero.webp" alt="A woman wearing a keffiyeh looking out across the sea" title="Study with Us" description="Free English, French, and German lessons through level-specific drop-in sessions and personalised one-to-one lessons." tone="sea">
-    <a href="/">Home</a><span>/</span><span aria-current="page">Study with Us</span>
-  </PhotoPageHero>
+  <!-- Page Header -->
+  <section class="relative isolate overflow-hidden bg-primary-900 h-[300px] sm:h-[353px]">
+    <div class="absolute inset-0 -z-30 bg-cover bg-center opacity-30" style="background-image:url('/assets/img/study-hero.webp')" aria-hidden="true"></div>
+    <div class="absolute inset-y-0 left-0 -z-20 w-[68%] bg-contain bg-left bg-no-repeat sm:w-[58%] [mask-image:linear-gradient(to_right,black_78%,transparent_100%)]" style="background-image:url('/assets/img/study-hero.webp')" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,.06)_0%,rgba(0,0,0,.10)_38%,rgba(0,0,0,.28)_68%,rgba(0,0,0,.42)_100%)]" aria-hidden="true"></div>
+    <div class="container mx-auto flex h-full items-center justify-end px-4 lg:px-8">
+      <div class="max-w-2xl text-center text-white lg:mr-8 lg:w-[52%] [text-shadow:0_2px_10px_rgba(0,0,0,.55)]">
+        <h1 class="font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">Study with Us</h1>
+        <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
+          Free English, French, and German lessons through level-specific drop-in sessions and personalised one-to-one lessons.
+        </p>
+        <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
+          <a href="/" class="transition-colors hover:text-white">Home</a>
+          <span>/</span>
+          <span class="text-white">Study with Us</span>
+        </nav>
+      </div>
+    </div>
+  </section>
 
   <!-- Closed Notice -->
   <div class="bg-accent-50 py-4 dark:bg-accent-900/20">
