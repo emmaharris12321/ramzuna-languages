@@ -37,8 +37,6 @@ header:
 # Navigation — priority journeys are direct links; secondary information is grouped.
 nav:
 
-  - text: Home
-    url: /
   - text: About
     children:
       - text: About Us
