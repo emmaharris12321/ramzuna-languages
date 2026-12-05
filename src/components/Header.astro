@@ -19,7 +19,7 @@ interface NavItem {
 
 <div class="bg-primary-800 text-white">
   <div class="container mx-auto flex h-9 items-center justify-between gap-4 px-4 lg:px-8">
-    <a href={`mailto:${site.email}`} aria-label={`Email ${site.name}`} class="touch-hit flex items-center gap-2 text-xs font-medium text-white/90 transition hover:text-white">
+    <a href={`mailto:${site.email}`} aria-label={`Email ${site.name}`} class="flex items-center gap-2 text-xs font-medium text-white/90 transition hover:text-white">
       <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
       </svg>
@@ -27,7 +27,7 @@ interface NavItem {
     </a>
     <div class="flex items-center gap-4">
       <span class="hidden text-xs text-white/70 md:inline">100% free for every student, always</span>
-      <a href="/get-involved" class="touch-hit inline-flex items-center gap-1.5 text-xs font-bold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+      <a href="/get-involved" class="inline-flex items-center gap-1.5 text-xs font-bold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
         Get Involved
         <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -133,7 +133,7 @@ interface NavItem {
           <button
             type="button"
             data-dark-toggle
-            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+            class="rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
             aria-label="Toggle dark mode"
           >
             <svg
@@ -170,7 +170,7 @@ interface NavItem {
       <button
         type="button"
         data-mobile-toggle
-        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 lg:hidden dark:text-gray-400 dark:hover:bg-gray-800"
+        class="rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 lg:hidden dark:text-gray-400 dark:hover:bg-gray-800"
         aria-label="Open menu"
         aria-controls="mobile-navigation"
         aria-expanded="false"

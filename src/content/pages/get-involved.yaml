@@ -17,11 +17,9 @@ pricing:
       size: For students in Palestine
       price: "Free"
       features:
-        - text: Level-specific drop-in sessions
+        - text: Matched with a volunteer educator
           included: true
-        - text: One-to-one/Mini Group English lessons also available
-          included: true
-        - text: Learning materials included
+        - text: Weekly small-group lessons (one-to-one for exam prep)
           included: true
         - text: Flexible online scheduling
           included: true
@@ -36,7 +34,7 @@ pricing:
       features:
         - text: Fluent or native in English, French, or German
           included: true
-        - text: As little as 2 hours a week
+        - text: As little as 2-hours a week
           included: true
         - text: Free onboarding & training
           included: true

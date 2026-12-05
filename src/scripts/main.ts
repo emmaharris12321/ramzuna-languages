@@ -764,52 +764,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initBlogSearch();
   initParallax();
   initImageShimmer();
-  initResponsiveTables();
 });
 
 // Run animations after paint
 requestAnimationFrame(() => {
   initScrollAnimations();
 });
-
-
-/**
- * Phones: a table that is wider than its container switches to a stacked,
- * card-per-row layout (column headings become small labels). Tables that
- * already fit are left alone, and it re-checks on resize/rotation.
- */
-function initResponsiveTables() {
-  const tables = Array.from(document.querySelectorAll<HTMLTableElement>('.table-wrap table'));
-  if (!tables.length) return;
-
-  tables.forEach((table) => {
-    const headers = Array.from(table.querySelectorAll('thead th')).map((th) => (th.textContent || '').trim());
-    if (!headers.length) return;
-    table.querySelectorAll('tbody tr').forEach((row) => {
-      Array.from(row.children).forEach((cell, i) => {
-        if (headers[i]) cell.setAttribute('data-label', headers[i]);
-      });
-    });
-  });
-
-  const check = () => {
-    tables.forEach((table) => {
-      const wrap = table.parentElement as HTMLElement | null;
-      if (!wrap || !table.querySelector('thead')) return;
-      table.classList.remove('is-stacked');
-      if (table.scrollWidth > wrap.clientWidth + 1) table.classList.add('is-stacked');
-    });
-  };
-
-  check();
-  let timer: number | undefined;
-  window.addEventListener('resize', () => {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(check, 150);
-  });
-  // Fonts can change widths after first paint
-  document.fonts?.ready.then(check).catch(() => {});
-}
 
 // Make this a module
 export {};

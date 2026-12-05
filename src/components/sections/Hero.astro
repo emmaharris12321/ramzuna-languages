@@ -24,7 +24,7 @@ const {
   image,
   note,
 } = Astro.props;
-const heritage = [["/assets/img/heritage/jerusalem.webp", "Jerusalem — القدس", "", ""], ["/assets/img/heritage/poetry.webp", "Poetry reading — قراءة شعرية", "", ""], ["/assets/img/heritage/ramallah.webp", "Ramallah — رام الله", "", ""], ["/assets/img/heritage/old-street.webp", "Historic stone street", "", ""], ["/assets/img/heritage/olives.webp", "Olive branches — أغصان الزيتون", "", ""], ["/assets/img/heritage/dove.webp", "Bethlehem — بيت لحم", "", ""]];
+const heritage = [["/assets/img/heritage/jerusalem.png", "Jerusalem — القدس", "", ""], ["/assets/img/heritage/poetry.png", "Poetry reading — قراءة شعرية", "", ""], ["/assets/img/heritage/ramallah.png", "Ramallah — رام الله", "", ""], ["/assets/img/heritage/old-street.png", "Historic stone street", "", ""], ["/assets/img/heritage/olives.png", "Olive branches — أغصان الزيتون", "", ""], ["/assets/img/heritage/dove.png", "Bethlehem — بيت لحم", "", ""]];
 ---
 
 <section
@@ -218,13 +218,13 @@ const heritage = [["/assets/img/heritage/jerusalem.webp", "Jerusalem — الق�
 .heritage-slide { position:absolute; inset:0; margin:0; opacity:0; visibility:hidden; transition:opacity .7s ease, visibility .7s; }
 .heritage-slide.active { opacity:1; visibility:visible; }
 .heritage-slide img { width:100%; height:100%; object-fit:cover; }
-.heritage-slide img[src$="/poetry.webp"] { object-fit:cover; object-position:50% 32%; }
+.heritage-slide img[src$="/poetry.png"] { object-fit:cover; object-position:50% 32%; }
 .heritage-slide figcaption { position:absolute; top:0; left:0; right:0; padding:.7rem 1rem; color:white; background:linear-gradient(#000b,transparent); font-size:.9rem; }
-.heritage-slide small { display:block; font-size:.75rem; }
+.heritage-slide small { display:block; font-size:.65rem; }
 .heritage-slide a { text-decoration:underline; }
 .heritage-controls { position:absolute; bottom:1rem; right:1rem; display:flex; gap:.35rem; z-index:2; }
 .heritage-controls[hidden] { display:none; }
-.heritage-controls button { background:#202720dd; color:white; min-width:44px; min-height:44px; padding:.35rem .75rem; border-radius:.5rem; font-size:.9rem; touch-action:manipulation; }
+.heritage-controls button { background:#202720dd; color:white; padding:.35rem .6rem; border-radius:.3rem; font-size:.8rem; }
 @media(prefers-reduced-motion:reduce){ .heritage-slide {transition:none;} }
 </style>
 <script>
