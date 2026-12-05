@@ -1,0 +1,13 @@
+---
+// Borderless tick list. One column on phones; optional two columns from tablet up.
+interface Props { items: string[]; columns?: 1 | 2 }
+const { items, columns = 1 } = Astro.props;
+---
+<ul role="list" class:list={['mx-auto border-b border-primary-200/60 dark:border-gray-800', columns === 2 ? 'grid max-w-5xl gap-x-14 sm:grid-cols-2' : 'max-w-4xl']}>
+  {items.map((item) => (
+    <li class="flex items-start gap-4 border-t border-primary-200/60 py-5 sm:py-6 dark:border-gray-800">
+      <svg class="mt-1 h-6 w-6 shrink-0 text-primary-600 dark:text-primary-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+      <span class="min-w-0 text-lg leading-relaxed text-gray-700 dark:text-gray-300">{item}</span>
+    </li>
+  ))}
+</ul>

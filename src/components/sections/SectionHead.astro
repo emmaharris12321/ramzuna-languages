@@ -1,0 +1,11 @@
+---
+// One heading block for every section on Study / Teach / Get Involved / Join.
+// Eyebrow = small caps text, h2 = 30px (36px from tablet), description = 16px.
+interface Props { eyebrow?: string; title: string; description?: string; align?: 'center' | 'left' }
+const { eyebrow, title, description, align = 'center' } = Astro.props;
+---
+<header class:list={['mx-auto mb-12 max-w-3xl sm:mb-16', align === 'center' ? 'text-center' : 'text-left']}>
+  {eyebrow && <p class="mb-3 text-base font-medium uppercase tracking-[0.14em] text-accent-600 dark:text-accent-300">{eyebrow}</p>}
+  <h2 class="font-display text-4xl font-semibold leading-tight tracking-tight text-gray-900 sm:text-5xl dark:text-white">{title}</h2>
+  {description && <p class="mt-4 text-lg leading-relaxed text-gray-600 dark:text-gray-300">{description}</p>}
+</header>
