@@ -6,8 +6,10 @@ type Principle = {
   title: string;
   tags: string[];
   description: string;
-  full?: boolean;
 };
+
+// Alternating colour themes: green / maroon
+const themes = ['primary', 'accent', 'accent', 'primary'] as const;
 
 const principles: Principle[] = [
 
@@ -17,7 +19,7 @@ const principles: Principle[] = [
     title: 'Structured & Personalised',
     tags: ['Structured curriculum', 'Individual learning needs'],
     description:
-      "While some of our classes follow a structured curriculum, others like our conversation sessions and creative classes are adaptable to our learners’ goals interests pace and learning needs.", 
+      "While some of our classes follow a structured curriculum, others like our conversation sessions and creative classes are adaptable to our learners’ goals, interests, pace and learning needs.", 
   },
 
 {
@@ -25,7 +27,7 @@ const principles: Principle[] = [
     title: 'Global and Decolonial',
     tags: ['Global languages', 'Every accent valid'],
     description:
-      "We teach English, French, and German as global languages that belong to everyone who speaks them. Our curriculum also centres Palestinian voices and culture",
+      "We teach English, French, and German as global languages that belong to everyone who speaks them. Our curriculum also centres Palestinian voices and culture.",
   },
 
   {
@@ -40,9 +42,7 @@ const principles: Principle[] = [
     title: 'Trauma-Informed',
     tags: ['Safety first', 'Flexible by design'],
     description:
-      "We acknowledge that our students’ learning is influenced by displacement, blockade, and loss, and we adapt our lessons accordingly.  Educators receive trauma-informed training before they begin.",
- 
-    full: true,
+      "We acknowledge that our students’ learning is influenced by displacement, blockade, and loss, and we adapt our lessons accordingly. Educators receive trauma-informed training before they begin.",
   },
 ];
 ---
@@ -66,7 +66,7 @@ const principles: Principle[] = [
   </section>
 
   <!-- Principles grid -->
-  <section class="py-20 lg:py-28">
+  <section class="bg-cream-100 py-16 lg:py-24 dark:bg-gray-950">
     <div class="container mx-auto px-4 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
         <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
@@ -75,70 +75,64 @@ const principles: Principle[] = [
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
           Four Principles, One Method
         </h2>
+        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">
+          Whatever the language or format, every lesson at Ramzunā is built on the same four principles.
+        </p>
       </div>
 
-      <div class="mx-auto mt-14 grid max-w-4xl gap-6 sm:grid-cols-2">
-        {principles.map((p, i) => (
-          <div
-            class={`rounded-2xl border-2 bg-white p-8 shadow-sm transition-transform hover:-translate-y-1 dark:bg-gray-800 ${
-              i % 2 === 0 ? 'border-primary-200 dark:border-primary-900/60' : 'border-accent-200 dark:border-accent-900/60'
-            } ${p.full ? 'sm:col-span-2' : ''}`}
-          >
-            <div class="flex items-start gap-5">
-              <span
-                class={`font-display flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl text-lg font-semibold ${
-                  i % 2 === 0
-                    ? 'bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-300'
-                    : 'bg-accent-100 text-accent-700 dark:bg-accent-900/50 dark:text-accent-300'
-                }`}
-              >
-                {p.number}
-              </span>
-              <div class="flex-1">
+      <div class="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
+        {principles.map((p, i) => {
+          const t = themes[i] ?? 'primary';
+          const c = {"primary": {"box": "border-primary-200 bg-primary-50 dark:border-primary-900/60 dark:bg-primary-900/20", "bar": "bg-primary-500", "num": "text-primary-600 dark:text-primary-400", "chip": "bg-primary-600 text-white", "tag": "bg-white text-primary-700 dark:bg-primary-900/40 dark:text-primary-300"}, "accent": {"box": "border-accent-200 bg-accent-50 dark:border-accent-900/60 dark:bg-accent-900/10", "bar": "bg-accent-500", "num": "text-accent-600 dark:text-accent-400", "chip": "bg-accent-600 text-white", "tag": "bg-white text-accent-700 dark:bg-accent-900/40 dark:text-accent-300"}}[t];
+          return (
+            <article class={`relative flex flex-col overflow-hidden rounded-2xl border p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg sm:p-8 ${c.box}`}>
+              <span class={`absolute inset-x-0 top-0 h-1.5 ${c.bar}`} aria-hidden="true"></span>
+              <span class={`pointer-events-none absolute -right-1 -top-4 select-none font-display text-[5rem] font-bold leading-none opacity-[0.08] sm:-top-5 sm:text-[7.5rem] sm:opacity-[0.10] ${c.num}`} aria-hidden="true">{p.number}</span>
+              <div class="relative flex items-center gap-4">
+                <span class={`font-display flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl text-lg font-semibold ${c.chip}`}>{p.number}</span>
                 <h3 class="font-display text-xl font-semibold text-gray-900 dark:text-white">{p.title}</h3>
-                <div class="mt-2 flex flex-wrap gap-2">
-                  {p.tags.map((tag) => (
-                    <span
-                      class={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${
-                        i % 2 === 0
-                          ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300'
-                          : 'bg-accent-50 text-accent-700 dark:bg-accent-900/30 dark:text-accent-300'
-                      }`}
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <p class="mt-4 text-base leading-relaxed text-gray-600 dark:text-gray-400">{p.description}</p>
               </div>
-            </div>
-          </div>
-        ))}
+              <div class="relative mt-4 flex flex-wrap gap-2">
+                {p.tags.map((tag) => (
+                  <span class={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium shadow-sm ${c.tag}`}>{tag}</span>
+                ))}
+              </div>
+              <p class="relative mt-4 text-base leading-relaxed text-gray-700 dark:text-gray-300">{p.description}</p>
+            </article>
+          );
+        })}
       </div>
 
       <!-- End-of-Term Portfolio callout -->
-      <div class="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl bg-gradient-to-r from-primary-600 to-primary-700 p-8 text-center shadow-soft-lg dark:from-primary-800 dark:to-primary-900 sm:p-12">
-        <span class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white">
-          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-          </svg>
-        </span>
-        <h3 class="font-display text-2xl font-semibold text-white sm:text-3xl">End-of-Term Portfolio</h3>
-        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-primary-100">
-          Every term ends the same way: not with a test score, but with a portfolio of the learner&rsquo;s own work &mdash; writing, recordings, and projects that show how far they&rsquo;ve come, in their own words.
-        </p>
-        <a
-          href="/contact"
-          class="mt-8 inline-flex items-center justify-center rounded-lg bg-white px-8 py-3 font-medium text-primary-600 shadow-lg transition-colors hover:bg-gray-100"
-        >
-          Ask About Our Programmes
-        </a>
+      <div class="relative mx-auto mt-10 max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-primary-600 to-primary-700 p-8 text-center shadow-soft-lg sm:p-12 dark:from-primary-800 dark:to-primary-900">
+        <span class="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/10" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute -bottom-12 -right-8 h-48 w-48 rounded-full bg-accent-500/30" aria-hidden="true"></span>
+        <div class="relative">
+          <span class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+            </svg>
+          </span>
+          <h3 class="font-display text-2xl font-semibold text-white sm:text-3xl">End-of-Term Portfolio</h3>
+          <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-primary-100">
+            Every term ends the same way: not with a test score, but with a portfolio of the learner&rsquo;s own work &mdash; writing, recordings, and projects that show how far they&rsquo;ve come, in their own words.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+            {['Writing', 'Recordings', 'Projects'].map((x) => (
+              <span class="rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-white">{x}</span>
+            ))}
+          </div>
+          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="/services" class="inline-flex w-full items-center justify-center rounded-lg bg-white px-8 py-3 font-medium text-primary-700 shadow-lg transition-colors hover:bg-gray-100 sm:w-auto">See Our Programmes</a>
+            <a href="/contact" class="inline-flex w-full items-center justify-center rounded-lg border-2 border-white/40 px-8 py-3 font-medium text-white transition-colors hover:bg-white/10 sm:w-auto">Ask a Question</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="bg-cream-100 py-16 lg:py-24 dark:bg-gray-900">
+  <section class="py-16 lg:py-24">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h2 class="font-display text-3xl font-semibold text-gray-900 sm:text-4xl dark:text-white">More About Ramzunā Languages</h2>
       <p class="mx-auto mt-4 max-w-2xl text-base text-gray-600 dark:text-gray-400">
