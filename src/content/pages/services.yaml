@@ -1,15 +1,15 @@
 title: Our Programmes
-description: Free level-specific drop-in sessions and personalised one-to-one lessons in English, French and German for Palestinian students.
+description: Free English, French and German language education for Palestinian students, with language courses, exam preparation, conversation and creative classes.
 
 servicesGrid:
   title: Find the Right Learning Opportunity
   description: >-
-    Our main teaching format is structured lessons with a matched tutor, alongside level-specific drop-in sessions.
+    Explore language courses, exam preparation and opportunities for conversation and creative expression.
   items:
     - icon: longDistance
       title: General French Lessons
       description: >-
-        Personalised, structured French lessons with a matched tutor.
+        Develop French through level-specific learning, with attention to communication and language skills.
       features:
         - Four CEFR levels, A1 to B2
         - Grammar, vocabulary, conversation and homework
@@ -17,16 +17,16 @@ servicesGrid:
 
     - icon: local
       title: General English Lessons
-      description: Personalised one-to-one/mini-group English instruction.
+      description: Develop English through regular, structured lessons tailored to learners’ levels.
       features:
-        - Four CEFR levels, A2 to B2
+        - CEFR levels A2 to B2
         - Set curriculum and homework
         - Communicative approach
         - IELTS/Duolingo preparation available upon request and educator availability
 
     - icon: commercial
       title: General German Lessons
-      description: Personalised, structured German lessons with a matched tutor.
+      description: Develop German through level-specific learning and communicative practice.
       features:
         - Four CEFR levels, A1 to B2
         - Communicative approach, structured curriculum, and homework
@@ -75,8 +75,8 @@ process:
       title: Get Assessed
       description: We assess your level based on the audio recording you submit with your application.
     - number: '3'
-      title: Be Matched with a Tutor & Access Drop-in Classes
-      description: Start your personalised and structured lessons, and gain access to drop-in conversation and creative classes.
+      title: Join Your Programme
+      description: Join learning opportunities in your chosen language, subject to availability.
     - number: '4'
       title: Start Learning
       description: Learn and improve your language skills.

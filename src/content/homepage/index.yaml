@@ -3,7 +3,7 @@ hero:
   title: Ramzunā Languages
   titleHighlight: Language Access Should Cross Every Border
   description: Ramzunā Languages is a non-profit providing free English, French and German education to Palestinian students
-    through level-specific drop-in sessions and personalised one-to-one lessons.
+    through language programmes and enrichment activities.
   primaryCta:
     text: Our Programmes
     url: /services
@@ -81,8 +81,8 @@ howItWorks:
     title: Get Assessed
     description: We assess your level based on the audio recording you submit with your application.
   - number: '03'
-    title: Be matched with a Tutor & Access drop-in classes
-    description: Start your personalised and structured lessons + gain access to drop-in conversation and creative classes.
+    title: Join Your Programme
+    description: Begin learning in your chosen language, subject to programme arrangements and availability.
   - number: '04'
     title: Start Learning
     description: Learn and Improve your language skills.

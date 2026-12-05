@@ -8,18 +8,15 @@ type Principle = {
   description: string;
 };
 
-// Alternating colour themes: green / maroon
-const themes = ['primary', 'accent', 'accent', 'primary'] as const;
-
 const principles: Principle[] = [
 
   
   {
     number: '01',
-    title: 'Structured & Personalised',
-    tags: ['Structured curriculum', 'Individual learning needs'],
+    title: 'Structured and Responsive',
+    tags: ['Clear progression', 'Responsive teaching'],
     description:
-      "While some of our classes follow a structured curriculum, others like our conversation sessions and creative classes are adaptable to our learners’ goals, interests, pace and learning needs.", 
+      "Our language courses provide a framework for progression, while conversation and creative classes create space for exploration. Across these formats, educators respond to learners’ goals, interests and needs rather than treating a curriculum as a fixed script.", 
   },
 
 {
@@ -27,7 +24,7 @@ const principles: Principle[] = [
     title: 'Global and Decolonial',
     tags: ['Global languages', 'Every accent valid'],
     description:
-      "We teach English, French, and German as global languages that belong to everyone who speaks them. Our curriculum also centres Palestinian voices and culture.",
+      "We teach English, French and German as languages shaped by diverse communities, not as the exclusive property of native speakers. Palestinian voices and culture are central to our curriculum, and learners are encouraged to communicate without erasing their linguistic or cultural identities.",
   },
 
   {
@@ -35,14 +32,14 @@ const principles: Principle[] = [
     title: 'Communicative',
     tags: ['Speak from day one', 'Language in use'],
     description:
-      "Grammar and vocabulary are in service of meaningful communication. Across all teaching formats, learners develop confidence through speaking, listening, interaction and purposeful language use from their very first lesson.",
+      "Grammar and vocabulary serve meaningful communication. Through discussion, listening, writing and purposeful interaction, learners put language into practice, developing both accuracy and confidence in expressing their own ideas.",
   },
   {
     number: '04',
     title: 'Trauma-Informed',
     tags: ['Safety first', 'Flexible by design'],
     description:
-      "We acknowledge that our students’ learning is influenced by displacement, blockade, and loss, and we adapt our lessons accordingly. Educators receive trauma-informed training before they begin.",
+      "Displacement, blockade and loss can affect the conditions in which students learn. Our educators receive trauma-informed training before they begin and adapt lessons to learners’ circumstances, prioritising emotional safety, flexibility and respect.",
   },
 ];
 ---
@@ -54,7 +51,7 @@ const principles: Principle[] = [
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/50 to-black/10" aria-hidden="true"></div>
     <div class="container mx-auto px-4 pb-8 pt-24 text-center sm:pb-12 lg:px-8">
       <h1 class="font-display text-3xl font-semibold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] sm:text-4xl lg:text-5xl">Our Approach</h1>
-      <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">Four principles guide every lesson, and by the end of each term, they come together in a portfolio of the learner&rsquo;s own work.</p>
+      <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">Language education that values communication, cultural identity and the circumstances in which learning takes place.</p>
       <nav class="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-white/80" aria-label="Breadcrumb">
         <a href="/" class="transition-colors hover:text-white hover:underline">Home</a>
         <span>/</span>
@@ -73,34 +70,24 @@ const principles: Principle[] = [
           Our Approach
         </div>
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
-          Four Principles, One Method
+          The principles behind our teaching
         </h2>
         <p class="mt-4 text-base text-gray-600 dark:text-gray-400">
-          Whatever the language or format, every lesson at Ramzunā is built on the same four principles.
+          Our teaching is guided by four complementary principles, expressed differently according to the language, class and needs of the learners.
         </p>
       </div>
 
-      <div class="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
-        {principles.map((p, i) => {
-          const t = themes[i] ?? 'primary';
-          const c = {"primary": {"box": "border-primary-200 bg-primary-50 dark:border-primary-900/60 dark:bg-primary-900/20", "bar": "bg-primary-500", "num": "text-primary-600 dark:text-primary-400", "chip": "bg-primary-600 text-white", "tag": "bg-white text-primary-700 dark:bg-primary-900/40 dark:text-primary-300"}, "accent": {"box": "border-accent-200 bg-accent-50 dark:border-accent-900/60 dark:bg-accent-900/10", "bar": "bg-accent-500", "num": "text-accent-600 dark:text-accent-400", "chip": "bg-accent-600 text-white", "tag": "bg-white text-accent-700 dark:bg-accent-900/40 dark:text-accent-300"}}[t];
-          return (
-            <article class={`relative flex flex-col overflow-hidden rounded-2xl border p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg sm:p-8 ${c.box}`}>
-              <span class={`absolute inset-x-0 top-0 h-1.5 ${c.bar}`} aria-hidden="true"></span>
-              <span class={`pointer-events-none absolute -right-1 -top-4 select-none font-display text-[5rem] font-bold leading-none opacity-[0.08] sm:-top-5 sm:text-[7.5rem] sm:opacity-[0.10] ${c.num}`} aria-hidden="true">{p.number}</span>
-              <div class="relative flex items-center gap-4">
-                <span class={`font-display flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl text-lg font-semibold ${c.chip}`}>{p.number}</span>
-                <h3 class="font-display text-xl font-semibold text-gray-900 dark:text-white">{p.title}</h3>
-              </div>
-              <div class="relative mt-4 flex flex-wrap gap-2">
-                {p.tags.map((tag) => (
-                  <span class={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium shadow-sm ${c.tag}`}>{tag}</span>
-                ))}
-              </div>
-              <p class="relative mt-4 text-base leading-relaxed text-gray-700 dark:text-gray-300">{p.description}</p>
-            </article>
-          );
-        })}
+      <div class="mx-auto mt-12 max-w-5xl border-t border-gray-200 dark:border-gray-800">
+        {principles.map((p) => (
+          <article class="grid gap-4 border-b border-gray-200 py-8 sm:grid-cols-[4rem_1fr_1.5fr] sm:gap-7 sm:py-10 dark:border-gray-800">
+            <span class="font-display text-3xl text-primary-700 dark:text-primary-300" aria-hidden="true">{p.number}</span>
+            <div>
+              <h3 class="font-display text-2xl font-semibold text-gray-900 dark:text-white">{p.title}</h3>
+              <p class="mt-2 text-sm text-primary-700 dark:text-primary-300">{p.tags.join(' · ')}</p>
+            </div>
+            <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">{p.description}</p>
+          </article>
+        ))}
       </div>
 
       <!-- End-of-Term Portfolio callout -->
@@ -115,7 +102,7 @@ const principles: Principle[] = [
           </span>
           <h3 class="font-display text-2xl font-semibold text-white sm:text-3xl">End-of-Term Portfolio</h3>
           <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-primary-100">
-            Every term ends the same way: not with a test score, but with a portfolio of the learner&rsquo;s own work &mdash; writing, recordings, and projects that show how far they&rsquo;ve come, in their own words.
+            An end-of-term portfolio brings together learners&rsquo; writing, recordings and projects, making progress visible through their own work rather than reducing achievement to a test score.
           </p>
           <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
             {['Writing', 'Recordings', 'Projects'].map((x) => (
