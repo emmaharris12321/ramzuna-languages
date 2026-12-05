@@ -36,7 +36,6 @@ header:
 
 # Navigation — priority journeys are direct links; secondary information is grouped.
 nav:
-
   - text: About
     children:
       - text: About Us
@@ -45,28 +44,24 @@ nav:
         url: /our-name
       - text: Our Approach
         url: /our-approach
-  - text: Study 
-    children: 
-      - text: Programmes
-        url: /services
-      - text: Study with us
-        url: /study-with-us
+  - text: Study With Us
+    url: /study-with-us
   - text: Get Involved
     children:
       - text: Teach With Us
         url: /teach-with-us
+      - text: Join Our Team
+        url: /join-our-team
       - text: Partner With Us
         url: /partners
   - text: Palestinian Voices
     url: /palestinian-voices
-
-  - text: Scholarships 
-    url: /resources/scholarships
-
-- text: Resources
+  - text: Resources
     children:
       - text: All Resources
         url: /resources
+      - text: Scholarships & Opportunities
+        url: /resources/scholarships
       - text: Language Resources
         url: /resources/language-resources
       - text: Mental Health Resources
@@ -75,6 +70,5 @@ nav:
         url: /resources/learning-about-palestine
       - text: German Resources
         url: /resources/german-async
-
   - text: Blog
     url: /blog

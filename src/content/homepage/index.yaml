@@ -6,7 +6,7 @@ hero:
     through level-specific drop-in sessions and personalised one-to-one lessons.
   primaryCta:
     text: Our Programmes
-    url: /services
+    url: /study-with-us#programmes
   secondaryCta:
     text: Free Learning Resources
     url: /resources
@@ -51,17 +51,17 @@ services:
     - text: German Classes
       url: /german-classes
     - text: Exam preparation
-      url: /services#exam-preparation
+      url: /study-with-us#exam-preparation
   - icon: chat
     title: Creative Lessons
     description: NEW.
     links:
     - text: Conversation sessions
-      url: /services#conversation
+      url: /study-with-us#conversation
     - text: Creative writing classes
-      url: /services#creative-writing
+      url: /study-with-us#creative-writing
     - text: Book/film language clubs
-      url: /services#language-clubs
+      url: /study-with-us#language-clubs
   - icon: megaphone
     title: Palestinian Voices & Language Resources
     description: Creative expression and free learning materials.
@@ -249,4 +249,4 @@ cta:
     url: /resources
   secondaryCta:
     text: Our Programmes
-    url: /services
+    url: /study-with-us#programmes
