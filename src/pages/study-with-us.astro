@@ -53,6 +53,17 @@ const iconMap: Record<string, string> = {
   specialty: '<path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" />',
 };
 // Badges and links for each programme card
+// Which classes follow Ramzunā's own English programme curriculum, and which are freer.
+const curriculumTag: Record<string, 'follows' | 'free'> = {
+  'General English Lessons': 'follows',
+  'Level-Specific Conversation Sessions': 'follows',
+  'Creative Writing Classes': 'free',
+  'Book or Film Language Clubs': 'free',
+};
+const tagText = { follows: 'Follows our curriculum', free: 'Freer format' };
+const curriculumFollows = ['Personalised English lessons', 'Level-specific conversation sessions'];
+const curriculumFree = ['Creative writing classes', 'Book or film language clubs'];
+
 const badge: Record<string, string> = {
   'General French Lessons': 'FR',
   'General English Lessons': 'EN',
@@ -232,6 +243,9 @@ const curriculum = [
                 <h4 class="font-display text-lg font-semibold leading-snug text-gray-900 sm:mt-4 dark:text-white">{service.title}</h4>
               </div>
               <p class="mt-1.5 text-base leading-relaxed text-gray-600 dark:text-gray-400">{service.description}</p>
+{curriculumTag[service.title] && (
+                <p class:list={['mt-3 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold', curriculumTag[service.title] === 'follows' ? 'bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-200' : 'bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-200']}>{tagText[curriculumTag[service.title]]}</p>
+              )}
               {service.features && (
                 <details open data-compact-details class="group mt-3 border-t border-gray-100 pt-1 sm:mt-4 sm:pt-4 dark:border-gray-800">
                   <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-primary-700 sm:pointer-events-none sm:min-h-0 sm:cursor-default dark:text-primary-300">
@@ -271,6 +285,10 @@ const curriculum = [
                 <h4 class="font-display text-lg font-semibold leading-snug text-gray-900 dark:text-white">{service.title}</h4>
               </div>
               <p class="mt-4 text-base leading-relaxed text-gray-600 dark:text-gray-400">{service.description}</p>
+{curriculumTag[service.title] && (
+                <p class:list={['mt-3 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold', curriculumTag[service.title] === 'follows' ? 'bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-200' : 'bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-200']}>{tagText[curriculumTag[service.title]]}</p>
+              )}
+
               {service.features && (
                 <details open data-compact-details class="group mt-3 border-t border-gray-100 pt-1 sm:mt-4 sm:pt-4 dark:border-gray-800">
                   <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-primary-700 sm:pointer-events-none sm:min-h-0 sm:cursor-default dark:text-primary-300">
@@ -313,7 +331,27 @@ const curriculum = [
   <!-- Curriculum -->
   <section id="curriculum" class="scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
     <div class="container mx-auto px-4 lg:px-8">
-      <SectionIntro badge="Curriculum" title="English programme curriculum" description="Explore how our curriculum is developed, how we assess students before they begin, and how learning is assessed at the end of the programme." />
+      <SectionIntro badge="Curriculum" title="English programme curriculum" description="Ramzunā Languages has developed its own English programme curriculum. Here is which classes follow it, how it is developed, how we assess students before they begin, and how learning is assessed at the end of the programme." />
+      <div class="mx-auto mb-8 grid max-w-4xl gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-primary-200 bg-primary-50 p-5 dark:border-primary-900/60 dark:bg-gray-900">
+          <h3 class="font-display text-lg font-semibold text-gray-900 dark:text-white">Classes that follow the curriculum</h3>
+          <p class="mt-1.5 text-base leading-relaxed text-gray-600 dark:text-gray-400">These classes are taught using our English programme curriculum, so every student at a level learns the same structured content.</p>
+          <ul role="list" class="mt-3 space-y-2">
+            {curriculumFollows.map((item) => (
+              <li class="flex items-start gap-2 text-[0.9375rem] text-gray-700 dark:text-gray-300"><svg class="mt-1 h-4 w-4 shrink-0 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-accent-200 bg-accent-50 p-5 dark:border-accent-900/60 dark:bg-gray-900">
+          <h3 class="font-display text-lg font-semibold text-gray-900 dark:text-white">Freer, creative classes</h3>
+          <p class="mt-1.5 text-base leading-relaxed text-gray-600 dark:text-gray-400">These classes do not follow the curriculum step by step. Teachers have more freedom to shape sessions around the group and the topic.</p>
+          <ul role="list" class="mt-3 space-y-2">
+            {curriculumFree.map((item) => (
+              <li class="flex items-start gap-2 text-[0.9375rem] text-gray-700 dark:text-gray-300"><svg class="mt-1 h-4 w-4 shrink-0 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
       <AccordionList items={curriculum} />
     </div>
   </section>
