@@ -82,14 +82,14 @@ howItWorks:
     description: We assess your level based on the audio recording you submit with your application.
   - number: '03'
     title: Be matched with a Tutor & Access drop-in classes
-    description: Start your personalised and structured lessons + gain access to drop-in conversation and creative classes.
+    description: Start your personalised and structured lessons + gain access to drop-in classes.
   - number: '04'
     title: Start Learning
     description: Learn and Improve your language skills.
 terms:
   badge: Academic Calendar
   title: We Teach Across Three Terms a Year
-  description: Lessons run in structured terms, so students and volunteer educators always know what to expect.
+  description: Lessons run in structured terms. 
   items:
   - name: Autumn Term
     dates: 27 September – 20 December 2026
