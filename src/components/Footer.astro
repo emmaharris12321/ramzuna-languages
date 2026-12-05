@@ -50,35 +50,35 @@ const socialLinks = [
 ].filter((s) => s.url);
 ---
 
-<footer class="bg-accent-900 pt-16 pb-24 text-accent-100 lg:pb-0 lg:pt-24">
+<footer class="bg-accent-900 pt-8 pb-20 text-accent-100 lg:pb-0 lg:pt-10">
   <div class="container mx-auto px-4 lg:px-8">
-    <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
       <!-- Brand Column -->
       <div class="lg:col-span-4">
         <a href={site.url} class="inline-flex items-center gap-3">
           {
             site.logo && (
-              <span class="flex h-14 w-14 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm">
+              <span class="flex h-10 w-10 flex-shrink-0 lg:h-11 lg:w-11 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm">
                 <img src={site.logo.src} alt={site.logo.alt} class="h-full w-full object-cover" />
               </span>
             )
           }
-          <span class="font-display text-xl font-semibold text-white">{site.name}</span>
+          <span class="font-display text-lg font-semibold text-white">{site.name}</span>
         </a>
-        <p class="mt-4 lg:max-w-xs text-accent-200">
+        <p class="mt-3 text-sm leading-relaxed text-accent-200 lg:max-w-xs">
           {site.description}
         </p>
 
         <!-- Contact info -->
-        <div class="mt-6 space-y-2">
+        <div class="mt-3 space-y-1.5 text-sm">
           <a href={`mailto:${site.email}`} class="flex items-center gap-2 break-all text-accent-200 transition-colors hover:text-white">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
             {site.email}
           </a>
           <div class="flex items-center gap-2 text-accent-200">
-            <svg class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
@@ -87,7 +87,7 @@ const socialLinks = [
         </div>
 
         <!-- Social -->
-        <div class="mt-6 flex gap-3">
+        <div class="mt-3 flex gap-2.5">
           {
             socialLinks.map((social) => (
               <a
@@ -95,7 +95,7 @@ const socialLinks = [
                 aria-label={social.label}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
               >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" set:html={social.icon} />
               </a>
@@ -105,12 +105,12 @@ const socialLinks = [
       </div>
 
       <!-- Link Columns -->
-      <div class="grid gap-8 sm:grid-cols-3 lg:col-span-8">
+      <div class="grid grid-cols-3 gap-x-4 gap-y-6 lg:col-span-8">
         <div>
-          <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-accent-200">
+          <h3 class="font-display text-xs font-semibold uppercase tracking-normal text-accent-200 sm:tracking-wider">
             Explore
           </h3>
-          <ul class="mt-4 space-y-3">
+          <ul class="mt-1.5 space-y-0 text-sm sm:mt-2.5 sm:space-y-1.5">
             {
               footerLinks.explore.map((link) => (
                 <li>
@@ -123,10 +123,10 @@ const socialLinks = [
           </ul>
         </div>
         <div>
-          <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-accent-200">
+          <h3 class="font-display text-xs font-semibold uppercase tracking-normal text-accent-200 sm:tracking-wider">
             Support
           </h3>
-          <ul class="mt-4 space-y-3">
+          <ul class="mt-1.5 space-y-0 text-sm sm:mt-2.5 sm:space-y-1.5">
             {
               footerLinks.support.map((link) => (
                 <li>
@@ -139,8 +139,8 @@ const socialLinks = [
           </ul>
         </div>
         <div>
-          <h3 class="font-display text-sm font-semibold uppercase tracking-wider text-accent-200">Information</h3>
-          <ul class="mt-4 space-y-3">
+          <h3 class="font-display text-xs font-semibold uppercase tracking-normal text-accent-200 sm:tracking-wider">Information</h3>
+          <ul class="mt-1.5 space-y-0 text-sm sm:mt-2.5 sm:space-y-1.5">
             {footerLinks.information.map((link) => (
               <li><a href={link.url} class="text-accent-100 transition-colors hover:text-white">{link.text}</a></li>
             ))}
@@ -151,17 +151,17 @@ const socialLinks = [
 
     <!-- Bottom Bar -->
     <div
-      class="mt-14 flex flex-col items-center justify-between gap-5 border-t border-accent-800 py-8 lg:flex-row lg:items-center"
+      class="mt-6 flex flex-col items-center justify-between gap-3 border-t border-accent-800 py-4 lg:mt-8 lg:flex-row lg:items-center"
     >
-      <div class="text-center text-sm text-accent-200 lg:text-left">
+      <div class="text-center text-xs text-accent-200 lg:text-left">
         <p>&copy; {currentYear} {site.name}. All rights reserved. A volunteer-powered nonprofit.</p>
-        <p class="mt-1 text-accent-200/80">UK Company Number: 17498643</p>
+        <p class="mt-0.5 text-accent-200/80">UK Company Number: 17498643</p>
       </div>
-      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-end lg:pr-16">
-        <a href="/privacy" class="text-sm text-accent-200 transition-colors hover:text-white">Privacy Policy</a>
-        <a href="/safeguarding" class="text-sm text-accent-200 transition-colors hover:text-white">Safeguarding Policy</a>
-        <a href="/incident-reporting" class="text-sm text-accent-200 transition-colors hover:text-white">Incident &amp; Concern Reporting</a>
-        <a href="/terms" class="text-sm text-accent-200 transition-colors hover:text-white">Terms of Service</a>
+      <div class="flex flex-wrap justify-center gap-x-4 gap-y-1 lg:justify-end lg:pr-16">
+        <a href="/privacy" class="text-xs text-accent-200 transition-colors hover:text-white">Privacy Policy</a>
+        <a href="/safeguarding" class="text-xs text-accent-200 transition-colors hover:text-white">Safeguarding Policy</a>
+        <a href="/incident-reporting" class="text-xs text-accent-200 transition-colors hover:text-white">Incident &amp; Concern Reporting</a>
+        <a href="/terms" class="text-xs text-accent-200 transition-colors hover:text-white">Terms of Service</a>
       </div>
     </div>
   </div>
