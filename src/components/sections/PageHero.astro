@@ -1,0 +1,50 @@
+---
+// Big left-aligned hero: strong headline, one clear action. Image darkened so text is always readable.
+interface Action { href: string; label: string; variant?: 'light' | 'outline'; external?: boolean }
+interface Props {
+  title: string;
+  intro: string;
+  crumbs: { text: string; href?: string }[];
+  image?: string;
+  imageClass?: string;
+  actions?: Action[];
+}
+const { title, intro, crumbs, image, imageClass = 'object-center', actions = [] } = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-[#23402f]">
+  {image ? (
+    <>
+      <img src={image} alt="" fetchpriority="high" class:list={['absolute inset-0 -z-10 h-full w-full object-cover', imageClass]} />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#16291e]/95 via-[#16291e]/75 to-[#16291e]/45 md:bg-gradient-to-r md:from-[#16291e]/95 md:via-[#16291e]/70 md:to-[#16291e]/15" aria-hidden="true"></div>
+    </>
+  ) : (
+    <div class="absolute inset-0 -z-10 bg-gradient-to-br from-[#2f5a44] to-[#16291e]" aria-hidden="true"></div>
+  )}
+  <div class="mx-auto flex min-h-[28rem] max-w-6xl flex-col justify-end px-5 pb-14 pt-24 sm:min-h-[32rem] sm:px-8 sm:pb-20 lg:min-h-[38rem] lg:pb-24">
+    <nav class="mb-6 flex flex-wrap items-center gap-x-2 text-base text-white/80" aria-label="Breadcrumb">
+      {crumbs.map((c, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {c.href ? <a href={c.href} class="transition-colors hover:text-white hover:underline">{c.text}</a> : <span class="font-medium text-white" aria-current="page">{c.text}</span>}
+        </>
+      ))}
+    </nav>
+    <h1 class="max-w-4xl font-display text-5xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">{title}</h1>
+    <p class="mt-6 max-w-2xl text-xl leading-relaxed text-white/90 sm:text-2xl">{intro}</p>
+    {actions.length > 0 && (
+      <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+        {actions.map((a) => (
+          <a
+            href={a.href}
+            target={a.external ? '_blank' : undefined}
+            rel={a.external ? 'noopener noreferrer' : undefined}
+            class:list={[
+              'inline-flex min-h-14 items-center justify-center rounded-full px-8 py-3 text-lg font-semibold transition-colors',
+              a.variant === 'outline' ? 'border-2 border-white/70 text-white hover:bg-white/10' : 'bg-white text-[#23402f] hover:bg-cream-100',
+            ]}
+          >{a.label}</a>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

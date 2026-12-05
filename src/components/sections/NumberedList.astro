@@ -1,0 +1,16 @@
+---
+// Big numerals + title + text, separated by lines. Reads clearly on any band.
+interface Props { items: { title: string; description: string }[] }
+const { items } = Astro.props;
+---
+<ol role="list" class="border-b border-[color:var(--line)]">
+  {items.map((item, i) => (
+    <li class="grid gap-3 border-t border-[color:var(--line)] py-8 sm:grid-cols-[6rem_1fr] sm:gap-6 sm:py-10">
+      <span class="font-display text-5xl font-semibold leading-none text-[color:var(--eyebrow)]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <div class="min-w-0">
+        <h3 class="font-display text-2xl font-semibold leading-snug text-[color:var(--fg)]">{item.title}</h3>
+        <p class="mt-3 text-lg leading-relaxed text-[color:var(--muted)]">{item.description}</p>
+      </div>
+    </li>
+  ))}
+</ol>
