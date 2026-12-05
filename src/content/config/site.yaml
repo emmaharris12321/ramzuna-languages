@@ -46,10 +46,10 @@ nav:
         url: /our-approach
   - text: Study 
     children: 
-      - text: Our Approach
-        url: /study-with-us
       - text: Programmes
         url: /services
+      - text: Study with us
+        url: /study-with-us
   - text: Get Involved
     children:
       - text: Teach With Us
