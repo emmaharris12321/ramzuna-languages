@@ -3,11 +3,11 @@ import Base from '@/layouts/Base.astro';
 import WideAccordion from '@/components/sections/WideAccordion.astro';
 import { studentFaqGroups } from '@/data/studentFaqGroups';
 
-const [eligibility, matching, lessons, progress, changes] = studentFaqGroups.map(group => group.items);
+const [faqEligibility, matching, lessons, progress, changes] = studentFaqGroups.map(group => group.items);
 const studentFAQs = [
-  eligibility[0],
-  eligibility[1],
-  { q: 'What languages can I choose, and what level do I need to start?', a: [...eligibility[2].a, 'Any level. For personalised classes, we assess your level during the application process to help place you appropriately.'] },
+  faqEligibility[0],
+  faqEligibility[1],
+  { q: 'What languages can I choose, and what level do I need to start?', a: [...faqEligibility[2].a, 'Any level. For personalised classes, we assess your level during the application process to help place you appropriately.'] },
   { q: 'How do you match me with a tutor?', a: ['For personalised classes, we match you with a volunteer educator based on your language, level and availability, so lessons fit your goals and schedule.'] },
   { ...matching[4], q: 'Where are the volunteer teachers from?' },
   { ...matching[5], q: 'Can I request a same-sex volunteer teacher?' },
@@ -333,6 +333,10 @@ const curriculum = [
     </div>
   </section>
 
+  <WideAccordion id="curriculum" title="English Programme Curriculum" description="Explore how our curriculum is developed, how we assess students before they begin, and how learning is assessed at the end of the programme." items={curriculum} tinted={true} />
+
+  <WideAccordion id="faq" title="FAQs" description="Practical information about studying with Ramzunā Languages." items={studentFAQs} />
+
   <!-- CTA -->
   <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="mx-auto max-w-2xl px-4 text-center lg:px-8">
@@ -348,6 +352,4 @@ const curriculum = [
       </div>
     </div>
   </section>
-  <WideAccordion id="faq" title="FAQs" description="Practical information about studying with Ramzunā Languages." items={studentFAQs} />
-  <WideAccordion id="curriculum" title="English Programme Curriculum" description="Explore how our curriculum is developed, how we assess students before they begin, and how learning is assessed at the end of the programme." items={curriculum} tinted={true} />
 </Base>
