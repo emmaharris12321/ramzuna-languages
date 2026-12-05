@@ -1,5 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
+import WideAccordion from '@/components/sections/WideAccordion.astro';
+import { studentFaqGroups } from '@/data/studentFaqGroups';
 
 
 
@@ -262,34 +264,6 @@ const curriculum = [
     </div>
   </section>
 
-  <!-- English Programme Curriculum -->
-  <section id="curriculum" class="scroll-mt-28 py-16 lg:py-24">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="mx-auto max-w-3xl text-center">
-        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">English Programme Curriculum</h2>
-        <p class="mt-4 text-base leading-relaxed text-gray-600 dark:text-gray-400">Discover how our English curriculum is designed, how students are placed and how their learning is assessed.</p>
-      </div>
-      <div class="mx-auto mt-10 max-w-6xl space-y-4">
-        {curriculum.map((item) => (
-          <details class="curriculum-item rounded-lg border border-gray-300 dark:border-gray-700">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-left font-semibold text-gray-900 sm:px-7 sm:py-6 dark:text-white">
-              <span>{item.q}</span>
-              <svg class="curriculum-arrow h-5 w-5 shrink-0 text-primary-600 dark:text-primary-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </summary>
-            <div class="space-y-3 border-t border-gray-200 px-5 py-5 text-base leading-relaxed text-gray-600 sm:px-7 dark:border-gray-700 dark:text-gray-400">
-              {item.a.map((para) => <p>{para}</p>)}
-            </div>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-  <style>
-    .curriculum-item summary::-webkit-details-marker { display: none; }
-    .curriculum-item summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    .curriculum-item[open] .curriculum-arrow { transform: rotate(90deg); }
-  </style>
-
   <!-- Who Can Join -->
   <section class="py-20 lg:py-28">
     <div class="container mx-auto px-4 lg:px-8">
@@ -356,4 +330,6 @@ const curriculum = [
       </div>
     </div>
   </section>
+  <WideAccordion id="faq" title="FAQs" description="Practical information about studying with Ramzunā Languages." items={[...studentFaqGroups[0].items.slice(0, 4), ...studentFaqGroups[1].items.slice(0, 3), studentFaqGroups[3].items[4], studentFaqGroups[5].items[0]]} moreHref="/faq-students" moreLabel="View all student FAQs" />
+  <WideAccordion id="curriculum" title="English Programme Curriculum" description="Explore how our curriculum is developed, how we assess students before they begin, and how learning is assessed at the end of the programme." items={curriculum} tinted={true} />
 </Base>

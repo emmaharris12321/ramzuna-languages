@@ -1,5 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
+import WideAccordion from '@/components/sections/WideAccordion.astro';
+import { teacherFaqGroups } from '@/data/teacherFaqGroups';
 
 const perks = [
   {
@@ -172,4 +174,5 @@ const requirements = [
       </div>
     </div>
   </section>
+  <WideAccordion id="faq" title="FAQs" description="Find out more about volunteering, training and teaching with Ramzunā Languages." items={[teacherFaqGroups[1].items[0], teacherFaqGroups[1].items[1], teacherFaqGroups[1].items[2], teacherFaqGroups[1].items[4], teacherFaqGroups[1].items[7], teacherFaqGroups[2].items[0], teacherFaqGroups[2].items[4], teacherFaqGroups[3].items[0], teacherFaqGroups[3].items[1]]} moreHref="/faq" moreLabel="View all volunteer FAQs" />
 </Base>
