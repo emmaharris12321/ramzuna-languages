@@ -66,6 +66,7 @@ const levels: Level[] = [
       'Understand the main points of clear, standard speech on familiar topics',
     ],
     topics: ['Conditional Sentences', 'Past Tenses', 'Opinions & Debate', 'Work & Study'],
+    lessonPlan: { title: 'Free B1 lesson plan: Festivals and heritage', href: '/resources/english-b1-festivals' },
     tracks: [
       { icon: '📖', title: 'General', desc: 'Balanced, all-round progress.' },
       { icon: '🎓', title: 'Exam Prep', desc: 'Targeting Band 5.5–6.5.' },
@@ -110,9 +111,38 @@ const levels: Level[] = [
   },
 ];
 
+const curriculum = [
+  {
+    q: 'Designing the English Programme Curriculum',
+    a: [
+      'Our curriculum was developed by a dedicated design team made up of an education teacher and a curriculum designer.',
+      'Juliette Delbarre, an education teacher with years of experience teaching English and French, created and adapted our B2 resources and communication lesson plans. Shereen developed the A2 and B1 levels.',
+    ],
+  },
+  {
+    q: 'Assessing Students before Joining the Programme',
+    a: [
+      'Our assessment is not a test. It forms part of the application: applicants answer a few questions and record an audio message, which we use to assess their level.',
+      'Our curriculum design team reviews each application and places students in either semester one or semester two of the appropriate level: A1, A2, B1 or B2.',
+    ],
+  },
+  {
+    q: 'Sharing the English Programme Curriculum',
+    a: [
+      'We do not share the curriculum itself. Ramzunā Languages developed these materials specifically for our own students, so they may not suit other organisations or individuals who want to use them for teaching.',
+    ],
+  },
+  {
+    q: 'Final Exam',
+    a: [
+      'The curriculum culminates in a single final exam.',
+      'The exam has four sections: reading, writing, listening and speaking.',
+    ],
+  },
+];
+
 const formats = [
-  { title: 'Drop-in Lessons', desc: 'Live, level-specific sessions' },
-  { title: 'One-to-One', desc: 'Personalised individual support' },
+  { title: 'Regular English Lessons', desc: 'Structured, ongoing learning at your level' },
 ];
 ---
 
@@ -155,7 +185,7 @@ const formats = [
         {
           levels.map((level) => (
             <div class="flex flex-1 flex-col items-center gap-2">
-              <div class="flex h-6 w-6 items-center justify-center rounded-full border-2 border-accent-600 bg-cream-50 text-[10px] font-bold text-accent-600 dark:bg-gray-900">
+              <div class="flex h-6 w-6 items-center justify-center rounded-full border-2 border-accent-600 bg-cream-50 text-xs font-bold text-accent-600 dark:bg-gray-900">
                 {level.code}
               </div>
               <span class="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{level.label}</span>
@@ -169,18 +199,18 @@ const formats = [
         {
           levels.map((level) => (
             <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-800">
-              <button type="button" data-faq-toggle class="flex w-full items-center gap-5 p-6 text-left">
-                <div class="flex-shrink-0 text-center">
+              <button type="button" data-faq-toggle class="grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 p-4 text-left sm:flex sm:gap-5 sm:p-6">
+                <div class="flex items-baseline gap-2 sm:block sm:flex-shrink-0 sm:text-center">
                   <span class="font-display text-2xl font-semibold text-primary-600 dark:text-primary-400">{level.code}</span>
-                  <span class="block text-[10px] font-medium uppercase tracking-wider text-gray-400 dark:text-gray-500">{level.label}</span>
+                  <span class="text-xs font-medium uppercase tracking-wider sm:block text-gray-400 dark:text-gray-500">{level.label}</span>
                 </div>
-                <div class="flex-1">
+                <div class="col-span-2 row-start-2 sm:flex-1">
                   <h3 class="font-display text-lg font-semibold text-accent-600 dark:text-accent-400">{level.title}</h3>
                   <p class="mt-0.5 text-gray-600 dark:text-gray-400">{level.blurb}</p>
                 </div>
                 <span
                   data-faq-icon
-                  class="ml-2 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700 transition-transform duration-200 dark:bg-primary-900/50 dark:text-primary-300"
+                  class="col-start-2 row-start-1 flex h-9 w-9 flex-shrink-0 sm:ml-2 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-primary-100 text-primary-700 transition-transform duration-200 dark:bg-primary-900/50 dark:text-primary-300"
                 >
                   <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12M6 12h12" />
@@ -188,7 +218,7 @@ const formats = [
                 </span>
               </button>
               <div class="overflow-hidden transition-all duration-300" style="max-height: 0px; opacity: 0;">
-                <div class="border-t border-gray-100 px-6 pb-8 pt-6 dark:border-gray-700">
+                <div class="border-t border-gray-100 px-4 pb-6 pt-5 sm:px-6 sm:pb-8 sm:pt-6 dark:border-gray-700">
                   <h4 class="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">What you&rsquo;ll learn</h4>
                   <ul class="mt-3 space-y-2.5">
                     {level.skills.map((skill) => (
@@ -205,6 +235,12 @@ const formats = [
                       <span class="rounded-full bg-accent-100 px-3 py-1.5 text-xs font-semibold text-accent-700 dark:bg-accent-900/50 dark:text-accent-300">{topic}</span>
                     ))}
                   </div>
+
+                  {level.lessonPlan && (
+                    <a href={level.lessonPlan.href} class="mt-6 flex min-h-11 items-center justify-between gap-3 rounded-xl border border-primary-200 bg-primary-50 px-4 py-3 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-100 dark:border-primary-800 dark:bg-primary-900/30 dark:text-primary-300">
+                      <span>{level.lessonPlan.title}</span><span aria-hidden="true">→</span>
+                    </a>
+                  )}
 
                   <h4 class="mt-6 text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">Choose your focus</h4>
                   <div class="mt-3 grid gap-3 sm:grid-cols-3">
@@ -233,6 +269,43 @@ const formats = [
                   >
                     Enrol at {level.code} <span aria-hidden="true">→</span>
                   </a>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Curriculum -->
+  <section class="bg-cream-100 py-20 lg:py-28 dark:bg-gray-900/50" id="curriculum">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Curriculum</h2>
+        <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-gray-600 dark:text-gray-400">
+          Learn how our English programme curriculum was designed to meet the needs of our students.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-14 max-w-2xl space-y-4">
+        {
+          curriculum.map((item) => (
+            <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-800">
+              <button type="button" data-faq-toggle class="flex w-full items-center justify-between gap-4 p-4 text-left sm:p-6">
+                <h3 class="font-display text-lg font-semibold text-gray-900 dark:text-white">{item.q}</h3>
+                <span
+                  data-faq-icon
+                  class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700 transition-transform duration-200 sm:h-8 sm:w-8 dark:bg-primary-900/50 dark:text-primary-300"
+                >
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v12M6 12h12" />
+                  </svg>
+                </span>
+              </button>
+              <div class="overflow-hidden transition-all duration-300" style="max-height: 0px; opacity: 0;">
+                <div class="space-y-4 border-t border-gray-100 px-4 pb-6 pt-5 text-gray-600 sm:px-6 sm:pb-8 sm:pt-6 dark:border-gray-700 dark:text-gray-400">
+                  {item.a.map((para) => <p class="leading-relaxed">{para}</p>)}
                 </div>
               </div>
             </div>

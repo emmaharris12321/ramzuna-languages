@@ -1,82 +1,89 @@
 title: Our Programmes
-description: Free level-specific drop-in sessions and one-to-one English, French and
-  German lessons for Palestinian students.
+description: Free English, French and German language education for Palestinian students, with language courses, exam preparation, conversation and creative classes.
+
 servicesGrid:
   title: Find the Right Learning Opportunity
-  description: Drop-in sessions are our main teaching format. Individual lessons complement
-    them, and free resources support learning beyond the classroom.
+  description: >-
+    Explore language courses, exam preparation and opportunities for conversation and creative expression.
   items:
-  - icon: specialty
-    title: Conversation Sessions
-    description: Build confidence speaking with learners at a similar level.
-    features:
-    - Guided discussions
-    - Vocabulary and speaking practice
-  - icon: specialty
-    title: Exam Preparation
-    description: Develop exam skills through level-appropriate group practice.
-    features:
-    - Practice tasks and exam strategies
-    - IELTS, TOEFL, DELF, DALF and Goethe-Institut preparation
-  - icon: specialty
-    title: Creative Writing Classes
-    description: Explore language through imaginative writing and constructive feedback.
-    features:
-    - Writing prompts
-    - Vocabulary and expression
-  - icon: specialty
-    title: Book and Film Language Clubs
-    description: Explore stories and films through guided language activities.
-    features:
-    - Reading and listening comprehension
-    - Discussion and cultural exchange
-  - icon: longDistance
-    title: French Lessons
-    description: Personalised one-to-one French instruction, subject to educator availability.
-    features:
-    - Five CEFR levels, A1 to C1
-    - Grammar, vocabulary & real conversation
-    - DELF/DALF exam preparation available
-  - icon: local
-    title: English Lessons
-    description: Personalised one-to-one English instruction, subject to educator
-      availability.
-    features:
-    - Five CEFR levels, A1 to C1
-  - icon: commercial
-    title: German Lessons
-    description: Personalised one-to-one German instruction, subject to educator availability.
-    features:
-    - Five CEFR levels, A1 to C1
-    - Speaking-focused, structured curriculum
-    - Goethe-Institut exam preparation available
-  - icon: packing
-    title: Palestinian Voices
-    description: Explore Palestinian literature, poetry and art from our community.
-  - icon: storage
-    title: Language Resources
-    description: Explore free learning materials to practise independently between
-      sessions.
+    - icon: longDistance
+      title: General French Lessons
+      description: >-
+        Develop French through level-specific learning, with attention to communication and language skills.
+      features:
+        - Four CEFR levels, A1 to B2
+        - Grammar, vocabulary, conversation and homework
+        - DELF/DALF exam preparation available upon request and teacher availability
+
+    - icon: local
+      title: General English Lessons
+      description: Develop English through regular, structured lessons tailored to learners’ levels.
+      features:
+        - CEFR levels A2 to B2
+        - Set curriculum and homework
+        - Communicative approach
+        - IELTS/Duolingo preparation available upon request and educator availability
+
+    - icon: commercial
+      title: General German Lessons
+      description: Develop German through level-specific learning and communicative practice.
+      features:
+        - Four CEFR levels, A1 to B2
+        - Communicative approach, structured curriculum, and homework
+        - Goethe-Institut exam preparation available upon request and availability
+
+    - icon: specialty
+      title: Exam Preparation (B2-C1)
+      description: Develop exam skills through group practice.
+      features:
+        - Practice tasks and exam strategies
+        - IELTS/Duolingo
+
+    - icon: specialty
+      title: Level-Specific Conversation Sessions
+      description: Build confidence speaking with learners at a similar level.
+      features:
+        - Four CEFR levels, A2+ to C1
+        - Guided and open discussions
+        - Debates
+        - Vocabulary and speaking practice
+
+    - icon: specialty
+      title: Creative Writing Classes
+      description: Explore language through imaginative writing and constructive feedback.
+      features:
+        - Poetry, memoirs and personal essays, literary journalism, or stage plays
+        - Focus on core techniques, such as plot and pacing, voice, tone, dialogue, setting, and figurative language.
+        - Vocabulary and expression
+
+    - icon: specialty
+      title: Book or Film Language Clubs
+      description: Explore stories and films through guided language activities.
+      features:
+        - Reading/listening comprehension
+        - Discussion and cultural exchange
+        - Vocabulary and expression
+
 process:
   title: How It Works
-  description: Find sessions appropriate to your language level.
+  description: Find Your Level. Join a Session. Keep Learning.
   steps:
-  - number: '1'
-    title: Sign Up Free
-    description: Tell us your language, level, and availability.
-  - number: '2'
-    title: Find Your Level
-    description: Explore suitable drop-in sessions.
-  - number: '3'
-    title: Start Lessons
-    description: Join available sessions or explore individual lessons.
-  - number: '4'
-    title: Grow Your Fluency
-    description: Build language skills.
+    - number: '1'
+      title: Sign Up Free
+      description: Tell us your language goals, current level, and availability.
+    - number: '2'
+      title: Get Assessed
+      description: We assess your level based on the audio recording you submit with your application.
+    - number: '3'
+      title: Join Your Programme
+      description: Join learning opportunities in your chosen language, subject to availability.
+    - number: '4'
+      title: Start Learning
+      description: Learn and improve your language skills.
+
 cta:
   title: Applications Are Currently Closed for the Autumn Term
-  description: Enrolment and volunteer applications are currently closed for the autumn
-    term. Thank you for your interest — you can still support our work with a donation.
+  description: Enrolment and volunteer applications are currently closed for the autumn term. Thank you for your interest — you can still support our work with a donation.
   primaryCta:
     text: Make a Donation
     url: /donate

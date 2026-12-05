@@ -3,7 +3,7 @@ hero:
   title: Ramzunā Languages
   titleHighlight: Language Access Should Cross Every Border
   description: Ramzunā Languages is a non-profit providing free English, French and German education to Palestinian students
-    through level-specific drop-in sessions and personalised one-to-one lessons.
+    through language programmes and enrichment activities.
   primaryCta:
     text: Our Programmes
     url: /services
@@ -17,11 +17,11 @@ impact:
   title: Free Lessons, Real Numbers
   description: Every figure below is a lesson taught by a volunteer to a Palestinian student, at no cost to them.
   items:
-  - value: '1006'
+  - value: '1032'
     label: Hours Delivered
     note: Of free teaching by volunteer educators
     icon: clock
-  - value: '671'
+  - value: '688'
     label: Lessons Delivered
     note: Free lessons, taught one session at a time
     icon: book
@@ -30,8 +30,7 @@ impact:
     note: Represented in our community
     icon: globe
   - value: '1:3'
-    label: Previous Teacher–Student Ratio
-    note: Under our previous small-group model
+    label: Teacher–Student Ratio
     icon: group
   link:
     text: Read what 700+ hours really means
@@ -41,21 +40,9 @@ services:
   title: How We Teach
   description: Flexible live learning, individual support and Palestinian creative expression.
   items:
-  - icon: chat
-    title: Drop-in Language Lessons
-    description: Live sessions organised by language level.
-    links:
-    - text: Conversation sessions
-      url: /services#conversation
-    - text: Exam preparation
-      url: /services#exam-preparation
-    - text: Creative writing classes
-      url: /services#creative-writing
-    - text: Book and film language clubs
-      url: /services#language-clubs
   - icon: graduation
-    title: One-to-One Classes
-    description: Personalised individual lessons.
+    title: General and Exam-Preparation Language Classes
+    description: English, French & German lessons.
     links:
     - text: French Classes
       url: /french-classes
@@ -63,6 +50,18 @@ services:
       url: /english-classes
     - text: German Classes
       url: /german-classes
+    - text: Exam preparation
+      url: /services#exam-preparation
+  - icon: chat
+    title: Creative Lessons
+    description: NEW.
+    links:
+    - text: Conversation sessions
+      url: /services#conversation
+    - text: Creative writing classes
+      url: /services#creative-writing
+    - text: Book/film language clubs
+      url: /services#language-clubs
   - icon: megaphone
     title: Palestinian Voices & Language Resources
     description: Creative expression and free learning materials.
@@ -80,22 +79,22 @@ howItWorks:
     description: Tell us your language goals, current level, and availability.
   - number: '02'
     title: Get Assessed
-    description: Identify your language level so you can choose suitable sessions.
+    description: We assess your level based on the audio recording you submit with your application.
   - number: '03'
-    title: Choose a Session
-    description: Explore available drop-in activities at your level or ask about individual lessons.
+    title: Join Your Programme
+    description: Begin learning in your chosen language, subject to programme arrangements and availability.
   - number: '04'
     title: Start Learning
-    description: Join live sessions when available and build your skills with volunteer educators.
+    description: Learn and Improve your language skills.
 terms:
   badge: Academic Calendar
   title: We Teach Across Three Terms a Year
   description: Lessons run in structured terms, so students and volunteer educators always know what to expect.
   items:
   - name: Autumn Term
-    dates: 27 September – 20 December
+    dates: 27 September – 20 December 2026
   - name: Spring Term
-    dates: 31 January – 11 May
+    dates: 31 January – 9 May 2027
   - name: Summer Term
     dates: Dates to be announced
     tbd: true
@@ -140,7 +139,7 @@ pricing:
     features:
     - text: Level-specific drop-in sessions
       included: true
-    - text: One-to-one lessons also available
+    - text: One-to-one/Mini Group English lessons also available
       included: true
     - text: Learning materials included
       included: true
@@ -157,7 +156,7 @@ pricing:
     features:
     - text: Fluent or native in English, French, or German
       included: true
-    - text: As little as 1 hour a week
+    - text: As little as 2 hours a week
       included: true
     - text: Free onboarding & training
       included: true

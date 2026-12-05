@@ -8,7 +8,7 @@ const perks = [
   },
   {
     title: 'Learn at your level',
-    description: 'Choose level-specific drop-in sessions that fit your interests and availability.',
+    description: 'Develop your English, French or German at a level appropriate to you.',
   
   },
   {
@@ -26,14 +26,14 @@ const perks = [
 ];
 
 const lessonTypes = [
-  { title: 'Level-Specific Drop-in Lessons', tag: 'Main teaching format', description: 'Join live sessions designed for your language level. Choose activities that match your interests and learning goals, without being tied to a fixed group.', points: ['Conversation sessions', 'Exam preparation', 'Creative writing classes', 'Book and film language clubs'] },
-  { title: 'One-to-One Lessons', tag: 'Individual support', description: 'Personalised English, French and German lessons remain available, subject to educator availability and individual learning needs.', points: ['Individual guidance and feedback', 'Support for specific learning goals', 'Lessons tailored to your level'] },
+  { title: 'English Programme', tag: 'Regular lessons', description: 'Follow a structured programme of regular English lessons at your level.', points: ['Curriculum and homework', 'Communicative language practice', 'Exam preparation subject to availability'] },
+  { title: 'French and German', tag: 'Language learning', description: 'Develop your French or German through level-specific learning. Formats may include individual tuition, small-group classes or drop-in sessions, depending on programme arrangements.', points: ['Level-specific language learning', 'Grammar, vocabulary and communication', 'Exam preparation subject to availability'] },
 ];
 
 const eligibility = [
   'Palestinian students based in Gaza, the West Bank, or displaced to Egypt',
   'Primarily aged 13–25, though every application is considered individually',
-  'Any starting level — from complete beginner to advanced — choose sessions appropriate to your level',
+  'Any starting level — from complete beginner to advanced — we assess your level and match you accordingly',
   'Motivated to build language skills for further study, official exams, or remote work opportunities',
   'Access to an internet connection and a device for online lessons',
 ];
@@ -46,13 +46,13 @@ const steps = [
   },
   {
     number: '02',
-    title: 'Find Your Level',
-    description: 'Identify your language level and explore suitable sessions.',
+    title: 'Get Assessed',
+    description: 'We assess your level based on the audio recording you submit with your application.',
   },
   {
     number: '03',
-    title: 'Start Learning',
-    description: 'Join available drop-in sessions or explore individual lessons.',
+    title: 'Join Your Programme',
+    description: 'Join learning opportunities in your chosen language, subject to availability.',
   },
   {
     number: '04',
@@ -62,18 +62,18 @@ const steps = [
 ];
 ---
 
-<Base title="Free Lessons for Palestinian Students" description="Palestinian students can learn English, French, or German for free, through level-specific drop-in sessions and individual lessons.">
+<Base title="Free Lessons for Palestinian Students" description="Palestinian students can learn English, French, or German for free, through our language programmes.">
   <!-- Page Header -->
-  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
-    <div class="container mx-auto px-4 text-center lg:px-8">
-      <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">Study with Us</h1>
-      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
-        Free English, French, and German lessons through level-specific drop-in sessions and one-to-one lessons.
-      </p>
-      <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
-        <a href="/" class="transition-colors hover:text-white">Home</a>
+  <section class="relative isolate flex min-h-[380px] items-end overflow-hidden sm:min-h-[440px] lg:min-h-[480px]">
+    <img src="/assets/img/study-hero-wide.webp" alt="" width="2172" height="724" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover object-center" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/50 to-black/10" aria-hidden="true"></div>
+    <div class="container mx-auto px-4 pb-8 pt-24 text-center sm:pb-12 lg:px-8">
+      <h1 class="font-display text-3xl font-semibold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] sm:text-4xl lg:text-5xl">Study with Us</h1>
+      <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">Free English, French, and German lessons with volunteer educators.</p>
+      <nav class="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-white/80" aria-label="Breadcrumb">
+        <a href="/" class="transition-colors hover:text-white hover:underline">Home</a>
         <span>/</span>
-        <span class="text-white">Study with Us</span>
+        <span class="font-medium text-white">Study with Us</span>
       </nav>
     </div>
   </section>
@@ -109,13 +109,13 @@ const steps = [
     </div>
   </section>
 
-  <!-- Two Ways to Learn -->
+  <!-- How Each Programme Works -->
   <section class="bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
     <div class="container mx-auto px-4 lg:px-8">
       <div class="mx-auto max-w-3xl text-center">
         <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">How Lessons Work</div>
-        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Two Ways to Learn</h2>
-        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">Drop-in sessions are our main format, complemented by individual lessons.</p>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">How Each Programme Works</h2>
+        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">English follows a regular lesson programme. Arrangements for French and German may vary.</p>
       </div>
       <div class="mx-auto mt-16 grid max-w-5xl gap-8 lg:grid-cols-2">
         {
