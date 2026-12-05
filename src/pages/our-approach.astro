@@ -1,0 +1,133 @@
+---
+import Base from '@/layouts/Base.astro';
+
+type Principle = {
+  number: string;
+  title: string;
+  tags: string[];
+  description: string;
+};
+
+const principles: Principle[] = [
+
+  
+  {
+    number: '01',
+    title: 'Structured and Responsive',
+    tags: ['Clear progression', 'Responsive teaching'],
+    description:
+      "Our language courses provide a framework for progression, while conversation and creative classes create space for exploration. Across these formats, educators respond to learners’ goals, interests and needs rather than treating a curriculum as a fixed script.", 
+  },
+
+{
+    number: '02',
+    title: 'Global and Decolonial',
+    tags: ['Global languages', 'Every accent valid'],
+    description:
+      "We teach English, French and German as languages shaped by diverse communities, not as the exclusive property of native speakers. Palestinian voices and culture are central to our curriculum, and learners are encouraged to communicate without erasing their linguistic or cultural identities.",
+  },
+
+  {
+    number: '03',
+    title: 'Communicative',
+    tags: ['Speak from day one', 'Language in use'],
+    description:
+      "Grammar and vocabulary serve meaningful communication. Through discussion, listening, writing and purposeful interaction, learners put language into practice, developing both accuracy and confidence in expressing their own ideas.",
+  },
+  {
+    number: '04',
+    title: 'Trauma-Informed',
+    tags: ['Safety first', 'Flexible by design'],
+    description:
+      "Displacement, blockade and loss can affect the conditions in which students learn. Our educators receive trauma-informed training before they begin and adapt lessons to learners’ circumstances, prioritising emotional safety, flexibility and respect.",
+  },
+];
+---
+
+<Base title="Our Approach" description="The four principles that guide every lesson at Ramzunā Languages.">
+  <!-- Page Header -->
+  <section class="relative isolate flex min-h-[380px] items-end overflow-hidden sm:min-h-[440px] lg:min-h-[480px]">
+    <img src="/assets/img/approach-hero-wide.webp" alt="" width="3840" height="733" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover object-center" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/50 to-black/10" aria-hidden="true"></div>
+    <div class="container mx-auto px-4 pb-8 pt-24 text-center sm:pb-12 lg:px-8">
+      <h1 class="font-display text-3xl font-semibold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] sm:text-4xl lg:text-5xl">Our Approach</h1>
+      <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">Language education that values communication, cultural identity and the circumstances in which learning takes place.</p>
+      <nav class="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-white/80" aria-label="Breadcrumb">
+        <a href="/" class="transition-colors hover:text-white hover:underline">Home</a>
+        <span>/</span>
+        <a href="/about" class="transition-colors hover:text-white hover:underline">About</a>
+        <span>/</span>
+        <span class="font-medium text-white">Our Approach</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Principles grid -->
+  <section class="bg-cream-100 py-16 lg:py-24 dark:bg-gray-950">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
+          Our Approach
+        </div>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+          The principles behind our teaching
+        </h2>
+        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">
+          Our teaching is guided by four complementary principles, expressed differently according to the language, class and needs of the learners.
+        </p>
+      </div>
+
+      <div class="mx-auto mt-12 max-w-5xl border-t border-gray-200 dark:border-gray-800">
+        {principles.map((p) => (
+          <article class="grid gap-4 border-b border-gray-200 py-8 sm:grid-cols-[4rem_1fr_1.5fr] sm:gap-7 sm:py-10 dark:border-gray-800">
+            <span class="font-display text-3xl text-primary-700 dark:text-primary-300" aria-hidden="true">{p.number}</span>
+            <div>
+              <h3 class="font-display text-2xl font-semibold text-gray-900 dark:text-white">{p.title}</h3>
+              <p class="mt-2 text-sm text-primary-700 dark:text-primary-300">{p.tags.join(' · ')}</p>
+            </div>
+            <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">{p.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <!-- End-of-Term Portfolio callout -->
+      <div class="relative mx-auto mt-10 max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-primary-600 to-primary-700 p-8 text-center shadow-soft-lg sm:p-12 dark:from-primary-800 dark:to-primary-900">
+        <span class="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/10" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute -bottom-12 -right-8 h-48 w-48 rounded-full bg-accent-500/30" aria-hidden="true"></span>
+        <div class="relative">
+          <span class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+            </svg>
+          </span>
+          <h3 class="font-display text-2xl font-semibold text-white sm:text-3xl">End-of-Term Portfolio</h3>
+          <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-primary-100">
+            An end-of-term portfolio brings together learners&rsquo; writing, recordings and projects, making progress visible through their own work rather than reducing achievement to a test score.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+            {['Writing', 'Recordings', 'Projects'].map((x) => (
+              <span class="rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium text-white">{x}</span>
+            ))}
+          </div>
+          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="/study-with-us#programmes" class="inline-flex w-full items-center justify-center rounded-lg bg-white px-8 py-3 font-medium text-primary-700 shadow-lg transition-colors hover:bg-gray-100 sm:w-auto">See Our Programmes</a>
+            <a href="/contact" class="inline-flex w-full items-center justify-center rounded-lg border-2 border-white/40 px-8 py-3 font-medium text-white transition-colors hover:bg-white/10 sm:w-auto">Ask a Question</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 lg:py-24">
+    <div class="container mx-auto px-4 text-center lg:px-8">
+      <h2 class="font-display text-3xl font-semibold text-gray-900 sm:text-4xl dark:text-white">More About Ramzunā Languages</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-gray-600 dark:text-gray-400">
+        Learn more about our mission, our values, and the story behind our name.
+      </p>
+      <a href="/about" class="mt-8 inline-flex items-center justify-center rounded-lg bg-primary-600 px-8 py-3 font-medium text-white shadow-lg transition-colors hover:bg-primary-700">
+        About Us
+      </a>
+    </div>
+  </section>
+</Base>

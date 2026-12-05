@@ -1,0 +1,153 @@
+---
+interface Props {
+  involvedTitle?: string;
+  showTeach?: boolean;
+  showInvolved?: boolean;
+  showHub?: boolean;
+}
+
+import HomeLearningHub from "./HomeLearningHub.astro";
+const { involvedTitle = "Get Involved", showTeach = true, showInvolved = true, showHub = false } = Astro.props;
+---
+
+
+
+<div class="ramzuna-programmes">
+  {showTeach && (
+    <section class="rz-section rz-teaching" aria-label="How we teach">
+      <div class="rz-wrap">
+        <header class="rz-head">
+          <p class="rz-eyebrow">Language Lab</p>
+          <h2>How We Teach</h2>
+        </header>
+
+        <div class="rz-grid">
+          <article class="rz-card">
+            <h3>General Language Lessons</h3>
+            <p class="rz-description">Our main teaching format.</p>
+            <div class="rz-links">
+              <a href="/french-classes" class="rz-link"><span class="rz-link-label">French Classes</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+              <a href="/english-classes" class="rz-link"><span class="rz-link-label">English Classes</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+              <a href="/german-classes" class="rz-link"><span class="rz-link-label">German Classes</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+
+            </div>
+          </article>
+          <article class="rz-card">
+            <h3>Drop-in Sessions</h3>
+            <p class="rz-description">Level-specific exam preparation, conversation and creative sessions.</p>
+            <div class="rz-links">
+              <a href="/study-with-us#exam-preparation" class="rz-link"><span class="rz-link-label">Exam preparation</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+              <a href="/study-with-us#conversation" class="rz-link"><span class="rz-link-label">Conversation sessions</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+              
+              <a href="/study-with-us#creative-writing" class="rz-link"><span class="rz-link-label">Creative writing classes</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+              <a href="/study-with-us#language-clubs" class="rz-link"><span class="rz-link-label">Book and film language clubs</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+            </div>
+ 
+          </article>
+          <article class="rz-card">
+            <h3>Palestinian Voices &amp; Language Resources</h3>
+            <p class="rz-description">Discover Palestinian literature, poetry and art, and explore free materials to develop your language skills beyond the classroom.</p>
+            <div class="rz-links">
+              <a href="/palestinian-voices" class="rz-link"><span class="rz-link-label">Palestinian Voices</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+              <a href="/resources" class="rz-link"><span class="rz-link-label">Language Resources</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {showHub && <HomeLearningHub />}
+
+  {showInvolved && (
+    <section class="rz-section" aria-label="Get involved">
+      <div class="rz-wrap">
+        <header class="rz-head">
+          
+          <h2>{involvedTitle}</h2>
+          <p class="rz-closed-note">Student enrolment and volunteer applications are currently closed for the autumn term.</p>
+        </header>
+
+        <div class="rz-grid">
+          <article class="rz-card">
+            <h3>Teach with Us</h3>
+            <p class="rz-description">
+              Share your knowledge and teach English, French or German
+              to Palestinian students. Applications are closed for the
+              autumn term — read about the role for when they reopen.
+            </p>
+            <a href="/teach-with-us" class="rz-button">
+              Explore teaching
+              <span class="rz-arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="rz-card">
+            <h3>Get your Work Published</h3>
+            <p class="rz-description">
+              Send us your art pieces, articles, poems, essays and we will publish them on our     
+              website and social media channels.
+            </p>
+            <a href="/palestinian-voices" class="rz-button">
+              Explore Palestinian Voices
+              <span class="rz-arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="rz-card">
+            <h3>Make a Donation</h3>
+            <p class="rz-description">
+              Help us continue our work and reach more students.
+            </p>
+            <a href="/donate" class="rz-button">
+              Donate Now
+              <span class="rz-arrow" aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  )}
+</div>
+
+<style is:global>
+  .ramzuna-programmes {
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    font-family: var(--rz-font-body);
+
+    .rz-section { padding-block: clamp(3rem, 6vw, 6rem); }
+    .rz-head { max-width: 48rem; margin-bottom: 2rem; }
+    .rz-eyebrow { font-size: var(--rz-text-small); font-weight: 600; margin-bottom: .5rem; }
+    .rz-head h2 { font-size: var(--rz-text-heading); line-height: 1.2; font-weight: 600; }
+    .rz-closed-note { margin-top: .75rem; }
+    .rz-grid { display: grid; gap: 1.5rem 2rem; }
+    .rz-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+      padding-top: 1.25rem;
+    }
+    .rz-card h3 { font-size: var(--rz-text-card); font-weight: 600; line-height: 1.35; }
+    .rz-description { margin: .5rem 0 .75rem; font-size: var(--rz-text-body); line-height: 1.65; }
+    .rz-links { display: grid; justify-items: start; }
+    .rz-button { margin-top: auto; }
+    .rz-link, .rz-button {
+      display: inline-flex;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 44px;
+      align-items: center;
+      gap: .5rem;
+      font-size: var(--rz-text-body);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+    .rz-arrow { flex-shrink: 0; }
+    @media (min-width: 40rem) { .rz-head h2 { font-size: var(--rz-text-title); } }
+    @media (min-width: 56rem) { .rz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  }
+</style>
