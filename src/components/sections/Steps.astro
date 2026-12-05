@@ -1,17 +1,17 @@
 ---
-// Numbered steps: a thin vertical timeline on phones, an open grid from tablet up. No boxes.
+// Numbered steps: a vertical timeline on phones, a centred grid from tablet up.
 interface Props { steps: { number: string; title: string; description: string }[] }
 const { steps } = Astro.props;
 const cols = steps.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4';
 ---
-<ol role="list" class:list={['mx-auto max-w-5xl md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-12', cols]}>
+<ol class:list={['mx-auto max-w-6xl md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-10', cols]}>
   {steps.map((step, i) => (
-    <li class="relative flex gap-5 pb-9 last:pb-0 md:block md:pb-0 md:text-center">
-      {i < steps.length - 1 && <span class="absolute left-5 top-12 -ml-px h-[calc(100%-2.75rem)] w-px bg-primary-200 md:hidden dark:bg-gray-700" aria-hidden="true"></span>}
-      <span class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-primary-300 bg-cream-100 text-base font-semibold text-primary-700 md:mx-auto md:mb-5 dark:border-primary-500 dark:bg-gray-900 dark:text-primary-200">{step.number}</span>
-      <div class="min-w-0 md:px-1">
-        <h3 class="font-display text-xl font-semibold leading-snug text-gray-900 dark:text-white">{step.title}</h3>
-        <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-300">{step.description}</p>
+    <li class="relative flex gap-4 pb-8 last:pb-0 md:block md:pb-0 md:text-center">
+      {i < steps.length - 1 && <span class="absolute left-6 top-12 -ml-px h-[calc(100%-2.5rem)] w-0.5 bg-primary-200 md:hidden dark:bg-primary-900" aria-hidden="true"></span>}
+      <span class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-600 text-lg font-bold text-white md:mx-auto md:mb-4">{step.number}</span>
+      <div class="min-w-0 pt-1 md:pt-0">
+        <h3 class="text-xl font-semibold leading-snug text-gray-900 dark:text-white">{step.title}</h3>
+        <p class="mt-1.5 text-base leading-relaxed text-gray-600 dark:text-gray-400">{step.description}</p>
       </div>
     </li>
   ))}

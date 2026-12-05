@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  intro: string;
+  image?: string;
+  imageClass?: string;
+  actions?: { href: string; label: string }[];
+}
+const { title, intro, image, imageClass = 'object-center', actions = [] } = Astro.props;
+---
+<section class:list={[image
+  ? 'relative isolate flex min-h-[320px] items-end overflow-hidden sm:min-h-[440px] lg:min-h-[480px]'
+  : 'bg-primary-600 py-16 lg:py-24 dark:bg-primary-900']}>
+  {image && <>
+    <img src={image} alt="" fetchpriority="high" class:list={['absolute inset-0 -z-10 h-full w-full object-cover', imageClass]} />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/50 to-black/10" aria-hidden="true"></div>
+  </>}
+  <div class:list={['container mx-auto px-4 text-center lg:px-8', image && 'pb-8 pt-24 sm:pb-12']}>
+    <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">{title}</h1>
+    <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/90">{intro}</p>
+    <nav class="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-white/90" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-white hover:underline">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{title}</span>
+    </nav>
+    {actions.map(action => <a href={action.href} class="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-white px-6 py-2 font-medium text-primary-700 hover:bg-cream-100">{action.label}</a>)}
+  </div>
+</section>
