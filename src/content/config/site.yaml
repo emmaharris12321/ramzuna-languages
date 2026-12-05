@@ -62,8 +62,6 @@ nav:
     children:
       - text: All Resources
         url: /resources
-      - text: Scholarships & Opportunities
-        url: /resources/scholarships
       - text: Language Resources
         url: /resources/language-resources
       - text: Mental Health Resources
@@ -72,5 +70,8 @@ nav:
         url: /resources/learning-about-palestine
       - text: German Resources
         url: /resources/german-async
+
+  - text: Scholarships & Opportunities
+    url: /resources/scholarships
   - text: Blog
     url: /blog
