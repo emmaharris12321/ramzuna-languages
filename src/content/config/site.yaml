@@ -36,6 +36,9 @@ header:
 
 # Navigation — priority journeys are direct links; secondary information is grouped.
 nav:
+
+  - text: Home
+    url: /
   - text: About
     children:
       - text: About Us
@@ -58,7 +61,11 @@ nav:
         url: /partners
   - text: Palestinian Voices
     url: /palestinian-voices
-  - text: Resources
+
+  - text: Scholarships 
+    url: /resources/scholarships
+
+- text: Resources
     children:
       - text: All Resources
         url: /resources
@@ -71,7 +78,5 @@ nav:
       - text: German Resources
         url: /resources/german-async
 
-  - text: Scholarships & Opportunities
-    url: /resources/scholarships
   - text: Blog
     url: /blog
