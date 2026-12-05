@@ -1,16 +1,368 @@
 ---
 interface Props {
-  involvedTitle?: string;
   showTeach?: boolean;
   showInvolved?: boolean;
   showHub?: boolean;
 }
 
 import HomeLearningHub from "./HomeLearningHub.astro";
-const { involvedTitle = "Get Involved", showTeach = true, showInvolved = true, showHub = false } = Astro.props;
+const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 ---
 
+<style is:global>
+  /* How We Teach: three vertical cards on wider screens */
+  @container (min-width: 880px) {
+    .ramzuna-programmes .rz-section.rz-teaching .rz-card {
+      min-height: 440px;
+      padding: 28px 36px;
+    }
 
+    .ramzuna-programmes .rz-section.rz-teaching .rz-icon {
+      width: 56px;
+      height: 56px;
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    .ramzuna-programmes .rz-section.rz-teaching h3 {
+      font-size: var(--rz-text-card);
+      margin-bottom: 14px;
+    }
+
+    .ramzuna-programmes .rz-section.rz-teaching .rz-description {
+      font-size: var(--rz-text-body);
+    }
+  }
+
+  .ramzuna-programmes,
+  .ramzuna-programmes * {
+    box-sizing: border-box;
+  }
+
+  .ramzuna-programmes {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    background: #f7f1e8;
+    color: #2a2622;
+    font-family: var(--rz-font-body);
+    -webkit-text-size-adjust: 100%;
+    container-type: inline-size;
+  }
+
+  /* Side padding keeps the cards off the screen edges on phones. */
+  .ramzuna-programmes .rz-section {
+    width: 100%;
+    padding: 36px 16px;
+  }
+
+  @media (min-width: 640px) {
+    .ramzuna-programmes .rz-section {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ramzuna-programmes .rz-section {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+  }
+
+  .ramzuna-programmes .rz-wrap {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .ramzuna-programmes .rz-head {
+    margin: 0 0 28px;
+    text-align: center;
+  }
+
+  .ramzuna-programmes .rz-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 16px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: #d9e6da;
+    color: #38664f;
+    font-size: var(--rz-text-small);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .ramzuna-programmes .rz-head h2 {
+    margin: 0;
+    color: #38664f;
+    font-family: var(--rz-font-heading);
+    font-size: var(--rz-text-heading);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  @media (min-width: 640px) {
+    .ramzuna-programmes .rz-head h2 {
+      font-size: var(--rz-text-title);
+    }
+  }
+
+  .ramzuna-programmes .rz-closed-note {
+    margin: 10px 0 0;
+    color: #7a222b;
+    font-size: var(--rz-text-body);
+    font-weight: 600;
+  }
+
+  .ramzuna-programmes .rz-head::after {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 2px;
+    margin: 18px auto 0;
+    background: #7a222b;
+    opacity: 0.35;
+  }
+
+  .ramzuna-programmes .rz-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .ramzuna-programmes .rz-card {
+    --rz-accent: #7a222b;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 26px;
+    border: 1px solid rgba(122, 34, 43, 0.12);
+    border-radius: 16px;
+    background: #fffdfa;
+    box-shadow: 0 4px 14px rgba(42, 38, 34, 0.035);
+  }
+
+  .ramzuna-programmes .rz-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: rgba(122, 34, 43, 0.08);
+    font-size: 23px;
+    line-height: 1;
+  }
+
+  .ramzuna-programmes .rz-card h3 {
+    margin: 0 0 12px;
+    color: var(--rz-accent);
+    font-family: var(--rz-font-heading);
+    font-size: var(--rz-text-body);
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .ramzuna-programmes .rz-description {
+    margin: 0 0 20px;
+    color: #514b44;
+    font-size: var(--rz-text-body);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .ramzuna-programmes .rz-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: auto;
+  }
+
+  .ramzuna-programmes .rz-links::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 2px;
+    margin-bottom: 10px;
+    background: var(--rz-accent);
+    opacity: 0.35;
+  }
+
+  .ramzuna-programmes .rz-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    width: fit-content;
+    min-height: 44px;
+    padding: 10px 0;
+    color: var(--rz-accent);
+    font-size: var(--rz-text-body);
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+
+  .ramzuna-programmes .rz-link-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ramzuna-programmes .rz-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 9px;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    margin-top: auto;
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--rz-accent);
+    color: #fff;
+    font-family: var(--rz-font-body);
+    font-size: var(--rz-text-body);
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    touch-action: manipulation;
+    overflow-wrap: anywhere;
+  }
+
+  .ramzuna-programmes .rz-arrow {
+    flex-shrink: 0;
+    font-size: var(--rz-text-card);
+    line-height: 1;
+  }
+
+  .ramzuna-programmes .rz-link:focus-visible,
+  .ramzuna-programmes .rz-button:focus-visible {
+    outline: 3px solid var(--rz-accent);
+    outline-offset: 4px;
+  }
+
+  .ramzuna-programmes .rz-green {
+    --rz-accent: #38664f;
+    background: #eaf0e9;
+    border-color: #d3dfd3;
+  }
+
+  .ramzuna-programmes .rz-green .rz-icon {
+    background: #d9e6da;
+  }
+
+  .ramzuna-programmes .rz-maroon {
+    background: #7a222b;
+    border-color: #7a222b;
+  }
+
+  .ramzuna-programmes .rz-maroon .rz-icon {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .ramzuna-programmes .rz-maroon h3 {
+    color: #fff;
+  }
+
+  .ramzuna-programmes .rz-maroon .rz-description {
+    color: #f5e9e9;
+  }
+
+  .ramzuna-programmes .rz-maroon .rz-button {
+    background: #fffdfa;
+    color: #7a222b;
+  }
+
+  .ramzuna-programmes .rz-maroon .rz-button:focus-visible {
+    outline-color: #fff;
+  }
+
+  @container (max-width: 879px) {
+    .ramzuna-programmes .rz-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .ramzuna-programmes .rz-card {
+      padding: 24px 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .ramzuna-programmes .rz-section {
+      padding-top: 30px;
+      padding-bottom: 30px;
+    }
+
+    .ramzuna-programmes .rz-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .ramzuna-programmes .rz-card {
+      padding: 24px 20px;
+    }
+  }
+
+  @supports not (container-type: inline-size) {
+    @media (max-width: 960px) {
+      .ramzuna-programmes .rz-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ramzuna-programmes .rz-link:hover,
+    .ramzuna-programmes .rz-button:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  /* Bigger, roomier cards on desktop — mobile stays exactly as-is */
+  @media (min-width: 1280px) {
+    .ramzuna-programmes {
+      max-width: 1200px;
+    }
+
+    .ramzuna-programmes .rz-card {
+      padding: 34px 30px;
+      border-radius: 20px;
+    }
+
+    .ramzuna-programmes .rz-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      font-size: 26px;
+    }
+
+    .ramzuna-programmes .rz-card h3 {
+      font-size: var(--rz-text-card);
+    }
+
+    .ramzuna-programmes .rz-description {
+      font-size: var(--rz-text-body);
+      line-height: 1.7;
+    }
+
+    .ramzuna-programmes .rz-link,
+    .ramzuna-programmes .rz-button {
+      font-size: var(--rz-text-body);
+    }
+  }
+</style>
 
 <div class="ramzuna-programmes">
   {showTeach && (
@@ -22,7 +374,8 @@ const { involvedTitle = "Get Involved", showTeach = true, showInvolved = true, s
         </header>
 
         <div class="rz-grid">
-          <article class="rz-card">
+          <article class="rz-card rz-green">
+            <div class="rz-icon" aria-hidden="true">💬</div>
             <h3>General Language Lessons</h3>
             <p class="rz-description">Our main teaching format.</p>
             <div class="rz-links">
@@ -32,7 +385,8 @@ const { involvedTitle = "Get Involved", showTeach = true, showInvolved = true, s
 
             </div>
           </article>
-          <article class="rz-card">
+          <article class="rz-card ">
+            <div class="rz-icon" aria-hidden="true">📢</div>
             <h3>Drop-in Sessions</h3>
             <p class="rz-description">Level-specific exam preparation, conversation and creative sessions.</p>
             <div class="rz-links">
@@ -44,7 +398,8 @@ const { involvedTitle = "Get Involved", showTeach = true, showInvolved = true, s
             </div>
  
           </article>
-          <article class="rz-card">
+          <article class="rz-card ">
+            <div class="rz-icon" aria-hidden="true">📢</div>
             <h3>Palestinian Voices &amp; Language Resources</h3>
             <p class="rz-description">Discover Palestinian literature, poetry and art, and explore free materials to develop your language skills beyond the classroom.</p>
             <div class="rz-links">
@@ -63,13 +418,14 @@ const { involvedTitle = "Get Involved", showTeach = true, showInvolved = true, s
     <section class="rz-section" aria-label="Get involved">
       <div class="rz-wrap">
         <header class="rz-head">
-          
-          <h2>{involvedTitle}</h2>
+          <p class="rz-eyebrow">Join the effort</p>
+          <h2>Get Involved</h2>
           <p class="rz-closed-note">Student enrolment and volunteer applications are currently closed for the autumn term.</p>
         </header>
 
         <div class="rz-grid">
           <article class="rz-card">
+            <div class="rz-icon" aria-hidden="true">👥</div>
             <h3>Teach with Us</h3>
             <p class="rz-description">
               Share your knowledge and teach English, French or German
@@ -77,24 +433,26 @@ const { involvedTitle = "Get Involved", showTeach = true, showInvolved = true, s
               autumn term — read about the role for when they reopen.
             </p>
             <a href="/teach-with-us" class="rz-button">
-              Explore teaching
+              Learn More
               <span class="rz-arrow" aria-hidden="true">→</span>
             </a>
           </article>
 
-          <article class="rz-card">
+          <article class="rz-card rz-green">
+            <div class="rz-icon" aria-hidden="true">🎓</div>
             <h3>Get your Work Published</h3>
             <p class="rz-description">
               Send us your art pieces, articles, poems, essays and we will publish them on our     
               website and social media channels.
             </p>
             <a href="/palestinian-voices" class="rz-button">
-              Explore Palestinian Voices
+              Learn More
               <span class="rz-arrow" aria-hidden="true">→</span>
             </a>
           </article>
 
-          <article class="rz-card">
+          <article class="rz-card rz-maroon">
+            <div class="rz-icon" aria-hidden="true">🤝</div>
             <h3>Make a Donation</h3>
             <p class="rz-description">
               Help us continue our work and reach more students.
@@ -109,45 +467,3 @@ const { involvedTitle = "Get Involved", showTeach = true, showInvolved = true, s
     </section>
   )}
 </div>
-
-<style is:global>
-  .ramzuna-programmes {
-    max-width: 76rem;
-    margin-inline: auto;
-    padding-inline: clamp(1rem, 4vw, 2rem);
-    font-family: var(--rz-font-body);
-
-    .rz-section { padding-block: clamp(3rem, 6vw, 6rem); }
-    .rz-head { max-width: 48rem; margin-bottom: 2rem; }
-    .rz-eyebrow { font-size: var(--rz-text-small); font-weight: 600; margin-bottom: .5rem; }
-    .rz-head h2 { font-size: var(--rz-text-heading); line-height: 1.2; font-weight: 600; }
-    .rz-closed-note { margin-top: .75rem; }
-    .rz-grid { display: grid; gap: 1.5rem 2rem; }
-    .rz-card {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
-      padding-top: 1.25rem;
-    }
-    .rz-card h3 { font-size: var(--rz-text-card); font-weight: 600; line-height: 1.35; }
-    .rz-description { margin: .5rem 0 .75rem; font-size: var(--rz-text-body); line-height: 1.65; }
-    .rz-links { display: grid; justify-items: start; }
-    .rz-button { margin-top: auto; }
-    .rz-link, .rz-button {
-      display: inline-flex;
-      width: fit-content;
-      max-width: 100%;
-      min-height: 44px;
-      align-items: center;
-      gap: .5rem;
-      font-size: var(--rz-text-body);
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: .25em;
-    }
-    .rz-arrow { flex-shrink: 0; }
-    @media (min-width: 40rem) { .rz-head h2 { font-size: var(--rz-text-title); } }
-    @media (min-width: 56rem) { .rz-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  }
-</style>
