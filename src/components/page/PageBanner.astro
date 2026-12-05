@@ -1,19 +1,26 @@
 ---
 // Standard page header (same as About, English Classes). `overlap` leaves room for a card to sit across its bottom edge.
-interface Props { title: string; intro: string; crumbs: { text: string; href?: string }[]; overlap?: boolean; image?: string; imageClass?: string }
-const { title, intro, crumbs, overlap = false, image, imageClass = 'object-center' } = Astro.props;
+interface Props { title: string; intro: string; crumbs: { text: string; href?: string }[]; overlap?: boolean; image?: string; imageClass?: string; art?: { src: string; alt: string; credit?: string } }
+const { title, intro, crumbs, overlap = false, image, imageClass = 'object-center', art } = Astro.props;
 ---
-<section class:list={['relative isolate overflow-hidden bg-primary-600 pt-10 dark:bg-primary-900 sm:pt-16 lg:pt-24', overlap ? 'pb-20 sm:pb-24 lg:pb-32' : 'pb-10 sm:pb-16 lg:pb-24']}>
+<section class:list={['relative isolate overflow-hidden bg-primary-600 pt-10 dark:bg-primary-900 sm:pt-16 lg:pt-24', overlap ? 'pb-20 sm:pb-24 lg:pb-32' : 'pb-10 sm:pb-16 lg:pb-24', art ? 'lg:pb-10 lg:pt-10' : '']}>
   {image && (
     <>
       <img src={image} alt="" fetchpriority="high" class:list={['absolute inset-0 -z-10 h-full w-full object-cover', imageClass]} />
       <div class="absolute inset-0 -z-10 bg-primary-900/80" aria-hidden="true"></div>
     </>
   )}
-  <div class="container mx-auto px-4 text-center lg:px-8">
+  <div class:list={['container mx-auto px-4 text-center lg:px-8', art ? 'lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12 lg:text-left' : '']}>
+    {art && (
+      <figure class="mx-auto mb-4 w-fit lg:order-last lg:mb-0">
+        <img src={art.src} alt={art.alt} fetchpriority="high" class="mx-auto h-28 w-auto max-w-full rounded-lg bg-white object-contain shadow-lg sm:h-36 lg:h-44" />
+        {art.credit && <figcaption class="mt-1.5 text-xs text-primary-200">{art.credit}</figcaption>}
+      </figure>
+    )}
+    <div>
     <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">{title}</h1>
-    <p class="mx-auto mt-3 max-w-2xl text-sm text-primary-100 sm:mt-4 sm:text-base">{intro}</p>
-    <nav class="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm sm:mt-6 text-primary-200" aria-label="Breadcrumb">
+    <p class="mx-auto mt-3 max-w-2xl text-sm text-primary-100 sm:mt-4 sm:text-base lg:mx-0">{intro}</p>
+    <nav class:list={['mt-4 flex flex-wrap items-center justify-center gap-2 text-sm sm:mt-6 text-primary-200', art ? 'lg:justify-start' : '']} aria-label="Breadcrumb">
       {crumbs.map((c, i) => (
         <>
           {i > 0 && <span aria-hidden="true">/</span>}
@@ -21,5 +28,6 @@ const { title, intro, crumbs, overlap = false, image, imageClass = 'object-cente
         </>
       ))}
     </nav>
+    </div>
   </div>
 </section>

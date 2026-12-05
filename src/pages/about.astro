@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageBanner from '@/components/page/PageBanner.astro';
 import { getPage } from '@/data/site';
 
 const page = await getPage('about');
@@ -42,17 +43,12 @@ const valueStyles = [
 
 <Base title={page.title} description={page.description}>
   <!-- Page Header -->
-  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
-    <div class="container mx-auto px-4 text-center lg:px-8">
-      <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">{page.title}</h1>
-      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">{page.description}</p>
-      <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
-        <a href="/" class="transition-colors hover:text-white">Home</a>
-        <span>/</span>
-        <span class="text-white">About</span>
-      </nav>
-    </div>
-  </section>
+  <PageBanner
+    title={page.title}
+    intro={page.description}
+    crumbs={[{ text: 'Home', href: '/' }, { text: 'About' }]}
+    art={{ src: '/assets/img/dove-olive-tree.jpg', alt: 'Watercolour illustration of a red dove carrying an olive branch above an olive tree whose trunk is wrapped in a keffiyeh pattern' }}
+  />
 
   <!-- About Us intro -->
   <section class="pb-4 pt-20 lg:pt-28">

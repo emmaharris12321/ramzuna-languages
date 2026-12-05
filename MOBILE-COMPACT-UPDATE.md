@@ -20,3 +20,7 @@ Files: copy over the matching paths in your project, then `npm run build`.
 ## Follow-up: no sideways scrolling on Study with Us (phones)
 - The Structured lessons and Drop-in sessions cards no longer swipe sideways on phones; they stack, with each card's feature list under a "What's included" toggle (closed on phones, always open on tablet/desktop).
 - Only src/pages/study-with-us.astro changed. Teach with Us has no sideways-scrolling blocks.
+
+## Artwork banners: About Us, Our Name, Resources
+- PageBanner has a new `art` option (framed illustration beside the title on desktop, small thumbnail above it on phones).
+- About Us: dove-olive-tree.jpg. Our Name: voices-hero.webp. Resources: dove-hand.jpg (new; credited on the page, confirm permission before publishing).
