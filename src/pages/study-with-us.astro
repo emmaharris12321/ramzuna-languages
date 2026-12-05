@@ -200,9 +200,9 @@ const curriculum = [
 
   <!-- Quick facts -->
   <section aria-label="At a glance" class="px-4 pt-8 lg:px-8">
-    <dl class="mx-auto grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
+    <dl class="mx-auto flex max-w-4xl flex-wrap items-stretch justify-center border-y border-primary-200 py-3 dark:border-gray-700">
       {quickFacts.map((f) => (
-        <div class="rounded-xl bg-white px-3 py-3 text-center shadow-sm dark:bg-gray-900">
+        <div class="w-1/2 px-3 py-3 text-center odd:border-r border-primary-200 sm:w-1/4 sm:border-r sm:last:border-r-0 dark:border-gray-700">
           <dt class="font-display text-base font-semibold text-primary-700 dark:text-primary-300">{f.value}</dt>
           <dd class="text-sm text-gray-600 dark:text-gray-400">{f.label}</dd>
         </div>
@@ -215,16 +215,16 @@ const curriculum = [
   <!-- Why Study With Us -->
   <section id="why" class="scroll-mt-36 py-12 sm:py-16 lg:py-24">
     <div class="container mx-auto px-4 lg:px-8">
-      <div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_1.65fr] lg:gap-16">
-        <div class="self-start text-center lg:text-left">
+      <div class="mx-auto max-w-4xl">
+        <div class="mb-8 text-center sm:mb-10">
           <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">Why Study With Us</div>
           <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Learning that <em class="not-italic text-primary-600 dark:text-primary-400">works for you</em></h2>
           <div aria-hidden="true" class="mt-6 text-sm tracking-[0.6em] text-accent-500">&#9670;&#9670;&#9670;</div>
         </div>
         <div class="divide-y divide-primary-200 border-y border-primary-200 dark:divide-gray-700 dark:border-gray-700">
           {perks.map((perk, index) => (
-            <div class="flex items-start gap-4 py-5 sm:gap-5 sm:py-6">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700 dark:bg-primary-900/60 dark:text-primary-300">
+            <div class="flex items-start gap-4 px-1 py-5 sm:gap-6 sm:px-4 sm:py-6">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center text-primary-700 dark:text-primary-300">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" set:html={perkIcons[index] || perkIcons[0]} />
               </span>
               <div class="min-w-0">
