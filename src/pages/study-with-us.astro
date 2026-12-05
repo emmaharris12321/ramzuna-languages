@@ -5,19 +5,16 @@ import { studentFaqGroups } from '@/data/studentFaqGroups';
 
 const [faqEligibility, matching, lessons, progress, changes] = studentFaqGroups.map(group => group.items);
 const studentFAQs = [
-  faqEligibility[0],
-  faqEligibility[1],
+  { q: 'Who can apply, and is there any cost to join?', a: [...faqEligibility[0].a, ...faqEligibility[1].a] },
   { q: 'What languages can I choose, and what level do I need to start?', a: [...faqEligibility[2].a, 'Any level. For personalised classes, we assess your level during the application process to help place you appropriately.'] },
-  { q: 'How do you match me with a tutor?', a: ['For personalised classes, we match you with a volunteer educator based on your language, level and availability, so lessons fit your goals and schedule.'] },
+  { q: 'How do you match me with a tutor, and can I request a same-sex teacher?', a: ['For personalised classes, we match you with a volunteer educator based on your language, level and availability, so lessons fit your goals and schedule.', ...matching[5].a] },
   { ...matching[4], q: 'Where are the volunteer teachers from?' },
-  { ...matching[5], q: 'Can I request a same-sex volunteer teacher?' },
   { q: 'I need more practice. Can I have more than one volunteer teacher for personalised classes?', a: lessons[5].a },
   { q: 'When do lessons take place?', a: ['For personalised classes, there are no fixed lesson times. Teachers and students are matched by availability, and sessions usually happen in the morning, in the afternoon, or at weekends. We generally avoid evenings or nights, which can be difficult for students in Gaza.'] },
   progress[3],
   { ...progress[6], q: 'Can I keep the same teacher for my next term?' },
-  { ...changes[2], q: 'My teacher keeps cancelling lessons or not answering my messages. What should I do?' },
+  { q: 'What happens if my teacher repeatedly cancels or technical issues interrupt a lesson?', a: [...changes[2].a, ...changes[3].a] },
   { ...changes[4], q: 'What is expected of me as a student?' },
-  changes[3],
 ];
 
 

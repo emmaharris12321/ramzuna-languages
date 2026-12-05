@@ -1,5 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
+import WideAccordion from '@/components/sections/WideAccordion.astro';
+import { teacherFAQs } from '@/data/selectedTeacherFAQs';
 
 const perks = [
   {
@@ -156,6 +158,8 @@ const requirements = [
       </ul>
     </div>
   </section>
+
+  <WideAccordion id="faq" title="FAQs" description="Practical information about volunteering and teaching with Ramzunā Languages." items={teacherFAQs} />
 
   <!-- CTA -->
   <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
