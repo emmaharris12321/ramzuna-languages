@@ -105,6 +105,37 @@ const steps = [
     description: 'Build real fluency over time, with check-ins to keep your learning on course.',
   },
 ];
+
+const curriculum = [
+  {
+    q: 'Designing the English Programme Curriculum',
+    a: [
+      'Our curriculum was developed by a dedicated design team made up of an education teacher and a curriculum designer.',
+      'Juliette Delbarre, an education teacher with years of experience teaching English and French, created and adapted our B2 resources and communication lesson plans. Shereen developed the A2 and B1 levels.',
+    ],
+  },
+  {
+    q: 'Assessing Students before Joining the Programme',
+    a: [
+      'Our assessment is not a test. It forms part of the application: applicants answer a few questions and record an audio message, which we use to assess their level.',
+      'Our curriculum design team reviews each application and places students in either semester one or semester two of the appropriate level: A1, A2, B1 or B2.',
+    ],
+  },
+  {
+    q: 'Sharing the English Programme Curriculum',
+    a: [
+      'We do not share the curriculum itself. Ramzunā Languages developed these materials specifically for our own students, so they may not suit other organisations or individuals who want to use them for teaching.',
+    ],
+  },
+  {
+    q: 'Final Exam',
+    a: [
+      'The curriculum culminates in a single final exam.',
+      'The exam has four sections: reading, writing, listening and speaking.',
+    ],
+  },
+];
+
 ---
 
 <Base title="Free Lessons for Palestinian Students" description="Explore free English, French and German programmes, drop-in sessions and enrolment information for Palestinian students.">
@@ -132,12 +163,13 @@ const steps = [
           Learning that <em class="not-italic text-primary-600 dark:text-primary-400">works for you</em>
         </h2>
       </div>
-      <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mx-auto mt-10 grid max-w-6xl gap-4 sm:grid-cols-6">
         {
-          perks.map((perk) => (
-            <div class="rounded-2xl bg-cream-100 p-8 shadow-sm dark:bg-gray-900">
-              <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{perk.title}</h3>
-              <p class="mt-3 text-gray-600 dark:text-gray-400">{perk.description}</p>
+          perks.map((perk, index) => (
+            <div class:list={['flex h-full flex-col rounded-xl border border-primary-200 bg-cream-100 p-6 sm:p-7 dark:border-primary-900/60 dark:bg-gray-900', index < 3 ? 'sm:col-span-3 lg:col-span-2' : 'sm:col-span-3', index === 4 ? 'sm:col-start-2 sm:col-span-4 lg:col-start-auto lg:col-span-3' : '']}>
+              <div class="mb-4 h-1 w-8 rounded-full bg-primary-500" aria-hidden="true"></div>
+              <h3 class="text-lg font-semibold leading-snug text-gray-900 dark:text-white">{perk.title}</h3>
+              <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-400">{perk.description}</p>
             </div>
           ))
         }
@@ -230,10 +262,38 @@ const steps = [
     </div>
   </section>
 
+  <!-- English Programme Curriculum -->
+  <section id="curriculum" class="scroll-mt-28 py-16 lg:py-24">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">English Programme Curriculum</h2>
+        <p class="mt-4 text-base leading-relaxed text-gray-600 dark:text-gray-400">Discover how our English curriculum is designed, how students are placed and how their learning is assessed.</p>
+      </div>
+      <div class="mx-auto mt-10 max-w-6xl space-y-4">
+        {curriculum.map((item) => (
+          <details class="curriculum-item rounded-lg border border-gray-300 dark:border-gray-700">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-left font-semibold text-gray-900 sm:px-7 sm:py-6 dark:text-white">
+              <span>{item.q}</span>
+              <svg class="curriculum-arrow h-5 w-5 shrink-0 text-primary-600 dark:text-primary-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </summary>
+            <div class="space-y-3 border-t border-gray-200 px-5 py-5 text-base leading-relaxed text-gray-600 sm:px-7 dark:border-gray-700 dark:text-gray-400">
+              {item.a.map((para) => <p>{para}</p>)}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <style>
+    .curriculum-item summary::-webkit-details-marker { display: none; }
+    .curriculum-item summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .curriculum-item[open] .curriculum-arrow { transform: rotate(90deg); }
+  </style>
+
   <!-- Who Can Join -->
   <section class="py-20 lg:py-28">
     <div class="container mx-auto px-4 lg:px-8">
-      <div class="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-3 lg:gap-12">
         <div class="text-center lg:text-left">
           <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">Who Can Join</div>
           <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
@@ -243,11 +303,11 @@ const steps = [
             Ramzunā Languages was created specifically for Palestinian students. Here is who we welcome into the programme.
           </p>
         </div>
-        <ul class="space-y-4">
+        <ul class="divide-y divide-primary-100 overflow-hidden rounded-xl border border-primary-200 bg-cream-100 dark:divide-gray-800 dark:border-primary-900/60 dark:bg-gray-900 lg:col-span-2">
           {
             eligibility.map((item) => (
-              <li class="flex items-start gap-3 rounded-xl bg-white p-4 shadow-sm dark:bg-gray-800">
-                <svg class="mt-0.5 h-5 w-5 flex-shrink-0 text-primary-600 dark:text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <li class="flex items-start gap-4 px-5 py-5 sm:px-7">
+                <svg class="mt-0.5 h-6 w-6 flex-shrink-0 rounded-full bg-primary-100 p-1 text-primary-700 dark:bg-primary-900/60 dark:text-primary-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
                 <span class="text-gray-700 dark:text-gray-300">{item}</span>

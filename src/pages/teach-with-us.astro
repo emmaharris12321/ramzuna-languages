@@ -84,12 +84,13 @@ const requirements = [
           Teaching that <em class="not-italic text-primary-600 dark:text-primary-400">works for you</em>
         </h2>
       </div>
-      <div class="mt-16 grid gap-8 sm:grid-cols-3">
+      <div class="mx-auto mt-10 grid max-w-6xl gap-4 md:grid-cols-3">
         {
-          perks.map((perk) => (
-            <div class="rounded-2xl bg-cream-100 p-8 shadow-sm dark:bg-gray-900">
-              <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{perk.title}</h3>
-              <p class="mt-3 text-gray-600 dark:text-gray-400">{perk.description}</p>
+          perks.map((perk, index) => (
+            <div class="flex h-full flex-col rounded-xl border border-primary-200 bg-cream-100 p-6 sm:p-7 dark:border-primary-900/60 dark:bg-gray-900">
+              <div class="mb-4 h-1 w-8 rounded-full bg-primary-500" aria-hidden="true"></div>
+              <h3 class="text-lg font-semibold leading-snug text-gray-900 dark:text-white">{perk.title}</h3>
+              <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-400">{perk.description}</p>
             </div>
           ))
         }
@@ -105,7 +106,7 @@ const requirements = [
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Before You Start Teaching</h2>
         <p class="mt-4 text-base text-gray-600 dark:text-gray-400">Four steps to complete before your first class.</p>
       </div>
-      <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {
           steps.map((step) => (
             <div class="text-center">
@@ -143,16 +144,16 @@ const requirements = [
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">The Makings of a Great Teacher</h2>
         <p class="mt-4 text-base text-gray-600 dark:text-gray-400">Here are the requirements and responsibilities.</p>
       </div>
-      <div class="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
+      <ul class="mx-auto mt-10 grid max-w-6xl overflow-hidden rounded-xl border border-primary-200 bg-white dark:border-primary-900/60 dark:bg-gray-900 sm:grid-cols-2">
         {
           requirements.map((item) => (
-            <div class="flex items-start gap-3 rounded-xl border border-gray-200 p-4 dark:border-gray-800">
-              <svg class="mt-0.5 h-5 w-5 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-              <span class="text-gray-600 dark:text-gray-400">{item}</span>
-            </div>
+            <li class="flex items-start gap-4 border-b border-primary-100 px-5 py-5 last:border-b-0 sm:px-7 sm:[&:nth-last-child(2)]:border-b-0 sm:odd:border-r dark:border-gray-800">
+              <svg class="mt-0.5 h-6 w-6 flex-shrink-0 rounded-full bg-primary-100 p-1 text-primary-700 dark:bg-primary-900/60 dark:text-primary-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+              <span class="text-gray-700 dark:text-gray-300">{item}</span>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </div>
   </section>
 
