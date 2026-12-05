@@ -44,16 +44,16 @@ nav:
         url: /our-name
       - text: Our Approach
         url: /our-approach
-  - text: Programmes
-    url: /services
-  - text: Study With Us
-    url: /study-with-us
+  - text: Study 
+    children: 
+      - text: Our Approach
+        url: /study-with-us
+      - text: Programmes
+        url: /services
   - text: Get Involved
     children:
       - text: Teach With Us
         url: /teach-with-us
-      - text: Join Our Team
-        url: /join-our-team
       - text: Partner With Us
         url: /partners
   - text: Palestinian Voices
