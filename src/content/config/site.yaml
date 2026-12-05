@@ -38,7 +38,7 @@ header:
 nav:
 
   - text: Home
-    url: /
+    url: https://ramzunalanguages.org
   - text: About
     children:
       - text: About Us
