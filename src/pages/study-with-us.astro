@@ -3,6 +3,24 @@ import Base from '@/layouts/Base.astro';
 import WideAccordion from '@/components/sections/WideAccordion.astro';
 import { studentFaqGroups } from '@/data/studentFaqGroups';
 
+const [eligibility, matching, lessons, progress, changes] = studentFaqGroups.map(group => group.items);
+const studentFAQs = [
+  eligibility[0],
+  eligibility[1],
+  { q: 'What languages can I choose, and what level do I need to start?', a: [...eligibility[2].a, 'Any level. For personalised classes, we assess your level during the application process to help place you appropriately.'] },
+  { q: 'How do you match me with a tutor?', a: ['For personalised classes, we match you with a volunteer educator based on your language, level and availability, so lessons fit your goals and schedule.'] },
+  { ...matching[4], q: 'Where are the volunteer teachers from?' },
+  { ...matching[5], q: 'Can I request a same-sex volunteer teacher?' },
+  { q: 'I need more practice. Can I have more than one volunteer teacher for personalised classes?', a: lessons[5].a },
+  { q: 'When do lessons take place?', a: ['For personalised classes, there are no fixed lesson times. Teachers and students are matched by availability, and sessions usually happen in the morning, in the afternoon, or at weekends. We generally avoid evenings or nights, which can be difficult for students in Gaza.'] },
+  progress[3],
+  { ...progress[6], q: 'Can I keep the same teacher for my next term?' },
+  { ...changes[2], q: 'My teacher keeps cancelling lessons or not answering my messages. What should I do?' },
+  { ...changes[4], q: 'What is expected of me as a student?' },
+  changes[3],
+];
+
+
 
 
 import { getPage } from '@/data/site';
@@ -330,6 +348,6 @@ const curriculum = [
       </div>
     </div>
   </section>
-  <WideAccordion id="faq" title="FAQs" description="Practical information about studying with Ramzunā Languages." items={[...studentFaqGroups[0].items.slice(0, 4), ...studentFaqGroups[1].items.slice(0, 3), studentFaqGroups[3].items[4], studentFaqGroups[5].items[0]]} moreHref="/faq-students" moreLabel="View all student FAQs" />
+  <WideAccordion id="faq" title="FAQs" description="Practical information about studying with Ramzunā Languages." items={studentFAQs} />
   <WideAccordion id="curriculum" title="English Programme Curriculum" description="Explore how our curriculum is developed, how we assess students before they begin, and how learning is assessed at the end of the programme." items={curriculum} tinted={true} />
 </Base>
