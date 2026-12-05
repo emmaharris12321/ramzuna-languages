@@ -14,13 +14,13 @@ story:
   ourStory:
     title: Our Story
     paragraphs:
-      - "Ramzunā Languages was created by Juliette Delbarre, a seasoned educator, in direct response to the destruction of schools, universities and workplaces in Gaza."
-      - "Ramzunā has since expanded to be composed of educators from 19 different nationalities."
+      - "With years of experience teaching English and French to students in Syria, Palestine and Ukraine, Juliette Delbarre knew firsthand that learning doesn't stop during a crisis. When the organisation she was part of closed its English programme, Juliette stayed connected with people on the ground in Gaza who were determined to keep studying, and founded Ramzunā Languages to meet that need. 
+      - "Created in direct response to the destruction of Gaza’s schools, universities, and workplaces, the initiative has since developed to include Palestinian coordinators and tutors from 19 different nationalities."
   ourMission:
     title: Our Mission
     paragraphs:
       - "In a time of humanitarian crisis, language is more than just a skill; it is a tool for continuity, economic survival, and personal agency."
-      - "Our mission is to support Palestinian students in overcoming the significant infrastructural and mobility barriers imposed by ongoing conflict."
+      - "Our mission is to support Palestinian students in overcoming the significant infrastructural and mobility barriers imposed by ongoing conflict.."
       - "Through language instruction, we equip learners with the tools to access remote work, advanced studies, academic exams, and global advocacy networks, ensuring that educational and economic opportunities remain accessible to Palestinians."
 
 # Values Section
@@ -29,13 +29,13 @@ values:
   description: The principles that guide everything we do.
   items:
     - title: "Education — A Human Right"
-      description: "In line with Article 26 of the Universal Declaration of Human Rights, we firmly believe education is a human right, and every Palestinian should have access to it."
+      description: "In line with Article 26 of the Universal Declaration of Human Rights, we firmly believe education is a human right, and every human being should have access to it."
     - title: Empowerment
       description: "We support students in reinforcing their language skills, preparing them for further study and professional careers, and empowering them to make their voices heard."
     - title: Justice and Sumud
-      description: "We value justice, dignity, humanity, peace, and the right to continue learning."
+      description: "We value justice, dignity, peace, and the right to continue learning. Sumud is a central tenet of our mission."
     - title: Community and Transnational Solidarity
-      description: "We are strongly committed to advancing the UN Sustainable Development Goals, particularly Quality Education, Reduced Inequalities, and Peace, Justice and Strong Institutions."
+      description: "We are strongly committed to advancing the UN Sustainable Development Goals, particularly Quality Education, Reduced Inequalities, and Peace, Justice and Strong Institutions. Ramzunā is a bridge; connecting people around the world through shared humanity, resilience, and the power of language."
 
 # UN Sustainable Development Goals we align with (shown alongside the
 # "Community and Transnational Solidarity" value)
