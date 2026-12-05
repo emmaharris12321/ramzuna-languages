@@ -22,5 +22,6 @@ Files: copy over the matching paths in your project, then `npm run build`.
 - Only src/pages/study-with-us.astro changed. Teach with Us has no sideways-scrolling blocks.
 
 ## Artwork banners: About Us, Our Name, Resources
-- PageBanner has a new `art` option (framed illustration beside the title on desktop, small thumbnail above it on phones).
-- About Us: dove-olive-tree.jpg. Our Name: voices-hero.webp. Resources: dove-hand.jpg (new; credited on the page, confirm permission before publishing).
+- These three pages now use the same full-width image banner as Study with Us / Teach with Us (image fills the banner under a dark green tint).
+- About Us: dove-olive-tree.jpg. Our Name: our-name-banner.webp (a crop of voices-hero.webp). Resources: dove-hand.jpg (new).
+- PageBanner gained an optional `credit` prop (small text bottom-right). Resources credits @flyers_for_falastin / @nathalie.caleyron; confirm permission before publishing.
