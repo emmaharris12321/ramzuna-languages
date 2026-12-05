@@ -16,3 +16,7 @@ Teach with Us 7.4k -> 6.2k, Get Involved 6.0k -> 3.8k.
 Checked all 92 built pages at 360px: no sideways scrolling.
 
 Files: copy over the matching paths in your project, then `npm run build`.
+
+## Follow-up: no sideways scrolling on Study with Us (phones)
+- The Structured lessons and Drop-in sessions cards no longer swipe sideways on phones; they stack, with each card's feature list under a "What's included" toggle (closed on phones, always open on tablet/desktop).
+- Only src/pages/study-with-us.astro changed. Teach with Us has no sideways-scrolling blocks.
