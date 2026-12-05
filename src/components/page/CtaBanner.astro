@@ -1,0 +1,19 @@
+---
+// Closing call to action, same look as the English Classes CTA.
+interface Action { href: string; label: string; external?: boolean }
+interface Props { title: string; actions: Action[] }
+const { title, actions } = Astro.props;
+---
+<section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+  <div class="container mx-auto px-4 text-center lg:px-8">
+    <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">{title}</h2>
+    <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100"><slot /></p>
+    <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+      {actions.map((a, i) => (
+        <a href={a.href} target={a.external ? '_blank' : undefined} rel={a.external ? 'noopener noreferrer' : undefined}
+          class:list={['inline-flex min-h-12 items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold transition-colors',
+            i === 0 ? 'bg-white text-primary-600 shadow-lg hover:bg-gray-100' : 'border border-white/70 text-white hover:bg-white/10']}>{a.label}</a>
+      ))}
+    </div>
+  </div>
+</section>

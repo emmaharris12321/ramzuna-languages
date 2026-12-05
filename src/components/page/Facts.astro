@@ -1,0 +1,17 @@
+---
+// One card with four key facts, sitting across the bottom edge of the banner.
+interface Props { items: { value: string; label: string }[] }
+const { items } = Astro.props;
+---
+<section aria-label="At a glance" class="relative z-10 -mt-12 lg:-mt-16">
+  <div class="container mx-auto px-4 lg:px-8">
+    <dl class="mx-auto grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 shadow-md lg:grid-cols-4 dark:border-gray-800 dark:bg-gray-800">
+      {items.map((f) => (
+        <div class="bg-white px-4 py-5 text-center sm:py-6 dark:bg-gray-900">
+          <dt class="font-display text-xl font-semibold text-primary-600 sm:text-2xl dark:text-primary-300">{f.value}</dt>
+          <dd class="mt-1 text-sm text-gray-600 dark:text-gray-400">{f.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

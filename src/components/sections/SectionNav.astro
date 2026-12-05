@@ -1,0 +1,49 @@
+---
+// Sticky "jump to" chips. Scrolls sideways inside itself on phones (never widens the page)
+// and highlights the section currently in view.
+interface Props { items: { href: string; label: string }[] }
+const { items } = Astro.props;
+---
+<div class="sticky top-16 z-30 border-b border-primary-200/60 bg-white/95 backdrop-blur lg:top-20 dark:border-gray-800 dark:bg-gray-950/95" data-section-nav>
+  <nav aria-label="On this page" class="mx-auto max-w-6xl px-3 sm:px-6">
+    <ul class="section-nav-scroll flex gap-2 overflow-x-auto py-2.5 lg:justify-center">
+      {items.map((item) => (
+        <li class="shrink-0">
+          <a href={item.href} data-section-link class="inline-flex min-h-12 items-center whitespace-nowrap rounded-full px-5 text-sm font-medium text-gray-700 transition-colors hover:bg-primary-50 dark:text-gray-200 dark:hover:bg-gray-900">{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
+<style is:global>
+  .section-nav-scroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+  .section-nav-scroll::-webkit-scrollbar { display: none; }
+  .section-nav-scroll li { scroll-snap-align: center; }
+  [data-section-link].is-current { background: #38664f; color: #fff; }
+  .dark [data-section-link].is-current { background: #b3cdb8; color: #10201a; }
+</style>
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-section-link]'));
+  const map = new Map<string, HTMLAnchorElement>();
+  links.forEach((l) => map.set(l.getAttribute('href')!.slice(1), l));
+  const targets = [...map.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  if ('IntersectionObserver' in window && targets.length) {
+    const setCurrent = (id: string) => {
+      links.forEach((l) => { l.classList.remove('is-current'); l.removeAttribute('aria-current'); });
+      const el = map.get(id);
+      if (el) {
+        el.classList.add('is-current');
+        el.setAttribute('aria-current', 'true');
+        const scroller = el.closest('.section-nav-scroll') as HTMLElement | null;
+        if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+          scroller.scrollTo({ left: el.offsetLeft - scroller.clientWidth / 2 + el.clientWidth / 2, behavior: 'smooth' });
+        }
+      }
+    };
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) setCurrent(visible[0].target.id);
+    }, { rootMargin: '-120px 0px -60% 0px', threshold: 0 });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

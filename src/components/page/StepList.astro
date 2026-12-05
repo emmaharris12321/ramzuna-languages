@@ -1,0 +1,15 @@
+---
+interface Props { steps: { number: string; title: string; description: string }[] }
+const { steps } = Astro.props;
+---
+<ol role="list" class="mx-auto grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+  {steps.map((step) => (
+    <li class="flex gap-4 lg:block">
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-600 font-display text-base font-semibold text-white dark:bg-primary-300 dark:text-primary-900" aria-hidden="true">{step.number}</span>
+      <div class="min-w-0 lg:mt-4">
+        <h3 class="font-display text-lg font-semibold leading-snug text-gray-900 dark:text-white">{step.title}</h3>
+        <p class="mt-1.5 text-base leading-relaxed text-gray-600 dark:text-gray-400">{step.description}</p>
+      </div>
+    </li>
+  ))}
+</ol>
