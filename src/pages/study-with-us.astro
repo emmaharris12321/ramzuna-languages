@@ -8,7 +8,7 @@ const perks = [
   },
   {
     title: 'Learn at your level',
-    description: 'Develop your English, French or German at a level appropriate to you.',
+    description: 'Get matched with a volunteer tutor for structured lessons, and join level-specific drop-in sessions that fit your interests and availability.',
   
   },
   {
@@ -26,8 +26,8 @@ const perks = [
 ];
 
 const lessonTypes = [
-  { title: 'English Programme', tag: 'Regular lessons', description: 'Follow a structured programme of regular English lessons at your level.', points: ['Curriculum and homework', 'Communicative language practice', 'Exam preparation subject to availability'] },
-  { title: 'French and German', tag: 'Language learning', description: 'Develop your French or German through level-specific learning. Formats may include individual tuition, small-group classes or drop-in sessions, depending on programme arrangements.', points: ['Level-specific language learning', 'Grammar, vocabulary and communication', 'Exam preparation subject to availability'] },
+  { title: 'Lessons with Your Matched Tutor', tag: 'Main teaching format', description: 'Once your level is assessed, you are matched with a volunteer tutor for structured lessons. English lessons are one-to-one or in a mini-group, and the format for French and German lessons may vary by term.', points: ['General English, French and German lessons', 'Exam preparation', 'Set curriculum and homework'] },
+  { title: 'Level-Specific Drop-in Sessions', tag: 'Alongside your lessons', description: 'Join live conversation and creative sessions designed for your language level. Choose activities that match your interests and learning goals, without being tied to a fixed group.', points: ['Conversation sessions', 'Creative writing classes', 'Book and film language clubs'] },
 ];
 
 const eligibility = [
@@ -51,8 +51,8 @@ const steps = [
   },
   {
     number: '03',
-    title: 'Join Your Programme',
-    description: 'Join learning opportunities in your chosen language, subject to availability.',
+    title: 'Be Matched with a Tutor & Access Drop-in Classes',
+    description: 'Start your personalised and structured lessons, and gain access to drop-in conversation and creative classes.',
   },
   {
     number: '04',
@@ -62,14 +62,14 @@ const steps = [
 ];
 ---
 
-<Base title="Free Lessons for Palestinian Students" description="Palestinian students can learn English, French, or German for free, through our language programmes.">
+<Base title="Free Lessons for Palestinian Students" description="Palestinian students can learn English, French, or German for free, through personalised lessons with a matched tutor and level-specific drop-in sessions.">
   <!-- Page Header -->
   <section class="relative isolate flex min-h-[380px] items-end overflow-hidden sm:min-h-[440px] lg:min-h-[480px]">
     <img src="/assets/img/study-hero-wide.webp" alt="" width="2172" height="724" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover object-center" />
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/50 to-black/10" aria-hidden="true"></div>
     <div class="container mx-auto px-4 pb-8 pt-24 text-center sm:pb-12 lg:px-8">
       <h1 class="font-display text-3xl font-semibold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] sm:text-4xl lg:text-5xl">Study with Us</h1>
-      <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">Free English, French, and German lessons with volunteer educators.</p>
+      <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">Free English, French, and German lessons through structured lessons with volunteer tutors and level-specific drop-in sessions.</p>
       <nav class="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-white/80" aria-label="Breadcrumb">
         <a href="/" class="transition-colors hover:text-white hover:underline">Home</a>
         <span>/</span>
@@ -109,13 +109,13 @@ const steps = [
     </div>
   </section>
 
-  <!-- How Each Programme Works -->
+  <!-- Two Ways to Learn -->
   <section class="bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
     <div class="container mx-auto px-4 lg:px-8">
       <div class="mx-auto max-w-3xl text-center">
         <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">How Lessons Work</div>
-        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">How Each Programme Works</h2>
-        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">English follows a regular lesson programme. Arrangements for French and German may vary.</p>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Two Ways to Learn</h2>
+        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">Structured lessons with your matched tutor are our main format, with drop-in sessions alongside.</p>
       </div>
       <div class="mx-auto mt-16 grid max-w-5xl gap-8 lg:grid-cols-2">
         {

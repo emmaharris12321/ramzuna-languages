@@ -1,15 +1,15 @@
 title: Our Programmes
-description: Free English, French and German language education for Palestinian students, with language courses, exam preparation, conversation and creative classes.
+description: Free structured lessons with volunteer tutors and level-specific drop-in sessions in English, French and German for Palestinian students.
 
 servicesGrid:
   title: Find the Right Learning Opportunity
   description: >-
-    Explore language courses, exam preparation and opportunities for conversation and creative expression.
+    Structured lessons with a volunteer tutor are our main format, alongside level-specific drop-in sessions. Lesson format for French and German may vary by term.
   items:
     - icon: longDistance
       title: General French Lessons
       description: >-
-        Develop French through level-specific learning, with attention to communication and language skills.
+        Structured French lessons with a volunteer tutor, from beginner to upper-intermediate.
       features:
         - Four CEFR levels, A1 to B2
         - Grammar, vocabulary, conversation and homework
@@ -17,16 +17,17 @@ servicesGrid:
 
     - icon: local
       title: General English Lessons
-      description: Develop English through regular, structured lessons tailored to learners’ levels.
+      description: Structured English lessons with a volunteer tutor, from elementary to upper-intermediate.
       features:
-        - CEFR levels A2 to B2
+        - Four CEFR levels, A2 to B2
+        - One-to-one or mini-group lessons
         - Set curriculum and homework
         - Communicative approach
         - IELTS/Duolingo preparation available upon request and educator availability
 
     - icon: commercial
       title: General German Lessons
-      description: Develop German through level-specific learning and communicative practice.
+      description: Structured German lessons with a volunteer tutor, from beginner to upper-intermediate.
       features:
         - Four CEFR levels, A1 to B2
         - Communicative approach, structured curriculum, and homework
@@ -75,8 +76,8 @@ process:
       title: Get Assessed
       description: We assess your level based on the audio recording you submit with your application.
     - number: '3'
-      title: Join Your Programme
-      description: Join learning opportunities in your chosen language, subject to availability.
+      title: Be Matched with a Tutor & Access Drop-in Classes
+      description: Start your personalised and structured lessons, and gain access to drop-in conversation and creative classes.
     - number: '4'
       title: Start Learning
       description: Learn and improve your language skills.
