@@ -2,17 +2,14 @@ import { teacherFaqGroups } from './teacherFaqGroups';
 
 const [learning, application, logistics, commitment, matching, groups, safeguarding, attendance] = teacherFaqGroups.map(group => group.items);
 export const teacherFAQs = [
-  { q: 'Do you provide the curriculum?', a: ['Ramzunā Languages has developed its own English programme curriculum.', ...learning[2].a, ...logistics[4].a] },
+  { q: 'Do you provide the curriculum and teaching materials?', a: ['Ramzunā Languages has developed its own English programme curriculum.', ...learning[2].a, ...logistics[4].a] },
   { ...application[4], q: 'Are volunteer positions paid?' },
-  { ...logistics[2], q: 'When do sessions take place?' },
-  { ...logistics[3], q: 'Which platforms are sessions held on?' },
+  { q: 'When do sessions take place, and how are scheduling difficulties resolved?', a: [...logistics[2].a, ...matching[4].a] },
+  { q: 'Which platforms do we use for lessons and communication?', a: [...logistics[3].a, ...matching[2].a, ...groups[1].a] },
   commitment[1],
   { ...commitment[3], q: 'Can I receive a certificate?' },
-  { ...matching[0], q: 'What should I do after receiving my matching email?' },
-  { ...matching[4], q: 'My student and I cannot find a suitable time. What should we do?' },
-  { q: 'How do we communicate?', a: [...matching[2].a, ...groups[1].a] },
-  safeguarding[0],
-  attendance[1],
-  { ...attendance[3], q: 'Nobody has joined after 15 minutes. What should I do?' },
-  attendance[2],
+  { ...matching[0], q: 'What are the next steps after receiving my matching email?' },
+  { ...safeguarding[0], q: 'How do I report a safeguarding concern?' },
+  { ...attendance[1], q: 'How can I cancel or reschedule a session?' },
+  { q: 'How do I handle student no-shows and repeated cancellations?', a: [...attendance[3].a, ...attendance[2].a] },
 ];

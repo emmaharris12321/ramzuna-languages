@@ -174,17 +174,20 @@ const curriculum = [
   <!-- Why Study With Us -->
   <section class="py-20 lg:py-28">
     <div class="container mx-auto px-4 lg:px-8">
-      <div class="mx-auto max-w-3xl text-center">
+      <div class="journey-intro">
+      <div class="journey-intro-copy">
         <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">Why Study With Us</div>
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
           Learning that <em class="not-italic text-primary-600 dark:text-primary-400">works for you</em>
         </h2>
       </div>
-      <div class="mx-auto mt-10 grid max-w-6xl gap-4 sm:grid-cols-6">
+        <figure class="journey-intro-art"><img src="/assets/img/student-conversation-photo.jpg" alt="Screenshot of a Ramzunā online conversation lesson" loading="lazy" /></figure>
+      </div>
+      <div class="mx-auto mt-10 grid max-w-6xl gap-6 sm:grid-cols-6">
         {
           perks.map((perk, index) => (
-            <div class:list={['flex h-full flex-col rounded-xl border border-primary-200 bg-cream-100 p-6 sm:p-7 dark:border-primary-900/60 dark:bg-gray-900', index < 3 ? 'sm:col-span-3 lg:col-span-2' : 'sm:col-span-3', index === 4 ? 'sm:col-start-2 sm:col-span-4 lg:col-start-auto lg:col-span-3' : '']}>
-              <div class="mb-4 h-1 w-8 rounded-full bg-primary-500" aria-hidden="true"></div>
+            <div class:list={['flex h-full flex-col journey-benefit rounded-2xl bg-white p-6 sm:p-8 dark:bg-gray-900', index < 3 ? 'sm:col-span-3 lg:col-span-2' : 'sm:col-span-3', index === 4 ? 'sm:col-span-6 lg:col-span-3' : '']}>
+              <div class="journey-perk-mark" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>
               <h3 class="text-lg font-semibold leading-snug text-gray-900 dark:text-white">{perk.title}</h3>
               <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-400">{perk.description}</p>
             </div>
@@ -215,7 +218,7 @@ const curriculum = [
       </div>
 
       <!-- Structured lessons -->
-      <div id="structured" class="scroll-mt-28 mx-auto mt-14 max-w-6xl rounded-3xl border border-primary-200 bg-primary-50 p-5 sm:p-8 lg:p-10 dark:border-primary-900/60 dark:bg-primary-900/20">
+      <div id="structured" class="scroll-mt-28 mx-auto mt-14 max-w-6xl rounded-3xl border border-primary-200 bg-primary-50 shadow-sm p-5 sm:p-8 lg:p-10 dark:border-primary-900/60 dark:bg-primary-900/20">
         <div class="mb-8 flex flex-col gap-1 text-center sm:text-left">
           <span class="text-xs font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">Our main teaching format</span>
           <h3 class="font-display text-2xl font-semibold text-gray-900 dark:text-white">Structured Lessons</h3>
@@ -292,7 +295,7 @@ const curriculum = [
             Ramzunā Languages was created specifically for Palestinian students. Here is who we welcome into the programme.
           </p>
         </div>
-        <ul class="divide-y divide-primary-100 overflow-hidden rounded-xl border border-primary-200 bg-cream-100 dark:divide-gray-800 dark:border-primary-900/60 dark:bg-gray-900 lg:col-span-2">
+        <ul class="journey-checklist divide-y divide-primary-100 overflow-hidden rounded-2xl border border-primary-200 bg-cream-100 dark:divide-gray-800 dark:border-primary-900/60 dark:bg-gray-900 lg:col-span-2">
           {
             eligibility.map((item) => (
               <li class="flex items-start gap-4 px-5 py-5 sm:px-7">
@@ -316,11 +319,11 @@ const curriculum = [
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">From Sign-Up to Fluency</h2>
         <p class="mt-4 text-base text-gray-600 dark:text-gray-400">Four steps to your first lesson.</p>
       </div>
-      <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="journey-steps mx-auto mt-12 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
           steps.map((step) => (
-            <div class="text-center">
-              <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary-600 text-lg font-bold text-white">{step.number}</div>
+            <div class="journey-step">
+              <div class="journey-step-number">{step.number}</div>
               <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{step.title}</h3>
               <p class="mt-2 text-gray-600 dark:text-gray-400">{step.description}</p>
             </div>
@@ -350,3 +353,26 @@ const curriculum = [
     </div>
   </section>
 </Base>
+
+<style>
+  .journey-intro { display:grid; gap:2rem; align-items:center; max-width:72rem; margin-inline:auto; }
+  .journey-intro-copy { text-align:center; }
+  .journey-intro-art { margin:0 auto; width:100%; max-width:29rem; padding: .65rem; border:1px solid #d9e6da; border-radius:1.25rem; background:#f7f1e8; }
+  .journey-intro-art img { display:block; width:100%; max-height:19rem; object-fit:contain; border-radius:.8rem; }
+  .journey-benefit { border:1px solid #e4ded4; border-top:3px solid #38664f; box-shadow:0 3px 12px rgb(42 38 34 / .045); }
+  .journey-benefit:nth-child(even) { border-top-color:#803644; }
+  .journey-perk-mark { font-size:.8rem; font-weight:600; letter-spacing:.12em; color:#38664f; margin-bottom:1rem; }
+  .journey-benefit:nth-child(even) .journey-perk-mark { color:#803644; }
+  .journey-step { position:relative; text-align:left; padding:1.65rem; border-radius:1rem; background:white; border:1px solid #e4ded4; }
+  .journey-step-number { font-family:var(--rz-font-heading, Georgia, serif); font-size:2.2rem; line-height:1; color:#38664f; margin-bottom:1.25rem; padding-bottom:1rem; border-bottom:1px solid #d9e6da; }
+  .journey-step:nth-child(even) .journey-step-number { color:#803644; }
+  .journey-checklist { border-top:3px solid #38664f; box-shadow:0 5px 16px rgb(42 38 34 / .06); }
+  .journey-resource { display:grid; gap:2.5rem; align-items:center; max-width:64rem; margin:auto; }
+  @media(min-width:1024px) { .journey-intro { grid-template-columns:1fr 1fr; gap:4rem; } .journey-intro-copy { text-align:left; } .journey-resource { grid-template-columns:1fr 1fr; gap:4rem; } }
+  :global(.dark) .journey-intro-art { background:#1f2937; border-color:#374151; }
+  :global(.dark) .journey-benefit, :global(.dark) .journey-step { background:#111827; border-color:#374151; border-top-color:#79a38b; }
+  :global(.dark) .journey-benefit:nth-child(even) { border-top-color:#bd7883; }
+  :global(.dark) .journey-perk-mark, :global(.dark) .journey-step-number { color:#a5c8b2; }
+  :global(.dark) .journey-benefit:nth-child(even) .journey-perk-mark, :global(.dark) .journey-step:nth-child(even) .journey-step-number { color:#e2a9b1; }
+  :global(.dark) .journey-step-number { border-bottom-color:#374151; }
+</style>
