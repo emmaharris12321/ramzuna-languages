@@ -50,18 +50,18 @@ nav:
     children:
       - text: Teach With Us
         url: /teach-with-us
-      - text: Join Our Team
-        url: /join-our-team
       - text: Partner With Us
         url: /partners
   - text: Palestinian Voices
     url: /palestinian-voices
+
+  - text: Scholarships 
+    url: /resources/scholarships
+
   - text: Resources
     children:
       - text: All Resources
         url: /resources
-      - text: Scholarships & Opportunities
-        url: /resources/scholarships
       - text: Language Resources
         url: /resources/language-resources
       - text: Mental Health Resources
