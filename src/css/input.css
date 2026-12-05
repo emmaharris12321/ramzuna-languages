@@ -464,3 +464,80 @@ main, footer { overflow-wrap: break-word; }
 
 /* Caption of a stacked table: full width, not squeezed into a column */
 .table-wrap table.is-stacked caption { display: block; width: 100%; text-align: left; }
+
+/* ==================================================================
+   PHONE LAYOUT (<= 639px)
+   Goal: cards and boxes stay compact and do not each fill a whole
+   screen. Desktop and tablet layouts are untouched.
+   1) .swipe-row   – a group of cards becomes one swipeable row; each
+      card is ~80% wide so the next one peeks in.
+   2) safety net   – oversized sections/cards on every other page.
+   3) bottom bars  – slimmer cookie banner and Contact/Donate bar.
+   ================================================================== */
+@media (max-width: 639px) {
+  /* 1) Swipeable card rows */
+  .swipe-row {
+    --gutter: 1rem;
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 0.75rem !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.25rem var(--gutter) 0.75rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .swipe-row::-webkit-scrollbar { display: none; }
+  .swipe-row > * {
+    flex: 0 0 78%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .band .swipe-row { --gutter: 1.25rem; }
+
+  /* Homepage programme cards: same swipe row + smaller cards */
+  .ramzuna-programmes .rz-grid {
+    display: flex !important;
+    gap: 0.75rem !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem 0.75rem;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+  .ramzuna-programmes .rz-grid::-webkit-scrollbar { display: none; }
+  .ramzuna-programmes .rz-grid > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .ramzuna-programmes .rz-section .rz-card,
+  .ramzuna-programmes .rz-section.rz-teaching .rz-card {
+    min-height: 0;
+    padding: 16px;
+  }
+  .ramzuna-programmes .rz-section { padding-block: 24px; }
+  /* Cards of different lengths keep their own height (no empty space) */
+  .ramzuna-programmes .rz-hub .rz-grid { align-items: flex-start; }
+
+  /* 2) Safety net for other pages: big sections and big cards */
+  section.py-16, section.py-20, section.py-24, section.py-28 {
+    padding-block: 2.5rem;
+  }
+  .rounded-2xl.p-8, .rounded-3xl.p-8, .rounded-3xl.p-10, .rounded-2xl.p-10 { padding: 1.25rem; }
+  .rounded-2xl.p-6, .rounded-xl.p-6 { padding: 1rem; }
+  .card { padding: 1rem; }
+  /* Primary buttons keep a good tap size without stretching edge to edge */
+  .btn, .btn-primary, .btn-secondary, .btn-accent { min-height: 44px; }
+
+  /* 3) Bottom bars */
+  #mobile-cta { padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom)); }
+  #mobile-cta a { padding-block: 0.6rem; }
+  body { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+  #back-to-top { bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+  #cookie-consent { padding: 0.625rem 0.875rem max(0.625rem, env(safe-area-inset-bottom)); }
+  #cookie-consent > div { gap: 0.5rem; }
+  #cookie-consent p { font-size: 0.8125rem; line-height: 1.35; }
+  #cookie-consent .shrink-0 { gap: 0.5rem; }
+  #cookie-consent .shrink-0 > button { min-height: 40px; padding-block: 0.4rem; }
+}
