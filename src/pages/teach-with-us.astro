@@ -1,12 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import SectionNav from '@/components/sections/SectionNav.astro';
-import PageBanner from '@/components/page/PageBanner.astro';
-import Notice from '@/components/page/Notice.astro';
-import SectionIntro from '@/components/page/SectionIntro.astro';
-import AccordionList from '@/components/page/AccordionList.astro';
-import CtaBanner from '@/components/page/CtaBanner.astro';
-import Check from '@/components/page/Check.astro';
+import WideAccordion from '@/components/sections/WideAccordion.astro';
 import { teacherFAQs } from '@/data/selectedTeacherFAQs';
 
 const perks = [
@@ -56,117 +50,130 @@ const requirements = [
   'Comfortable tailoring methods to individual learner needs',
   'Commitment to completing attendance records after each session',
 ];
-
-const waitlist = 'https://forms.gle/r9dahwJBcRy9Dcym9';
-const sections = [
-  { href: '#why', label: 'Why teach' },
-  { href: '#how', label: 'How it works' },
-  { href: '#support', label: 'Support' },
-  { href: '#requirements', label: 'Requirements' },
-  { href: '#faq', label: 'FAQs' },
-];
-const perkIcons = [
-  '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />',
-  '<path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />',
-  '<path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />',
-];
 ---
 
 <Base title="Volunteer to Teach Palestinian Students" description="Become an English, French, or German teacher for Palestinian students. Volunteer with Ramzunā Languages and help build real language skills, from anywhere in the world.">
-  <PageBanner
-    title="Teach with Us"
-    intro="Share your knowledge and help Palestinian students build the language skills they need."
-    crumbs={[{ text: 'Home', href: '/' }, { text: 'Teach with Us' }]}
-  />
+  <!-- Page Header -->
+  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+    <div class="container mx-auto px-4 text-center lg:px-8">
+      <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">Teach with Us</h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
+        Share your knowledge and help Palestinian students build the language skills they need.
+      </p>
+      <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
+        <a href="/" class="transition-colors hover:text-white">Home</a>
+        <span>/</span>
+        <span class="text-white">Teach with Us</span>
+      </nav>
+    </div>
+  </section>
 
-  <Notice
-    label="Applications closed for autumn"
-    text="We are not reviewing new volunteer teacher applications right now. Join the waiting list and we will let you know the moment they reopen."
-    href={waitlist}
-    cta="Join the waiting list"
-    external={true}
-  />
+  <!-- Closed Notice -->
+  <div class="bg-accent-50 py-4 dark:bg-accent-900/20">
+    <div class="container mx-auto px-4 text-center lg:px-8">
+      <p class="text-sm font-medium text-accent-800 dark:text-accent-200">
+        Volunteer teacher applications are currently closed for the autumn term. <a href="https://forms.gle/r9dahwJBcRy9Dcym9" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:no-underline">Join the waiting list</a> to be notified when they reopen, or read on to see how it works, and explore our <a href="/study-with-us#programmes" class="underline hover:no-underline">programmes</a> and <a href="/get-involved" class="underline hover:no-underline">ways to support us</a> in the meantime.
+      </p>
+    </div>
+  </div>
 
-  <SectionNav items={sections} />
-
-  <!-- Why teach -->
-  <section id="why" class="scroll-mt-32 py-20 lg:py-28">
+  <!-- Why Teach With Us -->
+  <section class="py-20 lg:py-28">
     <div class="container mx-auto px-4 lg:px-8">
-      <SectionIntro badge="Why teach with us" title="Teaching that works for you" />
-      <div class="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-3 lg:mt-16">
-        {perks.map((perk, i) => (
-          <div class:list={['rounded-2xl border-t-4 bg-white p-6 shadow-sm sm:p-8 dark:bg-gray-900', i % 2 === 0 ? 'border-primary-500' : 'border-accent-500']}>
-            <div class:list={['mb-5 flex h-12 w-12 items-center justify-center rounded-xl', i % 2 === 0 ? 'bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' : 'bg-accent-100 text-accent-600 dark:bg-accent-900/50 dark:text-accent-300']}>
-              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" set:html={perkIcons[i]} />
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">Why Teach With Us</div>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+          Teaching that <em class="not-italic text-primary-600 dark:text-primary-400">works for you</em>
+        </h2>
+      </div>
+      <div class="mx-auto mt-10 grid max-w-6xl gap-4 md:grid-cols-3">
+        {
+          perks.map((perk, index) => (
+            <div class="flex h-full flex-col rounded-xl border border-primary-200 bg-cream-100 p-6 sm:p-7 dark:border-primary-900/60 dark:bg-gray-900">
+              <div class="mb-4 h-1 w-8 rounded-full bg-primary-500" aria-hidden="true"></div>
+              <h3 class="text-lg font-semibold leading-snug text-gray-900 dark:text-white">{perk.title}</h3>
+              <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-400">{perk.description}</p>
             </div>
-            <h3 class="font-display text-lg font-semibold text-gray-900 dark:text-white">{perk.title}</h3>
-            <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-400">{perk.description}</p>
-          </div>
-        ))}
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <!-- How it works -->
-  <section id="how" class="scroll-mt-32 bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
+  <!-- Getting Started -->
+  <section class="bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
     <div class="container mx-auto px-4 lg:px-8">
-      <SectionIntro badge="Getting started" title="Before you start teaching" description="Four steps to complete before your first class." />
-      <ol role="list" class="mx-auto mt-12 grid max-w-5xl gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-        {steps.map((step) => (
-          <li class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-800">
-            <span class="font-display text-2xl font-semibold text-primary-600 dark:text-primary-300" aria-hidden="true">{step.number}</span>
-            <h3 class="mt-3 font-display text-lg font-semibold text-gray-900 dark:text-white">{step.title}</h3>
-            <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-400">{step.description}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- Support -->
-  <section id="support" class="scroll-mt-32 py-20 lg:py-28">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Ongoing support</p>
-          <h2 class="mt-2 font-display text-2xl font-semibold text-gray-900 sm:text-3xl dark:text-white">Lesson-planning resources for our educators</h2>
-          <p class="mt-4 text-base leading-relaxed text-gray-600 dark:text-gray-400">Every volunteer educator gets access to a shared library of ready-made guides — covering error correction, grammar and skills lessons, and tips for keeping students engaged.</p>
-        </div>
-        <img src="/assets/img/teacher-resources-preview.jpg" alt="A preview of the shared lesson-planning resource library available to Ramzunā volunteer educators, including guides on error correction, grammar lessons, keeping students motivated, and listening, reading, and speaking skills" class="h-auto w-full rounded-2xl border border-gray-200 object-cover shadow-sm dark:border-gray-800" loading="lazy" />
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">Getting Started</div>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Before You Start Teaching</h2>
+        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">Four steps to complete before your first class.</p>
+      </div>
+      <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map((step) => (
+            <div class="text-center">
+              <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary-600 text-lg font-bold text-white">{step.number}</div>
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{step.title}</h3>
+              <p class="mt-2 text-gray-600 dark:text-gray-400">{step.description}</p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <!-- Requirements -->
-  <section id="requirements" class="scroll-mt-32 bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
+  <!-- Teaching Resources -->
+  <section class="py-20 lg:py-28">
     <div class="container mx-auto px-4 lg:px-8">
-      <SectionIntro badge="What we look for" title="The makings of a great teacher" description="Here are the requirements and responsibilities." />
-      <ul role="list" class="mx-auto mt-12 max-w-3xl space-y-3 lg:mt-16">
-        {requirements.map((item) => (
-          <li class="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5 dark:border-gray-800 dark:bg-gray-800">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-            </span>
-            <span class="min-w-0 pt-1 text-base leading-relaxed text-gray-700 dark:text-gray-300">{item}</span>
-          </li>
-        ))}
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">Ongoing Support</div>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Lesson-Planning Resources for Our Educators</h2>
+        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">
+          Every volunteer educator gets access to a shared library of ready-made guides — covering error correction, grammar and skills lessons, and tips for keeping students engaged.
+        </p>
+      </div>
+      <div class="mx-auto mt-12 max-w-md overflow-hidden rounded-2xl shadow-soft-lg">
+        <img src="/assets/img/teacher-resources-preview.jpg" alt="A preview of the shared lesson-planning resource library available to Ramzunā volunteer educators, including guides on error correction, grammar lessons, keeping students motivated, and listening, reading, and speaking skills" class="w-full object-cover" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Look For -->
+  <section class="py-20 lg:py-28 bg-cream-100 dark:bg-gray-900">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">What We Look For</div>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">The Makings of a Great Teacher</h2>
+        <p class="mt-4 text-base text-gray-600 dark:text-gray-400">Here are the requirements and responsibilities.</p>
+      </div>
+      <ul class="mx-auto mt-10 grid max-w-6xl overflow-hidden rounded-xl border border-primary-200 bg-white dark:border-primary-900/60 dark:bg-gray-900 sm:grid-cols-2">
+        {
+          requirements.map((item) => (
+            <li class="flex items-start gap-4 border-b border-primary-100 px-5 py-5 last:border-b-0 sm:px-7 sm:[&:nth-last-child(2)]:border-b-0 sm:odd:border-r dark:border-gray-800">
+              <svg class="mt-0.5 h-6 w-6 flex-shrink-0 rounded-full bg-primary-100 p-1 text-primary-700 dark:bg-primary-900/60 dark:text-primary-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+              <span class="text-gray-700 dark:text-gray-300">{item}</span>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section id="faq" class="scroll-mt-32 py-20 lg:py-28">
-    <div class="container mx-auto px-4 lg:px-8">
-      <SectionIntro badge="Questions" title="FAQs" description="Practical information about volunteering and teaching with Ramzunā Languages." />
-      <div class="mt-12 lg:mt-16"><AccordionList items={teacherFAQs} /></div>
+  <WideAccordion id="faq" title="FAQs" description="Practical information about volunteering and teaching with Ramzunā Languages." items={teacherFAQs} />
+
+  <!-- CTA -->
+  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+    <div class="mx-auto max-w-2xl px-4 text-center lg:px-8">
+      <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">Applications Are Currently Closed for the Autumn Term</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">Thank you for your interest in teaching with us. We are not reviewing new applications right now, but <strong class="text-white">you can still register on our waiting list</strong> to be notified the moment they reopen.</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href="/donate" class="inline-flex items-center justify-center rounded-lg bg-white px-8 py-3 font-medium text-primary-600 shadow-lg transition-colors hover:bg-gray-100">
+          Make a Donation
+        </a>
+        <a href="https://forms.gle/r9dahwJBcRy9Dcym9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border-2 border-white/30 px-8 py-3 font-medium text-white transition-colors hover:bg-white/10">
+          Join the Waiting List
+        </a>
+      </div>
     </div>
   </section>
-
-  <CtaBanner
-    title="Applications are currently closed for the autumn term"
-    actions={[{ href: waitlist, label: 'Join the waiting list', external: true }, { href: '/donate', label: 'Make a donation' }]}
-  >
-    Thank you for your interest in teaching with us. We are not reviewing new applications right now, but <strong class="font-semibold text-white">you can still register on our waiting list</strong> to be notified the moment they reopen.
-    <span class="mt-4 block">Prefer to help another way? See <a href="/get-involved" class="font-semibold text-white underline underline-offset-4">ways to support us</a> or <a href="/study-with-us#programmes" class="font-semibold text-white underline underline-offset-4">our programmes</a>.</span>
-  </CtaBanner>
 </Base>

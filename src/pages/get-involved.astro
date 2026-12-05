@@ -1,90 +1,56 @@
 ---
 import Base from '@/layouts/Base.astro';
 import WideAccordion from '@/components/sections/WideAccordion.astro';
-import PageHero from '@/components/sections/PageHero.astro';
-import StatusCard from '@/components/sections/StatusCard.astro';
-import Band from '@/components/sections/Band.astro';
-import SectionHead from '@/components/sections/SectionHead.astro';
-import ClosingCta from '@/components/sections/ClosingCta.astro';
 import { teacherFAQs } from '@/data/selectedTeacherFAQs';
+import ProgrammesAndInvolved from '@/components/sections/ProgrammesAndInvolved.astro';
 import { getPage } from '@/data/site';
 
 const page = await getPage('get-involved');
 
-const ways = [
-  {
-    title: 'Teach with Us',
-    description: 'Share your knowledge and teach English, French or German to Palestinian students. Applications are closed for the autumn term — read about the role for when they reopen.',
-    href: '/teach-with-us',
-    label: 'Learn more',
-    tile: 'bg-[#23402f] text-white',
-    text: 'text-white/90',
-    badge: 'bg-white/15 text-[#e8c985]',
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />',
-  },
-  {
-    title: 'Get your Work Published',
-    description: 'Send us your art pieces, articles, poems and essays and we will publish them on our website and social media channels.',
-    href: '/palestinian-voices',
-    label: 'Learn more',
-    tile: 'bg-cream-300 text-gray-900',
-    text: 'text-gray-700',
-    badge: 'bg-white/80 text-accent-600',
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />',
-  },
-  {
-    title: 'Make a Donation',
-    description: 'Help us continue our work and reach more students.',
-    href: '/donate',
-    label: 'Donate now',
-    tile: 'bg-accent-600 text-white',
-    text: 'text-white/90',
-    badge: 'bg-white/15 text-[#f3dcab]',
-    icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />',
-  },
-];
 ---
 
 <Base title={page.title} description={page.description}>
-  <PageHero
-    title={page.title}
-    intro={page.description}
-    crumbs={[{ text: 'Home', href: '/' }, { text: 'Get Involved' }]}
-  />
-
-  <StatusCard
-    label="Closed for autumn"
-    text="Student enrolment and volunteer applications are currently closed for the autumn term."
-    href="/donate"
-    cta="Support our work"
-  />
-
-  <Band id="ways" tone="paper">
-    <SectionHead slot="head" eyebrow="Join the effort" title="Choose how to take part" />
-    <div class="grid gap-6 md:grid-cols-3">
-      {ways.map((w) => (
-        <a href={w.href} class:list={['group flex min-h-[24rem] flex-col rounded-3xl p-8 transition-transform hover:-translate-y-1 sm:p-10', w.tile]}>
-          <span class:list={['flex h-14 w-14 items-center justify-center rounded-full', w.badge]}>
-            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" set:html={w.icon} />
-          </span>
-          <h3 class="mt-8 font-display text-3xl font-semibold leading-tight">{w.title}</h3>
-          <p class:list={['mt-4 text-lg leading-relaxed', w.text]}>{w.description}</p>
-          <span class="mt-auto inline-flex items-center gap-2 pt-8 text-lg font-semibold underline-offset-4 group-hover:underline">{w.label} <span aria-hidden="true">→</span></span>
-        </a>
-      ))}
+  <!-- Page Header -->
+  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+    <div class="container mx-auto px-4 text-center lg:px-8">
+      <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">{page.title}</h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">{page.description}</p>
+      <nav class="mt-6 flex items-center justify-center gap-2 text-sm text-primary-200" aria-label="Breadcrumb">
+        <a href="/" class="transition-colors hover:text-white">Home</a>
+        <span>/</span>
+        <span class="text-white">Get Involved</span>
+      </nav>
     </div>
-  </Band>
+  </section>
 
-  <WideAccordion id="faq" eyebrow="Questions" title="FAQs" description="Practical information about volunteering and teaching with Ramzunā Languages." items={teacherFAQs} tinted={true} />
+  <ProgrammesAndInvolved showTeach={false} />
 
-  {page.cta && (
-    <ClosingCta
-      title={page.cta.title}
-      text={page.cta.description}
-      actions={[
-        { href: page.cta.primaryCta.url, label: page.cta.primaryCta.text },
-        ...(page.cta.secondaryCta ? [{ href: page.cta.secondaryCta.url, label: page.cta.secondaryCta.text, external: page.cta.secondaryCta.url.startsWith('http') }] : []),
-      ]}
-    />
-  )}
+  <WideAccordion id="faq" title="FAQs" description="Practical information about volunteering and teaching with Ramzunā Languages." items={teacherFAQs} />
+
+  <!-- CTA Section -->
+  {
+    page.cta && (
+      <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+        <div class="mx-auto max-w-2xl px-4 text-center lg:px-8">
+          <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">{page.cta.title}</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">{page.cta.description}</p>
+          <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <a href={page.cta.primaryCta.url} class="inline-flex items-center rounded-full bg-white px-8 py-3 font-medium text-primary-600 shadow-lg transition-colors hover:bg-gray-100">
+              {page.cta.primaryCta.text}
+            </a>
+            {page.cta.secondaryCta && (
+              <a
+                href={page.cta.secondaryCta.url}
+                target={page.cta.secondaryCta.url.startsWith('http') ? '_blank' : undefined}
+                rel={page.cta.secondaryCta.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="inline-flex items-center rounded-full border-2 border-white/30 px-8 py-3 font-medium text-white transition-colors hover:bg-white/10"
+              >
+                {page.cta.secondaryCta.text}
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
 </Base>
