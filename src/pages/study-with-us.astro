@@ -1,15 +1,12 @@
 ---
 import Base from '@/layouts/Base.astro';
-import WideAccordion from '@/components/sections/WideAccordion.astro';
-import PageHero from '@/components/sections/PageHero.astro';
 import SectionNav from '@/components/sections/SectionNav.astro';
-import Steps from '@/components/sections/Steps.astro';
-import StatusCard from '@/components/sections/StatusCard.astro';
-import Band from '@/components/sections/Band.astro';
-import SectionHead from '@/components/sections/SectionHead.astro';
-import NumberedList from '@/components/sections/NumberedList.astro';
-import CheckList from '@/components/sections/CheckList.astro';
-import ClosingCta from '@/components/sections/ClosingCta.astro';
+import PageBanner from '@/components/page/PageBanner.astro';
+import Notice from '@/components/page/Notice.astro';
+import SectionIntro from '@/components/page/SectionIntro.astro';
+import AccordionList from '@/components/page/AccordionList.astro';
+import CtaBanner from '@/components/page/CtaBanner.astro';
+import Check from '@/components/page/Check.astro';
 import { studentFaqGroups } from '@/data/studentFaqGroups';
 
 const [faqEligibility, matching, lessons, progress, changes] = studentFaqGroups.map(group => group.items);
@@ -154,6 +151,8 @@ const perkIcons = [
   '<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605" />',
 ];
 
+perkIcons.push('<path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" />');
+
 const curriculum = [
   {
     q: 'Designing the English Programme Curriculum',
@@ -183,20 +182,16 @@ const curriculum = [
     ],
   },
 ];
-
 ---
 
 <Base title="Free Lessons for Palestinian Students" description="Explore free English, French and German programmes, drop-in sessions and enrolment information for Palestinian students.">
-  <PageHero
+  <PageBanner
     title="Study with Us"
     intro="Free English, French and German language education, with regular lessons and level-specific drop-in sessions."
     crumbs={[{ text: 'Home', href: '/' }, { text: 'Study with Us' }]}
-    image="/assets/img/study-hero-wide.webp"
-    imageClass="object-[50%_35%]"
-    actions={[{ href: '#programmes', label: 'Explore programmes' }]}
   />
 
-  <StatusCard
+  <Notice
     label="Enrolment closed for autumn"
     text="We are not accepting new student applications at present. Please check our website and social media for future enrolment announcements. Our free learning resources remain available to everyone."
     href="/resources"
@@ -206,102 +201,148 @@ const curriculum = [
   <SectionNav items={sections} />
 
   <!-- At a glance -->
-  <section aria-label="At a glance" class="bg-[#fffdfa] py-12 sm:py-16 dark:bg-gray-950">
-    <dl class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-5 sm:px-8 lg:grid-cols-4">
-      {quickFacts.map((f) => (
-        <div class="border-l-4 border-accent-600 pl-4 sm:pl-5">
-          <dt class="font-display text-2xl font-semibold text-primary-700 sm:text-4xl dark:text-primary-200">{f.value}</dt>
-          <dd class="mt-1 text-lg text-gray-600 dark:text-gray-300">{f.label}</dd>
-        </div>
-      ))}
-    </dl>
+  <section aria-label="At a glance" class="py-12 lg:py-16">
+    <div class="container mx-auto px-4 lg:px-8">
+      <dl class="mx-auto grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        {quickFacts.map((f) => (
+          <div class="rounded-2xl border-t-4 border-primary-500 bg-white p-5 text-center shadow-sm sm:p-6 dark:bg-gray-900">
+            <dt class="font-display text-xl font-semibold text-primary-600 sm:text-2xl dark:text-primary-300">{f.value}</dt>
+            <dd class="mt-1 text-sm text-gray-600 dark:text-gray-400">{f.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   </section>
 
   <!-- Why study -->
-  <Band id="why" tone="cream" split>
-    <SectionHead slot="head" eyebrow="Why study with us" title="Learning that works for you" />
-    <NumberedList items={perks} />
-  </Band>
-
-  <!-- Programmes: structured lessons -->
-  <Band id="programmes" tone="forest">
-    <SectionHead slot="head" eyebrow="Programmes" title={page.servicesGrid.title} description={page.servicesGrid.description} />
-    <div id="structured" class="scroll-mt-32">
-      <p class="mb-3 text-base font-semibold uppercase tracking-[0.16em] text-[color:var(--eyebrow)]">Our main teaching format</p>
-      <h3 class="font-display text-3xl font-semibold text-white">Structured lessons</h3>
-      <p class="mt-3 max-w-3xl text-xl leading-relaxed text-[color:var(--muted)]">Regular English lessons, with French and German teaching arrangements depending on programme availability.</p>
-      <div class="mt-12 grid gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[color:var(--line)]">
-        {structured.map((service: any) => (
-          <article id={anchors[service.title]} class="scroll-mt-32 flex flex-col border-t border-[color:var(--line)] pt-8 md:border-t-0 md:px-8 md:pt-0 md:first:pl-0 md:last:pr-0">
-            <p class="font-display text-6xl font-semibold leading-none text-[color:var(--eyebrow)]" aria-hidden="true">{badge[service.title] || '•'}</p>
-            <h4 class="mt-5 font-display text-2xl font-semibold leading-snug text-white">{service.title}</h4>
-            <p class="mt-4 text-lg leading-relaxed text-[color:var(--muted)]">{service.description}</p>
-            {service.features && (
-              <ul role="list" class="mt-5 space-y-3">
-                {service.features.map((feature: string) => (
-                  <li class="flex items-start gap-3 text-lg leading-relaxed text-white">
-                    <svg class="mt-1 h-6 w-6 shrink-0 text-[color:var(--icon)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {levelsLink[service.title] && (
-              <a href={levelsLink[service.title].href} class="mt-auto inline-flex min-h-12 items-center gap-2 pt-6 text-lg font-semibold text-[color:var(--eyebrow)] underline-offset-4 hover:underline">
-                {levelsLink[service.title].label} <span aria-hidden="true">→</span>
-              </a>
-            )}
-          </article>
+  <section id="why" class="scroll-mt-32 bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
+    <div class="container mx-auto px-4 lg:px-8">
+      <SectionIntro badge="Why study with us" title="Learning that works for you" />
+      <div class="mx-auto mt-12 grid max-w-5xl gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+        {perks.map((perk, i) => (
+          <div class:list={['rounded-2xl border-t-4 bg-white p-6 shadow-sm sm:p-8 dark:bg-gray-800', i % 2 === 0 ? 'border-primary-500' : 'border-accent-500']}>
+            <div class:list={['mb-5 flex h-12 w-12 items-center justify-center rounded-xl', i % 2 === 0 ? 'bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-300' : 'bg-accent-100 text-accent-600 dark:bg-accent-900/50 dark:text-accent-300']}>
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" set:html={perkIcons[i]} />
+            </div>
+            <h3 class="font-display text-lg font-semibold text-gray-900 dark:text-white">{perk.title}</h3>
+            <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-400">{perk.description}</p>
+          </div>
         ))}
       </div>
     </div>
-  </Band>
+  </section>
 
-  <!-- Drop-in sessions -->
-  <Band id="drop-in" tone="paper" split>
-    <SectionHead slot="head" eyebrow="Alongside your lessons" title="Drop-in sessions" description="Level-specific exam preparation, conversation and creative sessions you can join around your own schedule." />
-    <div class="grid gap-x-10 gap-y-14 sm:grid-cols-2">
-      {dropIn.map((service: any) => (
-        <article id={anchors[service.title]} class="scroll-mt-32 flex flex-col border-t-2 border-accent-600 pt-6">
-          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-[color:var(--tint)] text-[color:var(--eyebrow)]">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" set:html={dropInIcon[service.title] || dropInIcon['Level-Specific Conversation Sessions']} />
-          </span>
-          <h4 class="mt-5 font-display text-2xl font-semibold leading-snug text-[color:var(--fg)]">{service.title}</h4>
-          <p class="mt-3 text-lg leading-relaxed text-[color:var(--muted)]">{service.description}</p>
-          {service.features && (
-            <ul role="list" class="mt-5 space-y-3">
-              {service.features.map((feature: string) => (
-                <li class="flex items-start gap-3 text-lg leading-relaxed text-[color:var(--fg)]">
-                  <svg class="mt-1 h-6 w-6 shrink-0 text-[color:var(--icon)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </article>
-      ))}
+  <!-- Programmes -->
+  <section id="programmes" class="scroll-mt-32 py-20 lg:py-28">
+    <div class="container mx-auto px-4 lg:px-8">
+      <SectionIntro badge="Programmes" title={page.servicesGrid.title} description={page.servicesGrid.description} />
+
+      <div id="structured" class="mx-auto mt-12 max-w-5xl scroll-mt-32 lg:mt-16">
+        <p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Our main teaching format</p>
+        <h3 class="mt-2 font-display text-2xl font-semibold text-gray-900 sm:text-3xl dark:text-white">Structured lessons</h3>
+        <p class="mt-3 max-w-3xl text-base leading-relaxed text-gray-600 dark:text-gray-400">Regular English lessons, with French and German teaching arrangements depending on programme availability.</p>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          {structured.map((service: any) => (
+            <article id={anchors[service.title]} class="scroll-mt-32 flex flex-col rounded-2xl border-t-4 border-primary-500 bg-white p-6 shadow-sm sm:p-8 dark:bg-gray-900">
+              <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 font-display text-lg font-semibold text-primary-700 dark:bg-primary-900/50 dark:text-primary-300" aria-hidden="true">{badge[service.title] || '•'}</span>
+              <h4 class="mt-5 font-display text-lg font-semibold text-gray-900 dark:text-white">{service.title}</h4>
+              <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-400">{service.description}</p>
+              {service.features && (
+                <ul role="list" class="mt-5 space-y-3">
+                  {service.features.map((feature: string) => (
+                    <li class="flex items-start gap-3 text-base leading-relaxed text-gray-700 dark:text-gray-300"><Check /><span>{feature}</span></li>
+                  ))}
+                </ul>
+              )}
+              {levelsLink[service.title] && (
+                <a href={levelsLink[service.title].href} class="mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-sm font-semibold text-primary-600 hover:text-primary-700 dark:text-primary-300">
+                  {levelsLink[service.title].label} <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div id="drop-in" class="mx-auto mt-16 max-w-5xl scroll-mt-32 lg:mt-20">
+        <p class="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">Alongside your lessons</p>
+        <h3 class="mt-2 font-display text-2xl font-semibold text-gray-900 sm:text-3xl dark:text-white">Drop-in sessions</h3>
+        <p class="mt-3 max-w-3xl text-base leading-relaxed text-gray-600 dark:text-gray-400">Level-specific exam preparation, conversation and creative sessions you can join around your own schedule.</p>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          {dropIn.map((service: any) => (
+            <article id={anchors[service.title]} class="scroll-mt-32 flex flex-col rounded-2xl border-t-4 border-accent-500 bg-white p-6 shadow-sm sm:p-8 dark:bg-gray-900">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-100 text-accent-600 dark:bg-accent-900/50 dark:text-accent-300">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" set:html={dropInIcon[service.title] || dropInIcon['Level-Specific Conversation Sessions']} />
+              </span>
+              <h4 class="mt-5 font-display text-lg font-semibold text-gray-900 dark:text-white">{service.title}</h4>
+              <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-400">{service.description}</p>
+              {service.features && (
+                <ul role="list" class="mt-5 space-y-3">
+                  {service.features.map((feature: string) => (
+                    <li class="flex items-start gap-3 text-base leading-relaxed text-gray-700 dark:text-gray-300"><Check /><span>{feature}</span></li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
     </div>
-  </Band>
+  </section>
 
   <!-- Who can join -->
-  <Band id="who" tone="cream" split>
-    <SectionHead slot="head" eyebrow="Who can join" title="Is this programme for you?" description="Ramzunā Languages was created specifically for Palestinian students. Here is who we welcome into the programme." />
-    <CheckList items={eligibility} />
-  </Band>
+  <section id="who" class="scroll-mt-32 bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
+    <div class="container mx-auto px-4 lg:px-8">
+      <SectionIntro badge="Who can join" title="Is this programme for you?" description="Ramzunā Languages was created specifically for Palestinian students. Here is who we welcome into the programme." />
+      <ul role="list" class="mx-auto mt-12 max-w-3xl space-y-3 lg:mt-16">
+        {eligibility.map((item) => (
+          <li class="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5 dark:border-gray-800 dark:bg-gray-800">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+            </span>
+            <span class="min-w-0 pt-1 text-base leading-relaxed text-gray-700 dark:text-gray-300">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <!-- How it works -->
-  <Band id="how" tone="forest">
-    <SectionHead slot="head" eyebrow="Getting started" title="From sign-up to fluency" description="Four steps to your first lesson." />
-    <Steps steps={steps} />
-  </Band>
+  <section id="how" class="scroll-mt-32 py-20 lg:py-28">
+    <div class="container mx-auto px-4 lg:px-8">
+      <SectionIntro badge="Getting started" title="From sign-up to fluency" description="Four steps to your first lesson." />
+      <ol role="list" class="mx-auto mt-12 grid max-w-5xl gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        {steps.map((step) => (
+          <li class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <span class="font-display text-2xl font-semibold text-primary-600 dark:text-primary-300" aria-hidden="true">{step.number}</span>
+            <h3 class="mt-3 font-display text-lg font-semibold text-gray-900 dark:text-white">{step.title}</h3>
+            <p class="mt-2 text-base leading-relaxed text-gray-600 dark:text-gray-400">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
-  <WideAccordion id="curriculum" eyebrow="Curriculum" title="English programme curriculum" description="Explore how our curriculum is developed, how we assess students before they begin, and how learning is assessed at the end of the programme." items={curriculum} />
+  <!-- Curriculum -->
+  <section id="curriculum" class="scroll-mt-32 bg-cream-100 py-20 lg:py-28 dark:bg-gray-900/50">
+    <div class="container mx-auto px-4 lg:px-8">
+      <SectionIntro badge="Curriculum" title="English programme curriculum" description="Explore how our curriculum is developed, how we assess students before they begin, and how learning is assessed at the end of the programme." />
+      <div class="mt-12 lg:mt-16"><AccordionList items={curriculum} /></div>
+    </div>
+  </section>
 
-  <WideAccordion id="faq" eyebrow="Questions" title="FAQs" description="Practical information about studying with Ramzunā Languages." items={studentFAQs} tinted={true} />
+  <!-- FAQ -->
+  <section id="faq" class="scroll-mt-32 py-20 lg:py-28">
+    <div class="container mx-auto px-4 lg:px-8">
+      <SectionIntro badge="Questions" title="FAQs" description="Practical information about studying with Ramzunā Languages." />
+      <div class="mt-12 lg:mt-16"><AccordionList items={studentFAQs} /></div>
+    </div>
+  </section>
 
-  <ClosingCta
+  <CtaBanner
     title="Enrolment is currently closed for the autumn term"
-    text="Thank you for your interest. We are not accepting new student applications at present. Please check our website and social media for future enrolment announcements. Our free learning resources remain available to everyone."
     actions={[{ href: '/resources', label: 'Explore free resources' }, { href: '#programmes', label: 'Our programmes' }]}
-  />
+  >
+    Thank you for your interest. We are not accepting new student applications at present. Please check our website and social media for future enrolment announcements. Our free learning resources remain available to everyone.
+  </CtaBanner>
 </Base>

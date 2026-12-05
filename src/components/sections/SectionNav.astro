@@ -9,7 +9,7 @@ const { items } = Astro.props;
     <ul class="section-nav-scroll flex gap-2 overflow-x-auto py-2.5 lg:justify-center">
       {items.map((item) => (
         <li class="shrink-0">
-          <a href={item.href} data-section-link class="inline-flex min-h-12 items-center whitespace-nowrap rounded-full px-5 text-base font-semibold text-gray-700 transition-colors hover:bg-primary-50 dark:text-gray-200 dark:hover:bg-gray-900">{item.label}</a>
+          <a href={item.href} data-section-link class="inline-flex min-h-12 items-center whitespace-nowrap rounded-full px-5 text-sm font-medium text-gray-700 transition-colors hover:bg-primary-50 dark:text-gray-200 dark:hover:bg-gray-900">{item.label}</a>
         </li>
       ))}
     </ul>
@@ -19,7 +19,7 @@ const { items } = Astro.props;
   .section-nav-scroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
   .section-nav-scroll::-webkit-scrollbar { display: none; }
   .section-nav-scroll li { scroll-snap-align: center; }
-  [data-section-link].is-current { background: #23402f; color: #fff; }
+  [data-section-link].is-current { background: #38664f; color: #fff; }
   .dark [data-section-link].is-current { background: #b3cdb8; color: #10201a; }
 </style>
 <script>
