@@ -36,7 +36,6 @@ const steps = [
     title: 'Trauma-informed training',
     description: 'Complete our compulsory trauma-informed training before you start teaching.',
   },
-  
   {
     number: '03',
     title: 'Choose your teaching format',
@@ -98,7 +97,7 @@ const requirementRows = requirements.map((text) => ({ text }));
       <SectionIntro badge="Why teach with us" title="Teaching that works for you" />
       <RowList items={perkRows} surface="burgundy" />
     </div>
-  </section> 
+  </section>
 
   <section id="how" class="scroll-mt-24 py-9 sm:py-20 lg:py-24">
     <div class="container mx-auto px-4 lg:px-8">
@@ -141,4 +140,49 @@ const requirementRows = requirements.map((text) => ({ text }));
     Thank you for your interest in teaching with us. We are not reviewing new applications right now, but <strong class="font-semibold text-white">you can still register on our waiting list</strong> to be notified the moment they reopen.
     <span class="mt-4 block">Prefer to help another way? See <a href="/get-involved" class="font-semibold text-white underline underline-offset-4">ways to support us</a> or <a href="/study-with-us#programmes" class="font-semibold text-white underline underline-offset-4">our programmes</a>.</span>
   </CtaBanner>
+
+  <!-- Closing Quote -->
+  <section class="quote-section-photo py-12 lg:py-16">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" dir="rtl" lang="ar">
+        <span class="quote-glyph quote-glyph-photo" aria-hidden="true">&ldquo;</span>
+        <p class="font-display text-xl leading-relaxed text-white sm:text-2xl" style="text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);">
+          بِقَدرِ لُغاتِ المَرءِ يَكثُرُ نَفعُهُ &nbsp;&bull;&nbsp; فَتِلكَ لَهُ عِندَ المُلِمّاتِ أَعوانُ<br />
+          تَهافَت عَلى حِفظِ اللُغاتِ مُجاهِداً &nbsp;&bull;&nbsp; فَكُلُّ لِسانٍ في الحَقيقَةِ إِنسانُ
+        </p>
+        <p class="mt-5 text-sm font-semibold text-white" style="text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);">صفي الدين الحلي</p>
+      </div>
+    </div>
+  </section>
 </Base>
+
+<style is:global>
+  [data-card-body] { display: none; flex-direction: column; flex: 1 1 auto; }
+  [data-card][data-open="true"] [data-card-body] { display: flex; }
+  [data-card][data-open="true"] [data-chevron] { transform: rotate(180deg); }
+  @media (min-width: 640px) {
+    [data-card-body] { display: flex; }
+    [data-card-toggle] { cursor: default; }
+  }
+
+  .quote-glyph {
+    display: block;
+    font-family: var(--rz-font-heading);
+    font-size: 3rem;
+    line-height: 0.5;
+    margin-bottom: 0.75rem;
+  }
+
+  /* Closing quote: olive-branch photo treatment, matching the
+     Palestinian Voices closing quote so both read as one system. */
+  .quote-section-photo {
+    position: relative;
+    background-image: linear-gradient(rgba(20, 11, 9, 0.32), rgba(20, 11, 9, 0.4)), url('/assets/img/olive-branch-quote-bg.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .quote-glyph-photo {
+    color: rgba(255, 255, 255, 0.85);
+  }
+</style>
