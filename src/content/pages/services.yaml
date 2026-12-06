@@ -12,14 +12,14 @@ servicesGrid:
         French lessons supporting structured language development.
       features:
         - Four CEFR levels, A1 to B2
-        - Grammar, vocabulary, conversation and homework
+        - Communicative approach, structured curriculum and homework
         - DELF/DALF exam preparation available upon request and teacher availability
 
     - icon: local
       title: General English Lessons
       description: Personalised one-to-one/mini-group English instruction.
       features:
-        - Four CEFR levels, A2 to B2
+        - Five CEFR levels, A1 to B2
         - Set curriculum and homework
         - Communicative approach
         - IELTS/Duolingo preparation available upon request and educator availability
@@ -36,7 +36,10 @@ servicesGrid:
       title: Exam Preparation (B2-C1)
       description: Develop exam skills through level-specific drop-in sessions.
       features:
+        - Format & strategy breakdown
         - Practice tasks and exam strategies
+        - Academic Vocabulary & Grammar
+ 	- Detailed Diagnostic Feedback
         - IELTS/Duolingo
 
     - icon: specialty
