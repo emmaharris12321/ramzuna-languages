@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import HomeSectionFrame from './HomeSectionFrame.astro';
+import '@/css/scholarship-palette.css';
 
 import opportunities from '@/data/scholarships.json';
 import { featuredScholarships } from '@/data/scholarship-status';
@@ -23,7 +24,7 @@ function openingLines(body: string = '') {
         <div class="hub-heading"><div class="rz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg></div><h3>Resource Plans by Level</h3></div>
         <p class="rz-description">Language learning pathways</p>
         <div class="entries level-grid">
-          {levels.map(([level, label]) => <details class="entry level"><summary><span><strong>{level}</strong> <span class="level-label">{label}</span></span><span class="plus" aria-hidden="true">+</span></summary><p class="pending">Coming soon</p></details>)}
+          {levels.map(([level, label]) => level === 'B1' ? <a class="entry level level-available" href="/resources/english-b1-festivals"><span class="level-copy"><span><strong>{level}</strong> <span class="level-label">{label}</span></span><span class="lesson-title">Cultural Festivals in Palestine · English</span></span><span class="plus" aria-hidden="true">→</span></a> : <details class="entry level"><summary><span><strong>{level}</strong> <span class="level-label">{label}</span></span><span class="plus" aria-hidden="true">+</span></summary><p class="pending">Coming soon</p></details>)}
         </div>
         <a class="footer-link" href="/resources">Explore existing resources <span aria-hidden="true">→</span></a>
       </article>
@@ -31,7 +32,7 @@ function openingLines(body: string = '') {
         <div class="hub-heading"><div class="rz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg></div><h3>Scholarships &amp; Opportunities</h3></div>
         <p class="rz-description">Upcoming deadlines &amp; opportunities</p>
         <div class="entries" id="featured-scholarships" data-featured-key={JSON.stringify(featuredOpportunities.map(i=>i.url))}>
-          {featuredOpportunities.map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span><span>{item.funding}</span></div></a>)}
+          {featuredOpportunities.map(item => <a class="entry opportunity scholarship-tone" href={item.url} target="_blank" rel="noopener noreferrer"><div class="opportunity-title"><h4>{item.title}</h4><span class="external" aria-hidden="true">↗</span></div><div class="opportunity-meta"><span class="opportunity-deadline"><span class="deadline-caption">Deadline</span> {item.deadline}</span><div class="opportunity-facts"><span>{item.country}</span><span class="funding-tag">{item.funding}</span></div></div></a>)}
         </div>
         <a class="footer-link" href="/resources/scholarships">View all opportunities ({opportunities.length}) <span aria-hidden="true">→</span></a>
         
@@ -64,12 +65,24 @@ function openingLines(body: string = '') {
   .plus { color:var(--rz-accent); flex:none; }
   .level[open] .plus { transform:rotate(45deg); }
   .pending { padding:0 0 10px; margin:0; font-size:var(--rz-text-small); }
-  /* The scholarship script inserts its entries after Astro scoping, so these selectors are scoped through their parent. */
-  .scholarships :global(.entry) { display:flex; flex-direction:column; justify-content:center; min-width:0; padding:12px 0; border-bottom:1px solid var(--hub-border); text-decoration:none; color:inherit; overflow-wrap:break-word; }
-  .scholarships :global(.entry h4) { font-family:var(--rz-font-heading); font-size:1rem; font-weight:600; line-height:1.4; color:var(--hub-ink); margin:0 0 5px; }
-  .scholarships :global(.opportunity-meta) { display:flex; flex-wrap:wrap; gap:3px 9px; font-size:var(--rz-text-small); line-height:1.45; }
-  .scholarships :global(.opportunity-meta span:first-child) { color:var(--rz-accent); font-weight:600; }
-  .scholarships :global(.external) { font-family:var(--rz-font-body); font-size:var(--rz-text-small); color:var(--rz-accent); }
+  .level-available { display:flex; align-items:center; justify-content:space-between; gap:.65rem; padding:8px 0; text-decoration:none; color:inherit; min-height:44px; }
+  .level-copy { display:grid; gap:4px; min-width:0; font-size:.9375rem; }
+  .lesson-title { color:var(--rz-accent); font-size:var(--rz-text-small); line-height:1.45; overflow-wrap:anywhere; }
+  .level-available:hover .lesson-title { text-decoration:underline; text-underline-offset:3px; }
+  /* Both server-rendered and refreshed listings use the same presentation. */
+  .scholarships { --rz-accent:#7a222b; }
+  .scholarships .rz-icon { background:#f2e4e4; }
+  .scholarships .entries { border:0; gap:.5rem; grid-auto-rows:1fr; }
+  .scholarships :global(.entry) { display:flex; flex-direction:column; justify-content:center; gap:.35rem; min-width:0; padding:.75rem .85rem; border:1px solid var(--sch-line); border-inline-start:3px solid var(--sch-ink); border-radius:10px; background:var(--sch-paper); text-decoration:none; color:inherit; overflow-wrap:anywhere; }
+  .scholarships :global(.opportunity-title) { display:flex; align-items:flex-start; justify-content:space-between; gap:.5rem; }
+  .scholarships :global(.entry h4) { font-family:var(--rz-font-heading); font-size:1rem; font-weight:600; line-height:1.35; color:var(--sch-ink); margin:0; min-width:0; }
+  .scholarships :global(.opportunity-meta) { display:grid; gap:.4rem; font-size:var(--rz-text-small); line-height:1.4; }
+  .scholarships :global(.opportunity-deadline) { display:block; color:var(--sch-ink); font-weight:600; }
+  .scholarships :global(.deadline-caption) { display:block; font-size:.75rem; font-weight:500; color:var(--sch-ink); }
+  .scholarships :global(.opportunity-facts) { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .55rem; color:var(--hub-ink); }
+  .scholarships :global(.funding-tag) { background:var(--sch-tint); color:var(--sch-ink); border-radius:6px; padding:.15rem .45rem; font-size:.75rem; line-height:1.4; max-width:100%; }
+  .scholarships :global(.external) { flex:none; font-family:var(--rz-font-body); font-size:var(--rz-text-small); color:var(--sch-ink); }
+  .scholarships :global(a:focus-visible) { outline:2px solid var(--sch-ink); outline-offset:2px; }
   .footer-link { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; margin-top:auto; color:var(--rz-accent); font-size:.9375rem; font-weight:600; text-decoration:none; }
   .footer-link span { flex:none; }
   .voices-collection { --rz-accent:#38664f; --hub-ink:#202832; --hub-border:#e2e6e4; max-width:860px; margin-inline:auto; }
@@ -94,6 +107,8 @@ function openingLines(body: string = '') {
   :global(.dark) .rz-card,:global(.dark) .poem { background:#202a27; border-color:#46534e; }
   :global(.dark) .rz-icon { background:#34483b; }
   :global(.dark) .rz-description { color:#d9e0db; }
+  :global(.dark) .scholarships { --rz-accent:#efb6bc; }
+  :global(.dark) .scholarships .rz-icon { background:#462c33; }
 </style>
 
 <script>
@@ -105,7 +120,19 @@ function refreshFeatured(){
  const key=JSON.stringify(items.map(i=>i.url));
  if((target as HTMLElement).dataset.featuredKey===key)return;
  (target as HTMLElement).dataset.featuredKey=key;
- target.replaceChildren(...items.map(i=>{const a=document.createElement('a');a.className='entry opportunity';a.href=i.url;a.target='_blank';a.rel='noopener noreferrer';const h=document.createElement('h4');h.textContent=i.title+' ';const arrow=document.createElement('span');arrow.className='external';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';h.append(arrow);const meta=document.createElement('div');meta.className='opportunity-meta';for(const value of [i.deadline,i.country,i.funding]){const span=document.createElement('span');span.textContent=value;meta.append(span);}a.append(h,meta);return a;}));
+ target.replaceChildren(...items.map(i=>{
+   const a=document.createElement('a');a.className='entry opportunity scholarship-tone';a.href=i.url;a.target='_blank';a.rel='noopener noreferrer';
+   const title=document.createElement('div');title.className='opportunity-title';
+   const h=document.createElement('h4');h.textContent=i.title;
+   const arrow=document.createElement('span');arrow.className='external';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';title.append(h,arrow);
+   const meta=document.createElement('div');meta.className='opportunity-meta';
+   const deadline=document.createElement('span');deadline.className='opportunity-deadline';
+   const caption=document.createElement('span');caption.className='deadline-caption';caption.textContent='Deadline';deadline.append(caption,document.createTextNode(' '+i.deadline));
+   const facts=document.createElement('div');facts.className='opportunity-facts';
+   const country=document.createElement('span');country.textContent=i.country;
+   const funding=document.createElement('span');funding.className='funding-tag';funding.textContent=i.funding;
+   facts.append(country,funding);meta.append(deadline,facts);a.append(title,meta);return a;
+ }));
 }
 refreshFeatured(); setInterval(refreshFeatured,60000);
 </script>

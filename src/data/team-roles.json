@@ -2,59 +2,43 @@
   {
     "id": "volunteer-programme-coordinator",
     "title": "Volunteer Programme Coordinator",
-    "summary": "Support our volunteer teachers throughout the term, from recruitment and onboarding to regular check-ins and end-of-term feedback.",
+    "summary": "Help recruit, onboard and support our volunteer teachers throughout the term.",
     "commitment": "Around 3 hours a week",
     "reference": "1342814",
-    "applicationUrl": "https://reachvolunteering.org.uk/opp/volunteer-programme-coordinator-2",
-    "applicationLabel": "Apply via Reach Volunteering",
     "responsibilities": [
-      { "title": "Recruitment and onboarding", "text": "Recruit, onboard and support volunteer teachers." },
-      { "title": "Volunteer support", "text": "Keep in regular contact with volunteers so they feel informed, valued and prepared." },
-      { "title": "Outreach", "text": "Promote volunteering opportunities through social media and Reach Volunteering." },
-      { "title": "Attendance and engagement", "text": "Briefly review weekly attendance forms to ensure sessions are taking place consistently, and flag student–teacher pairs where contact or attendance has stopped." },
-      { "title": "End-of-term coordination", "text": "Help collect volunteers’ end-of-term feedback and distribute certificates of completion." }
+      "Recruit, onboard and support volunteer teachers.",
+      "Keep in regular contact with volunteers.",
+      "Promote opportunities through social media and Reach Volunteering.",
+      "Review weekly attendance forms and flag inactive student–teacher pairs.",
+      "Collect end-of-term feedback and help distribute certificates."
     ],
     "requirements": [
-      "Well-organised, proactive and reliable.",
-      "An empathetic and confident communicator.",
-      "A problem-solver who can work independently.",
-      "Comfortable using basic digital tools.",
-      "Experience in volunteer management and/or recruitment."
-    ],
-    "impactIntro": "As a grassroots community interest company (CIC), our impact relies on the strength of our community. Your contribution of around three hours a week can make a difference across the organisation.",
-    "impact": [
-      "Help ensure students have teachers and protect the quality and continuity of their learning experience.",
-      "Support teachers, strengthen engagement and improve volunteer retention.",
-      "Help make the organisation more sustainable by reducing its dependence on its founder."
+      "Organised, proactive and reliable.",
+      "Empathetic, confident communicator.",
+      "Independent problem-solver.",
+      "Comfortable with basic digital tools.",
+      "Experience in volunteer management or recruitment."
     ]
   },
   {
     "id": "grant-researcher-and-writer",
     "title": "Grant Researcher and Writer",
-    "summary": "Identify suitable funding opportunities and help turn our educational mission into clear, evidence-based funding applications.",
+    "summary": "Find suitable funding opportunities and write evidence-based grant applications.",
     "commitment": "Around 3–4 hours a week (flexible)",
     "reference": null,
-    "applicationUrl": null,
-    "applicationLabel": "Enquire about this role",
     "responsibilities": [
-      { "title": "Funding research", "text": "Identify trusts, foundations and other grant-makers whose priorities align with free language education, educational access and support for Palestinian students." },
-      { "title": "Eligibility and opportunity tracking", "text": "Check whether grants are open to CICs and international education programmes, and maintain a prioritised list of relevant opportunities, deadlines and requirements." },
-      { "title": "Grant writing", "text": "Draft and adapt persuasive funding applications, clearly explaining our mission, proposed activities, needs and intended outcomes." },
-      { "title": "Evidence and budgets", "text": "Work with the team to gather accurate programme information, impact evidence and realistic project budgets, respecting student privacy and consent." },
-      { "title": "Application follow-up", "text": "Help organise submissions, record funder responses and reporting requirements, and support follow-up correspondence with the team." }
+      "Research grant-makers aligned with our educational mission.",
+      "Check CIC eligibility and track funding deadlines.",
+      "Draft and adapt clear, persuasive grant applications.",
+      "Gather programme evidence and budgets, respecting student privacy.",
+      "Track submissions, funder responses and reporting requirements."
     ],
     "requirements": [
-      "Strong research, analytical and written communication skills.",
-      "Excellent attention to detail and the ability to manage deadlines independently.",
-      "Confidence interpreting funding criteria and working with basic budgets and digital tools.",
-      "An interest in education, social impact and ethical, evidence-based fundraising.",
-      "Experience in grant writing, fundraising, research or a related field is desirable."
-    ],
-    "impactIntro": "Free education needs sustainable funding as well as committed volunteers. By helping us identify realistic funding opportunities and communicate our work effectively, you can strengthen the foundations of our grassroots CIC.",
-    "impact": [
-      "Help us pursue funding for teaching resources, programme coordination and essential operating costs.",
-      "Support the long-term continuity of free language education for Palestinian students.",
-      "Build a more organised funding pipeline and reduce the administrative burden on our small team."
+      "Strong research and writing skills.",
+      "Organised, with attention to detail and deadlines.",
+      "Comfortable interpreting funding criteria and basic budgets.",
+      "Interest in education and ethical fundraising.",
+      "Grant writing, fundraising or research experience desirable."
     ]
   }
 ]

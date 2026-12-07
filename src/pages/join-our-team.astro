@@ -4,115 +4,65 @@ import PageBanner from '@/components/page/PageBanner.astro';
 import SectionIntro from '@/components/page/SectionIntro.astro';
 import roles from '@/data/team-roles.json';
 import { getSite } from '@/data/site';
-
 const site = await getSite();
 const description = 'Volunteer with Ramzunā Languages beyond the classroom. Support free language education for Palestinian students through programme coordination or grant research and writing.';
 const enquiry = (title: string) => `mailto:${site.email}?subject=${encodeURIComponent(`Volunteering enquiry: ${title}`)}`;
 ---
 <Base mainClass="rz-detail-page rz-site-extension rz-detail-team" title="Join Our Team" description={description}>
   <PageBanner title="Join Our Team" intro="Help sustain free language education for Palestinian students. Bring your skills to the team behind the classroom." crumbs={[{text:'Home',href:'/'},{text:'Get Involved',href:'/get-involved'},{text:'Join Our Team'}]} />
-
   <section class="rz-detail-band bg-cream-100 dark:bg-gray-900" aria-label="Volunteer opportunities">
     <div class="container mx-auto px-4 lg:px-8 team-rail">
-      <SectionIntro badge="Volunteer with us" title="Make a difference beyond the classroom" description="Our work is powered by volunteers. Whether your strengths lie in supporting people or researching and writing, you can help our grassroots CIC provide consistent, free language education." />
-      <div class="team-overview">
+      <SectionIntro badge="Volunteer with us" title="Current volunteer opportunities" />
+      <div class="team-grid">
         {roles.map((role, i) => (
-          <article class:list={['rz-editorial-card team-overview-card',i === 0 ? 'rz-tone-green' : 'rz-tone-paper']}>
+          <article id={role.id} aria-labelledby={`${role.id}-heading`} class:list={['rz-editorial-card team-card',i === 0 ? 'rz-tone-green' : 'rz-tone-paper']}>
             <div class="rz-editorial-heading">
               <span class="rz-editorial-icon team-icon" aria-hidden="true">
                 {i === 0 ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 4v2"/></svg> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M14 2v6h6M8 13h4m-4 4h3m2 3 1-4 6-6 3 3-6 6-4 1z"/></svg>}
               </span>
-              <h3 class="rz-editorial-title">{role.title}</h3>
+              <h3 id={`${role.id}-heading`} class="rz-editorial-title">{role.title}</h3>
             </div>
-            <p class="team-meta">Volunteer role{role.commitment && <> · {role.commitment}</>}</p>
-            <p class="rz-editorial-copy">{role.summary}</p>
-            <a class="team-link" href={`#${role.id}`} aria-label={`Explore the ${role.title} role`}>Explore this role <span aria-hidden="true">↓</span></a>
+            <div class="team-commitment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Time commitment</strong><br/>{role.commitment}</span></div>
+            <p class="rz-editorial-copy team-summary">{role.summary}</p>
+            <div class="team-duties">
+              <h4>What will you be doing?</h4>
+              <ul class="team-list">{role.responsibilities.map(item => <li>{item}</li>)}</ul>
+            </div>
+            <details class="team-requirements">
+              <summary>What are we looking for? <span class="team-chevron" aria-hidden="true"></span></summary>
+              <ul class="team-list">{role.requirements.map(item => <li>{item}</li>)}</ul>
+            </details>
+            <a class="team-link" href={enquiry(role.title)} aria-label={`Enquire about the ${role.title} role`}>Enquire about this role <span aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>
     </div>
   </section>
-
-  {roles.map((role, i) => (
-    <section id={role.id} class:list={['rz-detail-band team-detail', i === 0 ? 'bg-white dark:bg-gray-950' : 'bg-cream-100 dark:bg-gray-900']} aria-labelledby={`${role.id}-heading`}>
-      <div class="container mx-auto px-4 lg:px-8 team-rail">
-        <header class="team-role-head">
-          <p class="team-meta">Volunteer opportunity {String(i + 1).padStart(2,'0')}</p>
-          <h2 id={`${role.id}-heading`}>{role.title}</h2>
-          <p>{role.summary}</p>
-          {role.commitment && <p class="team-commitment">Time commitment: {role.commitment}</p>}
-        </header>
-        <div class="team-detail-grid">
-          <article class="rz-editorial-card rz-tone-paper team-responsibilities">
-            <h3 class="rz-editorial-title">What will you be doing?</h3>
-            <p class="team-subhead">Key responsibilities</p>
-            <ul class="team-list team-responsibility-list">
-              {role.responsibilities.map(item => <li><strong>{item.title}</strong><p>{item.text}</p></li>)}
-            </ul>
-          </article>
-          <div class="team-side">
-            <article class="rz-editorial-card rz-tone-green">
-              <h3 class="rz-editorial-title">What are we looking for?</h3>
-              <ul class="team-list">{role.requirements.map(item => <li>{item}</li>)}</ul>
-            </article>
-            <article class="rz-editorial-card rz-tone-paper">
-              <h3 class="rz-editorial-title">What difference will you make?</h3>
-              <p class="team-impact-intro">{role.impactIntro}</p>
-              <ul class="team-list">{role.impact.map(item => <li>{item}</li>)}</ul>
-            </article>
-          </div>
-        </div>
-        <div class="team-apply rz-editorial-card rz-tone-green">
-          <div>
-            <h3 class="rz-editorial-title">Interested in this role?</h3>
-            {role.reference ? <p class="rz-editorial-copy">Opportunity reference number: {role.reference}. See Reach Volunteering for current availability and application details.</p> : <p class="rz-editorial-copy">Get in touch to discuss your experience, availability and how you could contribute. Hours can be arranged flexibly with the team around funding deadlines.</p>}
-          </div>
-          <a class="team-button" href={role.applicationUrl || enquiry(role.title)}>{role.applicationLabel} <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-  ))}
-  <section class="rz-detail-band bg-white dark:bg-gray-950">
-    <div class="container mx-auto px-4 lg:px-8 team-rail team-other">
-      <SectionIntro badge="Other ways to help" title="There is more than one way to get involved" />
-      <div class="team-other-links"><a class="team-link" href="/teach-with-us">Teach with Us <span aria-hidden="true">→</span></a><a class="team-link" href="/partners">Partner with Us <span aria-hidden="true">→</span></a><a class="team-link" href="/contact">Contact us <span aria-hidden="true">→</span></a></div>
-    </div>
-  </section>
 </Base>
 <style>
-  .team-rail {max-width: 70rem;}
-  .team-overview,.team-detail-grid,.team-side {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rz-detail-card-gap);}
-  .team-overview-card {display:flex;flex-direction:column;}
+  .team-rail {max-width:70rem;}
+  .team-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--rz-detail-card-gap);align-items:stretch;}
+  .team-card {display:flex;flex-direction:column;min-width:0;scroll-margin-top:7rem;}
   .team-icon {display:grid;place-items:center;color:var(--rz-card-accent);background:var(--rz-extension-line);background:color-mix(in srgb,var(--rz-card-accent) 11%,transparent);}
   .team-icon svg {width:1.4rem;height:1.4rem;}
-  .team-meta {font-size:.85rem;font-weight:600;line-height:1.5;color:var(--rz-extension-accent);margin:0 0 .65rem;}
-  .team-link {display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--rz-extension-accent);font-size:.95rem;font-weight:600;text-underline-offset:4px;align-self:flex-start;}
-  .team-overview-card .team-link {margin-top:auto;padding-top:.7rem;}
+  .team-commitment {display:flex;align-items:center;gap:.65rem;color:var(--rz-card-accent);font-size:.875rem;line-height:1.5;margin:.2rem 0 .85rem;padding:.65rem .8rem;border:1px solid var(--rz-card-border,var(--rz-extension-line));border-radius:10px;background:var(--rz-extension-paper);}
+  .team-commitment svg {width:1.2rem;height:1.2rem;flex:none;}
+  .team-commitment strong {font-size:.75rem;font-weight:600;}
+  .team-summary {margin:0 0 1rem;}
+  .team-duties {border-top:1px solid var(--rz-card-border,var(--rz-extension-line));padding-top:.9rem;margin-bottom:1rem;}
+  .team-duties h4 {font-weight:600;font-size:1rem;color:var(--rz-card-accent);margin:0;}
+  .team-list {list-style:none;padding:0;margin:.6rem 0 0;color:var(--rz-card-ink);font-size:.9375rem;line-height:1.55;}
+  .team-list li {position:relative;padding-left:1rem;overflow-wrap:anywhere;}
+  .team-list li::before {content:'';width:.35rem;height:.35rem;position:absolute;left:0;top:.6em;border-radius:50%;background:var(--rz-card-accent);}
+  .team-list li+li {margin-top:.5rem;}
+  .team-requirements {margin-top:auto;border-block:1px solid var(--rz-card-border,var(--rz-extension-line));}
+  .team-requirements summary {display:flex;justify-content:space-between;align-items:center;gap:.65rem;min-height:44px;cursor:pointer;font-size:.9375rem;font-weight:600;color:var(--rz-card-accent);list-style:none;padding:.3rem 0;}
+  .team-requirements summary::-webkit-details-marker {display:none;}
+  .team-chevron {width:.5rem;height:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin-right:.25rem;}
+  .team-requirements[open] .team-chevron {transform:rotate(225deg);}
+  .team-requirements .team-list {margin:0 0 .85rem;}
+  .team-link {display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:44px;color:var(--rz-card-accent);font-size:.9375rem;font-weight:600;text-underline-offset:4px;margin-top:.4rem;}
   .team-link:hover {text-decoration:underline;}
-  .team-detail {scroll-margin-top:7rem;}
-  .team-role-head {max-width:46rem;margin:0 auto var(--rz-detail-heading-gap);text-align:center;}
-  .team-role-head h2 {color:var(--rz-extension-accent);font-family:var(--rz-font-heading);font-weight:600;line-height:1.25;}
-  .team-role-head > p:not(.team-meta) {margin-top:.8rem;line-height:1.65;color:var(--rz-extension-ink);}
-  .team-role-head .team-commitment {display:inline-block;border-radius:999px;background:var(--rz-extension-green);border:1px solid var(--rz-extension-line);padding:.3rem .8rem;font-size:.875rem;font-weight:600;}
-  .team-subhead {font-size:.85rem;font-weight:600;color:var(--rz-card-accent);margin:.65rem 0 0;}
-  .team-list {list-style:none;padding:0;margin:.85rem 0 0;color:var(--rz-card-ink);font-size:.9375rem;line-height:1.65;}
-  .team-list li {position:relative;padding-left:1.1rem;}
-  .team-list li::before {content:'';width:.35rem;height:.35rem;position:absolute;left:0;top:.64em;border-radius:50%;background:var(--rz-card-accent);}
-  .team-list li+li {margin-top:.75rem;}
-  .team-responsibility-list li+li {border-top:1px solid var(--rz-extension-line);padding-top:.85rem;margin-top:.85rem;}
-  .team-responsibility-list li+li::before {top:1.49em;}
-  .team-responsibility-list strong {font-weight:600;}
-  .team-responsibility-list p {margin:.25rem 0 0;}
-  .team-impact-intro {margin:.75rem 0 0;color:var(--rz-card-ink);font-size:.9375rem;line-height:1.65;}
-  .team-apply {display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:var(--rz-detail-card-gap);}
-  .team-apply > div {flex:1 1 18rem;min-width:0;}
-  .team-apply p {margin:.5rem 0 0;}
-  .team-button {display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.65rem 1rem;border-radius:.65rem;background:#38664f;color:#fff;font-size:.9375rem;font-weight:600;text-align:center;max-width:100%;}
-  .team-button:hover {background:#274a38;}
-  :global(.dark) .team-button {background:#b8d5c2;color:#1d3627;}
-  .team-link:focus-visible,.team-button:focus-visible {outline:2px solid var(--rz-extension-accent);outline-offset:4px;}
-  .team-other-links {display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2rem;}
-  @media(min-width:640px){.team-overview{grid-template-columns:repeat(2,minmax(0,1fr));}}
-  @media(min-width:900px){.team-detail-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;}.team-responsibilities{align-self:stretch;}.team-side{align-self:stretch;}}
-  @media(max-width:639px){.team-button{width:100%;}.team-other-links{flex-direction:column;align-items:flex-start;}}
+  .team-link:focus-visible,.team-requirements summary:focus-visible {outline:2px solid var(--rz-card-accent);outline-offset:3px;}
+  @media(min-width:800px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.team-grid:has(.team-requirements[open]){align-items:start;}}
 </style>

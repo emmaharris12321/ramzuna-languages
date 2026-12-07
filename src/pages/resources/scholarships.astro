@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import '@/css/scholarship-palette.css';
 import opportunities from '@/data/scholarships.json';
 import { opportunityStatus } from '@/data/scholarship-status';
 const now = new Date();
@@ -26,7 +27,7 @@ const filters = [ ['kind','Opportunity type',[...new Set(items.map(i=>i.kind))]]
   </form>
   <p id="result-count" role="status" aria-live="polite">{items.length} listings</p>
   <div class="listing-grid" id="scholarship-results">
-    {items.map(item => <article class="listing" data-kind={item.kind} data-field={JSON.stringify(browseFields(item))} data-level={JSON.stringify(browseLevels(item))} data-country={item.country} data-funding={item.funding} data-eligibility={item.eligibility} data-status={item.status} data-date={item.date} data-expires={item.expiresAt || ""}>
+    {items.map((item,index) => <article class="listing scholarship-tone" data-tone={['green','burgundy','terracotta'][index % 3]} data-kind={item.kind} data-field={JSON.stringify(browseFields(item))} data-level={JSON.stringify(browseLevels(item))} data-country={item.country} data-funding={item.funding} data-eligibility={item.eligibility} data-status={item.status} data-date={item.date} data-expires={item.expiresAt || ""}>
       <div class="meta"><span>{item.country} · {item.kind}</span><span class="application-status">{item.status}</span></div>
       <h2>{item.title}</h2>
       <div class="deadline-block"><svg class="deadline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><div><span class="deadline-label">Application deadline</span><p class="deadline">{item.deadline}</p></div></div>
@@ -59,6 +60,8 @@ function update(reset = false, focus = false){
   const n=matching.length; const pages=Math.max(1,Math.ceil(n/pageSize)); page=Math.min(page,pages);
   const start=(page-1)*pageSize; const visible=new Set(matching.slice(start,start+pageSize));
   for(const card of cards)card.hidden=!visible.has(card);
+  // Preserve the decorative colour rhythm after filtering and pagination.
+  Array.from(visible).forEach((card,index)=>{card.dataset.tone=['green','burgundy','terracotta'][index % 3];});
   for(const button of form.querySelectorAll<HTMLButtonElement>('[data-quick]'))button.setAttribute('aria-pressed',String(button.dataset.quick===String(data.get('status')||'')));
   if(count)count.textContent=n?`Showing ${start+1}–${Math.min(start+pageSize,n)} of ${n} matching listings (page ${page} of ${pages})`:`0 of ${cards.length} listings`;
   if(empty)empty.hidden=n!==0;
@@ -124,10 +127,11 @@ form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.
 .listing-grid { display:grid; grid-template-columns:minmax(0,1fr); grid-auto-rows:1fr; align-items:stretch; gap:16px; margin:16px 0 32px; }
 .listing-grid:has(> .listing:not([hidden]) .listing-details[open]) { grid-auto-rows:auto; }
 .listing { display:flex; flex-direction:column; gap:.875rem; border:1px solid var(--line); border-radius:var(--rz-editorial-radius); padding:var(--rz-editorial-pad); background:var(--paper); min-width:0; box-shadow:var(--rz-editorial-shadow); }
+.listing { --line:var(--sch-line); --accent:var(--sch-ink); --green:var(--sch-tint); --paper:var(--sch-paper); --rz-extension-line:var(--sch-line); --rz-extension-paper:var(--sch-paper); box-shadow:inset 0 3px 0 var(--sch-ink), var(--rz-editorial-shadow); }
 .listing h2 { font-family:var(--rz-font-heading); font-size:var(--rz-editorial-title); color:var(--accent); line-height:1.35; margin:0; overflow-wrap:anywhere; }
 .meta { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:.5rem; color:var(--muted); font-size:.8125rem; line-height:1.45; }
 .meta > span:first-child { flex:1 1 9rem; min-width:0; overflow-wrap:anywhere; }
-.application-status { flex:0 1 auto; max-width:100%; font-size:.75rem; line-height:1.35; font-weight:600; border:1px solid var(--line); border-radius:999px; padding:.3rem .65rem; background:var(--paper); overflow-wrap:anywhere; color:var(--muted); }
+.application-status { flex:0 1 auto; max-width:100%; font-size:.75rem; line-height:1.35; font-weight:600; border:1px solid var(--line); border-radius:999px; padding:.3rem .65rem; background:#f4f5f3; overflow-wrap:anywhere; color:#53625b; border-color:#dce3de; }
 .listing[data-status="Open"] .application-status { color:#286044; background:#edf5ef; border-color:#d5e7d9; }
 .listing[data-status="Upcoming"] .application-status { color:#77551c; background:#fcf2df; border-color:#e7d7b7; }
 .listing[data-status="Closed"] .application-status { color:#626a64; background:#f1f2f1; border-color:#dce3de; }
@@ -161,6 +165,7 @@ form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.
 @media(min-width:701px) { .listing-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:480px) { .level-options { grid-template-columns:repeat(2,minmax(0,1fr)); } .level-options span { padding:8px; font-size:.8rem; } }
 :global(.dark) .directory { color:#f5f5f4; --muted:#c2ccc4; }
+:global(.dark) .listing .application-status { background:#343b37; color:#d5dcd6; border-color:#56615a; }
 :global(.dark) .listing[data-status="Open"] .application-status { background:#34483b; color:#c7e5d0; border-color:#566c5e; }
 :global(.dark) .listing[data-status="Upcoming"] .application-status { background:#483e2b; color:#f5dc9d; border-color:#716346; }
 :global(.dark) .listing[data-status="Closed"] .application-status { background:#343b37; color:#d5dcd6; border-color:#56615a; }
