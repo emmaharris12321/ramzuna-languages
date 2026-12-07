@@ -17,48 +17,44 @@ interface NavItem {
 }
 ---
 
-<div class="bg-primary-800 text-white">
-  <div class="container mx-auto flex h-9 items-center justify-between gap-4 px-4 lg:px-8">
-    <a href={`mailto:${site.email}`} aria-label={`Email ${site.name}`} class="touch-hit flex items-center gap-2 text-xs font-medium text-white/90 transition hover:text-white">
-      <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+<div class="rz-topbar bg-primary-800 text-white">
+  <div class="container mx-auto flex h-10 items-center justify-between gap-3 px-4 lg:h-9 lg:px-8">
+    <a href={`mailto:${site.email}`} aria-label={`Email ${site.name}`} class="touch-hit flex min-w-0 items-center gap-2 text-xs font-medium text-white/90 transition hover:text-white">
+      <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
       </svg>
-      <span class="hidden sm:inline">{site.email}</span>
+      <span class="inline-block max-w-[10rem] truncate align-middle sm:max-w-none">{site.email}</span>
     </a>
-    <div class="flex items-center gap-4">
+    <div class="flex shrink-0 items-center gap-3">
       <span class="hidden text-xs text-white/70 md:inline">100% free for every student, always</span>
-      <a href="/get-involved" class="touch-hit inline-flex items-center gap-1.5 text-xs font-bold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+      <a href="/get-involved" class="touch-hit inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-bold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
         Get Involved
-        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
         </svg>
       </a>
     </div>
   </div>
 </div>
+
 <header
   class="sticky top-0 z-50 w-full border-b border-gray-200/80 bg-white/90 backdrop-blur-lg transition-all dark:border-gray-800 dark:bg-gray-950/85"
   data-header
 >
-  <div
-    class="container mx-auto flex h-16 items-center justify-between px-4 lg:h-20 lg:px-8"
-  >
+  <div class="container mx-auto flex h-16 items-center justify-between gap-3 px-4 lg:h-20 lg:px-8">
     <!-- Logo + Home -->
-    <div class="flex items-center gap-4">
-      <a href={site.url} class="flex items-center gap-2.5">
-        {
-          site.logo ? (
-            <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm ring-1 ring-gray-200 lg:h-11 lg:w-11 dark:ring-gray-700">
-              <img src={site.logo.src} alt={site.logo.alt} class="h-full w-full object-cover" />
-            </span>
-          ) : null
-        }
-        <span class="font-display text-lg font-semibold leading-tight text-gray-900 sm:text-xl dark:text-white">
-          {site.name}
-        </span>
-      </a>
-
-    </div>
+    <a href={site.url} class="flex min-w-0 items-center gap-2.5">
+      {
+        site.logo ? (
+          <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm ring-1 ring-gray-200 sm:h-10 sm:w-10 lg:h-11 lg:w-11 dark:ring-gray-700">
+            <img src={site.logo.src} alt={site.logo.alt} class="h-full w-full object-cover" width="44" height="44" />
+          </span>
+        ) : null
+      }
+      <span class="truncate font-display text-[1.0625rem] font-semibold leading-tight text-gray-900 sm:text-xl dark:text-white">
+        {site.name}
+      </span>
+    </a>
 
     <!-- Desktop Navigation -->
     <nav
@@ -80,7 +76,7 @@ interface NavItem {
                 aria-current={isActive(item) ? 'true' : undefined}
               >
                 {item.text}
-                <svg class="h-3.5 w-3.5 transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg class="h-3.5 w-3.5 transition-transform duration-150 group-hover:rotate-180 group-focus-within:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
@@ -126,7 +122,7 @@ interface NavItem {
     </nav>
 
     <!-- Actions -->
-    <div class="flex items-center gap-3">
+    <div class="flex shrink-0 items-center gap-1.5 sm:gap-3">
       <a href="/donate" class="hidden rounded-lg bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600 lg:inline-flex">Donate</a>
       {
         header.darkMode && (
@@ -141,6 +137,7 @@ interface NavItem {
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -154,6 +151,7 @@ interface NavItem {
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
+              aria-hidden="true"
             >
               <path
                 stroke-linecap="round"
@@ -170,68 +168,93 @@ interface NavItem {
       <button
         type="button"
         data-mobile-toggle
-        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 lg:hidden dark:text-gray-400 dark:hover:bg-gray-800"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-gray-700 transition-colors hover:bg-gray-100 lg:hidden dark:text-gray-300 dark:hover:bg-gray-800"
         aria-label="Open menu"
         aria-controls="mobile-navigation"
         aria-expanded="false"
       >
-        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"></path>
+        <svg data-mobile-icon-open class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg data-mobile-icon-close class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
   </div>
+</header>
 
-  <!-- Mobile Navigation -->
-  <div id="mobile-navigation" class="hidden lg:hidden" data-mobile-menu>
-    <nav
-      class="border-t border-gray-200 bg-white px-4 py-4 dark:border-gray-800 dark:bg-gray-950"
-    >
+<!-- Mobile Navigation: full-screen sheet -->
+<div id="mobile-navigation" class="rz-mobile-menu lg:hidden" data-mobile-menu hidden>
+  <div class="rz-mobile-menu-head">
+    <a href={site.url} class="rz-mobile-brand">
+      {site.logo ? <img src={site.logo.src} alt="" width="36" height="36" /> : null}
+      <span class="truncate">{site.name}</span>
+    </a>
+    <button type="button" class="rz-mobile-close" data-mobile-close aria-label="Close menu">
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
 
-      {
-        nav.map((item: NavItem) => (
-          item.children ? (
-            <div class="border-b border-gray-100 last:border-0 dark:border-gray-800">
-              <button
-                type="button"
-                data-mobile-submenu-toggle
-                aria-expanded="false"
-                class="flex w-full items-center justify-between py-3 text-base font-medium text-gray-900 dark:text-white"
+  <div class="rz-mobile-menu-body">
+    <nav aria-label="Mobile navigation">
+      <ul>
+        {nav.map((item: NavItem) => (
+          <li class="rz-mobile-row">
+            {item.children ? (
+              <>
+                <button
+                  type="button"
+                  data-mobile-submenu-toggle
+                  aria-expanded="false"
+                  class="rz-mobile-parent"
+                >
+                  <span class:list={[isActive(item) ? 'text-primary-700 dark:text-primary-300' : '']}>{item.text}</span>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                <div data-mobile-submenu class="rz-mobile-sub" hidden>
+                  {item.children.map((child) => (
+                    <a
+                      href={child.url}
+                      aria-current={isCurrent(child.url) ? 'page' : undefined}
+                    >
+                      {child.text}
+                    </a>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <a
+                href={item.url}
+                aria-current={isCurrent(item.url) ? 'page' : undefined}
+                class="rz-mobile-link"
               >
                 {item.text}
-                <svg data-mobile-submenu-icon class="h-4 w-4 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                <svg class="h-4 w-4 shrink-0 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
-              </button>
-              <div data-mobile-submenu class="hidden pb-2 pl-4">
-                {item.children.map((child) => (
-                  <a
-                    href={child.url}
-                    class="block py-2.5 text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >
-                    {child.text}
-                  </a>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <a
-              href={item.url}
-              aria-current={isCurrent(item.url) ? 'page' : undefined}
-              class:list={[
-                'block py-3 text-base font-medium',
-                isCurrent(item.url) ? 'text-accent-500 dark:text-accent-300' : 'text-gray-900 dark:text-white',
-              ]}
-            >
-              {item.text}
-            </a>
-          )
-        ))
-      }
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
     </nav>
   </div>
-</header>
+
+  <div class="rz-mobile-actions">
+    <a href="/get-involved" class="rz-mobile-cta rz-mobile-cta--primary">Get involved</a>
+    <a href="/donate" class="rz-mobile-cta rz-mobile-cta--accent">Donate</a>
+    <div class="rz-mobile-meta">
+      <a href={`mailto:${site.email}`}>
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        {site.email}
+      </a>
+    </div>
+  </div>
+</div>

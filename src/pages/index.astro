@@ -2,9 +2,7 @@
 import Base from '@/layouts/Base.astro';
 import Hero from '@/components/sections/Hero.astro';
 import ImpactStats from '@/components/sections/ImpactStats.astro';
-import HowWeTeach from '@/components/sections/HowWeTeach.astro';
-import GetInvolvedHome from '@/components/sections/GetInvolvedHome.astro';
-import HomeLearningHub from '@/components/sections/HomeLearningHub.astro';
+import ProgrammesAndInvolved from '@/components/sections/ProgrammesAndInvolved.astro';
 import HowItWorks from '@/components/sections/HowItWorks.astro';
 import Terms from '@/components/sections/Terms.astro';
 import TestimonialsCarousel from '@/components/sections/TestimonialsCarousel.astro';
@@ -24,12 +22,12 @@ const page = await getHomepage();
       <path d="M0 40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0V40Z" fill="currentColor" />
     </svg>
   </div>
-  <HowWeTeach />
+  <ProgrammesAndInvolved showInvolved={false} />
 
   {page.howItWorks && <HowItWorks {...page.howItWorks} />}
   {page.terms && <Terms badge={page.terms.badge} title={page.terms.title} description={page.terms.description} terms={page.terms.items} />}
-  <HomeLearningHub />
-  <GetInvolvedHome />
+  <ProgrammesAndInvolved showTeach={false} showInvolved={false} showHub={true} />
+  <ProgrammesAndInvolved showTeach={false} />
   <BlogTeaser />
   <TestimonialsCarousel />
   {page.cta && <CTA {...page.cta} />}

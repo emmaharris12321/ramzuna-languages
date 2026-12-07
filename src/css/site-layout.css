@@ -1,0 +1,299 @@
+/* Shared layout system — homepage, blog and testimonials are the reference.
+   All measurements include responsive gutters; content-specific narrow rails remain narrow. */
+:root {
+  /* Phone gutter: 16px on a 320px screen, ~20px on a 390px phone and
+     ~32px by the tablet breakpoint. Text gets room without a narrow rail. */
+  --rz-gutter: clamp(1rem, 5vw, 2rem);
+  --rz-ui-gutter: clamp(1rem, 4.8vw, 1.5rem);
+  --rz-content: 62rem;
+  --rz-reading: 48rem;
+  --rz-section-space: clamp(2.25rem, 8vw, 3rem);
+  --rz-hero-space: clamp(2.5rem, 9vw, 3.5rem);
+  --rz-panel-gap: 1rem;
+  --rz-panel-radius: 1.125rem;
+  --rz-card-pad: 1.25rem;
+  --rz-page-size: clamp(1.8125rem, 7.4vw, 2rem);
+  --rz-section-size: clamp(1.5rem, 5.9vw, 1.75rem);
+  --rz-subtitle-size: clamp(1.1875rem, 4.6vw, 1.375rem);
+}
+@media (min-width: 640px) {
+  :root {
+    --rz-gutter: clamp(2rem, 5vw, 3rem);
+    --rz-ui-gutter: 1.5rem;
+    --rz-section-space: 3.25rem;
+    --rz-hero-space: 4rem;
+    --rz-panel-gap: 1.5rem;
+    --rz-card-pad: 1.5rem;
+    --rz-page-size: var(--rz-text-title);
+    --rz-section-size: 2rem;
+    --rz-subtitle-size: var(--rz-text-subheading);
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root { --rz-content: 48rem; }
+}
+@media (min-width: 1024px) {
+  :root {
+    --rz-gutter: 3rem;
+    --rz-ui-gutter: 2rem;
+    --rz-section-space: 3.5rem;
+    --rz-hero-space: 4.75rem;
+    --rz-page-size: 2.5rem;
+  }
+}
+/* Keep content centred, including on wide screens. No viewport-wide hacks. */
+#main-content, #main-content > *, #main-content :is(.grid, .flex) > *,
+#main-content :is(fieldset, article, .prose, .table-wrap, .wrap, .path-wrap) {
+  min-width: 0;
+  min-inline-size: 0;
+}
+#main-content .container, #main-content .rz-shell {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--rz-content) + 2 * var(--rz-gutter));
+  margin-inline: auto;
+  padding-inline: var(--rz-gutter);
+}
+#main-content .container.max-w-4xl { max-width: min(56rem, calc(var(--rz-content) + 2 * var(--rz-gutter))); }
+#main-content .container.max-w-5xl { max-width: min(64rem, calc(var(--rz-content) + 2 * var(--rz-gutter))); }
+/* Navigation, footer and fixed controls are not reading rails. */
+footer .container, [data-header] .container, #cookie-consent .container {
+  box-sizing: border-box; width: 100%; max-width: 76rem;
+  margin-inline: auto; padding-inline: var(--rz-ui-gutter);
+}
+#main-content .container-narrow {
+  box-sizing: border-box;
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--rz-reading) + 2 * var(--rz-gutter));
+  padding-inline: var(--rz-gutter);
+}
+#main-content :is(.lesson-two, .lesson-five) .wrap {
+  width: calc(100% - 2 * var(--rz-gutter));
+  max-width: var(--rz-reading);
+  margin-inline: auto;
+}
+#main-content .german-path .path-wrap {
+  width: calc(100% - 2 * var(--rz-gutter));
+  max-width: var(--rz-content);
+}
+#main-content .ramzuna-programmes { width: 100%; max-width: none; }
+#main-content .ramzuna-programmes .rz-section { padding-inline: var(--rz-gutter); padding-block: var(--rz-section-space); }
+#main-content .ramzuna-programmes .rz-wrap { width: 100%; max-width: var(--rz-content); margin-inline: auto; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  #main-content .ramzuna-programmes .rz-wrap { max-width: 40rem; }
+}
+#main-content .tm-section { padding-inline: var(--rz-gutter); }
+#main-content .rz-showcase-grid { width: 100%; max-width: var(--rz-content); margin-inline: auto; }
+/* Preserve the original narrower testimonial reading rail; share only outer gutters. */
+#main-content .band,
+#main-content > section:is(.py-12,.py-16,.py-20,.py-24,.py-28),
+#main-content > section:is(.py-8,.py-9,.py-10):not(.tm-section) {
+  padding-block: var(--rz-section-space);
+}
+/* Main page banners retain a little more room than ordinary content bands. */
+#main-content > section:first-child:is(.py-12,.py-16,.py-20,.py-24,.py-28) {
+  padding-block: var(--rz-hero-space);
+}
+#main-content .rz-photo-hero {
+  min-height: 0;
+  padding-block: var(--rz-hero-space);
+}
+@media (min-width: 640px) {
+  #main-content .rz-photo-hero { min-height: 24rem; }
+}
+/* Shared heading roles. Preserve smaller card, quiz, prose and licence headings. */
+#main-content .rz-page-title,
+#main-content :is(.lesson-two,.lesson-five,.german-path) h1 {
+  font-family: var(--rz-font-heading);
+  font-size: var(--rz-page-size);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+#main-content .rz-section-title,
+#main-content :is(.lesson-two,.lesson-five) .lesson-body section > h2 {
+  font-family: var(--rz-font-heading);
+  font-size: var(--rz-section-size);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#main-content .rz-subtitle {
+  font-family: var(--rz-font-heading);
+  font-size: var(--rz-subtitle-size);
+  line-height: 1.3;
+}
+#main-content :is(h1,h2,h3,h4,p,li,dd,dt,legend) { overflow-wrap: break-word; }
+#main-content :is(img,video,iframe,canvas,audio,input,select,textarea) { max-width: 100%; }
+#main-content audio { min-width: 0; }
+#main-content nav[aria-label="Breadcrumb"] { flex-wrap: wrap; }
+#main-content :is(.prose,.lesson-body) a { overflow-wrap: anywhere; }
+#main-content :is(.prose,.lesson-body) pre { max-width: 100%; overflow-x: auto; }
+/* A consistent native table: fixed layout on phones for compact short tables;
+   long comparison/sentence tables keep their columns and scroll locally instead.
+   Keep table/row/cell display values intact for VoiceOver and copy/paste. */
+#main-content .table-wrap {
+  width: 100%; max-width: 100%; min-width: 0;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+  margin: var(--rz-panel-gap) auto;
+  border: 1px solid var(--line, #dce1d6);
+  border-radius: var(--rz-panel-radius);
+  background: var(--paper, #fffdf8);
+}
+#main-content .table-wrap table {
+  width: 100%; border-collapse: collapse; table-layout: auto;
+  background: var(--paper, #fffdf8); color: var(--ink, #243d35);
+  font-size: var(--rz-text-body);
+}
+#main-content .table-wrap caption {
+  padding: 0.75rem; margin: 0; text-align: left;
+  color: var(--muted, #58665d); font-size: var(--rz-text-small);
+  line-height: 1.4; caption-side: top;
+}
+#main-content .table-wrap thead { background: #e9eddf; }
+#main-content .table-wrap :is(th,td) {
+  padding: 0.75rem; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line, #dce1d6);
+  font-size: var(--rz-text-body); line-height: 1.45;
+  white-space: normal; overflow-wrap: break-word; overflow-wrap: anywhere;
+  -webkit-hyphens: auto; hyphens: auto;
+}
+#main-content .table-wrap th { font-weight: 650; }
+#main-content .table-wrap tbody tr:last-child > :is(th,td) { border-bottom: 0; }
+#main-content .table-wrap .tense-tag { white-space: normal; }
+#main-content .rz-table-hint { font-size: var(--rz-text-small); line-height: 1.4; margin: calc(0.5rem - var(--rz-panel-gap)) 0 var(--rz-panel-gap); }
+#main-content .rz-table-hint[hidden] { display: none; }
+.dark #main-content .table-wrap { border-color: var(--line, #42564a); background: var(--paper, #18261f); }
+.dark #main-content .table-wrap table { color: var(--ink, #edf2ed); background: var(--paper, #18261f); }
+.dark #main-content .table-wrap thead { background: #304538; }
+.dark #main-content .table-wrap caption { color: var(--muted, #becbc2); }
+.dark #main-content .table-wrap :is(th,td) { border-color: var(--line, #42564a); }
+@media (max-width: 639px) {
+  #main-content .table-wrap table { table-layout: fixed; }
+  #main-content .table-wrap--wide table { min-width: 32rem; }
+  #main-content .table-wrap :is(th,td) { padding: 0.5rem 0.375rem; font-size: 0.9375rem; line-height: 1.4; }
+  #main-content .table-wrap caption { padding: 0.625rem; }
+  #main-content :is(.lesson-two,.lesson-five) .lesson-body section { padding-top: 2rem; }
+  #main-content :is(.lesson-two,.lesson-five) .lesson-hero { padding-block: 1.75rem 2rem; }
+  #main-content :is(.lesson-two,.lesson-five) :is(.reading,.dialogue,.tip,.grammar-grid article,.pick-q,.open-q,.gap-text,.task-card,.cc-box,fieldset) {
+    padding: var(--rz-card-pad);
+    min-width: 0;
+  }
+  #main-content .lesson-five.lesson-english .cc-box { grid-template-columns: minmax(0,1fr); }
+  #main-content .lesson-five.lesson-english .gap-text input.gap { max-width: calc(100% - 8px); }
+  /* No negative gutters or horizontal swiping on ordinary card collections. */
+  #main-content .rz-showcase-grid, #main-content .ramzuna-programmes .rz-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    align-items: start; gap: var(--rz-panel-gap);
+    width: 100%; max-width: 100%; margin-inline: auto; padding: 0;
+    overflow: visible;
+  }
+  #main-content .ramzuna-programmes .rz-head h2 { font-size: var(--rz-section-size); }
+  #main-content .ramzuna-programmes .rz-hub .rz-head h2 { font-size: 1.5rem; }
+  #main-content .ramzuna-programmes .rz-card { min-height: 0; padding: 1.125rem 1.125rem 1.25rem; border-radius: 1.125rem; }
+  #main-content .ramzuna-programmes .rz-card h3 { font-size: 1.1875rem; line-height: 1.3; }
+  #main-content .ramzuna-programmes .rz-description { margin-bottom: 0.875rem; }
+  #main-content .rz-hub .entry.opportunity { padding: 0.75rem; }
+  #main-content .rz-hub .level summary { padding: 0.75rem; min-height: 44px; }
+  #main-content .rz-hub .level-grid, #main-content .rz-hub .scholarships .entries { gap: 0.625rem; }
+  #main-content .rz-hub .opportunity-meta > span { min-width: 0; overflow-wrap: anywhere; }
+  /* iOS Safari zooms focused text controls below 16 CSS px. */
+  #main-content :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { font-size: 1rem; }
+  #mobile-cta a, #cookie-consent button { min-height: 44px; }
+  footer { padding-bottom: 1rem; }
+  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
+  #back-to-top { bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)); }
+}
+/* Fixed UI is viewport-relative; respect landscape notches separately from body. */
+@media (max-width: 1023px) {
+  #mobile-cta, #cookie-consent {
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+  #back-to-top { right: max(1rem, env(safe-area-inset-right, 0px)); }
+}
+
+/* The iPhone notch may also be at the top in portrait. */
+body { padding-top: env(safe-area-inset-top, 0px); }
+@media (max-width: 1023px) {
+  [data-header] { top: env(safe-area-inset-top, 0px); }
+}
+/* Custom resource pages use the same scale, without changing their card hierarchy. */
+#main-content .directory .intro h1 { font-size: var(--rz-page-size); line-height: 1.15; }
+#main-content .german-path :is(.section-intro, .curriculum-title) h2 { font-size: var(--rz-section-size); }
+@media (max-width: 639px) {
+  #main-content .german-path :is(.start-card,.unit,.offline-note) { padding: var(--rz-card-pad); }
+  #main-content .german-path .offline-note a { white-space: normal; }
+  #main-content .rz-blog-list article > a { display: grid; grid-template-columns: minmax(80px, 30%) minmax(0, 1fr); align-items: start; }
+  #main-content .rz-blog-list article > a > div:first-child { aspect-ratio: 1; border-radius: 0.5rem; margin: 0.75rem 0 0.75rem 0.75rem; }
+  #main-content .rz-blog-list article > a > div:nth-child(2) { padding: 0.75rem; min-width: 0; }
+  #main-content .rz-blog-list article h3 { margin-top: 0.375rem; font-size: 1.125rem; line-height: 1.35; }
+  #main-content .rz-blog-list article h3 + p { margin-top: 0.375rem; }
+  #main-content .rz-blog-list article .rz-blog-byline { margin-top: 0.5rem; padding-top: 0.5rem; flex-wrap: wrap; gap: 0.375rem; }
+}
+
+/* Panels sit on the lesson background, not directly against the viewport.
+   One outer rail supplies the gutter; do not add another nested table gutter. */
+#main-content :is(.lesson-two,.lesson-five) .lesson-body section {
+  padding-top: var(--rz-section-space);
+}
+#main-content :is(.lesson-two,.lesson-five) :is(.dialogue,.reading,.grammar-grid article,.word-mark,.fill-sentences,.task-card,.pick-q,.open-q,.gap-text,.cc-box,fieldset) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+#main-content :is(.lesson-two,.lesson-five) :is(.dialogue,.reading,.grammar-grid article,.word-mark,.fill-sentences,.task-card,.pick-q,.open-q,.gap-text,.cc-box) {
+  border-radius: var(--rz-panel-radius);
+}
+
+/* Blog is the deliberate editorial exception: retain its original compact
+   two-column visual composition on ordinary phones, without affecting cards
+   elsewhere. Its section still has a centred, bounded content rail. */
+#main-content .rz-blog-teaser .container { max-width: calc(var(--rz-content) + 2 * var(--rz-gutter)); }
+@media (max-width: 639px) {
+  #main-content .rz-blog-teaser .container { padding-inline: var(--rz-ui-gutter); }
+  #main-content .rz-blog-teaser .rz-blog-grid { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  #main-content .rz-blog-teaser .rz-blog-grid article > a > div:last-child { padding: 0.875rem; }
+  #main-content .rz-blog-teaser .rz-blog-grid h3 { font-size: 1rem; line-height: 1.35; }
+  #main-content .rz-blog-teaser .rz-blog-grid p { font-size: 0.875rem; }
+}
+@media (min-width: 360px) and (max-width: 639px) {
+  #main-content .rz-blog-teaser .rz-blog-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+/* Shared page components: align information and navigation with the content
+   rail, without narrowing the full-width section backgrounds. */
+#main-content .rz-status-inner, #main-content .rz-section-nav {
+  box-sizing: border-box; width: 100%; max-width: calc(var(--rz-content) + 2 * var(--rz-gutter));
+  margin-inline: auto; padding-inline: var(--rz-gutter);
+}
+#main-content .rz-page-section > .container > :is(.rz-info-list,.rz-faq-list,.rz-step-list,.rz-page-media) { width: 100%; max-width: 48rem; margin-inline: auto; }
+#main-content .rz-page-section .rz-step-list { max-width: 56rem; }
+#main-content .rz-page-section .rz-section-title { color: var(--rz-section-ink, #38664f); }
+.dark #main-content .rz-page-section .rz-section-title { color: var(--rz-section-ink, #b8d1bd); }
+#main-content .rz-page-section.bg-accent-600 { --rz-section-ink: #fff; }
+@media (max-width: 639px) {
+  #main-content .rz-page-section { padding-block: 2rem; }
+  #main-content .rz-page-section .rz-info-list > li { padding: 1rem; gap: 0.75rem; }
+  #main-content .rz-page-section .rz-info-list h3, #main-content .rz-page-section .rz-faq-list h3 { font-size: 1rem; line-height: 1.4; }
+  #main-content .rz-page-section .rz-faq-list summary { min-height: 44px; padding: 0.875rem; }
+  #main-content .rz-page-section .rz-faq-list summary + div { padding: 0.875rem; }
+  #main-content .rz-page-section .rz-step-list { gap: 1rem; }
+  #main-content .rz-page-section .rz-step-list h3 { font-size: 1.125rem; }
+  #main-content .rz-page-section [data-card] { padding: 1rem; }
+  #main-content .rz-page-section [data-card-toggle] { gap: 0.625rem; }
+  #main-content .rz-page-section :is(#structured,#drop-in) > h3 { font-size: 1.375rem; line-height: 1.3; }
+  #main-content .rz-page-section #drop-in { margin-top: 2rem; }
+  #main-content .rz-page-section .rz-page-media { margin-bottom: 1.25rem; }
+}
+/* Avoid putting four fact cells next to each other at tablet widths. */
+@media (max-width: 359px) {
+  #main-content .rz-facts { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Long text links and CTA labels must wrap within the narrow rail. */
+#main-content a:is(.btn,.btn-primary,.btn-secondary,.btn-accent),
+#main-content .rz-status-inner > a, #main-content .rz-page-section [data-card-toggle] {
+  max-width: 100%; white-space: normal; overflow-wrap: break-word;
+}

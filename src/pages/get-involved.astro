@@ -61,15 +61,15 @@ const ways = [
 
   <Band id="ways" tone="paper">
     <SectionHead slot="head" eyebrow="Join the effort" title="Choose how to take part" />
-    <div class="swipe-row grid gap-6 md:grid-cols-3">
+    <div class="rz-showcase-grid grid gap-6 md:grid-cols-3">
       {ways.map((w) => (
-        <a href={w.href} class:list={['group flex flex-col rounded-2xl p-5 transition-transform hover:-translate-y-1 sm:min-h-[24rem] sm:rounded-3xl sm:p-10', w.tile]}>
+        <a href={w.href} class:list={['group flex flex-col rounded-2xl p-5 transition-transform hover:-translate-y-1 sm:rounded-2xl sm:p-6', w.tile]}>
           <span class:list={['flex h-11 w-11 items-center justify-center rounded-full sm:h-14 sm:w-14', w.badge]}>
             <svg class="h-5 w-5 sm:h-7 sm:w-7" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" set:html={w.icon} />
           </span>
-          <h3 class="mt-4 font-display text-2xl font-semibold leading-tight sm:mt-8 sm:text-3xl">{w.title}</h3>
-          <p class:list={['mt-2 text-base leading-relaxed sm:mt-4 sm:text-lg', w.text]}>{w.description}</p>
-          <span class="mt-auto inline-flex items-center gap-2 pt-4 text-base sm:pt-8 sm:text-lg font-semibold underline-offset-4 group-hover:underline">{w.label} <span aria-hidden="true">→</span></span>
+          <h3 class="mt-4 font-display text-lg font-semibold leading-tight sm:mt-5 sm:text-xl">{w.title}</h3>
+          <p class:list={['mt-2 text-base leading-relaxed sm:mt-3 sm:text-base', w.text]}>{w.description}</p>
+          <span class="mt-auto inline-flex items-center gap-2 pt-4 text-base sm:pt-5 sm:text-base font-semibold underline-offset-4 group-hover:underline">{w.label} <span aria-hidden="true">→</span></span>
         </a>
       ))}
     </div>

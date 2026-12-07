@@ -65,12 +65,12 @@ const socialLinks = [
           }
           <span class="font-display text-lg font-semibold text-white">{site.name}</span>
         </a>
-        <p class="mt-3 text-base sm:text-sm leading-relaxed text-accent-200 lg:max-w-xs">
+        <p class="mt-3 text-sm leading-relaxed text-accent-200 lg:max-w-xs">
           {site.description}
         </p>
 
         <!-- Contact info -->
-        <div class="mt-3 space-y-1.5 text-base sm:text-sm">
+        <div class="mt-3 space-y-1.5 text-sm">
           <a href={`mailto:${site.email}`} class="flex items-center gap-2 break-all text-accent-200 transition-colors hover:text-white">
             <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -95,7 +95,7 @@ const socialLinks = [
                 aria-label={social.label}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                class="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 sm:h-10 sm:w-10"
               >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" set:html={social.icon} />
               </a>
@@ -105,16 +105,16 @@ const socialLinks = [
       </div>
 
       <!-- Link Columns -->
-      <div class="grid grid-cols-3 gap-x-4 gap-y-6 lg:col-span-8">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3 sm:gap-x-8 lg:col-span-8">
         <div>
-          <h3 class="font-display text-xs font-semibold uppercase tracking-normal text-accent-200 sm:tracking-wider">
+          <h3 class="font-display text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-accent-200">
             Explore
           </h3>
-          <ul class="mt-1.5 space-y-0 text-sm sm:mt-2.5 sm:space-y-1.5">
+          <ul class="mt-2 text-sm">
             {
               footerLinks.explore.map((link) => (
                 <li>
-                  <a href={link.url} class="text-accent-100 transition-colors hover:text-white">
+                  <a href={link.url} class="inline-flex min-h-10 items-center text-accent-100 transition-colors hover:text-white">
                     {link.text}
                   </a>
                 </li>
@@ -123,14 +123,14 @@ const socialLinks = [
           </ul>
         </div>
         <div>
-          <h3 class="font-display text-xs font-semibold uppercase tracking-normal text-accent-200 sm:tracking-wider">
+          <h3 class="font-display text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-accent-200">
             Support
           </h3>
-          <ul class="mt-1.5 space-y-0 text-sm sm:mt-2.5 sm:space-y-1.5">
+          <ul class="mt-2 text-sm">
             {
               footerLinks.support.map((link) => (
                 <li>
-                  <a href={link.url} class="text-accent-100 transition-colors hover:text-white">
+                  <a href={link.url} class="inline-flex min-h-10 items-center text-accent-100 transition-colors hover:text-white">
                     {link.text}
                   </a>
                 </li>
@@ -138,11 +138,11 @@ const socialLinks = [
             }
           </ul>
         </div>
-        <div>
-          <h3 class="font-display text-xs font-semibold uppercase tracking-normal text-accent-200 sm:tracking-wider">Information</h3>
-          <ul class="mt-1.5 space-y-0 text-sm sm:mt-2.5 sm:space-y-1.5">
+        <div class="col-span-2 sm:col-span-1">
+          <h3 class="font-display text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-accent-200">Information</h3>
+          <ul class="mt-2 grid grid-cols-2 gap-x-6 text-sm sm:block">
             {footerLinks.information.map((link) => (
-              <li><a href={link.url} class="text-accent-100 transition-colors hover:text-white">{link.text}</a></li>
+              <li><a href={link.url} class="inline-flex min-h-10 items-center text-accent-100 transition-colors hover:text-white">{link.text}</a></li>
             ))}
           </ul>
         </div>

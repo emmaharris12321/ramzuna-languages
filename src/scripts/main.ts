@@ -16,28 +16,72 @@ const initDarkMode = (): void => {
   });
 };
 
-// Mobile Menu
+// Mobile Menu (full-screen sheet on phones and tablets)
 const initMobileMenu = (): void => {
   const toggleBtn = document.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
   const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
   if (!toggleBtn || !menu) return;
 
+  const iconOpen = toggleBtn.querySelector<HTMLElement>('[data-mobile-icon-open]');
+  const iconClose = toggleBtn.querySelector<HTMLElement>('[data-mobile-icon-close]');
+  const closeBtns = menu.querySelectorAll<HTMLElement>('[data-mobile-close]');
+  const focusables = (): HTMLElement[] => Array.from(
+    menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+  ).filter((el) => el.offsetParent !== null);
+
+  const collapseSubmenus = (): void => {
+    menu.querySelectorAll<HTMLElement>('[data-mobile-submenu]').forEach((sub) => { sub.hidden = true; });
+    menu.querySelectorAll<HTMLButtonElement>('[data-mobile-submenu-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  };
+
   const setOpen = (open: boolean): void => {
     toggleBtn.setAttribute('aria-expanded', String(open));
     toggleBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menu.classList.toggle('hidden', !open);
-    const icon = toggleBtn.querySelector('svg');
-    if (icon) icon.innerHTML = open
-      ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />'
-      : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />';
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    menu.hidden = !open;
+    document.body.classList.toggle('rz-menu-open', open);
+    if (open) {
+      menu.classList.remove('is-closing');
+      const first = closeBtns[0] ?? focusables()[0];
+      window.requestAnimationFrame(() => first?.focus({ preventScroll: true }));
+    } else {
+      collapseSubmenus();
+    }
   };
+
   toggleBtn.addEventListener('click', () => setOpen(toggleBtn.getAttribute('aria-expanded') !== 'true'));
+  closeBtns.forEach((btn) => btn.addEventListener('click', () => {
+    setOpen(false);
+    toggleBtn.focus({ preventScroll: true });
+  }));
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+    const open = toggleBtn.getAttribute('aria-expanded') === 'true';
+    if (!open) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
       setOpen(false);
-      toggleBtn.focus();
+      toggleBtn.focus({ preventScroll: true });
+      return;
+    }
+    if (event.key === 'Tab') {
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
+
   menu.addEventListener('click', (event) => {
     if ((event.target as Element).closest('a')) setOpen(false);
   });
@@ -54,13 +98,18 @@ const initMobileSubmenu = (): void => {
   toggles.forEach((toggle) => {
     toggle.addEventListener('click', () => {
       const submenu = toggle.nextElementSibling as HTMLElement | null;
-      const icon = toggle.querySelector<HTMLElement>('[data-mobile-submenu-icon]');
       if (!submenu) return;
 
-      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!isOpen));
-      submenu.classList.toggle('hidden');
-      if (icon) icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+      const willOpen = toggle.getAttribute('aria-expanded') !== 'true';
+      // Accordion behaviour: only one group open at a time.
+      toggles.forEach((other) => {
+        if (other === toggle) return;
+        other.setAttribute('aria-expanded', 'false');
+        const sibling = other.nextElementSibling as HTMLElement | null;
+        if (sibling) sibling.hidden = true;
+      });
+      toggle.setAttribute('aria-expanded', String(willOpen));
+      submenu.hidden = !willOpen;
     });
   });
 };
@@ -773,42 +822,53 @@ requestAnimationFrame(() => {
 });
 
 
-/**
- * Phones: a table that is wider than its container switches to a stacked,
- * card-per-row layout (column headings become small labels). Tables that
- * already fit are left alone, and it re-checks on resize/rotation.
- */
+/** Keep native table semantics and make only overflowing regions scrollable. */
 function initResponsiveTables() {
-  const tables = Array.from(document.querySelectorAll<HTMLTableElement>('.table-wrap table'));
-  if (!tables.length) return;
-
-  tables.forEach((table) => {
-    const headers = Array.from(table.querySelectorAll('thead th')).map((th) => (th.textContent || '').trim());
-    if (!headers.length) return;
-    table.querySelectorAll('tbody tr').forEach((row) => {
-      Array.from(row.children).forEach((cell, i) => {
-        if (headers[i]) cell.setAttribute('data-label', headers[i]);
-      });
-    });
+  const tables = Array.from(document.querySelectorAll<HTMLTableElement>('#main-content table'));
+  const entries = tables.map((table) => {
+    let wrap = table.parentElement;
+    if (!wrap || !wrap.classList.contains('table-wrap')) {
+      wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      table.before(wrap);
+      wrap.appendChild(table);
+    }
+    const label = table.caption?.textContent?.trim() || 'Table';
+    const hint = document.createElement('p');
+    hint.className = 'rz-table-hint';
+    hint.textContent = 'Swipe or scroll sideways to see all columns.';
+    hint.hidden = true;
+    wrap.after(hint);
+    return { table, wrap, hint, label };
   });
 
   const check = () => {
-    tables.forEach((table) => {
-      const wrap = table.parentElement as HTMLElement | null;
-      if (!wrap || !table.querySelector('thead')) return;
-      table.classList.remove('is-stacked');
-      if (table.scrollWidth > wrap.clientWidth + 1) table.classList.add('is-stacked');
+    entries.forEach(({ wrap, hint, label }) => {
+      const overflowing = wrap.scrollWidth > wrap.clientWidth + 1;
+      hint.hidden = !overflowing;
+      if (overflowing) {
+        wrap.tabIndex = 0;
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', label + ' (scrollable table)');
+      } else {
+        wrap.removeAttribute('tabindex');
+        wrap.removeAttribute('role');
+        wrap.removeAttribute('aria-label');
+      }
     });
   };
-
   check();
-  let timer: number | undefined;
-  window.addEventListener('resize', () => {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(check, 150);
-  });
-  // Fonts can change widths after first paint
-  document.fonts?.ready.then(check).catch(() => {});
+  let frame = 0;
+  const schedule = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(check);
+  };
+  window.addEventListener('resize', schedule, { passive: true });
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(schedule);
+    entries.forEach(({ wrap, table }) => { observer.observe(wrap); observer.observe(table); });
+  }
+  document.fonts?.ready.then(schedule).catch(() => {});
 }
 
 // Make this a module

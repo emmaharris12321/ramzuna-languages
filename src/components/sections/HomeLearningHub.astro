@@ -1,6 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import HomeSectionFrame from './HomeSectionFrame.astro';
 
 import opportunities from '@/data/scholarships.json';
 const today = new Date().toISOString().slice(0, 10);
@@ -17,9 +16,11 @@ function openingLines(body: string = '') {
   return { lines: lines.slice(0, count), more: lines.length > count };
 }
 ---
-<HomeSectionFrame badge="Explore Ramzunā" title="Learning, opportunities and Palestinian voices" label="Learning resources, scholarships and Palestinian voices" compactTitle>
-<div class="hub-grid">
-<article class="rz-card plans">
+<section class="rz-section rz-hub" aria-label="Learning resources, scholarships and Palestinian voices">
+  <div class="rz-wrap">
+    <header class="rz-head"><p class="rz-eyebrow">Explore Ramzunā</p><h2>Learning, opportunities and Palestinian voices</h2></header>
+    <div class="rz-grid">
+      <article class="rz-card plans">
         <div class="hub-heading"><div class="rz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg></div><h3>Resource Plans by Level</h3></div>
         <p class="rz-description">Language learning pathways</p>
         <div class="entries level-grid">
@@ -44,40 +45,31 @@ function openingLines(body: string = '') {
         </div>
         <a class="footer-link" href="/palestinian-voices">Read all poems and stories <span aria-hidden="true">→</span></a>
       </article>
-</div>
-</HomeSectionFrame>
-<style>
-  .hub-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; min-width: 0; }
-  @media (min-width: 900px) {
-    .hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
-  }
-.rz-card { display:flex; flex-direction:column; box-sizing:border-box; min-width:0; margin:0; --rz-accent:#38664f; --hub-ink:#202832; --hub-border:#e2e6e4; background:#fff; border:1px solid var(--hub-border); border-radius:16px; padding:var(--rz-pad-card); gap:0; box-shadow:0 3px 12px #20283208; }
-
-.hub-heading {display:flex; align-items:center; gap:10px; min-height:44px; margin-bottom:12px;}
-.hub-heading h3 {min-width:0;overflow-wrap:break-word;color:var(--hub-ink); font-size:var(--rz-text-card); margin:0; line-height:1.25;}
-.rz-icon {display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border-radius:50%;margin:0;background:#edf4ef;color:var(--rz-accent);}
-.rz-icon svg {width:21px;height:21px;}
-.rz-description {line-height:1.65;font-size:var(--rz-text-small);margin:0 0 16px;color:inherit;opacity:.8;}
-.entries {display:grid;gap:10px;margin-bottom:16px;}
-.entry {display:block;min-width:0;padding:12px;border:1px solid var(--hub-border);border-radius:10px;color:inherit;text-decoration:none;background:transparent;overflow-wrap:break-word;}
-.scholarships .entries, .level-grid {gap:16px;}
-
-
-.entry h4 {font-family:var(--rz-font-heading);font-size:var(--rz-text-body);font-weight:600;line-height:1.35;color:var(--hub-ink);margin:0 0 7px;}
-.level {padding:0;}.level summary {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:18px 16px;cursor:pointer;list-style:none;}.level strong {color:var(--rz-accent);margin-right:8px;}.plus {color:var(--rz-accent);}.pending {padding:0 16px 18px;margin:0;font-size:var(--rz-text-small);}
-summary::-webkit-details-marker {display:none;}.opportunity-meta {display:flex;flex-wrap:wrap;gap:4px 10px;font-size:var(--rz-text-small);line-height:1.45;}.opportunity-meta span:first-child {color:var(--rz-accent);font-weight:600;}.external {font-family:var(--rz-font-body);font-size:var(--rz-text-small);color:var(--rz-accent);}
-.entry.poem {padding:0;overflow:hidden;}.poem-cover {position:relative;aspect-ratio: 3.2 / 1;overflow:hidden;background:#38664f;}.poem-cover img {width:100%;height:100%;object-fit:cover;display:block;}.poem-cover:after {content:'';position:absolute;inset:0;background:linear-gradient(transparent 15%,rgba(28,56,44,.85));}.cover-title {position:absolute;z-index:1;bottom:9px;right:12px;left:12px;color:white;font-weight:600;font-size:var(--rz-text-body);}.poem-content {padding:12px;}blockquote {font-size:var(--rz-text-small);font-style:italic;line-height:1.55;margin:0 0 8px;padding:0;border:0;}.poem-line {display:block;}.attribution {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:var(--rz-text-small);border-top:1px solid var(--hub-border);padding-top:8px;}.attribution span {color:var(--rz-accent);}
-.footer-link,.more-opportunities {margin-top:auto;min-width:0;}.footer-link,.more-opportunities summary {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--rz-accent);font-size:var(--rz-text-body);font-weight:600;text-decoration:none;min-height:44px;cursor:pointer;list-style:none;border-top:1px solid var(--hub-border);padding-top:8px;}.show-less,.more-opportunities[open] .show-more {display:none;}.more-opportunities[open] .show-less {display:inline;}.extra-opportunities {max-height:300px;overflow-y:auto;padding:4px;overscroll-behavior:contain;}.entry:hover {border-color:var(--rz-accent);}a:focus-visible,summary:focus-visible {outline:2px solid var(--rz-accent);outline-offset:2px;}
-:global(.dark) .rz-card {background:#202a27;--hub-ink:#f5f5f4;--hub-border:#46534e;--rz-accent:#a9cbb4;}:global(.dark) .rz-icon {background:#34483b;}
-
-.scholarships :global(.entry) {display:block;min-width:0;padding:12px;border:1px solid var(--hub-border);border-radius:10px;color:inherit;text-decoration:none;background:transparent;overflow-wrap:break-word;}
-.scholarships :global(.entry.opportunity) {padding:18px 16px;}
-.scholarships :global(.entry h4) {font-family:var(--rz-font-heading);font-size:var(--rz-text-body);font-weight:600;line-height:1.35;color:var(--hub-ink);margin:0 0 10px;}
-.scholarships :global(.opportunity-meta) {display:flex;flex-wrap:wrap;gap:4px 10px;font-size:var(--rz-text-small);line-height:1.45;}
-.scholarships :global(.opportunity-meta span:first-child) {color:var(--rz-accent);font-weight:600;}
-.scholarships :global(.external) {font-family:var(--rz-font-body);font-size:var(--rz-text-small);color:var(--rz-accent);}
-.scholarships :global(.entry:hover) {border-color:var(--rz-accent);}
-.scholarships :global(a:focus-visible) {outline:2px solid var(--rz-accent);outline-offset:2px;}
+    </div>
+  </div>
+</section>
+<style is:global>
+.ramzuna-programmes .rz-hub .rz-card { --rz-accent:#38664f; --hub-ink:#202832; --hub-border:#e2e6e4; background:#fff; border:1px solid var(--hub-border); border-radius:16px; padding:20px; gap:0; box-shadow:0 3px 12px #20283208; }
+.ramzuna-programmes .rz-hub .rz-grid {align-items:stretch;}
+.rz-hub .hub-heading {display:flex; align-items:center; gap:10px; min-height:44px; margin-bottom:12px;}
+.ramzuna-programmes .rz-hub .hub-heading h3 {color:var(--hub-ink); font-size:var(--rz-text-card); margin:0; line-height:1.25;}
+.ramzuna-programmes .rz-hub .rz-icon {width:36px;height:36px;border-radius:50%;margin:0;background:#edf4ef;color:var(--rz-accent);}
+.rz-hub .rz-icon svg {width:21px;height:21px;}
+.ramzuna-programmes .rz-hub .rz-description {font-size:var(--rz-text-small);margin:0 0 16px;color:inherit;opacity:.8;}
+.rz-hub .entries {display:grid;gap:10px;margin-bottom:16px;}
+.rz-hub .entry {display:block;min-width:0;padding:12px;border:1px solid var(--hub-border);border-radius:10px;color:inherit;text-decoration:none;background:transparent;overflow-wrap:break-word;}
+.rz-hub .scholarships .entries, .rz-hub .level-grid {gap:16px;}
+.rz-hub .scholarships .entry.opportunity {padding:18px 16px;}
+.rz-hub .scholarships .entry.opportunity h4 {margin-bottom:10px;}
+.rz-hub .entry h4 {font-family:var(--rz-font-heading);font-size:var(--rz-text-body);font-weight:600;line-height:1.35;color:var(--hub-ink);margin:0 0 7px;}
+.rz-hub .level {padding:0;}.rz-hub .level summary {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:18px 16px;cursor:pointer;list-style:none;}.rz-hub .level strong {color:var(--rz-accent);margin-right:8px;}.rz-hub .plus {color:var(--rz-accent);}.rz-hub .pending {padding:0 16px 18px;margin:0;font-size:var(--rz-text-small);}
+.rz-hub summary::-webkit-details-marker {display:none;}.rz-hub .opportunity-meta {display:flex;flex-wrap:wrap;gap:4px 10px;font-size:var(--rz-text-small);line-height:1.45;}.rz-hub .opportunity-meta span:first-child {color:var(--rz-accent);font-weight:600;}.rz-hub .external {font-family:var(--rz-font-body);font-size:var(--rz-text-small);color:var(--rz-accent);}
+.rz-hub .entry.poem {padding:0;overflow:hidden;}.rz-hub .poem-cover {position:relative;aspect-ratio: 3.2 / 1;overflow:hidden;background:#38664f;}.rz-hub .poem-cover img {width:100%;height:100%;object-fit:cover;display:block;}.rz-hub .poem-cover:after {content:'';position:absolute;inset:0;background:linear-gradient(transparent 15%,rgba(28,56,44,.85));}.rz-hub .cover-title {position:absolute;z-index:1;bottom:9px;right:12px;left:12px;color:white;font-weight:600;font-size:var(--rz-text-body);}.rz-hub .poem-content {padding:12px;}.rz-hub blockquote {font-size:var(--rz-text-small);font-style:italic;line-height:1.55;margin:0 0 8px;padding:0;border:0;}.rz-hub .poem-line {display:block;}.rz-hub .attribution {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:var(--rz-text-small);border-top:1px solid var(--hub-border);padding-top:8px;}.rz-hub .attribution span {color:var(--rz-accent);}
+.rz-hub .footer-link,.rz-hub .more-opportunities {margin-top:auto;}.rz-hub .footer-link,.rz-hub .more-opportunities summary {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--rz-accent);font-size:var(--rz-text-body);font-weight:600;text-decoration:none;min-height:44px;cursor:pointer;list-style:none;border-top:1px solid var(--hub-border);padding-top:8px;}.rz-hub .show-less,.rz-hub .more-opportunities[open] .show-more {display:none;}.rz-hub .more-opportunities[open] .show-less {display:inline;}.rz-hub .extra-opportunities {max-height:300px;overflow-y:auto;padding:4px;overscroll-behavior:contain;}.rz-hub .entry:hover {border-color:var(--rz-accent);}.rz-hub a:focus-visible,.rz-hub summary:focus-visible {outline:2px solid var(--rz-accent);outline-offset:2px;}
+.dark .ramzuna-programmes .rz-hub .rz-card {background:#202a27;--hub-ink:#f5f5f4;--hub-border:#46534e;--rz-accent:#a9cbb4;}.dark .ramzuna-programmes .rz-hub .rz-icon {background:#34483b;}
+@media (max-width: 600px) {
+.ramzuna-programmes .rz-hub .rz-head h2 {max-width:100%;margin-inline:auto;font-size:1.5rem;line-height:1.25;text-wrap:balance;}
+}
 </style>
 
 <script>
