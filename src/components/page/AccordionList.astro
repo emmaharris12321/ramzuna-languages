@@ -7,7 +7,7 @@ function renderAnswer(text: string) {
   return escaped.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|\/)[^)]+)\)/g, (_, label, url) => `<a class="font-semibold text-primary-600 underline underline-offset-4 dark:text-primary-300" href="${url}">${label}</a>`);
 }
 ---
-<div class="mx-auto max-w-3xl space-y-2.5 sm:space-y-4">
+<div class="rz-faq-list mx-auto max-w-3xl space-y-2.5 sm:space-y-4">
   {items.map((item) => (
     <details class="acc group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm open:border-primary-200 dark:border-gray-800 dark:bg-gray-800">
       <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-3.5 py-2.5 text-left sm:min-h-14 sm:gap-4 sm:p-6">

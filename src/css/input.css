@@ -389,13 +389,12 @@ main, footer { overflow-wrap: break-word; }
    PHONE LAYOUT (<= 639px)
    Goal: cards and boxes stay compact and do not each fill a whole
    screen. Desktop and tablet layouts are untouched.
-   1) Editorial cards use the shared responsive grid in site-layout.css.
+   1) Card collections stay in their responsive grid.
    2) safety net   – oversized sections/cards on every other page.
    3) bottom bars  – slimmer cookie banner and Contact/Donate bar.
    ================================================================== */
 @media (max-width: 639px) {
-  /* Editorial grids use the shared grid in site-layout.css, not swipe rows. */
-
+  /* Card collections use their native grid; no forced horizontal swipe rows. */
   /* 2) Safety net for other pages: big sections and big cards */
   section.py-16, section.py-20, section.py-24, section.py-28 {
     padding-block: 2.5rem;

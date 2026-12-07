@@ -224,16 +224,16 @@ const checkIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13
   />
 
   <!-- Why study -->
-  <section id="why" class="scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
+  <section id="why" class="rz-page-section scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionIntro badge="Why study with us" title="Learning that works for you" />
-      <img src="/assets/img/student-conversation-photo.jpg" alt="A live online lesson: a teacher's slide asking 'Do you think every story is literature?' beside the students' video tiles" class="mx-auto mb-8 aspect-[16/10] w-full max-w-3xl rounded-2xl border border-gray-200 object-cover object-[20%_50%] shadow-sm sm:aspect-[2.3/1] sm:object-center dark:border-gray-800" loading="lazy" />
+      <img src="/assets/img/student-conversation-photo.jpg" alt="A live online lesson: a teacher's slide asking 'Do you think every story is literature?' beside the students' video tiles" class="rz-page-media mx-auto mb-8 aspect-[16/10] w-full max-w-3xl rounded-2xl border border-gray-200 object-cover object-[20%_50%] shadow-sm sm:aspect-[2.3/1] sm:object-center dark:border-gray-800" loading="lazy" />
       <RowList items={perkRows} surface="cream" />
     </div>
   </section>
 
   <!-- Programmes -->
-  <section id="programmes" class="scroll-mt-24 py-9 sm:py-20 lg:py-24">
+  <section id="programmes" class="rz-page-section scroll-mt-24 py-9 sm:py-20 lg:py-24">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionIntro badge="Programmes" title={page.servicesGrid.title} description={page.servicesGrid.description} />
 
@@ -315,7 +315,7 @@ const checkIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13
   </section>
 
   <!-- Who can join -->
-  <section id="who" class="scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
+  <section id="who" class="rz-page-section scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionIntro badge="Who can join" title="Is this programme for you?" description="Ramzunā Languages was created specifically for Palestinian students. Here is who we welcome into the programme." />
       <RowList items={eligibilityRows} surface="cream" />
@@ -323,7 +323,7 @@ const checkIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13
   </section>
 
   <!-- How it works -->
-  <section id="how" class="scroll-mt-24 bg-accent-600 py-9 sm:py-20 lg:py-24">
+  <section id="how" class="rz-page-section scroll-mt-24 bg-accent-600 py-9 sm:py-20 lg:py-24">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionIntro inverse badge="Getting started" title="From sign-up to fluency" description="Four steps to your first lesson." />
       <StepList inverse steps={steps} />
@@ -331,7 +331,7 @@ const checkIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13
   </section>
 
   <!-- Curriculum -->
-  <section id="curriculum" class="scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
+  <section id="curriculum" class="rz-page-section scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionIntro badge="Curriculum" title="English programme curriculum" description="Ramzunā Languages has developed its own English programme curriculum. Here is which classes follow it, how it is developed, how we assess students before they begin, and how learning is assessed at the end of the programme." />
       <div class="mx-auto mb-8 grid max-w-4xl gap-4 sm:grid-cols-2">
@@ -364,7 +364,7 @@ const checkIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="scroll-mt-24 py-9 sm:py-20 lg:py-24">
+  <section id="faq" class="rz-page-section scroll-mt-24 py-9 sm:py-20 lg:py-24">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionIntro badge="Questions" title="FAQs" description="Practical information about studying with Ramzunā Languages." />
       <AccordionList items={studentFAQs} />

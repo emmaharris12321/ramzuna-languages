@@ -4,7 +4,7 @@ interface Props { label: string; text: string; href?: string; cta?: string; exte
 const { label, text, href, cta, external = false, tone = 'closed' } = Astro.props;
 ---
 <div class:list={['text-white', tone === 'open' ? 'bg-primary-600' : 'bg-accent-600']}>
-  <div class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 sm:gap-6 sm:px-8 sm:py-8 md:flex-row md:items-center md:justify-between md:gap-12">
+  <div class="rz-status-inner mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 sm:gap-6 sm:px-8 sm:py-8 md:flex-row md:items-center md:justify-between md:gap-12">
     <div class="min-w-0 max-w-3xl">
       <p class="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.14em] sm:text-base sm:tracking-[0.16em] text-[#f3dcab]">
         <span class="h-2.5 w-2.5 rounded-full bg-[#f3dcab]" aria-hidden="true"></span>{label}

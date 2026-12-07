@@ -17,10 +17,10 @@ function openingLines(body: string = '') {
 }
 ---
 <section class="rz-section rz-hub" aria-label="Learning resources, scholarships and Palestinian voices">
-  <div class="container mx-auto px-4 lg:px-8">
+  <div class="rz-wrap">
     <header class="rz-head"><p class="rz-eyebrow">Explore Ramzunā</p><h2>Learning, opportunities and Palestinian voices</h2></header>
-    <div class="rz-editorial-grid rz-editorial-grid--dense mt-6 sm:mt-12">
-      <article class="rz-editorial-card rz-card plans">
+    <div class="rz-grid">
+      <article class="rz-card plans">
         <div class="hub-heading"><div class="rz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg></div><h3>Resource Plans by Level</h3></div>
         <p class="rz-description">Language learning pathways</p>
         <div class="entries level-grid">
@@ -28,7 +28,7 @@ function openingLines(body: string = '') {
         </div>
         <a class="footer-link" href="/resources">Explore existing resources <span aria-hidden="true">→</span></a>
       </article>
-      <article class="rz-editorial-card rz-card scholarships">
+      <article class="rz-card scholarships">
         <div class="hub-heading"><div class="rz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg></div><h3>Scholarships &amp; Opportunities</h3></div>
         <p class="rz-description">Upcoming deadlines &amp; opportunities</p>
         <div class="entries" id="featured-scholarships">
@@ -37,7 +37,7 @@ function openingLines(body: string = '') {
         <a class="footer-link" href="/resources/scholarships">View all opportunities ({opportunities.length}) <span aria-hidden="true">→</span></a>
         
       </article>
-      <article class="rz-editorial-card rz-card voices">
+      <article class="rz-card voices">
         <div class="hub-heading"><div class="rz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v12H9l-5 4zM8 9h8M8 13h5"/></svg></div><h3>Palestinian Voices</h3></div>
         <p class="rz-description">Poetry from our collection</p>
         <div class="entries">
@@ -50,6 +50,7 @@ function openingLines(body: string = '') {
 </section>
 <style is:global>
 .ramzuna-programmes .rz-hub .rz-card { --rz-accent:#38664f; --hub-ink:#202832; --hub-border:#e2e6e4; background:#fff; border:1px solid var(--hub-border); border-radius:16px; padding:20px; gap:0; box-shadow:0 3px 12px #20283208; }
+.ramzuna-programmes .rz-hub .rz-grid {align-items:stretch;}
 .rz-hub .hub-heading {display:flex; align-items:center; gap:10px; min-height:44px; margin-bottom:12px;}
 .ramzuna-programmes .rz-hub .hub-heading h3 {color:var(--hub-ink); font-size:var(--rz-text-card); margin:0; line-height:1.25;}
 .ramzuna-programmes .rz-hub .rz-icon {width:36px;height:36px;border-radius:50%;margin:0;background:#edf4ef;color:var(--rz-accent);}
@@ -66,6 +67,9 @@ function openingLines(body: string = '') {
 .rz-hub .entry.poem {padding:0;overflow:hidden;}.rz-hub .poem-cover {position:relative;aspect-ratio: 3.2 / 1;overflow:hidden;background:#38664f;}.rz-hub .poem-cover img {width:100%;height:100%;object-fit:cover;display:block;}.rz-hub .poem-cover:after {content:'';position:absolute;inset:0;background:linear-gradient(transparent 15%,rgba(28,56,44,.85));}.rz-hub .cover-title {position:absolute;z-index:1;bottom:9px;right:12px;left:12px;color:white;font-weight:600;font-size:var(--rz-text-body);}.rz-hub .poem-content {padding:12px;}.rz-hub blockquote {font-size:var(--rz-text-small);font-style:italic;line-height:1.55;margin:0 0 8px;padding:0;border:0;}.rz-hub .poem-line {display:block;}.rz-hub .attribution {display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:var(--rz-text-small);border-top:1px solid var(--hub-border);padding-top:8px;}.rz-hub .attribution span {color:var(--rz-accent);}
 .rz-hub .footer-link,.rz-hub .more-opportunities {margin-top:auto;}.rz-hub .footer-link,.rz-hub .more-opportunities summary {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--rz-accent);font-size:var(--rz-text-body);font-weight:600;text-decoration:none;min-height:44px;cursor:pointer;list-style:none;border-top:1px solid var(--hub-border);padding-top:8px;}.rz-hub .show-less,.rz-hub .more-opportunities[open] .show-more {display:none;}.rz-hub .more-opportunities[open] .show-less {display:inline;}.rz-hub .extra-opportunities {max-height:300px;overflow-y:auto;padding:4px;overscroll-behavior:contain;}.rz-hub .entry:hover {border-color:var(--rz-accent);}.rz-hub a:focus-visible,.rz-hub summary:focus-visible {outline:2px solid var(--rz-accent);outline-offset:2px;}
 .dark .ramzuna-programmes .rz-hub .rz-card {background:#202a27;--hub-ink:#f5f5f4;--hub-border:#46534e;--rz-accent:#a9cbb4;}.dark .ramzuna-programmes .rz-hub .rz-icon {background:#34483b;}
+@media (max-width: 600px) {
+.ramzuna-programmes .rz-hub .rz-head h2 {max-width:100%;margin-inline:auto;font-size:1.5rem;line-height:1.25;text-wrap:balance;}
+}
 </style>
 
 <script>
