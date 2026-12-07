@@ -1,0 +1,216 @@
+---
+import HomeSectionFrame from './HomeSectionFrame.astro';
+---
+<HomeSectionFrame title="Get Involved" badge="Join the effort" label="Get involved">
+<div class="involvement-grid">
+<article class="rz-card">
+  <div class="rz-icon" aria-hidden="true">👥</div>
+  <h3>Teach with Us</h3>
+  <p class="rz-description">
+    Share your knowledge and teach English, French or German
+    to Palestinian students. Applications are closed for the
+    autumn term — read about the role for when they reopen.
+  </p>
+  <a href="/teach-with-us" class="rz-button">
+    Learn More
+    <span class="rz-arrow" aria-hidden="true">→</span>
+  </a>
+</article>
+
+<article class="rz-card rz-green">
+  <div class="rz-icon" aria-hidden="true">🎓</div>
+  <h3>Get your Work Published</h3>
+  <p class="rz-description">
+    Send us your art pieces, articles, and poems, and and we will publish them on our     
+    website and social media channels.
+  </p>
+  <a href="/palestinian-voices" class="rz-button">
+    Learn More
+    <span class="rz-arrow" aria-hidden="true">→</span>
+  </a>
+</article>
+
+<article class="rz-card rz-maroon">
+  <div class="rz-icon" aria-hidden="true">🤝</div>
+  <h3>Make a Donation</h3>
+  <p class="rz-description">
+    Help us continue our work and reach more students.
+  </p>
+  <a href="/donate" class="rz-button">
+    Donate Now
+    <span class="rz-arrow" aria-hidden="true">→</span>
+  </a>
+</article>
+</div>
+</HomeSectionFrame>
+<style>
+  .involvement-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; min-width: 0; }
+  @media (min-width: 900px) {
+    .involvement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  }
+  .rz-card {
+    --rz-accent: #7a222b;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+    padding: var(--rz-pad-card);
+    border: 1px solid rgba(122, 34, 43, 0.12);
+    border-radius: 16px;
+    background: #fffdfa;
+    box-shadow: 0 4px 14px rgba(42, 38, 34, 0.035);
+  }
+
+  .rz-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: rgba(122, 34, 43, 0.08);
+    font-size: 23px;
+    line-height: 1;
+  }
+
+  .rz-card h3 {
+    margin: 0 0 12px;
+    color: var(--rz-accent);
+    font-family: var(--rz-font-heading);
+    font-size: var(--rz-h3);
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .rz-description {
+    margin: 0 0 20px;
+    color: #514b44;
+    font-size: var(--rz-text-body);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .rz-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: auto;
+  }
+
+  .rz-links::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 2px;
+    margin-bottom: 10px;
+    background: var(--rz-accent);
+    opacity: 0.35;
+  }
+
+  .rz-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 10px 0;
+    color: var(--rz-accent);
+    font-size: var(--rz-text-body);
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+
+  .rz-link-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .rz-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 9px;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    margin-top: auto;
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--rz-accent);
+    color: #fff;
+    font-family: var(--rz-font-body);
+    font-size: var(--rz-text-body);
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    touch-action: manipulation;
+    overflow-wrap: anywhere;
+  }
+
+  .rz-arrow {
+    flex-shrink: 0;
+    font-size: var(--rz-text-card);
+    line-height: 1;
+  }
+
+  .rz-link:focus-visible,
+  .rz-button:focus-visible {
+    outline: 3px solid var(--rz-accent);
+    outline-offset: 4px;
+  }
+
+  .rz-green {
+    --rz-accent: #38664f;
+    background: #eaf0e9;
+    border-color: #d3dfd3;
+  }
+
+  .rz-green .rz-icon {
+    background: #d9e6da;
+  }
+
+  .rz-maroon {
+    background: #7a222b;
+    border-color: #7a222b;
+  }
+
+  .rz-maroon .rz-icon {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .rz-maroon h3 {
+    color: #fff;
+  }
+
+  .rz-maroon .rz-description {
+    color: #f5e9e9;
+  }
+
+  .rz-maroon .rz-button {
+    background: #fffdfa;
+    color: #7a222b;
+  }
+
+  .rz-maroon .rz-button:focus-visible {
+    outline-color: #fff;
+  }
+
+
+  :global(.dark) .rz-card:not(.rz-maroon) { background: #202a27; border-color: #46534e; --rz-accent: #edb9bf; }
+  :global(.dark) .rz-card.rz-green { background: #283d31; --rz-accent: #b8d5c2; }
+  :global(.dark) .rz-card:not(.rz-maroon) .rz-description { color: #d9e0db; }
+  :global(.dark) .rz-card.rz-green .rz-icon { background: #34483b; }
+  :global(.dark) .rz-card:not(.rz-maroon) .rz-button { color: #202a27; }
+  @media (hover: hover) and (pointer: fine) {
+    .rz-link:hover, .rz-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+  }
+</style>

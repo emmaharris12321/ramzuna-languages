@@ -518,28 +518,6 @@ main, footer { overflow-wrap: break-word; }
   }
   .band .swipe-row { --gutter: 1.25rem; }
 
-  /* Homepage programme cards: same swipe row + smaller cards */
-  .ramzuna-programmes .rz-grid {
-    display: flex !important;
-    gap: 0.75rem !important;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin-inline: -1rem;
-    padding: 0.25rem 1rem 0.75rem;
-    scroll-padding-inline: 1rem;
-    scrollbar-width: none;
-  }
-  .ramzuna-programmes .rz-grid::-webkit-scrollbar { display: none; }
-  .ramzuna-programmes .rz-grid > * { flex: 0 0 82%; scroll-snap-align: start; }
-  .ramzuna-programmes .rz-section .rz-card,
-  .ramzuna-programmes .rz-section.rz-teaching .rz-card {
-    min-height: 0;
-    padding: var(--rz-pad-card);
-  }
-  .ramzuna-programmes .rz-section { padding-block: 24px; }
-  /* Cards of different lengths keep their own height (no empty space) */
-  .ramzuna-programmes .rz-hub .rz-grid { align-items: flex-start; }
-
   /* 2) Safety net for other pages: big sections and big cards */
   section.py-16, section.py-20, section.py-24, section.py-28 {
     padding-block: 2.5rem;
