@@ -12,6 +12,9 @@
        H1 32 -> 48 | H2 28 -> 36 | H3 20 -> 22 | body 16 | small 14
      Card padding follows the testimonials card: 18px on phones -> 28px on desktop. */
   --rz-pad-card: clamp(1.125rem, 0.6rem + 2.2vw, 1.75rem);
+  /* Section rhythm only: keep card padding and all content widths unchanged. */
+  --rz-section-space: 3rem;
+  --rz-section-continuation: 1.5rem;
   --rz-h1: clamp(2rem, 1.25rem + 3vw, 3rem);
   --rz-h2: clamp(1.75rem, 1.2rem + 1.9vw, 2.25rem);
   --rz-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.375rem);
@@ -496,4 +499,21 @@ main .table-scroll-hint[hidden] { display: none; }
   #cookie-consent p { font-size: 0.8125rem; line-height: 1.35; }
   #cookie-consent .shrink-0 { gap: 0.5rem; }
   #cookie-consent .shrink-0 > button { min-height: 40px; padding-block: 0.4rem; }
+}
+
+
+/* Extra breathing room for major page sections, not nested cards or exercises.
+   The existing full-width backgrounds remain continuous. Larger utility-based
+   sections already have generous tablet/desktop spacing, which is preserved. */
+@media (min-width: 640px) {
+  :root { --rz-section-space: 4rem; --rz-section-continuation: 2rem; }
+}
+@media (min-width: 1024px) {
+  :root { --rz-section-space: 4.5rem; --rz-section-continuation: 2rem; }
+}
+@media (max-width: 639px) {
+  #main-content > section:not(:first-child):not(.quote-section-photo):is(.py-9, .py-10, .py-12, .py-14, .py-16, .py-20, .py-24, .py-28, .band) {
+    padding-top: var(--rz-section-space);
+    padding-bottom: var(--rz-section-space);
+  }
 }

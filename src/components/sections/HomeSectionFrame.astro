@@ -22,11 +22,11 @@ const { title, badge, label, compactTitle = false, continuation = false, orienta
   .home-section {
     box-sizing: border-box;
     width: 100%;
-    padding-block: clamp(2rem, 4vw, 3.5rem);
+    padding-block: var(--rz-section-space);
     background: #f7f1e8;
     color: #2a2622;
   }
-  .home-section.continuation { padding-top: 0; }
+  .home-section.continuation { padding-top: var(--rz-section-continuation); }
   .home-wrap {
     width: 82%;
     max-width: 580px;
