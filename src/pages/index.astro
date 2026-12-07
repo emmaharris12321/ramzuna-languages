@@ -9,6 +9,7 @@ import HomePalestinianVoices from '@/components/sections/HomePalestinianVoices.a
 import HowItWorks from '@/components/sections/HowItWorks.astro';
 import Terms from '@/components/sections/Terms.astro';
 import TestimonialsCarousel from '@/components/sections/TestimonialsCarousel.astro';
+import HomeCommunityVideo from '@/components/sections/HomeCommunityVideo.astro';
 import BlogTeaser from '@/components/sections/BlogTeaser.astro';
 import CTA from '@/components/sections/CTA.astro';
 import { getHomepage } from '@/data/site';
@@ -35,6 +36,7 @@ const page = await getHomepage();
   <HomePalestinianVoices />
   <BlogTeaser />
   <TestimonialsCarousel />
+  <HomeCommunityVideo />
   {page.cta && <CTA {...page.cta} title={combinedStatus.homeTitle} description={combinedStatus.homeText} />}
 
   <!-- Closing Quote -->
