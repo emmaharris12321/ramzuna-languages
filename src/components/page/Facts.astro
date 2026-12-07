@@ -8,7 +8,7 @@ const { items } = Astro.props;
     <dl class="mx-auto grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 shadow-md lg:grid-cols-4 dark:border-gray-800 dark:bg-gray-800">
       {items.map((f) => (
         <div class="bg-white px-3 py-3 text-center sm:px-4 sm:py-6 dark:bg-gray-900">
-          <dt class="font-display text-xl font-semibold text-primary-600 sm:text-2xl dark:text-primary-300">{f.value}</dt>
+          <dt class="font-display text-lg font-semibold text-primary-600 sm:text-2xl dark:text-primary-300">{f.value}</dt>
           <dd class="mt-0.5 text-xs text-gray-600 sm:mt-1 sm:text-sm dark:text-gray-400">{f.label}</dd>
         </div>
       ))}

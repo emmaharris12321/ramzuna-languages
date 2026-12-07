@@ -26,10 +26,10 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
           <p class="mt-4 text-base text-gray-600 dark:text-gray-400">{description}</p>
         </div>
 
-        <div class="swipe-row mt-6 grid gap-8 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rz-editorial-grid mt-6 sm:mt-12">
           {posts.map((post, index) => (
             <article
-              class="group overflow-hidden rounded-2xl bg-white shadow-soft transition-all hover:shadow-soft-lg dark:bg-gray-900"
+              class="rz-editorial-card rz-blog-card group overflow-hidden rounded-2xl bg-white shadow-soft transition-all hover:shadow-soft-lg dark:bg-gray-900"
               data-animate="fade-in-up"
               data-delay={100 + index * 50}
             >
@@ -42,7 +42,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
                     loading="lazy"
                   />
                 </div>
-                <div class="p-6">
+                <div class="rz-editorial-body p-6">
                   <span class="inline-flex items-center rounded-full bg-primary-100 px-2.5 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
                     {post.data.category}
                   </span>

@@ -5,12 +5,12 @@ const { label, text, href, cta, external = false } = Astro.props;
 ---
 <section class="py-6 sm:py-10 lg:py-12" aria-label={label}>
   <div class="container mx-auto px-4 lg:px-8">
-    <div class="mx-auto flex max-w-4xl flex-col gap-3 rounded-xl border border-gray-200 border-l-4 border-l-accent-600 bg-white p-[1.125rem] shadow-sm sm:p-6 md:flex-row md:items-center md:justify-between md:gap-8 dark:border-gray-800 dark:border-l-accent-400 dark:bg-gray-900">
+    <div class="mx-auto flex max-w-4xl flex-col gap-3 rounded-xl border border-gray-200 border-l-4 border-l-accent-600 bg-white p-4 shadow-sm sm:p-6 md:flex-row md:items-center md:justify-between md:gap-8 dark:border-gray-800 dark:border-l-accent-400 dark:bg-gray-900">
       <div class="min-w-0">
         <p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">{label}</p>
-        <p class="mt-1.5 text-base leading-relaxed text-gray-600 dark:text-gray-400">{text}</p>
+        <p class="mt-1 text-sm leading-relaxed sm:text-base text-gray-600 dark:text-gray-400">{text}</p>
       </div>
-      <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} class="inline-flex min-h-11 shrink-0 items-center justify-center self-start rounded-lg bg-accent-600 px-5 py-2.5 text-base md:self-auto font-semibold text-white shadow-sm transition-colors hover:bg-accent-700">{cta}</a>
+      <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} class="inline-flex min-h-11 shrink-0 items-center justify-center self-start rounded-lg bg-accent-600 px-5 py-2.5 text-sm md:self-auto font-semibold text-white shadow-sm transition-colors hover:bg-accent-700">{cta}</a>
     </div>
   </div>
 </section>

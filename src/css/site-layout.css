@@ -68,10 +68,8 @@
   max-width: var(--rz-content);
 }
 #main-content .ramzuna-programmes { width: 100%; max-width: none; }
-#main-content .ramzuna-programmes .rz-section { padding-inline: var(--rz-gutter); padding-block: var(--rz-section-space); }
-#main-content .ramzuna-programmes .rz-wrap { max-width: var(--rz-content); }
+#main-content .ramzuna-programmes .rz-section { padding-block: var(--rz-section-space); }
 #main-content .tm-section { padding-inline: var(--rz-gutter); }
-#main-content .rz-showcase-grid { width: 100%; max-width: 68rem; margin-inline: auto; }
 /* Preserve the original narrower testimonial reading rail; share only outer gutters. */
 #main-content .band,
 #main-content > section:is(.py-12,.py-16,.py-20,.py-24,.py-28),
@@ -169,21 +167,6 @@
   }
   #main-content .lesson-five.lesson-english .cc-box { grid-template-columns: minmax(0,1fr); }
   #main-content .lesson-five.lesson-english .gap-text input.gap { max-width: calc(100% - 8px); }
-  /* Keep both sides of mobile swipe rows inside the section's background frame.
-     The track can still scroll, but no longer bleeds out to the screen edges. */
-  #main-content .swipe-row,
-  #main-content .band .swipe-row,
-  #main-content .ramzuna-programmes .rz-grid {
-    --gutter: 0px;
-    margin-inline: 0;
-    padding-inline: 0;
-    scroll-padding-inline: 0;
-    min-width: 0;
-    max-width: 100%;
-  }
-  #main-content .rz-showcase-grid {
-    width: calc(100% - 1.5rem);
-  }
   /* iOS Safari zooms focused text controls below 16 CSS px. */
   #main-content :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { font-size: 1rem; }
   #mobile-cta a, #cookie-consent button { min-height: 44px; }
@@ -231,4 +214,66 @@ body { padding-top: env(safe-area-inset-top, 0px); }
 }
 #main-content :is(.lesson-two,.lesson-five) :is(.dialogue,.reading,.grammar-grid article,.word-mark,.fill-sentences,.task-card,.pick-q,.open-q,.gap-text,.cc-box) {
   border-radius: var(--rz-panel-radius);
+}
+
+/* Editorial cards: the homepage BlogTeaser is the visual reference.
+   Use a real grid (not horizontal scrolling), the same rail, and a shared
+   card surface. Content-heavy panels have a testimonial-width rail on phones. */
+#main-content .rz-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+#main-content .rz-editorial-grid > * { min-width: 0; max-width: 100%; }
+#main-content .rz-editorial-card {
+  box-sizing: border-box;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px -4px rgba(0,0,0,.1);
+  min-width: 0;
+  min-height: 0;
+  overflow-wrap: break-word;
+}
+#main-content .rz-editorial-grid > .rz-editorial-card:not(.rz-blog-card) { padding: 1rem; }
+#main-content .rz-editorial-card .rz-editorial-body { padding: 1rem; }
+#main-content .rz-editorial-card :is(h3,.rz-editorial-title) {
+  font-family: var(--rz-font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+#main-content .rz-editorial-card :is(.rz-description,.rz-editorial-description) { font-size: .875rem; line-height: 1.5; }
+#main-content .rz-editorial-grid--dense { width: 82%; max-width: 580px; }
+@media (max-width: 359px) {
+  #main-content .rz-editorial-grid--dense { width: 100%; }
+}
+@media (min-width: 360px) {
+  #main-content .rz-editorial-grid:not(.rz-editorial-grid--dense) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (min-width: 640px) {
+  #main-content .rz-editorial-grid { gap: 1.5rem; }
+  #main-content .rz-editorial-grid > .rz-editorial-card:not(.rz-blog-card),
+  #main-content .rz-editorial-card .rz-editorial-body { padding: 1.5rem; }
+  #main-content .rz-editorial-grid--dense { width: 100%; max-width: var(--rz-content); grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (min-width: 1024px) {
+  #main-content .rz-editorial-grid, #main-content .rz-editorial-grid:not(.rz-editorial-grid--dense) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; }
+}
+@media (max-width: 639px) {
+  #main-content .rz-editorial-card :is(h3,.rz-editorial-title) { font-size: 1rem; }
+  #main-content .rz-editorial-card .rz-link { font-size: .875rem; gap: .375rem; max-width: 100%; }
+  #main-content .rz-editorial-card .rz-button { font-size: .875rem; padding-inline: .625rem; }
+  #main-content .rz-editorial-card .rz-arrow { font-size: 1rem; }
+  #main-content .rz-editorial-card .rz-link-label { overflow-wrap: break-word; }
+  #main-content .rz-editorial-card .rz-icon { width: 36px; height: 36px; font-size: 20px; margin-bottom: 12px; }
+  #main-content .rz-hub .rz-head h2 { font-size: 1.5rem; line-height: 1.25; max-width: 24ch; margin-inline: auto; }
+  #main-content .rz-hub .hub-heading { gap: .5rem; }
+  #main-content .rz-hub .hub-heading .rz-icon { margin: 0; }
+  #main-content .rz-hub .entries { gap: .625rem; }
+  #main-content .rz-hub .level summary, #main-content .rz-hub .scholarships .entry.opportunity { padding: .75rem; }
+  #main-content .rz-hub .entry h4 { font-size: .9375rem; }
+  #main-content .rz-hub .footer-link { font-size: .875rem; }
 }
