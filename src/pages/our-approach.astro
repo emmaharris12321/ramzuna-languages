@@ -50,7 +50,7 @@ const principles: Principle[] = [
     <img src="/assets/img/approach-hero-wide.webp" alt="" width="3840" height="733" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover object-center" />
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/50 to-black/10" aria-hidden="true"></div>
     <div class="container mx-auto px-4 pb-8 pt-24 text-center sm:pb-12 lg:px-8">
-      <h1 class="font-display text-3xl font-semibold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] sm:text-4xl lg:text-5xl">Our Approach</h1>
+      <h1 class="font-display text-[2rem] leading-[1.15] font-semibold text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)] sm:text-4xl lg:text-5xl">Our Approach</h1>
       <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.45)]">Language education that values communication, cultural identity and the circumstances in which learning takes place.</p>
       <nav class="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-white/80" aria-label="Breadcrumb">
         <a href="/" class="transition-colors hover:text-white hover:underline">Home</a>
@@ -83,7 +83,7 @@ const principles: Principle[] = [
             <span class="font-display text-3xl text-primary-700 dark:text-primary-300" aria-hidden="true">{p.number}</span>
             <div>
               <h3 class="font-display text-2xl font-semibold text-gray-900 dark:text-white">{p.title}</h3>
-              <p class="mt-2 text-sm text-primary-700 dark:text-primary-300">{p.tags.join(' · ')}</p>
+              <p class="mt-2 text-base sm:text-sm text-primary-700 dark:text-primary-300">{p.tags.join(' · ')}</p>
             </div>
             <p class="text-base leading-relaxed text-gray-700 dark:text-gray-300">{p.description}</p>
           </article>

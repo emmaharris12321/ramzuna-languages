@@ -12,6 +12,11 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 <style is:global>
   /* How We Teach: three vertical cards on wider screens */
   @container (min-width: 880px) {
+    .ramzuna-programmes .rz-section.rz-teaching .rz-card {
+      min-height: 440px;
+      padding: 28px 36px;
+    }
+
     .ramzuna-programmes .rz-section.rz-teaching .rz-icon {
       width: 56px;
       height: 56px;
@@ -36,7 +41,7 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 
   .ramzuna-programmes {
     width: 100%;
-    max-width: 1280px;
+    max-width: 960px;
     margin: 0 auto;
     background: #f7f1e8;
     color: #2a2622;
@@ -49,6 +54,13 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
   .ramzuna-programmes .rz-section {
     width: 100%;
     padding: 36px 16px;
+  }
+
+  @media (min-width: 640px) {
+    .ramzuna-programmes .rz-section {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
   }
 
   @media (min-width: 1024px) {
@@ -113,14 +125,12 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     opacity: 0.35;
   }
 
-  @media (min-width: 640px) {
-    .ramzuna-programmes .rz-layout-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: stretch;
-      gap: var(--card-gap);
-      width: 100%;
-    }
+  .ramzuna-programmes .rz-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
   }
 
   .ramzuna-programmes .rz-card {
@@ -129,9 +139,9 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     flex-direction: column;
     min-width: 0;
     margin: 0;
-    padding: var(--card-pad);
+    padding: 26px;
     border: 1px solid rgba(122, 34, 43, 0.12);
-    border-radius: var(--card-radius);
+    border-radius: 16px;
     background: #fffdfa;
     box-shadow: 0 4px 14px rgba(42, 38, 34, 0.035);
   }
@@ -153,7 +163,7 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     margin: 0 0 12px;
     color: var(--rz-accent);
     font-family: var(--rz-font-heading);
-    font-size: var(--rz-text-body);
+    font-size: var(--rz-h3);
     font-weight: 600;
     line-height: 1.35;
     overflow-wrap: anywhere;
@@ -277,20 +287,37 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     outline-color: #fff;
   }
 
-  @media (min-width: 640px) {
-    @container (max-width: 879px) {
-      .ramzuna-programmes .rz-layout-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-
+  @container (max-width: 879px) {
+    .ramzuna-programmes .rz-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
 
-    @supports not (container-type: inline-size) {
-      @media (max-width: 960px) {
-        .ramzuna-programmes .rz-layout-grid {
-          grid-template-columns: 1fr;
-        }
+    .ramzuna-programmes .rz-card {
+      padding: 24px 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .ramzuna-programmes .rz-section {
+      padding-top: 30px;
+      padding-bottom: 30px;
+    }
+
+    .ramzuna-programmes .rz-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .ramzuna-programmes .rz-card {
+      padding: 24px 20px;
+    }
+  }
+
+  @supports not (container-type: inline-size) {
+    @media (max-width: 960px) {
+      .ramzuna-programmes .rz-grid {
+        grid-template-columns: 1fr;
       }
     }
   }
@@ -305,6 +332,15 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 
   /* Bigger, roomier cards on desktop — mobile stays exactly as-is */
   @media (min-width: 1280px) {
+    .ramzuna-programmes {
+      max-width: 1200px;
+    }
+
+    .ramzuna-programmes .rz-card {
+      padding: 34px 30px;
+      border-radius: 20px;
+    }
+
     .ramzuna-programmes .rz-icon {
       width: 52px;
       height: 52px;
@@ -326,48 +362,6 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
       font-size: var(--rz-text-body);
     }
   }
-
-  /* Reuse the same global swipe-row geometry as the blog on phones.
-     Do not override its card widths, gap, overflow or scroll snapping. */
-  .ramzuna-programmes .rz-card-heading { display: contents; }
-
-  /* Phones: the same card as on desktop (icon above the title, roomy padding, button or
-     links pinned to the bottom), as a swipe row 78% wide so the next card peeks in.
-     Self-contained: it does not rely on the global .swipe-row rule in input.css. */
-  @media (max-width: 639px) {
-    .ramzuna-programmes .rz-section {
-      padding: 40px 16px;
-    }
-    .ramzuna-programmes .rz-head { margin-bottom: 24px; }
-    .ramzuna-programmes .rz-head h2 { text-wrap: balance; }
-    .ramzuna-programmes .rz-head::after { width: 36px; margin-top: 14px; }
-
-    .ramzuna-programmes .rz-programme-row {
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: stretch;
-      gap: 12px;
-      width: auto;
-      margin-inline: -16px;
-      padding: 4px 16px 12px;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: 16px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .ramzuna-programmes .rz-programme-row::-webkit-scrollbar { display: none; }
-    .ramzuna-programmes .rz-programme-row > .rz-card {
-      flex: 0 0 78%;
-      min-width: 0;
-      scroll-snap-align: start;
-    }
-    .ramzuna-programmes .rz-programme-row .rz-card h3 {
-      font-size: 1.125rem;
-      line-height: 1.35;
-    }
-  }
 </style>
 
 <div class="ramzuna-programmes">
@@ -379,12 +373,10 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
           <h2>How We Teach</h2>
         </header>
 
-        <div class="swipe-row grid gap-8 rz-layout-grid rz-programme-row" tabindex="0" role="region" aria-label="Teaching programmes">
+        <div class="rz-grid">
           <article class="rz-card rz-green">
-            <div class="rz-card-heading">
-              <div class="rz-icon" aria-hidden="true">💬</div>
-              <h3>General Language Lessons</h3>
-            </div>
+            <div class="rz-icon" aria-hidden="true">💬</div>
+            <h3>General Language Lessons</h3>
             <p class="rz-description">Regular mini-group classes in English, French, and German designed to build core skills step by step. They constitute our main teaching format.</p>
             <div class="rz-links">
               <a href="/french-classes" class="rz-link"><span class="rz-link-label">French Classes</span><span class="rz-arrow" aria-hidden="true">→</span></a>
@@ -394,10 +386,8 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
             </div>
           </article>
           <article class="rz-card ">
-            <div class="rz-card-heading">
-              <div class="rz-icon" aria-hidden="true">📢</div>
-              <h3>Drop-in Sessions</h3>
-            </div>
+            <div class="rz-icon" aria-hidden="true">📢</div>
+            <h3>Drop-in Sessions</h3>
             <p class="rz-description">Level-specific exam preparation, conversation and creative sessions.</p>
             <div class="rz-links">
               <a href="/study-with-us#exam-preparation" class="rz-link"><span class="rz-link-label">Exam preparation</span><span class="rz-arrow" aria-hidden="true">→</span></a>
@@ -409,10 +399,8 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
  
           </article>
           <article class="rz-card ">
-            <div class="rz-card-heading">
-              <div class="rz-icon" aria-hidden="true">📢</div>
-              <h3>Palestinian Voices &amp; Language Resources</h3>
-            </div>
+            <div class="rz-icon" aria-hidden="true">📢</div>
+            <h3>Palestinian Voices &amp; Language Resources</h3>
             <p class="rz-description">Discover Palestinian literature, poetry and art, and explore free materials to develop your language skills beyond the classroom.</p>
             <div class="rz-links">
               <a href="/palestinian-voices" class="rz-link"><span class="rz-link-label">Palestinian Voices</span><span class="rz-arrow" aria-hidden="true">→</span></a>
@@ -434,12 +422,10 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
           <h2>Get Involved</h2>
         </header>
 
-        <div class="swipe-row grid gap-8 rz-layout-grid rz-programme-row" tabindex="0" role="region" aria-label="Ways to get involved">
+        <div class="rz-grid">
           <article class="rz-card">
-            <div class="rz-card-heading">
-              <div class="rz-icon" aria-hidden="true">👥</div>
-              <h3>Teach with Us</h3>
-            </div>
+            <div class="rz-icon" aria-hidden="true">👥</div>
+            <h3>Teach with Us</h3>
             <p class="rz-description">
               Share your knowledge and teach English, French or German
               to Palestinian students. Applications are closed for the
@@ -452,10 +438,8 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
           </article>
 
           <article class="rz-card rz-green">
-            <div class="rz-card-heading">
-              <div class="rz-icon" aria-hidden="true">🎓</div>
-              <h3>Get your Work Published</h3>
-            </div>
+            <div class="rz-icon" aria-hidden="true">🎓</div>
+            <h3>Get your Work Published</h3>
             <p class="rz-description">
               Send us your art pieces, articles, and poems, and and we will publish them on our     
               website and social media channels.
@@ -467,10 +451,8 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
           </article>
 
           <article class="rz-card rz-maroon">
-            <div class="rz-card-heading">
-              <div class="rz-icon" aria-hidden="true">🤝</div>
-              <h3>Make a Donation</h3>
-            </div>
+            <div class="rz-icon" aria-hidden="true">🤝</div>
+            <h3>Make a Donation</h3>
             <p class="rz-description">
               Help us continue our work and reach more students.
             </p>

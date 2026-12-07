@@ -13,7 +13,7 @@ import { getHomepage } from '@/data/site';
 const page = await getHomepage();
 ---
 
-<Base mainClass="home-layout" title="Free English, French & German Lessons for Palestinian Students" description="Ramzunā Languages is dedicated to providing free English, French and German education to Palestinian students through level-specific drop-in sessions and one-to-one lessons.">
+<Base title="Free English, French & German Lessons for Palestinian Students" description="Ramzunā Languages is dedicated to providing free English, French and German education to Palestinian students through level-specific drop-in sessions and one-to-one lessons.">
   <Hero {...page.hero} />
   {page.impact && <ImpactStats {...page.impact} />}
   <!-- Wave Divider -->
@@ -67,61 +67,4 @@ const page = await getHomepage();
   .quote-glyph-photo {
     color: rgba(255, 255, 255, 0.75);
   }
-</style>
-
-<style is:global>
-/* Homepage-only rules for components other than the two card collections. */
-@media (max-width: 639px) {
-  .home-layout :is(#how-it-works, #terms, .home-cta, .quote-section-photo) { padding-block: 32px; }
-  /* Keep the original timeline order and text, but reduce visual weight.
-     Adjust the connector together with the circle so it stays centred. */
-  .home-layout .home-timeline { margin-top: 1.5rem; }
-  .home-layout .home-timeline > div > div {
-    gap: .875rem;
-    padding-bottom: 1.25rem;
-    min-width: 0;
-  }
-  .home-layout .home-timeline > div > div:last-child { padding-bottom: 0; }
-  .home-layout .home-timeline .h-16.w-16 {
-    width: 2.5rem;
-    height: 2.5rem;
-    font-size: 1rem;
-    box-shadow: none;
-  }
-  .home-layout .home-timeline .h-16.w-16 svg { width: 1.25rem; height: 1.25rem; }
-  .home-layout .home-timeline .absolute.left-8.top-16 {
-    left: 1.25rem;
-    top: 2.5rem;
-    height: calc(100% - 2.5rem);
-  }
-  .home-layout .home-timeline .pt-3 { padding-top: .25rem; min-width: 0; }
-  .home-layout .home-timeline h3 { line-height: 1.35; }
-  .home-layout .home-timeline p { line-height: 1.55; overflow-wrap: break-word; }
-  .home-layout :is(#how-it-works, #terms) h2 { text-wrap: balance; }
-  .home-layout :is(#how-it-works, #terms) .max-w-3xl > p { margin-top: .75rem; }
-
-  /* Intro/closing actions: comfortable tap targets with less empty space.
-     Preserve the gallery image, slideshow, note and primary actions. */
-  .home-layout .home-hero > .container > .grid { gap: 1.5rem; }
-  .home-layout .home-hero h1 { text-wrap: balance; }
-  .home-layout .home-hero h1 + p { margin-top: 1rem; }
-  .home-layout .home-hero .mt-5.flex { gap: .5rem; }
-  .home-layout .home-hero .mt-5.flex > a,
-  .home-layout .home-cta .mt-10 > a {
-    min-height: 44px;
-    max-width: 100%;
-    padding: .625rem 1rem;
-  }
-  .home-layout .home-hero [role="note"] { margin-top: 1rem; }
-  .home-layout .home-hero .heritage-controls { bottom: .5rem; right: .5rem; }
-  .home-layout .home-hero .absolute.-bottom-5 { padding: .5rem .75rem; }
-  .home-layout .home-hero .absolute.-bottom-5 .h-12.w-12 { width: 2rem; height: 2rem; }
-  .home-layout .home-hero .absolute.-bottom-5 .h-6.w-6 { width: 1.125rem; height: 1.125rem; }
-  /* At very narrow widths, the badge should not overlap gallery controls. */
-  .home-layout .home-hero .absolute.-bottom-5 { position: relative; bottom: auto; left: auto; width: fit-content; max-width: 100%; margin: .5rem 0 0; }
-  .home-layout #impact ul { row-gap: 1rem; }
-  .home-layout .home-cta h2 { text-wrap: balance; }
-  .home-layout .home-cta .mt-6 { margin-top: .75rem; }
-  .home-layout .home-cta .mt-10 { margin-top: 1.25rem; gap: .625rem; }
-}
 </style>

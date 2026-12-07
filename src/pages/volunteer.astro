@@ -20,7 +20,7 @@ const perks = [
   <!-- Page Header -->
   <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
-      <h1 class="font-display text-3xl font-semibold text-white sm:text-4xl lg:text-5xl">Volunteer With Us</h1>
+      <h1 class="font-display text-[2rem] leading-[1.15] font-semibold text-white sm:text-4xl lg:text-5xl">Volunteer With Us</h1>
       <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
         Fluency in English, French, or German and a willingness to show up, week after week. Teaching experience is an asset, but not required.
       </p>
@@ -43,7 +43,7 @@ const perks = [
         {
           perks.map((perk) => (
             <div class="rounded-2xl bg-cream-100 p-6 text-center shadow-sm dark:bg-gray-900">
-              <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{perk.title}</h3>
+              <h3 class="text-[1.1875rem] sm:text-lg font-semibold text-gray-900 dark:text-white">{perk.title}</h3>
               <p class="mt-2 text-gray-600 dark:text-gray-400">{perk.description}</p>
             </div>
           ))
@@ -64,8 +64,8 @@ const perks = [
           roles.map((role) => (
             <div class="flex flex-col gap-2 p-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{role.title}</h3>
-                <p class="text-sm text-gray-500 dark:text-gray-400">
+                <h3 class="text-[1.1875rem] sm:text-lg font-semibold text-gray-900 dark:text-white">{role.title}</h3>
+                <p class="text-base sm:text-sm text-gray-500 dark:text-gray-400">
                   {role.commitment} &middot; {role.location}
                 </p>
               </div>
