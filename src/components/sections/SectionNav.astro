@@ -5,7 +5,7 @@ interface Props { items: { href: string; label: string }[] }
 const { items } = Astro.props;
 ---
 <div class="sticky top-16 z-30 border-b border-primary-200/60 bg-white/95 backdrop-blur lg:top-20 dark:border-gray-800 dark:bg-gray-950/95" data-section-nav>
-  <nav aria-label="On this page" class="rz-section-nav mx-auto max-w-6xl px-3 sm:px-6">
+  <nav aria-label="On this page" class="mx-auto max-w-6xl px-3 sm:px-6">
     <ul class="section-nav-scroll flex gap-2 overflow-x-auto py-2.5 lg:justify-center">
       {items.map((item) => (
         <li class="shrink-0">

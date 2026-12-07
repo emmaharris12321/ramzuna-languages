@@ -11,9 +11,9 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 
 <style is:global>
   /* How We Teach: three vertical cards on wider screens */
-  @media (min-width: 1024px) {
+  @container (min-width: 880px) {
     .ramzuna-programmes .rz-section.rz-teaching .rz-card {
-      min-height: 0;
+      min-height: 440px;
       padding: 28px 36px;
     }
 
@@ -72,7 +72,6 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 
   .ramzuna-programmes .rz-wrap {
     width: 100%;
-    max-width: 70rem;
     margin: 0 auto;
   }
 
@@ -164,7 +163,7 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     margin: 0 0 12px;
     color: var(--rz-accent);
     font-family: var(--rz-font-heading);
-    font-size: var(--rz-text-body);
+    font-size: var(--rz-h3);
     font-weight: 600;
     line-height: 1.35;
     overflow-wrap: anywhere;
@@ -288,14 +287,9 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     outline-color: #fff;
   }
 
-  @media (max-width: 1023px) {
-    .ramzuna-programmes .rz-wrap {
-      width: 100%;
-      max-width: 40rem;
-    }
-
+  @container (max-width: 879px) {
     .ramzuna-programmes .rz-grid {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: 1fr;
       gap: 16px;
     }
 
@@ -310,13 +304,8 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
       padding-bottom: 30px;
     }
 
-    .ramzuna-programmes .rz-wrap {
-      width: 100%;
-      max-width: 38rem;
-    }
-
     .ramzuna-programmes .rz-grid {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: 1fr;
       gap: 16px;
     }
 
@@ -328,7 +317,7 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
   @supports not (container-type: inline-size) {
     @media (max-width: 960px) {
       .ramzuna-programmes .rz-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
       }
     }
   }
@@ -426,7 +415,7 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
   {showHub && <HomeLearningHub />}
 
   {showInvolved && (
-    <section class="rz-section rz-involved" aria-label="Get involved">
+    <section class="rz-section" aria-label="Get involved">
       <div class="rz-wrap">
         <header class="rz-head">
           <p class="rz-eyebrow">Join the effort</p>
@@ -452,7 +441,7 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
             <div class="rz-icon" aria-hidden="true">🎓</div>
             <h3>Get your Work Published</h3>
             <p class="rz-description">
-              Send us your art pieces, articles, and poems, and we will publish them on our     
+              Send us your art pieces, articles, and poems, and and we will publish them on our     
               website and social media channels.
             </p>
             <a href="/palestinian-voices" class="rz-button">

@@ -151,7 +151,7 @@ const formats = [
   <!-- Page Header -->
   <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
-      <h1 class="rz-page-title font-display font-semibold text-white">English Classes</h1>
+      <h1 class="font-display text-[2rem] leading-[1.15] font-semibold text-white sm:text-4xl lg:text-5xl">English Classes</h1>
       <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
         Free English lessons for Palestinian students: five stages from first words to fluent, confident conversation, one clear path.
       </p>
@@ -172,7 +172,7 @@ const formats = [
         <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
           Find Your Level
         </div>
-        <h2 class="rz-section-title font-display font-semibold tracking-tight text-gray-900 dark:text-white">
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
           Five stages, one clear path
         </h2>
         <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-gray-600 dark:text-gray-400">
@@ -206,7 +206,7 @@ const formats = [
                   <span class="text-xs font-medium uppercase tracking-wider sm:block text-gray-400 dark:text-gray-500">{level.label}</span>
                 </div>
                 <div class="col-span-2 row-start-2 sm:flex-1">
-                  <h3 class="font-display text-lg font-semibold text-accent-600 dark:text-accent-400">{level.title}</h3>
+                  <h3 class="font-display text-[1.1875rem] sm:text-lg font-semibold text-accent-600 dark:text-accent-400">{level.title}</h3>
                   <p class="mt-0.5 text-gray-600 dark:text-gray-400">{level.blurb}</p>
                 </div>
                 <span
@@ -249,7 +249,7 @@ const formats = [
                       <div class="rounded-xl border border-gray-200 bg-cream-100 p-3 dark:border-gray-700 dark:bg-gray-900/50">
                         <div class="text-lg">{track.icon}</div>
                         <p class="mt-1 font-semibold text-gray-900 dark:text-white">{track.title}</p>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">{track.desc}</p>
+                        <p class="text-base sm:text-sm text-gray-500 dark:text-gray-400">{track.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -259,7 +259,7 @@ const formats = [
                     {formats.map((format) => (
                       <div class="flex items-center justify-between rounded-lg border border-gray-200 bg-cream-100 px-4 py-2.5 dark:border-gray-700 dark:bg-gray-900/50">
                         <span class="font-semibold text-gray-900 dark:text-white">{format.title}</span>
-                        <span class="text-sm text-gray-500 dark:text-gray-400">{format.desc}</span>
+                        <span class="text-base sm:text-sm text-gray-500 dark:text-gray-400">{format.desc}</span>
                       </div>
                     ))}
                   </div>
@@ -283,7 +283,7 @@ const formats = [
   <section class="bg-cream-100 py-20 lg:py-28 dark:bg-gray-900/50" id="curriculum">
     <div class="container mx-auto px-4 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
-        <h2 class="rz-section-title font-display font-semibold tracking-tight text-gray-900 dark:text-white">Curriculum</h2>
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Curriculum</h2>
         <p class="mx-auto mt-4 max-w-md text-base leading-relaxed text-gray-600 dark:text-gray-400">
           Learn how our English programme curriculum was designed to meet the needs of our students.
         </p>
@@ -294,7 +294,7 @@ const formats = [
           curriculum.map((item) => (
             <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-800">
               <button type="button" data-faq-toggle class="flex w-full items-center justify-between gap-4 p-4 text-left sm:p-6">
-                <h3 class="font-display text-lg font-semibold text-gray-900 dark:text-white">{item.q}</h3>
+                <h3 class="font-display text-[1.1875rem] sm:text-lg font-semibold text-gray-900 dark:text-white">{item.q}</h3>
                 <span
                   data-faq-icon
                   class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700 transition-transform duration-200 sm:h-8 sm:w-8 dark:bg-primary-900/50 dark:text-primary-300"
@@ -319,7 +319,7 @@ const formats = [
   <!-- CTA -->
   <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
-      <h2 class="rz-section-title font-display font-semibold text-white">Not sure which level fits you?</h2>
+      <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">Not sure which level fits you?</h2>
       <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">Get in touch and we will match you with a free placement chat before your first lesson.</p>
       <a href="/contact" class="mt-8 inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-medium text-primary-600 shadow-lg transition-all hover:bg-gray-100">
         Contact Us

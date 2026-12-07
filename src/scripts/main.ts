@@ -773,53 +773,42 @@ requestAnimationFrame(() => {
 });
 
 
-/** Keep native table semantics and make only overflowing regions scrollable. */
+/**
+ * Phones: a table that is wider than its container switches to a stacked,
+ * card-per-row layout (column headings become small labels). Tables that
+ * already fit are left alone, and it re-checks on resize/rotation.
+ */
 function initResponsiveTables() {
-  const tables = Array.from(document.querySelectorAll<HTMLTableElement>('#main-content table'));
-  const entries = tables.map((table) => {
-    let wrap = table.parentElement;
-    if (!wrap || !wrap.classList.contains('table-wrap')) {
-      wrap = document.createElement('div');
-      wrap.className = 'table-wrap';
-      table.before(wrap);
-      wrap.appendChild(table);
-    }
-    const label = table.caption?.textContent?.trim() || 'Table';
-    const hint = document.createElement('p');
-    hint.className = 'rz-table-hint';
-    hint.textContent = 'Swipe or scroll sideways to see all columns.';
-    hint.hidden = true;
-    wrap.after(hint);
-    return { table, wrap, hint, label };
+  const tables = Array.from(document.querySelectorAll<HTMLTableElement>('.table-wrap table'));
+  if (!tables.length) return;
+
+  tables.forEach((table) => {
+    const headers = Array.from(table.querySelectorAll('thead th')).map((th) => (th.textContent || '').trim());
+    if (!headers.length) return;
+    table.querySelectorAll('tbody tr').forEach((row) => {
+      Array.from(row.children).forEach((cell, i) => {
+        if (headers[i]) cell.setAttribute('data-label', headers[i]);
+      });
+    });
   });
 
   const check = () => {
-    entries.forEach(({ wrap, hint, label }) => {
-      const overflowing = wrap.scrollWidth > wrap.clientWidth + 1;
-      hint.hidden = !overflowing;
-      if (overflowing) {
-        wrap.tabIndex = 0;
-        wrap.setAttribute('role', 'region');
-        wrap.setAttribute('aria-label', label + ' (scrollable table)');
-      } else {
-        wrap.removeAttribute('tabindex');
-        wrap.removeAttribute('role');
-        wrap.removeAttribute('aria-label');
-      }
+    tables.forEach((table) => {
+      const wrap = table.parentElement as HTMLElement | null;
+      if (!wrap || !table.querySelector('thead')) return;
+      table.classList.remove('is-stacked');
+      if (table.scrollWidth > wrap.clientWidth + 1) table.classList.add('is-stacked');
     });
   };
+
   check();
-  let frame = 0;
-  const schedule = () => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(check);
-  };
-  window.addEventListener('resize', schedule, { passive: true });
-  if (typeof ResizeObserver !== 'undefined') {
-    const observer = new ResizeObserver(schedule);
-    entries.forEach(({ wrap, table }) => { observer.observe(wrap); observer.observe(table); });
-  }
-  document.fonts?.ready.then(schedule).catch(() => {});
+  let timer: number | undefined;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(check, 150);
+  });
+  // Fonts can change widths after first paint
+  document.fonts?.ready.then(check).catch(() => {});
 }
 
 // Make this a module

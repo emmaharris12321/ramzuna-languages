@@ -2,12 +2,12 @@
 interface Props { steps: { number: string; title: string; description: string }[]; inverse?: boolean }
 const { steps, inverse = false } = Astro.props;
 ---
-<ol role="list" class="rz-step-list mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6">
+<ol role="list" class="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6">
   {steps.map((step) => (
     <li class="flex gap-4 lg:block">
-      <span class:list={['flex h-9 w-9 shrink-0 sm:h-11 sm:w-11 items-center justify-center rounded-full font-display text-base font-semibold', inverse ? 'bg-white text-accent-600' : 'bg-primary-600 text-white dark:bg-primary-300 dark:text-primary-900']} aria-hidden="true">{step.number}</span>
+      <span class:list={['flex h-9 w-9 shrink-0 sm:h-11 sm:w-11 items-center justify-center rounded-full font-display text-lg font-semibold', inverse ? 'bg-white text-accent-600' : 'bg-primary-600 text-white dark:bg-primary-300 dark:text-primary-900']} aria-hidden="true">{step.number}</span>
       <div class="min-w-0 lg:mt-4">
-        <h3 class:list={['font-display text-lg font-semibold leading-snug', inverse ? 'text-white' : 'text-gray-900 dark:text-white']}>{step.title}</h3>
+        <h3 class:list={['font-display text-[1.1875rem] font-semibold leading-snug sm:text-lg', inverse ? 'text-white' : 'text-gray-900 dark:text-white']}>{step.title}</h3>
         <p class:list={['mt-1.5 text-base leading-relaxed', inverse ? 'text-white/85' : 'text-gray-600 dark:text-gray-400']}>{step.description}</p>
       </div>
     </li>
