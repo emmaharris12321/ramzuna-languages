@@ -1,9 +1,0 @@
----
-interface Props { badge?: string; title: string; description?: string; inverse?: boolean }
-const { badge, title, description, inverse = false } = Astro.props;
----
-<div class="mx-auto mb-6 max-w-3xl text-center sm:mb-10 lg:mb-14">
-  {badge && <div class:list={['mb-3 inline-flex items-center rounded-full px-3 py-0.5 text-xs sm:mb-4 sm:py-1 sm:text-sm font-medium', inverse ? 'bg-white/15 text-white' : 'bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-300']}>{badge}</div>}
-  <h2 class:list={['font-display text-2xl font-semibold tracking-tight sm:text-4xl', inverse ? 'text-white' : 'text-gray-900 dark:text-white']}>{title}</h2>
-  {description && <p class:list={['mx-auto mt-2 max-w-2xl text-sm leading-relaxed sm:mt-4 sm:text-base', inverse ? 'text-white/85' : 'text-gray-600 dark:text-gray-400']}>{description}</p>}
-</div>

@@ -33,6 +33,11 @@
     text-size-adjust: 100%;
   }
 
+  /* Never let one stray wide element make iPhone Safari zoom the whole page out.
+     `clip` (unlike `hidden`) does not create a scroll container, so the sticky
+     header keeps working. */
+  html, body { overflow-x: clip; }
+
   /* Outfit is the site's body font (Playfair Display is reserved for
      display headings via the font-display utility). Setting it here, once,
      on body means every page and component inherits it by default — a few
