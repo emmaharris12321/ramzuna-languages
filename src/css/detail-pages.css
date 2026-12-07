@@ -234,3 +234,256 @@
   #main-content.rz-detail-page .rz-name-values { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #main-content.rz-detail-page .rz-name-values > :last-child { grid-column: 1 / -1; }
 }
+
+
+/* Teach with Us and the Resources landing page: extend the existing
+   detail-page vocabulary without changing shared components or other routes. */
+#main-content.rz-detail-teach-with-us > #faq + section {
+  padding-block: var(--rz-detail-band-space);
+}
+#main-content.rz-detail-teach-with-us .rz-detail-row-list {
+  background: #eaf0e9;
+  border-color: #d3dfd3;
+  border-radius: var(--rz-editorial-radius);
+  box-shadow: var(--rz-editorial-shadow);
+}
+#main-content.rz-detail-teach-with-us .rz-detail-row-list > li {
+  padding: var(--rz-editorial-pad);
+  border-color: #d3dfd3;
+}
+#main-content.rz-detail-teach-with-us .rz-detail-row-list > li > span {
+  background: #d9e6da;
+  color: #38664f;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+#main-content.rz-detail-teach-with-us .rz-detail-row-list h3,
+#main-content.rz-detail-teach-with-us .rz-detail-steps h3,
+#main-content.rz-detail-teach-with-us .rz-detail-faq h3 {
+  font-size: var(--rz-editorial-title);
+  line-height: 1.3;
+}
+#main-content.rz-detail-teach-with-us .rz-detail-row-list p,
+#main-content.rz-detail-teach-with-us .rz-detail-steps p {
+  font-size: .9375rem;
+  line-height: 1.6;
+}
+#main-content.rz-detail-teach-with-us .rz-detail-row-list h3 { color: #38664f; }
+#main-content.rz-detail-teach-with-us .rz-detail-steps {
+  grid-template-columns: minmax(0,1fr);
+  gap: 1.25rem;
+}
+#main-content.rz-detail-teach-with-us .rz-detail-steps > li { min-width: 0; }
+#main-content.rz-detail-teach-with-us .rz-detail-faq .acc {
+  border-radius: var(--rz-editorial-radius);
+  box-shadow: var(--rz-editorial-shadow);
+}
+#main-content.rz-detail-teach-with-us .rz-teacher-support-copy .rz-detail-head { margin-bottom: 0; }
+#main-content.rz-detail-teach-with-us > section[aria-label="Applications closed for autumn"] > .container > div {
+  border-radius: var(--rz-editorial-radius);
+  box-shadow: var(--rz-editorial-shadow);
+  padding: var(--rz-editorial-pad);
+}
+#main-content.rz-detail-teach-with-us > section[aria-label="Applications closed for autumn"] a {
+  max-width: 100%; white-space: normal; text-align: center;
+}
+#main-content.rz-detail-resources .rz-resource-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: stretch;
+}
+#main-content.rz-detail-resources .rz-resource-card { display: flex; flex-direction: column; }
+#main-content.rz-detail-resources .rz-resource-icon {
+  display: grid; place-items: center;
+  background: #7a222b14; font-size: 21px; line-height: 1;
+}
+#main-content.rz-detail-resources .rz-tone-green .rz-resource-icon { background: #d9e6da; }
+#main-content.rz-detail-resources .rz-resource-description { margin: 0 0 14px; }
+#main-content.rz-detail-resources .rz-resource-links { position: relative; margin-top: auto; padding-top: 8px; }
+#main-content.rz-detail-resources .rz-resource-links::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 36px; height: 2px; background: var(--rz-card-accent); opacity: .35;
+}
+#main-content.rz-detail-resources .rz-resource-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; max-width: 100%; min-width: 0;
+  color: var(--rz-card-accent); font-size: .9375rem;
+  font-weight: 600; line-height: 1.4; text-decoration: none;
+}
+#main-content.rz-detail-resources .rz-resource-link > :first-child { min-width: 0; overflow-wrap: break-word; }
+#main-content.rz-detail-resources .rz-resource-link > :last-child { flex: none; font-size: 1.125rem; }
+#main-content.rz-detail-resources .rz-resource-link:focus-visible { outline: 2px solid var(--rz-card-accent); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  #main-content.rz-detail-resources .rz-resource-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (min-width: 640px) {
+  #main-content.rz-detail-resources .rz-resource-grid,
+  #main-content.rz-detail-teach-with-us .rz-detail-steps { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--rz-detail-card-gap); }
+}
+@media (min-width: 1024px) {
+  #main-content.rz-detail-resources .rz-resource-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #main-content.rz-detail-teach-with-us .rz-detail-steps { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #main-content.rz-detail-teach-with-us .rz-teacher-support-copy .rz-detail-head { text-align: left; }
+  #main-content.rz-detail-teach-with-us .rz-teacher-support-copy .rz-detail-head::after { margin-left: 0; }
+}
+.dark #main-content.rz-detail-teach-with-us .rz-detail-row-list { background: #283d31; border-color: #46534e; }
+.dark #main-content.rz-detail-teach-with-us .rz-detail-row-list > li { border-color: #46534e; }
+.dark #main-content.rz-detail-teach-with-us .rz-detail-row-list > li > span { background: #34483b; color: #b8d5c2; }
+.dark #main-content.rz-detail-teach-with-us .rz-detail-row-list h3 { color: #b8d5c2; }
+.dark #main-content.rz-detail-resources .rz-tone-green .rz-resource-icon { background: #34483b; }
+.dark #main-content.rz-detail-resources .rz-tone-paper .rz-resource-icon { background: #edb9bf20; }
+
+/* Remaining routes opt into the same editorial tokens, not a new global grid.
+   The seven approved pages and the blog do not match these selectors. */
+#main-content.rz-site-extension {
+  --rz-extension-paper: #fffdfa;
+  --rz-extension-green: #eaf0e9;
+  --rz-extension-line: #d3dfd3;
+  --rz-extension-ink: #514b44;
+  --rz-extension-accent: #38664f;
+}
+.dark #main-content.rz-site-extension {
+  --rz-extension-paper: #202a27;
+  --rz-extension-green: #283d31;
+  --rz-extension-line: #46534e;
+  --rz-extension-ink: #d9e0db;
+  --rz-extension-accent: #b8d5c2;
+}
+#main-content.rz-site-extension :is(.grid,.flex) > *,
+#main-content.rz-site-extension :is(article,fieldset,figure,form,select,input,textarea) { min-width: 0; }
+#main-content.rz-site-extension :is(img,video,iframe,audio,select,input,textarea) { max-width: 100%; }
+#main-content.rz-site-extension nav[aria-label="Breadcrumb"] { flex-wrap: wrap; }
+#main-content.rz-site-extension .rz-detail-band:first-child { padding-block: clamp(2.5rem,6vw,5rem); }
+#main-content.rz-site-extension .rz-detail-band:not(:first-child) > .container > .text-center:first-child > h2:not(:last-child) { text-wrap: balance; }
+#main-content.rz-site-extension .rz-extension-card h3 { font-family: var(--rz-font-heading); font-size: var(--rz-editorial-title); line-height: 1.3; color: var(--rz-card-accent); }
+#main-content.rz-site-extension .rz-extension-card p { font-size: .9375rem; line-height: 1.6; color: var(--rz-card-ink); }
+#main-content.rz-site-extension .rz-extension-card > a { max-width: 100%; overflow-wrap: anywhere; }
+#main-content.rz-site-extension .rz-extension-card > :is(h2,h3):first-child { margin-top: 0; }
+#main-content.rz-site-extension .rz-extension-card > p:last-child { margin-bottom: 0; }
+#main-content.rz-site-extension :is(.rz-illustrated-card,.rz-heritage-grid > figure,.rz-resource-list,.rz-class-level) {
+  border: 1px solid var(--rz-extension-line); border-radius: var(--rz-editorial-radius); background: var(--rz-extension-paper); box-shadow: var(--rz-editorial-shadow); min-width: 0;
+}
+#main-content.rz-site-extension .rz-illustrated-card > a > .p-6,
+#main-content.rz-site-extension .lang-card > .p-6 { padding: var(--rz-editorial-pad); }
+#main-content.rz-site-extension .rz-illustrated-card h3 { font-size: var(--rz-editorial-title); line-height: 1.3; }
+#main-content.rz-site-extension .rz-illustrated-card > a > .p-6 > p { font-size: .9375rem; line-height: 1.6; }
+#main-content.rz-site-extension .rz-voices-grid,
+#main-content.rz-site-extension .rz-heritage-grid { gap: var(--rz-detail-card-gap); }
+#main-content.rz-site-extension .rz-heritage-grid figcaption { color: var(--rz-extension-ink); }
+#main-content.rz-site-extension .rz-resource-list a { min-height: 44px; gap: .75rem; padding: .875rem var(--rz-editorial-pad); }
+#main-content.rz-site-extension .rz-resource-list a > span:first-child { overflow-wrap: anywhere; }
+#main-content.rz-site-extension .rz-resource-list a > :last-child { flex-shrink: 0; }
+#main-content.rz-site-extension .rz-class-level:nth-child(odd) { background: var(--rz-extension-green); }
+#main-content.rz-site-extension .rz-class-level > button { padding: var(--rz-editorial-pad); }
+#main-content.rz-site-extension .rz-class-level > button h3 { color: var(--rz-extension-accent); font-size: var(--rz-editorial-title); }
+#main-content.rz-site-extension .rz-class-level > button p { color: var(--rz-extension-ink); font-size: .9375rem; line-height: 1.6; }
+#main-content.rz-site-extension .rz-class-format { gap: .75rem; flex-wrap: wrap; }
+#main-content.rz-site-extension .rz-class-tracks > div { min-width: 0; }
+/* Get Involved echoes the approved homepage: two action cards and a donation
+   feature, instead of a global swipe rule or fixed-height cards. */
+#main-content.rz-detail-get-involved > .band { padding-block: var(--rz-detail-band-space); }
+#main-content.rz-detail-get-involved .band > div { max-width: 70rem; }
+#main-content.rz-detail-get-involved .rz-involvement-grid { grid-template-columns: minmax(0,1fr); gap: var(--rz-detail-card-gap); }
+#main-content.rz-detail-get-involved .rz-involvement-card { min-width: 0; padding: var(--rz-editorial-pad); border: 1px solid #38664f20; border-radius: 1rem; box-shadow: var(--rz-editorial-shadow); }
+#main-content.rz-detail-get-involved .rz-involvement-title { margin: 0; font-size: var(--rz-editorial-title); line-height: 1.3; }
+#main-content.rz-detail-get-involved .rz-involvement-copy { font-size: .9375rem; line-height: 1.6; margin-bottom: .75rem; }
+#main-content.rz-detail-get-involved .rz-involvement-link { min-height: 44px; padding-top: .5rem; font-size: .9375rem; line-height: 1.4; }
+@media (min-width: 640px) {
+  #main-content.rz-detail-get-involved .rz-involvement-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #main-content.rz-detail-get-involved .rz-involvement-card:last-child { grid-column: 1/-1; }
+}
+@media (min-width: 1024px) {
+  #main-content.rz-detail-get-involved .rz-involvement-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #main-content.rz-detail-get-involved .rz-involvement-card:last-child { grid-column: auto; }
+}
+/* Scholarships: compact listing surfaces; filters and pagination stay functional. */
+#main-content.rz-detail-scholarships > .directory { padding-block: var(--rz-detail-band-space); }
+#main-content.rz-detail-scholarships .intro h1 { font-size: var(--rz-h1); line-height: 1.15; }
+#main-content.rz-detail-scholarships .listing-grid { gap: var(--rz-detail-card-gap); }
+#main-content.rz-detail-scholarships :is(.listing,.filters,.listing-policy,.overview) { border-radius: var(--rz-editorial-radius); border-color: var(--rz-extension-line); background: var(--rz-extension-paper); }
+#main-content.rz-detail-scholarships :is(.listing,.filters,.listing-policy) { padding: var(--rz-editorial-pad); }
+#main-content.rz-detail-scholarships .listing h2 { font-size: var(--rz-editorial-title); line-height: 1.3; }
+#main-content.rz-detail-scholarships .meta { flex-wrap: wrap; }
+#main-content.rz-detail-scholarships .essentials dd { min-width: 0; overflow-wrap: anywhere; }
+#main-content.rz-detail-scholarships .filter-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,170px),1fr)); }
+#main-content.rz-detail-scholarships :is(.listing-details summary,.filter-more summary,.official,.quick button) { min-height: 44px; }
+#main-content.rz-detail-scholarships .level-options span { min-height: 44px; overflow-wrap: anywhere; }
+#main-content.rz-detail-scholarships .application-status { white-space: normal; }
+/* Policies are documents, not card decks. Keep the prose reading measure. */
+#main-content.rz-site-policy .prose { max-width: 48rem; margin-inline: auto; line-height: 1.75; }
+#main-content.rz-site-policy .prose h2 { font-size: clamp(1.375rem,1.15rem + .65vw,1.75rem); margin-top: 2.5rem; }
+#main-content.rz-site-policy .prose h3 { font-size: var(--rz-editorial-title); }
+#main-content.rz-site-policy .prose a { overflow-wrap: anywhere; }
+#main-content.rz-detail-contact a[href^="mailto:"] { max-width: 100%; }
+#main-content.rz-detail-contact a[href^="mailto:"] > span { min-width: 0; overflow-wrap: anywhere; }
+#main-content.rz-detail-german-async .path-wrap { width: 88%; max-width: 70rem; }
+#main-content.rz-detail-german-async .unit { padding: var(--rz-editorial-pad); border-radius: 1rem; }
+#main-content.rz-detail-german-async .routine { padding-block: var(--rz-detail-band-space); }
+#main-content.rz-detail-german-async .lesson-card { border-radius: .875rem; }
+#main-content.rz-detail-german-async .lesson-card h4 { overflow-wrap: anywhere; }
+/* Lesson reading rail is intentionally wider than homepage showcase cards.
+   Preserve all exercises, audio, native tables, and existing mobile alternatives. */
+#main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .wrap { width: 90%; max-width: 55rem; margin-inline: auto; }
+#main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .lesson-body section { padding-top: var(--rz-detail-band-space); }
+#main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .lesson-hero { padding-block: clamp(2rem,5vw,3.5rem); }
+#main-content.rz-site-lesson :is(.lesson-two,.lesson-five) :is(.dialogue,.reading,.grammar-grid article,.word-card,.number-card,.task-card,.pick-q,.open-q,fieldset) { min-width: 0; border-radius: 1rem; }
+#main-content.rz-site-lesson :is(.grid,.flex,.grammar-grid,.number-grid,.word-grid) > *,
+#main-content.rz-site-lesson :is(fieldset,article,figure,select,input,textarea,audio) { min-width: 0; }
+#main-content.rz-site-lesson :is(img,video,iframe,audio,input,select,textarea) { max-width: 100%; }
+#main-content.rz-site-lesson .table-wrap table { min-width: 0; }
+#main-content.rz-site-lesson .table-wrap--comparison table { min-width: 25rem; }
+#main-content.rz-site-lesson .table-wrap th,
+#main-content.rz-site-lesson .table-wrap td { overflow-wrap: anywhere; }
+#main-content.rz-site-lesson.rz-detail-grenzenlos-deutsch .ex { border: 1px solid #d3dfd3; border-radius: 1rem; }
+.dark #main-content.rz-detail-grenzenlos-deutsch .ex { border-color: #46534e; }
+@media (max-width: 639px) {
+  #main-content.rz-site-extension > .directory.container,
+  #main-content.rz-site-extension .band > div,
+  #main-content.rz-site-lesson.rz-detail-grenzenlos-deutsch > section > .container { width: 88%; margin-inline: auto; padding-inline: 0; }
+  #main-content.rz-site-extension .rz-voices-grid { max-width: 36.25rem; }
+  #main-content.rz-site-extension .rz-resource-list a { flex-wrap: wrap; }
+  #main-content.rz-site-extension .rz-resource-list a > span:first-child { flex-basis: 65%; }
+  #main-content.rz-site-extension :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea),
+  #main-content.rz-site-lesson :is(input:not([type="radio"]):not([type="checkbox"]),select,textarea) { font-size: 1rem; }
+  #main-content.rz-site-lesson :is(.lesson-two,.lesson-five) :is(.dialogue,.reading,.grammar-grid article,.task-card,.pick-q,.open-q,fieldset) { padding: var(--rz-editorial-pad); }
+  #main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .step-nav { gap: .5rem; }
+  #main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .step-nav a { min-height: 44px; }
+}
+@media (max-width: 359px) {
+  #main-content.rz-site-extension > .directory.container,
+  #main-content.rz-site-extension .band > div,
+  #main-content.rz-site-lesson.rz-detail-grenzenlos-deutsch > section > .container { width: 92%; }
+  #main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .wrap { width: 92%; }
+  #main-content.rz-detail-scholarships .level-options { grid-template-columns: minmax(0,1fr); }
+}
+#main-content.rz-detail-get-involved .rz-involve-paper { background: var(--rz-extension-paper); color: #7a222b; }
+#main-content.rz-detail-get-involved .rz-involve-green { background: var(--rz-extension-green); color: var(--rz-extension-accent); }
+#main-content.rz-detail-get-involved .rz-involve-donation { background: #7a222b; border-color: #7a222b; color: white; }
+#main-content.rz-detail-get-involved .rz-involve-body { color: var(--rz-extension-ink); }
+#main-content.rz-detail-get-involved .rz-involve-icon { background: #7a222b14; color: inherit; }
+#main-content.rz-detail-get-involved .rz-involve-green .rz-involve-icon { background: #38664f18; }
+#main-content.rz-detail-get-involved .rz-involvement-content { min-width: 0; }
+#main-content.rz-detail-get-involved .rz-involvement-card:focus-visible { outline: 3px solid var(--rz-extension-accent); outline-offset: 3px; }
+.dark #main-content.rz-detail-get-involved .rz-involve-paper { color: #edb9bf; }
+@media (min-width: 360px) and (max-width: 1023px) {
+  #main-content.rz-detail-get-involved .rz-involvement-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #main-content.rz-detail-get-involved .rz-involvement-card:last-child { grid-column: 1/-1; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px; }
+  #main-content.rz-detail-get-involved .rz-involvement-card:last-child .rz-involvement-content { flex: 1 1 11rem; }
+  #main-content.rz-detail-get-involved .rz-involvement-card:last-child .rz-involvement-link { margin-top: 0; }
+}
+@media (max-width: 639px) {
+  #main-content.rz-detail-get-involved .rz-involvement-card:not(:last-child) .rz-editorial-heading { display: block; }
+  #main-content.rz-detail-get-involved .rz-involvement-card:not(:last-child) .rz-editorial-icon { margin-bottom: .75rem; }
+  #main-content.rz-detail-get-involved .rz-involvement-grid { gap: .875rem; }
+  #main-content.rz-detail-get-involved #ways > div { width: calc(100% - 2rem); }
+  #main-content.rz-detail-voice-article > article > div > .container,
+  #main-content.rz-detail-voice-article > div > .container { width: 90%; margin-inline: auto; padding-inline: 0; }
+  #main-content.rz-detail-voice-article .poem-quote-card { border-radius: 1rem; padding: var(--rz-editorial-pad); }
+}
+#main-content.rz-detail-voice-article > article > div,
+#main-content.rz-detail-voice-article > div.py-16 { padding-block: var(--rz-detail-band-space); }
+#main-content.rz-site-extension .rz-extension-card .rz-editorial-heading > div:first-child { flex: 0 0 38px; width: 38px; height: 38px; margin: 0; border-radius: 11px; }
+#main-content.rz-site-extension .rz-extension-card .rz-editorial-heading h3 { margin: 0; }
+#main-content.rz-site-extension .rz-extension-card .rz-editorial-heading + p { margin-top: 0; }

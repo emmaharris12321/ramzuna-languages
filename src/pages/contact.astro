@@ -5,9 +5,9 @@ import { getPage } from '@/data/site';
 const page = await getPage('contact');
 ---
 
-<Base title={page.title} description={page.description}>
+<Base mainClass="rz-detail-page rz-site-extension rz-detail-contact" title={page.title} description={page.description}>
   <!-- Page Header -->
-  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+  <section class="rz-detail-band bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h1 class="font-display text-[2rem] leading-[1.15] font-semibold text-white sm:text-4xl lg:text-5xl">{page.title}</h1>
       <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">{page.description}</p>
@@ -20,7 +20,7 @@ const page = await getPage('contact');
   </section>
 
   <!-- Get in Touch -->
-  <section class="py-20 lg:py-28">
+  <section class="rz-detail-band py-20 lg:py-28">
     <div class="container mx-auto px-4 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
         <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400">
@@ -43,7 +43,7 @@ const page = await getPage('contact');
 
         <div class="mx-auto mt-14 grid max-w-xl gap-6 text-left sm:grid-cols-2">
           {page.info.items.map((item: any) => (
-            <div class="rounded-2xl bg-cream-100 p-6 shadow-sm dark:bg-gray-900">
+            <div class="rz-editorial-card rz-extension-card rz-tone-green rounded-2xl bg-cream-100 p-6 shadow-sm dark:bg-gray-900">
               <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400">
                 {item.icon === 'location' && <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>}
                 {item.icon === 'clock' && <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>}
@@ -64,7 +64,7 @@ const page = await getPage('contact');
   </section>
 
   <!-- Global Reach Banner -->
-  <section class="border-t border-gray-200 bg-primary-600 py-14 dark:border-gray-800 dark:bg-primary-900">
+  <section class="rz-detail-band border-t border-gray-200 bg-primary-600 py-14 dark:border-gray-800 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <svg class="mx-auto h-10 w-10 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 21a9 9 0 100-18 9 9 0 000 18zM3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />

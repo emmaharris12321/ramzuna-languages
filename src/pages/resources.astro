@@ -1,6 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import PageBanner from '@/components/page/PageBanner.astro';
+import SectionIntro from '@/components/page/SectionIntro.astro';
 
 const cards = [
   {
@@ -54,7 +55,7 @@ const cards = [
 ];
 ---
 
-<Base title="Resources" description="A curated collection of language-learning resources and Palestinian voices, shared by Ramzunā Languages.">
+<Base mainClass="rz-detail-page rz-detail-resources" title="Resources" description="A curated collection of language-learning resources and Palestinian voices, shared by Ramzunā Languages.">
   <!-- Page Header -->
   <PageBanner
     title="Resources"
@@ -65,45 +66,24 @@ const cards = [
     credit="Artwork: @flyers_for_falastin · @nathalie.caleyron"
   />
 
-  <section class="py-20 lg:py-28">
+  <section class="rz-detail-band py-20 lg:py-28">
     <div class="container mx-auto px-4 lg:px-8">
-      <div class="mx-auto max-w-xl text-center">
-        <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
-          Learn More
-        </div>
-        <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Resources</h2>
-      </div>
-
-      <div class="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          cards.map((card) => (
-            <div class="flex flex-col rounded-2xl bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-soft-lg dark:bg-gray-800">
-              <div
-                class:list={[
-                  'mb-5 flex h-12 w-12 items-center justify-center rounded-xl text-2xl',
-                  card.tone === 'primary'
-                    ? 'bg-primary-100 dark:bg-primary-900/50'
-                    : 'bg-accent-100 dark:bg-accent-900/50',
-                ]}
-              >
-                {card.icon}
-              </div>
-              <h3 class="text-[1.1875rem] sm:text-lg font-semibold text-gray-900 dark:text-white">
-                {card.title}
-              </h3>
-              <p class="mt-2 flex-1 text-gray-600 dark:text-gray-400">{card.description}</p>
-              <a
-                href={card.href}
-                class:list={[
-                  'mt-6 inline-flex w-fit items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-0.5',
-                  card.tone === 'primary' ? 'bg-primary-600 hover:bg-primary-700' : 'bg-accent-600 hover:bg-accent-700',
-                ]}
-              >
-                {card.cta} <span aria-hidden="true">→</span>
+      <SectionIntro badge="Learn More" title="Resources" />
+      <div class="rz-detail-card-grid rz-resource-grid mx-auto max-w-5xl">
+        {cards.map((card) => (
+          <article class:list={['rz-editorial-card rz-resource-card', card.tone === 'primary' ? 'rz-tone-green' : 'rz-tone-paper']}>
+            <div class="rz-editorial-heading">
+              <span class="rz-editorial-icon rz-resource-icon" aria-hidden="true">{card.icon}</span>
+              <h3 class="rz-editorial-title">{card.title}</h3>
+            </div>
+            <p class="rz-editorial-copy rz-resource-description">{card.description}</p>
+            <div class="rz-resource-links">
+              <a href={card.href} class="rz-resource-link">
+                <span>{card.cta}</span><span aria-hidden="true">→</span>
               </a>
             </div>
-          ))
-        }
+          </article>
+        ))}
       </div>
     </div>
   </section>

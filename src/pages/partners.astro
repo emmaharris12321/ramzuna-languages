@@ -39,9 +39,9 @@ const reasons = [
 ];
 ---
 
-<Base title="Partner With Us" description="Partner with Ramzunā Languages to expand free language education for Palestinian students.">
+<Base mainClass="rz-detail-page rz-site-extension rz-detail-partners" title="Partner With Us" description="Partner with Ramzunā Languages to expand free language education for Palestinian students.">
   <!-- Page Header -->
-  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+  <section class="rz-detail-band bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h1 class="font-display text-[2rem] leading-[1.15] font-semibold text-white sm:text-4xl lg:text-5xl">Partner With Us</h1>
       <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
@@ -56,7 +56,7 @@ const reasons = [
   </section>
 
   <!-- Impact stats -->
-  <section class="py-20 lg:py-28">
+  <section class="rz-detail-band py-20 lg:py-28">
     <div class="container mx-auto px-4 lg:px-8">
       <div class="mx-auto max-w-3xl text-center">
         <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">Why Partner With Us</div>
@@ -69,15 +69,15 @@ const reasons = [
       </div>
 
       <div class="mx-auto mt-12 grid max-w-2xl gap-8 sm:grid-cols-3">
-        <div class="rounded-2xl bg-cream-100 p-8 text-center shadow-sm dark:bg-gray-900">
+        <div class="rz-editorial-card rz-extension-card rz-tone-green rounded-2xl bg-cream-100 p-8 text-center shadow-sm dark:bg-gray-900">
           <div class="text-4xl font-bold text-primary-600 dark:text-primary-400">1038</div>
           <div class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400">Hours Delivered</div>
         </div>
-        <div class="rounded-2xl bg-cream-100 p-8 text-center shadow-sm dark:bg-gray-900">
+        <div class="rz-editorial-card rz-extension-card rz-tone-green rounded-2xl bg-cream-100 p-8 text-center shadow-sm dark:bg-gray-900">
           <div class="text-4xl font-bold text-primary-600 dark:text-primary-400">692</div>
           <div class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400">Lessons Delivered</div>
         </div>
-        <div class="rounded-2xl bg-cream-100 p-8 text-center shadow-sm dark:bg-gray-900">
+        <div class="rz-editorial-card rz-extension-card rz-tone-green rounded-2xl bg-cream-100 p-8 text-center shadow-sm dark:bg-gray-900">
           <div class="text-4xl font-bold text-primary-600 dark:text-primary-400">19+</div>
           <div class="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400">Countries Represented</div>
         </div>
@@ -86,7 +86,7 @@ const reasons = [
       <div class="mx-auto mt-16 grid max-w-4xl gap-8 sm:grid-cols-2">
         {
           reasons.map((reason) => (
-            <div class="rounded-2xl border-t-4 border-accent-500 bg-white p-6 shadow-sm dark:bg-gray-800">
+            <div class="rz-editorial-card rz-extension-card rz-tone-paper rounded-2xl border-t-4 border-accent-500 bg-white p-6 shadow-sm dark:bg-gray-800">
               <h3 class="font-display text-[1.1875rem] sm:text-lg leading-snug font-semibold text-gray-900 dark:text-white">{reason.title}</h3>
               <p class="mt-2 text-gray-600 dark:text-gray-400">{reason.description}</p>
             </div>
@@ -97,7 +97,7 @@ const reasons = [
   </section>
 
   <!-- Ways to Partner -->
-  <section class="bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
+  <section class="rz-detail-band bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
     <div class="container mx-auto px-4 lg:px-8">
       <div class="mx-auto max-w-3xl text-center">
         <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">Ways to Partner</div>
@@ -107,7 +107,7 @@ const reasons = [
       <div class="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-3">
         {
           waysToPartner.map((way) => (
-            <div class="rounded-2xl bg-white p-8 shadow-sm dark:bg-gray-800">
+            <div class="rz-editorial-card rz-extension-card rz-tone-paper rounded-2xl bg-white p-8 shadow-sm dark:bg-gray-800">
               <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400">
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" set:html={way.icon} />
               </div>
@@ -121,7 +121,7 @@ const reasons = [
   </section>
 
   <!-- CTA -->
-  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+  <section class="rz-detail-band bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">Let&rsquo;s Start the Conversation</h2>
       <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">

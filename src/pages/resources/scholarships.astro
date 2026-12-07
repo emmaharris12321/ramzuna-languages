@@ -11,7 +11,7 @@ const browseLevels = (item: typeof items[number]) => [...new Set([...item.levels
 const browseFields = (item: typeof items[number]) => [...new Set(item.fields.flatMap(f=>fieldMap[f] || ['Not specified']))];
 const filters = [ ['kind','Opportunity type',[...new Set(items.map(i=>i.kind))]], ['country','Destination',[...new Set(items.map(i=>i.country))]], ['funding','Funding',[...new Set(items.map(i=>i.funding))]], ['eligibility','Eligibility',[...new Set(items.map(i=>i.eligibility))]], ['status','Application status',[...new Set(items.map(i=>i.status))]] ];
 ---
-<Base title="Scholarships & Opportunities" description="Explore scholarships and academic funding opportunities for Palestinian students.">
+<Base mainClass="rz-detail-page rz-site-extension rz-detail-scholarships" title="Scholarships & Opportunities" description="Explore scholarships and academic funding opportunities for Palestinian students.">
 <section class="directory container mx-auto px-4 lg:px-8 py-12 lg:py-16">
   <a class="back" href="/">← Home</a>
   <header class="intro"><p class="eyebrow">Explore Ramzunā</p><h1>Scholarships &amp; Opportunities</h1><p>Explore funding for your next step in education. Search opportunities for Palestinian students and check the official provider for eligibility, deadlines and application instructions.</p></header>

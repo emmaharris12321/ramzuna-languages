@@ -167,9 +167,9 @@ const channels = [
 ];
 ---
 
-<Base title="YouTube Channels" description="Curated YouTube channels sharing educational content for English, French, German and Italian learners.">
+<Base mainClass="rz-detail-page rz-site-extension rz-detail-youtube-channels" title="YouTube Channels" description="Curated YouTube channels sharing educational content for English, French, German and Italian learners.">
   <!-- Page Header -->
-  <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
+  <section class="rz-detail-band bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
       <h1 class="font-display text-[2rem] leading-[1.15] font-semibold text-white sm:text-4xl lg:text-5xl">YouTube Channels</h1>
       <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
@@ -185,12 +185,12 @@ const channels = [
     </div>
   </section>
 
-  <section class="py-20 lg:py-28">
+  <section class="rz-detail-band py-20 lg:py-28">
     <div class="container mx-auto px-4 lg:px-8">
       <div class="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
         {
           channels.map((ch) => (
-            <article class="group flex flex-col rounded-2xl bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-soft-lg dark:bg-gray-800">
+            <article class="rz-editorial-card rz-extension-card rz-tone-paper group flex flex-col rounded-2xl bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-soft-lg dark:bg-gray-800">
               <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-accent-100 text-lg dark:bg-accent-900/50">📹</div>
               <span class="mb-2 inline-flex w-fit items-center rounded-full bg-primary-100 px-2.5 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
                 {ch.lang}
