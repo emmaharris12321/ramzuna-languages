@@ -1,0 +1,8 @@
+---
+const {label,text,href,cta,external} = Astro.props;
+---
+<aside class="bg-accent-700 px-4 py-8 text-center text-white">
+  <h2 class="font-display text-2xl font-semibold">{label}</h2>
+  <p class="mx-auto my-3 max-w-2xl">{text}</p>
+  <a class="font-semibold underline underline-offset-4" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{cta}</a>
+</aside>

@@ -1,0 +1,10 @@
+---
+const {steps,inverse} = Astro.props;
+---
+<ol class:list={['mx-auto grid max-w-4xl gap-8 sm:grid-cols-2',inverse && 'text-white']}>
+  {steps.map(step => <li class="rounded-2xl border border-current/20 p-6">
+    <span class="font-semibold">{step.number}</span>
+    <h3 class="font-display my-2 text-2xl font-semibold">{step.title}</h3>
+    <p>{step.description}</p>
+  </li>)}
+</ol>

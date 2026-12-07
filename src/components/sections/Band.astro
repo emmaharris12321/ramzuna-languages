@@ -1,0 +1,6 @@
+---
+const {id,tone} = Astro.props;
+---
+<section id={id} class:list={['py-16 lg:py-24',tone === 'paper' ? 'bg-white dark:bg-gray-900' : 'bg-cream-100 dark:bg-gray-800']}>
+  <div class="container mx-auto px-4 lg:px-8"><slot name="head" /><slot /></div>
+</section>
