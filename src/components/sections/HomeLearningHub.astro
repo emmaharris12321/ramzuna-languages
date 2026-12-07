@@ -49,7 +49,7 @@ function openingLines(body: string = '') {
   </div>
 </section>
 <style is:global>
-.ramzuna-programmes .rz-hub .rz-card { --rz-accent:#38664f; --hub-ink:#202832; --hub-border:#e2e6e4; background:#fff; border:1px solid var(--hub-border); border-radius:16px; padding:20px; gap:0; box-shadow:0 3px 12px #20283208; }
+.ramzuna-programmes .rz-hub .rz-card { --rz-accent:#38664f; --hub-ink:#202832; --hub-border:#e2e6e4; background:#fff; border:1px solid var(--hub-border); border-radius:var(--card-radius); padding:var(--card-pad); gap:0; box-shadow:0 3px 12px #20283208; }
 .ramzuna-programmes .rz-hub .rz-layout-grid {align-items:stretch;}
 .rz-hub .hub-heading {display:flex; align-items:center; gap:10px; min-height:44px; margin-bottom:12px;}
 .ramzuna-programmes .rz-hub .hub-heading h3 {color:var(--hub-ink); font-size:var(--rz-text-card); margin:0; line-height:1.25;}
@@ -81,7 +81,7 @@ function openingLines(body: string = '') {
     overflow: visible;
     align-items: start;
   }
-  .ramzuna-programmes .rz-hub .rz-hub-grid > .rz-card { padding: 20px; min-height: 0; }
+  .ramzuna-programmes .rz-hub .rz-hub-grid > .rz-card { padding: var(--card-pad); min-height: 0; }
   .rz-hub .hub-heading { margin-bottom: 6px; min-width: 0; }
   .rz-hub .hub-heading h3 { min-width: 0; }
   .ramzuna-programmes .rz-hub .rz-description { margin-bottom: 12px; }
