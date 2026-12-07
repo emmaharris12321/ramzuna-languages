@@ -56,13 +56,13 @@ const { title, description, date, category, image, readTime, author, relatedPost
           <div class="mt-6">
             <span class="inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-xs font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">{category}</span>
           </div>
-          <h1 class="mt-4 text-[2rem] leading-[1.15] font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl dark:text-white">{title}</h1>
+          <h1 class="rz-page-title mt-4 font-bold tracking-tight text-gray-900 dark:text-white">{title}</h1>
           <p class="mt-4 text-base text-gray-600 dark:text-gray-400">{description}</p>
           <div class="mt-6 flex items-center gap-4 border-b border-gray-200 pb-8 dark:border-gray-800">
             <img src={author.image} alt={author.name} class="h-10 w-10 rounded-full object-cover" />
             <div>
               <div class="text-sm font-medium text-gray-900 dark:text-white">{author.name}</div>
-              <div class="text-base sm:text-sm text-gray-500 dark:text-gray-400">{date} &middot; {readTime}</div>
+              <div class="text-sm text-gray-500 dark:text-gray-400">{date} &middot; {readTime}</div>
             </div>
           </div>
         </div>
@@ -108,7 +108,7 @@ const { title, description, date, category, image, readTime, author, relatedPost
     <div class="bg-cream-100 py-16 lg:py-20 dark:bg-gray-900/50">
       <div class="container mx-auto px-4 lg:px-8">
         <div class="mx-auto max-w-5xl">
-          <h2 class="font-display text-2xl font-semibold text-gray-900 dark:text-white">Related Articles</h2>
+          <h2 class="rz-subtitle font-display font-semibold text-gray-900 dark:text-white">Related Articles</h2>
           <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {relatedPosts.map((rp) => (
               <a href={`/blog/${rp.id}`} class="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200 transition-all hover:shadow-lg dark:bg-gray-900 dark:ring-gray-800">
@@ -117,8 +117,8 @@ const { title, description, date, category, image, readTime, author, relatedPost
                 </div>
                 <div class="p-5">
                   <span class="inline-flex items-center rounded-full bg-primary-100 px-2.5 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">{rp.data.category}</span>
-                  <h3 class="mt-2 text-[1.0625rem] sm:text-base font-bold text-gray-900 transition-colors group-hover:text-primary-600 dark:text-white dark:group-hover:text-primary-400">{rp.data.title}</h3>
-                  <p class="mt-1 text-base sm:text-sm text-gray-500 dark:text-gray-400">{rp.data.date}</p>
+                  <h3 class="mt-2 text-base font-bold text-gray-900 transition-colors group-hover:text-primary-600 dark:text-white dark:group-hover:text-primary-400">{rp.data.title}</h3>
+                  <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{rp.data.date}</p>
                 </div>
               </a>
             ))}

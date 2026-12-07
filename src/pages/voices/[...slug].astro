@@ -312,7 +312,7 @@ const languagesLabel = poem.data.languagesLabel ?? 'Arabic and English';
         <span class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary-100">
           {poem.data.tag} &middot; {poem.data.author}{poem.data.readTime && <> &middot; {poem.data.readTime}</>}
         </span>
-        <h1 class="mt-4 font-display text-[2rem] leading-[1.15] font-semibold text-white sm:text-4xl lg:text-5xl">{poem.data.title}</h1>
+        <h1 class="rz-page-title mt-4 font-display font-semibold text-white">{poem.data.title}</h1>
         {poem.data.arabicTitle && (
           <p dir="rtl" lang="ar" class="mx-auto mt-3 font-display text-xl text-primary-100">{poem.data.arabicTitle}</p>
         )}
@@ -341,7 +341,7 @@ const languagesLabel = poem.data.languagesLabel ?? 'Arabic and English';
             </div>
             <div>
               <p class="font-semibold text-gray-900 dark:text-white">{poem.data.author}</p>
-              {poem.data.bio && <p class="mt-0.5 text-base sm:text-sm leading-relaxed text-gray-600 dark:text-gray-400">{poem.data.bio}</p>}
+              {poem.data.bio && <p class="mt-0.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{poem.data.bio}</p>}
             </div>
           </div>
 
@@ -411,13 +411,13 @@ const languagesLabel = poem.data.languagesLabel ?? 'Arabic and English';
     <div class="bg-cream-100 py-16 lg:py-20 dark:bg-gray-900/50">
       <div class="container mx-auto px-4 lg:px-8">
         <div class="mx-auto max-w-5xl">
-          <h2 class="font-display text-2xl font-semibold text-gray-900 dark:text-white">More from Palestinian Voices</h2>
+          <h2 class="rz-subtitle font-display font-semibold text-gray-900 dark:text-white">More from Palestinian Voices</h2>
           <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((rp) => (
               <a href={`/voices/${rp.id}`} class="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200 transition-all hover:shadow-lg dark:bg-gray-900 dark:ring-gray-800">
                 <span class="text-xs font-semibold uppercase tracking-wide text-accent-600 dark:text-accent-400">{rp.data.tag}</span>
-                <h3 class="mt-2 text-[1.0625rem] sm:text-base font-bold text-gray-900 transition-colors group-hover:text-primary-600 dark:text-white dark:group-hover:text-primary-400">{rp.data.title}</h3>
-                <p class="mt-1 text-base sm:text-sm text-gray-500 dark:text-gray-400">by {rp.data.author}</p>
+                <h3 class="mt-2 text-base font-bold text-gray-900 transition-colors group-hover:text-primary-600 dark:text-white dark:group-hover:text-primary-400">{rp.data.title}</h3>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">by {rp.data.author}</p>
               </a>
             ))}
           </div>
@@ -429,7 +429,7 @@ const languagesLabel = poem.data.languagesLabel ?? 'Arabic and English';
   <!-- CTA -->
   <section class="bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
     <div class="container mx-auto px-4 text-center lg:px-8">
-      <h2 class="font-display text-3xl font-semibold text-white sm:text-4xl">Have something to share?</h2>
+      <h2 class="rz-section-title font-display font-semibold text-white">Have something to share?</h2>
       <p class="mx-auto mt-4 max-w-2xl text-base text-primary-100">
         If you are a Palestinian writer with a poem, story, or letter you would like included here, we would love to hear from you.
       </p>

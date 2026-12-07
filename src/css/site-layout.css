@@ -1,0 +1,234 @@
+/* Shared layout system — homepage, blog and testimonials are the reference.
+   All measurements include responsive gutters; content-specific narrow rails remain narrow. */
+:root {
+  --rz-gutter: 1rem;
+  --rz-content: 70rem;
+  --rz-reading: 55rem;
+  --rz-section-space: 2rem;
+  --rz-hero-space: 2.5rem;
+  --rz-panel-gap: 1rem;
+  --rz-panel-radius: 1rem;
+  --rz-card-pad: 1rem;
+  --rz-page-size: 2rem;
+  --rz-section-size: var(--rz-text-heading);
+  --rz-subtitle-size: var(--rz-text-subheading);
+}
+@media (min-width: 375px) {
+  :root { --rz-gutter: 1.25rem; }
+}
+@media (min-width: 640px) {
+  :root {
+    --rz-gutter: 1.5rem;
+    --rz-section-space: 2.5rem;
+    --rz-hero-space: 3.5rem;
+    --rz-panel-gap: 1.5rem;
+    --rz-card-pad: 1.5rem;
+    --rz-page-size: var(--rz-text-title);
+    --rz-section-size: var(--rz-text-title);
+    --rz-subtitle-size: var(--rz-text-subheading);
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --rz-gutter: 2rem;
+    --rz-section-space: 3rem;
+    --rz-hero-space: 4.5rem;
+    --rz-page-size: var(--rz-text-hero);
+  }
+}
+/* Keep content centred, including on wide screens. No viewport-wide hacks. */
+#main-content, #main-content > *, #main-content :is(.grid, .flex) > *,
+#main-content :is(fieldset, article, .prose, .table-wrap, .wrap, .path-wrap) {
+  min-width: 0;
+  min-inline-size: 0;
+}
+#main-content .container, .rz-shell, footer .container, [data-header] .container, #cookie-consent .container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--rz-content) + 2 * var(--rz-gutter));
+  margin-inline: auto;
+  padding-inline: var(--rz-gutter);
+}
+#main-content .container.max-w-4xl { max-width: 56rem; }
+#main-content .container.max-w-5xl { max-width: 64rem; }
+#main-content .container-narrow {
+  box-sizing: border-box;
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--rz-reading) + 2 * var(--rz-gutter));
+  padding-inline: var(--rz-gutter);
+}
+#main-content :is(.lesson-two, .lesson-five) .wrap {
+  width: calc(100% - 2 * var(--rz-gutter));
+  max-width: var(--rz-reading);
+  margin-inline: auto;
+}
+#main-content .german-path .path-wrap {
+  width: calc(100% - 2 * var(--rz-gutter));
+  max-width: var(--rz-content);
+}
+#main-content .ramzuna-programmes { width: 100%; max-width: none; }
+#main-content .ramzuna-programmes .rz-section { padding-inline: var(--rz-gutter); padding-block: var(--rz-section-space); }
+#main-content .ramzuna-programmes .rz-wrap { max-width: var(--rz-content); }
+#main-content .tm-section { padding-inline: var(--rz-gutter); }
+#main-content .rz-showcase-grid { width: 100%; max-width: 68rem; margin-inline: auto; }
+/* Preserve the original narrower testimonial reading rail; share only outer gutters. */
+#main-content .band,
+#main-content > section:is(.py-12,.py-16,.py-20,.py-24,.py-28),
+#main-content > section:is(.py-8,.py-10):not(.tm-section) {
+  padding-block: var(--rz-section-space);
+}
+/* Main page banners retain a little more room than ordinary content bands. */
+#main-content > section:first-child:is(.py-12,.py-16,.py-20,.py-24,.py-28) {
+  padding-block: var(--rz-hero-space);
+}
+#main-content .rz-photo-hero {
+  min-height: 0;
+  padding-block: var(--rz-hero-space);
+}
+@media (min-width: 640px) {
+  #main-content .rz-photo-hero { min-height: 24rem; }
+}
+/* Shared heading roles. Preserve smaller card, quiz, prose and licence headings. */
+#main-content .rz-page-title,
+#main-content :is(.lesson-two,.lesson-five,.german-path) h1 {
+  font-family: var(--rz-font-heading);
+  font-size: var(--rz-page-size);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+#main-content .rz-section-title,
+#main-content :is(.lesson-two,.lesson-five) .lesson-body section > h2 {
+  font-family: var(--rz-font-heading);
+  font-size: var(--rz-section-size);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#main-content .rz-subtitle {
+  font-family: var(--rz-font-heading);
+  font-size: var(--rz-subtitle-size);
+  line-height: 1.3;
+}
+#main-content :is(h1,h2,h3,h4,p,li,dd,dt,legend) { overflow-wrap: break-word; }
+#main-content :is(img,video,iframe,canvas,audio,input,select,textarea) { max-width: 100%; }
+#main-content audio { min-width: 0; }
+#main-content nav[aria-label="Breadcrumb"] { flex-wrap: wrap; }
+#main-content :is(.prose,.lesson-body) a { overflow-wrap: anywhere; }
+#main-content :is(.prose,.lesson-body) pre { max-width: 100%; overflow-x: auto; }
+/* A consistent native table: fixed layout on phones for compact short tables;
+   long comparison/sentence tables keep their columns and scroll locally instead.
+   Keep table/row/cell display values intact for VoiceOver and copy/paste. */
+#main-content .table-wrap {
+  width: 100%; max-width: 100%; min-width: 0;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+  margin: var(--rz-panel-gap) auto;
+  border: 1px solid var(--line, #dce1d6);
+  border-radius: var(--rz-panel-radius);
+  background: var(--paper, #fffdf8);
+}
+#main-content .table-wrap table {
+  width: 100%; border-collapse: collapse; table-layout: auto;
+  background: var(--paper, #fffdf8); color: var(--ink, #243d35);
+  font-size: var(--rz-text-body);
+}
+#main-content .table-wrap caption {
+  padding: 0.75rem; margin: 0; text-align: left;
+  color: var(--muted, #58665d); font-size: var(--rz-text-small);
+  line-height: 1.4; caption-side: top;
+}
+#main-content .table-wrap thead { background: #e9eddf; }
+#main-content .table-wrap :is(th,td) {
+  padding: 0.75rem; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line, #dce1d6);
+  font-size: var(--rz-text-body); line-height: 1.45;
+  white-space: normal; overflow-wrap: break-word; overflow-wrap: anywhere;
+  -webkit-hyphens: auto; hyphens: auto;
+}
+#main-content .table-wrap th { font-weight: 650; }
+#main-content .table-wrap tbody tr:last-child > :is(th,td) { border-bottom: 0; }
+#main-content .table-wrap .tense-tag { white-space: normal; }
+#main-content .rz-table-hint { font-size: var(--rz-text-small); line-height: 1.4; margin: calc(0.5rem - var(--rz-panel-gap)) 0 var(--rz-panel-gap); }
+#main-content .rz-table-hint[hidden] { display: none; }
+.dark #main-content .table-wrap { border-color: var(--line, #42564a); background: var(--paper, #18261f); }
+.dark #main-content .table-wrap table { color: var(--ink, #edf2ed); background: var(--paper, #18261f); }
+.dark #main-content .table-wrap thead { background: #304538; }
+.dark #main-content .table-wrap caption { color: var(--muted, #becbc2); }
+.dark #main-content .table-wrap :is(th,td) { border-color: var(--line, #42564a); }
+@media (max-width: 639px) {
+  #main-content .table-wrap table { table-layout: fixed; }
+  #main-content .table-wrap--wide table { min-width: 32rem; }
+  #main-content .table-wrap :is(th,td) { padding: 0.5rem 0.375rem; font-size: 0.9375rem; line-height: 1.4; }
+  #main-content .table-wrap caption { padding: 0.625rem; }
+  #main-content :is(.lesson-two,.lesson-five) .lesson-body section { padding-top: 2rem; }
+  #main-content :is(.lesson-two,.lesson-five) .lesson-hero { padding-block: 1.75rem 2rem; }
+  #main-content :is(.lesson-two,.lesson-five) :is(.reading,.dialogue,.tip,.grammar-grid article,.pick-q,.open-q,.gap-text,.task-card,.cc-box,fieldset) {
+    padding: var(--rz-card-pad);
+    min-width: 0;
+  }
+  #main-content .lesson-five.lesson-english .cc-box { grid-template-columns: minmax(0,1fr); }
+  #main-content .lesson-five.lesson-english .gap-text input.gap { max-width: calc(100% - 8px); }
+  /* Keep both sides of mobile swipe rows inside the section's background frame.
+     The track can still scroll, but no longer bleeds out to the screen edges. */
+  #main-content .swipe-row,
+  #main-content .band .swipe-row,
+  #main-content .ramzuna-programmes .rz-grid {
+    --gutter: 0px;
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+    min-width: 0;
+    max-width: 100%;
+  }
+  #main-content .rz-showcase-grid {
+    width: calc(100% - 1.5rem);
+  }
+  /* iOS Safari zooms focused text controls below 16 CSS px. */
+  #main-content :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { font-size: 1rem; }
+  #mobile-cta a, #cookie-consent button { min-height: 44px; }
+  footer { padding-bottom: 1rem; }
+  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
+  #back-to-top { bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+}
+/* Fixed UI is viewport-relative; respect landscape notches separately from body. */
+@media (max-width: 1023px) {
+  #mobile-cta, #cookie-consent {
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+  #back-to-top { right: max(1rem, env(safe-area-inset-right, 0px)); }
+}
+
+/* The iPhone notch may also be at the top in portrait. */
+body { padding-top: env(safe-area-inset-top, 0px); }
+@media (max-width: 1023px) {
+  [data-header] { top: env(safe-area-inset-top, 0px); }
+}
+/* Custom resource pages use the same scale, without changing their card hierarchy. */
+#main-content .directory .intro h1 { font-size: var(--rz-page-size); line-height: 1.15; }
+#main-content .german-path :is(.section-intro, .curriculum-title) h2 { font-size: var(--rz-section-size); }
+@media (max-width: 639px) {
+  #main-content .german-path :is(.start-card,.unit,.offline-note) { padding: var(--rz-card-pad); }
+  #main-content .german-path .offline-note a { white-space: normal; }
+  #main-content .rz-blog-list article > a { display: grid; grid-template-columns: minmax(80px, 30%) minmax(0, 1fr); align-items: start; }
+  #main-content .rz-blog-list article > a > div:first-child { aspect-ratio: 1; border-radius: 0.5rem; margin: 0.75rem 0 0.75rem 0.75rem; }
+  #main-content .rz-blog-list article > a > div:nth-child(2) { padding: 0.75rem; min-width: 0; }
+  #main-content .rz-blog-list article h3 { margin-top: 0.375rem; font-size: 1.125rem; line-height: 1.35; }
+  #main-content .rz-blog-list article h3 + p { margin-top: 0.375rem; }
+  #main-content .rz-blog-list article .rz-blog-byline { margin-top: 0.5rem; padding-top: 0.5rem; flex-wrap: wrap; gap: 0.375rem; }
+}
+
+/* Panels sit on the lesson background, not directly against the viewport.
+   One outer rail supplies the gutter; do not add another nested table gutter. */
+#main-content :is(.lesson-two,.lesson-five) .lesson-body section {
+  padding-top: var(--rz-section-space);
+}
+#main-content :is(.lesson-two,.lesson-five) :is(.dialogue,.reading,.grammar-grid article,.word-mark,.fill-sentences,.task-card,.pick-q,.open-q,.gap-text,.cc-box,fieldset) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+#main-content :is(.lesson-two,.lesson-five) :is(.dialogue,.reading,.grammar-grid article,.word-mark,.fill-sentences,.task-card,.pick-q,.open-q,.gap-text,.cc-box) {
+  border-radius: var(--rz-panel-radius);
+}

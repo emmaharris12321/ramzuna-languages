@@ -72,6 +72,7 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 
   .ramzuna-programmes .rz-wrap {
     width: 100%;
+    max-width: 70rem;
     margin: 0 auto;
   }
 
@@ -163,7 +164,7 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     margin: 0 0 12px;
     color: var(--rz-accent);
     font-family: var(--rz-font-heading);
-    font-size: var(--rz-h3);
+    font-size: var(--rz-text-body);
     font-weight: 600;
     line-height: 1.35;
     overflow-wrap: anywhere;
@@ -288,6 +289,11 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
   }
 
   @container (max-width: 879px) {
+    .ramzuna-programmes .rz-wrap {
+      width: calc(100% - 1.5rem);
+      max-width: 40rem;
+    }
+
     .ramzuna-programmes .rz-grid {
       grid-template-columns: 1fr;
       gap: 16px;
@@ -302,6 +308,11 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     .ramzuna-programmes .rz-section {
       padding-top: 30px;
       padding-bottom: 30px;
+    }
+
+    .ramzuna-programmes .rz-wrap {
+      width: calc(100% - 1.5rem);
+      max-width: 38rem;
     }
 
     .ramzuna-programmes .rz-grid {
