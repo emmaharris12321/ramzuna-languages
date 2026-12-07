@@ -518,3 +518,10 @@
     grid-auto-rows: 1fr;
   }
 }
+
+/* Keep FAQ questions subtly smaller on these two programme pages only. */
+#main-content.rz-detail-study-with-us #faq .rz-detail-faq summary h3,
+#main-content.rz-detail-teach-with-us #faq .rz-detail-faq summary h3 {
+  font-size: clamp(1.0625rem, .99rem + .32vw, 1.3rem);
+  line-height: 1.3;
+}
