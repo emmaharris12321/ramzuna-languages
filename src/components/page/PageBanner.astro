@@ -3,7 +3,7 @@
 interface Props { title: string; intro: string; crumbs: { text: string; href?: string }[]; overlap?: boolean; image?: string; imageClass?: string; credit?: string }
 const { title, intro, crumbs, overlap = false, image, imageClass = 'object-center', credit } = Astro.props;
 ---
-<section class:list={['relative isolate overflow-hidden bg-primary-600 pt-10 dark:bg-primary-900 sm:pt-16 lg:pt-24', overlap ? 'pb-20 sm:pb-24 lg:pb-32' : 'pb-10 sm:pb-16 lg:pb-24']}>
+<section class:list={['rz-page-banner relative isolate overflow-hidden bg-primary-600 pt-10 dark:bg-primary-900 sm:pt-16 lg:pt-24', overlap ? 'rz-banner-overlap pb-20 sm:pb-24 lg:pb-32' : 'pb-10 sm:pb-16 lg:pb-24']}>
   {image && (
     <>
       <img src={image} alt="" fetchpriority="high" class:list={['absolute inset-0 -z-10 h-full w-full object-cover', imageClass]} />

@@ -156,14 +156,6 @@ const requirementRows = requirements.map((text) => ({ text }));
 </Base>
 
 <style is:global>
-  [data-card-body] { display: none; flex-direction: column; flex: 1 1 auto; }
-  [data-card][data-open="true"] [data-card-body] { display: flex; }
-  [data-card][data-open="true"] [data-chevron] { transform: rotate(180deg); }
-  @media (min-width: 640px) {
-    [data-card-body] { display: flex; }
-    [data-card-toggle] { cursor: default; }
-  }
-
   .quote-glyph {
     display: block;
     font-family: var(--rz-font-heading);
