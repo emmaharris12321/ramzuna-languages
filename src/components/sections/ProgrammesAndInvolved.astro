@@ -2,9 +2,11 @@
 import HowWeTeach from './HowWeTeach.astro';
 import GetInvolvedHome from './GetInvolvedHome.astro';
 import HomeLearningHub from './HomeLearningHub.astro';
+import HomePalestinianVoices from './HomePalestinianVoices.astro';
 interface Props { showTeach?: boolean; showInvolved?: boolean; showHub?: boolean }
 const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
 ---
 {showTeach && <HowWeTeach />}
 {showHub && <HomeLearningHub />}
 {showInvolved && <GetInvolvedHome />}
+{showHub && <HomePalestinianVoices />}

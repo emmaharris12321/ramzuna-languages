@@ -5,6 +5,7 @@ import ImpactStats from '@/components/sections/ImpactStats.astro';
 import HowWeTeach from '@/components/sections/HowWeTeach.astro';
 import GetInvolvedHome from '@/components/sections/GetInvolvedHome.astro';
 import HomeLearningHub from '@/components/sections/HomeLearningHub.astro';
+import HomePalestinianVoices from '@/components/sections/HomePalestinianVoices.astro';
 import HowItWorks from '@/components/sections/HowItWorks.astro';
 import Terms from '@/components/sections/Terms.astro';
 import TestimonialsCarousel from '@/components/sections/TestimonialsCarousel.astro';
@@ -31,6 +32,7 @@ const page = await getHomepage();
   {page.terms && <Terms badge={page.terms.badge} title={page.terms.title} description={page.terms.description} terms={page.terms.items} />}
   <HomeLearningHub />
   <GetInvolvedHome />
+  <HomePalestinianVoices />
   <BlogTeaser />
   <TestimonialsCarousel />
   {page.cta && <CTA {...page.cta} title={combinedStatus.homeTitle} description={combinedStatus.homeText} />}
