@@ -125,12 +125,14 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     opacity: 0.35;
   }
 
-  .ramzuna-programmes .rz-layout-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-    gap: 20px;
-    width: 100%;
+  @media (min-width: 640px) {
+    .ramzuna-programmes .rz-layout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 20px;
+      width: 100%;
+    }
   }
 
   .ramzuna-programmes .rz-card {
@@ -287,37 +289,23 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     outline-color: #fff;
   }
 
-  @container (max-width: 879px) {
-    .ramzuna-programmes .rz-layout-grid {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .ramzuna-programmes .rz-card {
-      padding: 24px 20px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .ramzuna-programmes .rz-section {
-      padding-top: 30px;
-      padding-bottom: 30px;
-    }
-
-    .ramzuna-programmes .rz-layout-grid {
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .ramzuna-programmes .rz-card {
-      padding: 24px 20px;
-    }
-  }
-
-  @supports not (container-type: inline-size) {
-    @media (max-width: 960px) {
+  @media (min-width: 640px) {
+    @container (max-width: 879px) {
       .ramzuna-programmes .rz-layout-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .ramzuna-programmes .rz-card {
+        padding: 24px 20px;
+      }
+    }
+
+    @supports not (container-type: inline-size) {
+      @media (max-width: 960px) {
+        .ramzuna-programmes .rz-layout-grid {
+          grid-template-columns: 1fr;
+        }
       }
     }
   }
@@ -363,42 +351,23 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
     }
   }
 
-  /* Shared blog carousel geometry, owned by this component. The renamed
-     grid class deliberately avoids the old global .rz-grid override. */
+  /* Reuse the same global swipe-row geometry as the blog on phones.
+     Do not override its card widths, gap, overflow or scroll snapping. */
   .ramzuna-programmes .rz-card-heading { display: contents; }
 
   @media (max-width: 639px) {
     .ramzuna-programmes .rz-section {
-      padding: 32px 16px;
+      padding: 40px 16px;
     }
     .ramzuna-programmes .rz-head { margin-bottom: 24px; }
     .ramzuna-programmes .rz-head h2 { text-wrap: balance; }
     .ramzuna-programmes .rz-head::after { width: 36px; margin-top: 14px; }
-    .ramzuna-programmes .rz-programme-row.swipe-row {
-      display: flex !important;
-      flex-wrap: nowrap;
-      width: auto;
-      max-width: none;
-      min-width: 0;
-      gap: 12px !important;
-      margin-inline: -16px;
-      padding: 4px 16px 12px;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: 16px;
-      scrollbar-width: none;
-      align-items: stretch;
-    }
-    .ramzuna-programmes .rz-programme-row.swipe-row::-webkit-scrollbar { display: none; }
-    .ramzuna-programmes .rz-programme-row.swipe-row > .rz-card {
-      flex: 0 0 78%;
-      min-width: 0;
-      min-height: 0;
-      padding: 20px;
+
+    .ramzuna-programmes .rz-programme-row > .rz-card {
+      padding: 24px;
       border-radius: 16px;
-      scroll-snap-align: start;
     }
+
     .ramzuna-programmes .rz-programme-row .rz-card-heading {
       display: flex;
       align-items: center;
@@ -442,7 +411,7 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
           <h2>How We Teach</h2>
         </header>
 
-        <div class="rz-layout-grid rz-programme-row swipe-row" tabindex="0" role="region" aria-label="Teaching programmes">
+        <div class="swipe-row grid gap-8 rz-layout-grid rz-programme-row" tabindex="0" role="region" aria-label="Teaching programmes">
           <article class="rz-card rz-green">
             <div class="rz-card-heading">
               <div class="rz-icon" aria-hidden="true">💬</div>
@@ -497,7 +466,7 @@ const { showTeach = true, showInvolved = true, showHub = false } = Astro.props;
           <h2>Get Involved</h2>
         </header>
 
-        <div class="rz-layout-grid rz-programme-row swipe-row" tabindex="0" role="region" aria-label="Ways to get involved">
+        <div class="swipe-row grid gap-8 rz-layout-grid rz-programme-row" tabindex="0" role="region" aria-label="Ways to get involved">
           <article class="rz-card">
             <div class="rz-card-heading">
               <div class="rz-icon" aria-hidden="true">👥</div>
