@@ -1,0 +1,68 @@
+---
+import HomeSectionFrame from './HomeSectionFrame.astro';
+---
+<HomeSectionFrame title="How We Teach" badge="Language Lab" label="How we teach">
+<div class="teaching-grid">
+<article class="rz-card rz-green">
+  <div class="card-heading">
+    <div class="rz-icon" aria-hidden="true">💬</div>
+    <h3>General Language Lessons</h3>
+  </div>
+  <p class="rz-description">Regular mini-group classes in English, French, and German designed to build core skills step by step. They constitute our main teaching format.</p>
+  <div class="rz-links">
+    <a href="/french-classes" class="rz-link" aria-label="French Classes"><span class="rz-link-label">French</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+    <a href="/english-classes" class="rz-link" aria-label="English Classes"><span class="rz-link-label">English</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+    <a href="/german-classes" class="rz-link" aria-label="German Classes"><span class="rz-link-label">German</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+
+  </div>
+</article>
+<article class="rz-card ">
+  <div class="card-heading">
+    <div class="rz-icon" aria-hidden="true">📢</div>
+    <h3>Drop-in Sessions</h3>
+  </div>
+  <p class="rz-description">Level-specific exam preparation, conversation and creative sessions.</p>
+  <div class="rz-links">
+    <a href="/study-with-us#exam-preparation" class="rz-link"><span class="rz-link-label">Exam preparation</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+    <a href="/study-with-us#conversation" class="rz-link"><span class="rz-link-label">Conversation sessions</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+
+    <a href="/study-with-us#creative-writing" class="rz-link"><span class="rz-link-label">Creative writing classes</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+    <a href="/study-with-us#language-clubs" class="rz-link"><span class="rz-link-label">Book and film language clubs</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+  </div>
+
+</article>
+<article class="rz-card ">
+  <div class="card-heading">
+    <div class="rz-icon" aria-hidden="true">📢</div>
+    <h3>Palestinian Voices &amp; Language Resources</h3>
+  </div>
+  <p class="rz-description">Discover Palestinian literature, poetry and art, and explore free materials to develop your language skills beyond the classroom.</p>
+  <div class="rz-links">
+    <a href="/palestinian-voices" class="rz-link"><span class="rz-link-label">Palestinian Voices</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+    <a href="/resources" class="rz-link"><span class="rz-link-label">Language Resources</span><span class="rz-arrow" aria-hidden="true">→</span></a>
+  </div>
+</article>
+</div>
+</HomeSectionFrame>
+<style>
+  .teaching-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; align-items: start; }
+  .rz-card { --rz-accent: #7a222b; display:flex; flex-direction:column; min-width:0; padding:clamp(1rem,2.5vw,1.5rem); border:1px solid #7a222b1f; border-radius:16px; background:#fffdfa; box-shadow:0 4px 14px #2a262209; }
+  .card-heading { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .rz-icon { display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; border-radius:11px; background:#7a222b14; font-size:21px; line-height:1; }
+  .rz-card h3 { margin:0; min-width:0; color:var(--rz-accent); font-family:var(--rz-font-heading); font-size:clamp(1.125rem,1.04rem + .35vw,1.375rem); font-weight:600; line-height:1.3; overflow-wrap:break-word; }
+  .rz-description { margin:0 0 14px; font-size:.9375rem; line-height:1.6; color:#514b44; }
+  .rz-links { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:0 14px; padding-top:8px; margin-top:auto; }
+  .rz-links::before { content:''; position:absolute; top:0; left:0; width:36px; height:2px; background:var(--rz-accent); opacity:.35; }
+  .rz-link { display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:100%; min-height:44px; color:var(--rz-accent); font-size:.9375rem; line-height:1.4; font-weight:600; text-decoration:none; }
+  .rz-link-label { min-width:0; overflow-wrap:break-word; }
+  .rz-arrow { flex:none; font-size:1.125rem; }
+  .rz-green { --rz-accent:#38664f; background:#eaf0e9; border-color:#d3dfd3; }
+  .rz-green .rz-icon { background:#d9e6da; }
+  .rz-link:focus-visible { outline:2px solid var(--rz-accent); outline-offset:3px; }
+  @media (min-width:900px) { .teaching-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; align-items:stretch; } }
+  @media (hover:hover) and (pointer:fine) { .rz-link:hover { text-decoration:underline; text-underline-offset:4px; } }
+  :global(.dark) .rz-card { background:#202a27; border-color:#46534e; --rz-accent:#edb9bf; }
+  :global(.dark) .rz-card.rz-green { background:#283d31; --rz-accent:#b8d5c2; }
+  :global(.dark) .rz-description { color:#d9e0db; }
+  :global(.dark) .rz-green .rz-icon { background:#34483b; }
+</style>

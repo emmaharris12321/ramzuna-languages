@@ -1,0 +1,78 @@
+---
+import HomeSectionFrame from './HomeSectionFrame.astro';
+---
+<HomeSectionFrame title="Get Involved" badge="Join the effort" label="Get involved" orientation="collection">
+<div class="involvement-grid">
+<article class="rz-card">
+  <div class="rz-icon" aria-hidden="true">👥</div>
+  <h3>Teach with Us</h3>
+  <p class="rz-description">
+    Teach English, French or German to Palestinian students.
+    Autumn applications are closed — explore the role for when they reopen.
+  </p>
+  <a href="/teach-with-us" class="rz-button">
+    Learn More
+    <span class="rz-arrow" aria-hidden="true">→</span>
+  </a>
+</article>
+
+<article class="rz-card rz-green">
+  <div class="rz-icon" aria-hidden="true">🎓</div>
+  <h3>Get your Work Published</h3>
+  <p class="rz-description">
+    Share your artwork, articles and poems for publication on our website and social media.
+  </p>
+  <a href="/palestinian-voices" class="rz-button">
+    Learn More
+    <span class="rz-arrow" aria-hidden="true">→</span>
+  </a>
+</article>
+
+<article class="rz-card rz-maroon">
+  <div class="donation-copy">
+    <div class="donation-heading"><div class="rz-icon" aria-hidden="true">🤝</div><h3>Make a Donation</h3></div>
+    <p class="rz-description">Help us continue our work and reach more students.</p>
+  </div>
+  <a href="/donate" class="rz-button">
+    Donate Now
+    <span class="rz-arrow" aria-hidden="true">→</span>
+  </a>
+</article>
+</div>
+
+</HomeSectionFrame>
+<style>
+  .involvement-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; align-items:stretch; }
+  .rz-card { --rz-accent:#7a222b; display:flex; flex-direction:column; min-width:0; padding:clamp(1rem,2.5vw,1.5rem); border:1px solid #7a222b1f; border-radius:16px; background:#fffdfa; box-shadow:0 4px 14px #2a262209; }
+  .rz-icon { display:grid; place-items:center; flex:none; width:38px; height:38px; margin-bottom:12px; border-radius:11px; background:#7a222b14; font-size:21px; line-height:1; }
+  .rz-card h3 { margin:0 0 8px; font-family:var(--rz-font-heading); color:var(--rz-accent); font-size:clamp(1.125rem,1.04rem + .35vw,1.375rem); line-height:1.3; font-weight:600; overflow-wrap:break-word; }
+  .rz-description { margin:0 0 14px; color:#514b44; font-size:.9375rem; line-height:1.6; overflow-wrap:break-word; }
+  .rz-button { display:inline-flex; align-items:center; gap:6px; align-self:flex-start; max-width:100%; min-height:44px; margin-top:auto; padding:9px 12px; border-radius:8px; background:var(--rz-accent); color:#fff; font-size:.875rem; font-weight:600; line-height:1.4; text-decoration:none; }
+  .rz-arrow { flex:none; font-size:1.125rem; }
+  .rz-green { --rz-accent:#38664f; background:#eaf0e9; border-color:#d3dfd3; }
+  .rz-green .rz-icon { background:#d9e6da; }
+  .rz-maroon { background:#7a222b; border-color:#7a222b; color:#fff; }
+  .rz-maroon h3 { color:#fff; }
+  .rz-maroon .rz-description { color:#f5e9e9; }
+  .rz-maroon .rz-icon { background:#ffffff1f; }
+  .rz-maroon .rz-button { background:#fffdfa; color:#7a222b; }
+  .donation-copy { min-width:0; }
+  .donation-heading { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .donation-heading .rz-icon,.donation-heading h3 { margin:0; }
+  .rz-button:focus-visible { outline:2px solid var(--rz-accent); outline-offset:3px; }
+  .rz-maroon .rz-button:focus-visible { outline-color:#fff; }
+  @media (min-width:360px) and (max-width:899px) {
+    .involvement-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .rz-maroon { grid-column:1/-1; flex-direction:row; flex-wrap:wrap; align-items:center; gap:12px 16px; }
+    .donation-copy { flex:1 1 11rem; }
+    .donation-copy .rz-description { margin:0; }
+    .rz-maroon .rz-button { flex:none; margin:0; align-self:center; }
+  }
+  @media (min-width:900px) { .involvement-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; } .donation-heading { display:block; margin:0; } .donation-heading .rz-icon { margin-bottom:12px; } .donation-heading h3 { margin-bottom:8px; } }
+  @media (hover:hover) and (pointer:fine) { .rz-button:hover { text-decoration:underline; text-underline-offset:4px; } }
+  :global(.dark) .rz-card:not(.rz-maroon) { background:#202a27; border-color:#46534e; --rz-accent:#edb9bf; }
+  :global(.dark) .rz-card.rz-green { background:#283d31; --rz-accent:#b8d5c2; }
+  :global(.dark) .rz-card:not(.rz-maroon) .rz-description { color:#d9e0db; }
+  :global(.dark) .rz-green .rz-icon { background:#34483b; }
+  :global(.dark) .rz-card:not(.rz-maroon) .rz-button { color:#202a27; }
+</style>
