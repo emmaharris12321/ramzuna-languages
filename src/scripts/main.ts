@@ -796,8 +796,14 @@ function initResponsiveTables() {
     tables.forEach((table) => {
       const wrap = table.parentElement as HTMLElement | null;
       if (!wrap || !table.querySelector('thead')) return;
-      table.classList.remove('is-stacked');
-      if (table.scrollWidth > wrap.clientWidth + 1) table.classList.add('is-stacked');
+      table.classList.remove('is-stacked', 'is-stacked-grid');
+      if (table.scrollWidth > wrap.clientWidth + 1) {
+        table.classList.add('is-stacked');
+        // Short cells (a word or two) can sit two across inside each card.
+        const cells = Array.from(table.querySelectorAll('tbody td'));
+        const short = cells.length > 0 && cells.every((c) => (c.textContent || '').trim().length <= 24);
+        table.classList.toggle('is-stacked-grid', short);
+      }
     });
   };
 
