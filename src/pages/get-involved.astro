@@ -8,13 +8,14 @@ import SectionHead from '@/components/sections/SectionHead.astro';
 import ClosingCta from '@/components/sections/ClosingCta.astro';
 import { teacherFAQs } from '@/data/selectedTeacherFAQs';
 import { getPage } from '@/data/site';
+import { combinedStatus, teacherStatus } from '@/data/programme-status';
 
 const page = await getPage('get-involved');
 
 const ways = [
   {
     title: 'Teach with Us',
-    description: 'Share your knowledge and teach English, French or German to Palestinian students. Applications are closed for the autumn term — read about the role for when they reopen.',
+    description: `Share your knowledge and teach English, French or German to Palestinian students. ${teacherStatus.involvementNote}`, 
     href: '/teach-with-us',
     label: 'Learn more',
     tile: 'rz-involve-paper',
@@ -53,8 +54,8 @@ const ways = [
   />
 
   <StatusCard
-    label="Closed for autumn"
-    text="Student enrolment and volunteer applications are currently closed for the autumn term."
+    label={combinedStatus.label}
+    text={combinedStatus.summary}
     href="/donate"
     cta="Support our work"
   />
@@ -79,8 +80,8 @@ const ways = [
 
   {page.cta && (
     <ClosingCta
-      title={page.cta.title}
-      text={page.cta.description}
+      title={combinedStatus.involvedTitle}
+      text={combinedStatus.involvedText}
       actions={[
         { href: page.cta.primaryCta.url, label: page.cta.primaryCta.text },
         ...(page.cta.secondaryCta ? [{ href: page.cta.secondaryCta.url, label: page.cta.secondaryCta.text, external: page.cta.secondaryCta.url.startsWith('http') }] : []),

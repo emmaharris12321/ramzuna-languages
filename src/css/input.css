@@ -526,3 +526,15 @@ main .table-scroll-hint[hidden] { display: none; }
   #mobile-cta a { min-height: 44px; padding-block: .5rem; min-width: 0; }
   #back-to-top { bottom: calc(45px + 1.75rem + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* iOS safe areas and dynamic viewport: fallback first for older Safari. */
+[data-header] { padding-top: env(safe-area-inset-top, 0px); }
+@media (max-width: 1023px) {
+  [data-mobile-menu] { max-height: calc(100vh - 9rem - env(safe-area-inset-top, 0px)); max-height: calc(100dvh - 9rem - env(safe-area-inset-top, 0px)); }
+  #mobile-cta, #cookie-consent { padding-left: max(.75rem, env(safe-area-inset-left, 0px)); padding-right: max(.75rem, env(safe-area-inset-right, 0px)); }
+  #back-to-top { right: max(1.5rem, env(safe-area-inset-right, 0px)); }
+  main :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { font-size: max(16px, 1rem); }
+}
+@media (max-width: 639px) {
+  #cookie-consent { padding-left: max(.875rem, env(safe-area-inset-left, 0px)); padding-right: max(.875rem, env(safe-area-inset-right, 0px)); }
+}

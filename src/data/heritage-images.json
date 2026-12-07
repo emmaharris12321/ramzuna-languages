@@ -1,0 +1,44 @@
+[
+  {
+    "id": "jerusalem",
+    "width": 1496,
+    "height": 992,
+    "fallback": "/assets/img/heritage/jerusalem-fallback.jpg",
+    "srcset": "/assets/img/heritage/jerusalem-480.webp 480w, /assets/img/heritage/jerusalem-768.webp 768w, /assets/img/heritage/jerusalem-1100.webp 1100w, /assets/img/heritage/jerusalem-1496.webp 1496w"
+  },
+  {
+    "id": "poetry",
+    "width": 1096,
+    "height": 1360,
+    "fallback": "/assets/img/heritage/poetry-fallback.jpg",
+    "srcset": "/assets/img/heritage/poetry-480.webp 480w, /assets/img/heritage/poetry-768.webp 768w, /assets/img/heritage/poetry-1096.webp 1096w"
+  },
+  {
+    "id": "ramallah",
+    "width": 960,
+    "height": 675,
+    "fallback": "/assets/img/heritage/ramallah-fallback.jpg",
+    "srcset": "/assets/img/heritage/ramallah-480.webp 480w, /assets/img/heritage/ramallah-768.webp 768w, /assets/img/heritage/ramallah-960.webp 960w"
+  },
+  {
+    "id": "old-street",
+    "width": 960,
+    "height": 642,
+    "fallback": "/assets/img/heritage/old-street-fallback.jpg",
+    "srcset": "/assets/img/heritage/old-street-480.webp 480w, /assets/img/heritage/old-street-768.webp 768w, /assets/img/heritage/old-street-960.webp 960w"
+  },
+  {
+    "id": "olives",
+    "width": 960,
+    "height": 720,
+    "fallback": "/assets/img/heritage/olives-fallback.jpg",
+    "srcset": "/assets/img/heritage/olives-480.webp 480w, /assets/img/heritage/olives-768.webp 768w, /assets/img/heritage/olives-960.webp 960w"
+  },
+  {
+    "id": "dove",
+    "width": 1024,
+    "height": 681,
+    "fallback": "/assets/img/heritage/dove-fallback.jpg",
+    "srcset": "/assets/img/heritage/dove-480.webp 480w, /assets/img/heritage/dove-768.webp 768w, /assets/img/heritage/dove-1024.webp 1024w"
+  }
+]

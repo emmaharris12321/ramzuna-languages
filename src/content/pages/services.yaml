@@ -85,8 +85,6 @@ process:
       description: Learn and improve your language skills.
 
 cta:
-  title: Applications Are Currently Closed for the Autumn Term
-  description: Enrolment and volunteer applications are currently closed for the autumn term. Thank you for your interest — you can still support our work with a donation.
   primaryCta:
     text: Make a Donation
     url: /donate

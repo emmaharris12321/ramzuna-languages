@@ -1,3 +1,6 @@
+import { studentStatus } from './programme-status';
+import settings from './programme-settings.json';
+
 interface FaqItem {
   q: string;
   a: string[];
@@ -33,9 +36,9 @@ export const studentFaqGroups: FaqGroup[] = [
     items: [
       { q: 'What lesson formats are available?', a: ['English follows regular, structured lessons. French and German teaching arrangements may vary. Level-specific drop-in sessions include exam preparation, conversation sessions, creative writing classes, and book and film language clubs.'] },
       { q: 'How do I apply, and how long does it take to get matched?', a: ['Applying only takes a few minutes: tell us your language, level, and availability. Applications open twice a year, about a month before each term begins, and matching happens once applications close for that term.'] },
-      { q: 'What happens if enrolment is currently closed?', a: ['Student enrolment is currently closed, and we are not accepting new applications at present. We announce future enrolment openings on our website and social media. In the meantime, you can explore our [free learning resources](/resources), including recommended YouTube channels and language-learning materials.'] },
+      { q: 'What happens if enrolment is currently closed?', a: [studentStatus.faq] },
       { q: 'How do you match me with a teacher?', a: ['We match you with a volunteer educator based on your language, level, and availability, so lessons fit your goals and schedule.'] },
-      { q: 'Where are the volunteer educators from?', a: ['Our volunteer educators come from more than 19 countries.'] },
+      { q: 'Where are the volunteer educators from?', a: [`Our volunteer educators come from ${settings.countriesRepresented} countries.`] },
       { q: 'Can I ask for a same-gender volunteer?', a: ['Yes. If you would feel more comfortable with a same-gender educator, let us know in your application and we will take this into account when matching you.'] },
       { q: 'Are the volunteers who teach students background-checked?', a: ['Yes. Volunteers who teach students who are minors are required to provide a valid, current background check before they begin teaching, alongside safeguarding training and a signed volunteer agreement.'] },
     ],

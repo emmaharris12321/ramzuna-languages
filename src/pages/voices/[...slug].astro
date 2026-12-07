@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import voiceArt from '@/data/voice-art.json';
 
 export async function getStaticPaths() {
   const poems = await getCollection('voices', ({ data }) => !data.draft);
@@ -29,6 +30,11 @@ const cardIconClass = isSand
   ? 'bg-primary-700/10 text-primary-700 dark:bg-white/15 dark:text-white'
   : 'bg-white/15 text-white';
 const languagesLabel = poem.data.languagesLabel ?? 'Arabic and English';
+const art: Record<string, string> = voiceArt;
+const voiceImage = poem.data.coverImage || art[poem.id];
+const voiceLanguages = ['en', ...(languagesLabel.toLowerCase().includes('arabic') ? ['ar'] : []), ...(languagesLabel.toLowerCase().includes('french') ? ['fr'] : [])];
+const voiceDescription = `${poem.data.title} — ${poem.data.tag.toLowerCase()} by ${poem.data.author}. ${poem.data.excerpt || 'Published by Ramzunā Languages as part of Palestinian Voices.'}`;
+
 ---
 
 <style>
@@ -288,10 +294,11 @@ const languagesLabel = poem.data.languagesLabel ?? 'Arabic and English';
   }
 </style>
 
-<Base mainClass="rz-detail-page rz-site-extension rz-detail-voice-article" title={`${poem.data.title} — ${poem.data.author}`} description={`${poem.data.tag} by ${poem.data.author}, published by Ramzunā Languages as part of Palestinian Voices.`}>
+<Base mainClass="rz-detail-page rz-site-extension rz-detail-voice-article" title={`${poem.data.title} — ${poem.data.author}`} description={voiceDescription} seo={{kind:'creative', author:poem.data.author, category:poem.data.tag, image:voiceImage, imageAlt:`Illustration for ${poem.data.title}`, languages:voiceLanguages, alternateName:[poem.data.arabicTitle,poem.data.frenchTitle].filter((x): x is string => Boolean(x))}}>
   <!-- Header -->
   {poem.data.coverImage ? (
     <section class="poem-cover-bar relative">
+      <h1 class="sr-only">{poem.data.title}</h1>
       <img
         src={poem.data.coverImage}
         alt={`Cover art for "${poem.data.title}" by ${poem.data.author}, published by Ramzunā Languages`}

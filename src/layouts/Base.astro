@@ -2,47 +2,95 @@
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { getSite } from '@/data/site';
+import { seoFor, isoDate, safeJson, breadcrumbs, type SEOOptions } from '@/data/seo';
 
 const site = await getSite();
 import '@/css/input.css';
 import '@/css/detail-pages.css';
+import '@/css/accessibility.css';
 
 interface Props {
   title: string;
   description?: string;
   mainClass?: string;
+  seo?: SEOOptions;
 }
 
-const { title, description = site.description, mainClass } = Astro.props;
+const { title, description = site.description, mainClass, seo = {} } = Astro.props;
+// Keep persistent actions on outreach pages, not on reading and study screens.
+const route = Astro.url.pathname.replace(/\/$/, '') || '/';
+const quietReading = /^\/(blog|voices|resources)(\/|$)/.test(route) || route === '/search' || route === '/palestinian-voices' || /-classes$/.test(route);
+const origin = Astro.site ?? new URL('https://ramzunalanguages.org');
+const meta = seoFor(route, title, description, origin, site.name, seo);
+const orgId = new URL('/#organization', origin).href;
+const webId = new URL('/#website', origin).href;
+const pageId = `${meta.url}#webpage`;
+const published = isoDate(seo.date);
+const organization = {
+  '@type': 'NGO', '@id': orgId, name: site.name,
+  description: site.description, url: new URL('/', origin).href,
+  logo: new URL(site.logo.src, origin).href, email: site.email,
+  sameAs: [site.social?.facebook, site.social?.instagram, site.social?.linkedin, site.social?.youtube].filter(Boolean),
+};
+const graph: Record<string, unknown>[] = [organization,
+  { '@type': 'WebSite', '@id': webId, name: site.name, url: new URL('/', origin).href, publisher: { '@id': orgId }, inLanguage: 'en' },
+  { '@type': route === '/about' ? 'AboutPage' : route === '/contact' ? 'ContactPage' : ['/blog','/resources','/palestinian-voices','/resources/scholarships'].includes(route) ? 'CollectionPage' : 'WebPage',
+    '@id': pageId, url: meta.url, name: meta.pageTitle, description: meta.description,
+    isPartOf: { '@id': webId }, publisher: { '@id': orgId }, inLanguage: 'en' },
+];
+const trail = breadcrumbs(route, title, origin);
+if (trail) graph.push(trail);
+if (seo.kind) graph.push({
+  '@type': seo.kind === 'article' ? 'BlogPosting' : 'CreativeWork',
+  '@id': `${meta.url}#work`, url: meta.url, name: title, headline: title, description: meta.description,
+  mainEntityOfPage: { '@id': pageId }, publisher: { '@id': orgId }, image: meta.image,
+  ...(seo.author ? { author: { '@type': seo.author === 'Ramzunā Languages Team' ? 'Organization' : 'Person', name: seo.author } } : {}),
+  ...(published ? { datePublished: published } : {}),
+  ...(seo.kind === 'article' && seo.category ? { articleSection: seo.category } : {}),
+  ...(seo.kind === 'creative' && seo.category === 'Poem' ? { genre: 'Poetry' } : {}),
+  ...(seo.alternateName?.length ? { alternateName: seo.alternateName } : {}),
+  inLanguage: seo.languages || 'en',
+});
+if (/^\/resources\/(german-lesson-|grenzenlos-deutsch|english-b1-festivals)/.test(route)) graph.push({
+  '@type':'LearningResource', '@id': `${meta.url}#lesson`, name:meta.pageTitle, description:meta.description, url:meta.url,
+  learningResourceType:'Lesson', educationalLevel:route === '/resources/english-b1-festivals' ? 'CEFR B1' : 'Beginner',
+  teaches:route === '/resources/english-b1-festivals' ? 'English' : 'German',
+  inLanguage:['en',route === '/resources/english-b1-festivals' ? 'en' : 'de'].filter((v,i,a)=>a.indexOf(v)===i),
+  isAccessibleForFree:true, publisher:{'@id':orgId}, mainEntityOfPage:{'@id':pageId},
+});
+if (/-classes$/.test(route)) graph.push({ '@type':'Course', '@id':`${meta.url}#course`, name:title, description:meta.description,
+  url:meta.url, provider:{'@id':orgId}, isAccessibleForFree:true, mainEntityOfPage:{'@id':pageId} });
+if (seo.structuredData) graph.push(...seo.structuredData);
+
 ---
 
 <!doctype html>
 <html lang="en" class="">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <title>{title} | {site.name}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content={meta.description} />
+    <title>{meta.fullTitle}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Canonical -->
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={`${title} | ${site.name}`} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/assets/img/og-image.png', Astro.site)} />
+    <link rel="canonical" href={meta.url} />
+    <meta name="robots" content={meta.indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow'} />
+    <meta property="og:type" content={meta.type} />
+    <meta property="og:title" content={meta.fullTitle} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:image" content={meta.image} />
+    <meta property="og:image:alt" content={meta.imageAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:url" content={meta.url} />
     <meta property="og:site_name" content={site.name} />
-
-    <!-- Twitter Card -->
+    <meta property="og:locale" content="en_GB" />
+    {seo.kind === 'article' && published && <meta property="article:published_time" content={published} />}
+    {seo.kind === 'article' && seo.category && <meta property="article:section" content={seo.category} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} | ${site.name}`} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL('/assets/img/og-image.png', Astro.site)} />
+    <meta name="twitter:title" content={meta.fullTitle} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={meta.image} />
+    <meta name="twitter:image:alt" content={meta.imageAlt} />
 
     <!-- Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,7 +98,7 @@ const { title, description = site.description, mainClass } = Astro.props;
 
     <!-- Fonts -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400..700&family=Outfit:wght@300..800&family=Playfair+Display:wght@500..700&display=swap"
       rel="stylesheet"
     />
 
@@ -67,30 +115,12 @@ const { title, description = site.description, mainClass } = Astro.props;
       }
       applyTheme();
     </script>
-    <!-- Structured Data -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'NGO',
-      name: site.name,
-      description: site.description,
-      url: Astro.site?.toString(),
-      logo: new URL(site.logo.src, Astro.site).toString(),
-      email: site.email,
-      ...(site.address ? {
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: site.address.street,
-          addressLocality: site.address.city,
-          addressRegion: site.address.state || undefined,
-          postalCode: site.address.zip || undefined,
-        },
-      } : {}),
-      sameAs: [site.social?.facebook, site.social?.instagram, site.social?.linkedin, site.social?.youtube].filter(Boolean),
-    })} />
+    <!-- Structured data describes published content; never invent dates or authors. -->
+    {meta.indexable && <script is:inline type="application/ld+json" set:html={safeJson({'@context':'https://schema.org', '@graph':graph})} />}
   </head>
-  <body class="min-h-screen">
+  <body class:list={["min-h-screen", quietReading && "rz-reading-mode"]}>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg">Skip to content</a>
-    <div id="scroll-progress" class="fixed top-0 left-0 z-[60] h-0.5 bg-primary-600 transition-none" style="width: 0%;"></div>
+    <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 z-[60] h-0.5 bg-primary-600 transition-none" style="width: 0%;"></div>
     <Header />
     <main id="main-content" tabindex="-1" class={mainClass}>
       <slot />
@@ -99,7 +129,7 @@ const { title, description = site.description, mainClass } = Astro.props;
 
 
     <!-- Sticky Mobile CTA -->
-    <div class="fixed bottom-0 left-0 right-0 z-40 border-t border-gray-200 bg-white p-3 shadow-lg lg:hidden dark:border-gray-800 dark:bg-gray-900" id="mobile-cta">
+    {!quietReading && <div class="fixed bottom-0 left-0 right-0 z-40 border-t border-gray-200 bg-white p-3 shadow-lg lg:hidden dark:border-gray-800 dark:bg-gray-900" id="mobile-cta">
       <div class="flex gap-3">
         <a href="/contact" class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gray-100 py-3 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-200 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700">
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
@@ -109,19 +139,19 @@ const { title, description = site.description, mainClass } = Astro.props;
           Donate
         </a>
       </div>
-    </div>
+    </div>}
 
     <!-- Cookie Consent -->
     <div
       id="cookie-consent"
       class="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white p-4 shadow-lg transition-transform duration-300 sm:p-6 dark:border-gray-800 dark:bg-gray-900"
-      style="transform: translateY(100%);"
-      role="dialog"
+      hidden
+      role="region"
       aria-label="Cookie consent"
     >
       <div class="container mx-auto flex flex-col items-center justify-between gap-4 px-4 sm:flex-row lg:px-8">
         <p class="text-base sm:text-sm text-gray-600 dark:text-gray-400">
-          We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.
+          Choose your cookie preferences. For more information, see our <a href="/privacy" class="underline underline-offset-2">Privacy Policy</a>.
         </p>
         <div class="flex shrink-0 gap-3">
           <button type="button" data-cookie-decline class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-cream-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800">
@@ -138,6 +168,7 @@ const { title, description = site.description, mainClass } = Astro.props;
     <button
       type="button"
       id="back-to-top"
+      hidden
       class="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-primary-600 text-white shadow-lg shadow-primary-600/25 transition-all duration-300 hover:bg-primary-700 hover:shadow-xl hover:shadow-primary-600/30 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
       style="opacity: 0; pointer-events: none; transform: translateY(16px);"
       aria-label="Back to top"

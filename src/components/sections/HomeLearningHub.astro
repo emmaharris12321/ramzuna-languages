@@ -3,8 +3,8 @@ import { getCollection } from 'astro:content';
 import HomeSectionFrame from './HomeSectionFrame.astro';
 
 import opportunities from '@/data/scholarships.json';
-const today = new Date().toISOString().slice(0, 10);
-const featuredOpportunities = opportunities.filter(item => item.date >= today && !['Unverified','Closed'].includes(item.status) && (!item.expiresAt || Date.parse(item.expiresAt) > Date.now())).sort((a,b) => a.date.localeCompare(b.date)).slice(0,5);
+import { featuredScholarships } from '@/data/scholarship-status';
+const featuredOpportunities = featuredScholarships(opportunities);
 const levels = [['A1', 'Beginner'], ['A2', 'Elementary'], ['B1', 'Intermediate'], ['B2', 'Upper intermediate'], ['C1', 'Advanced']];
 // Curated selection; previews use the opening lines of the English poem text.
 const featuredIds = ['mais-i-am-still-here', 'noor-grey', 'shams-a-spring-in-autumn'];
@@ -30,7 +30,7 @@ function openingLines(body: string = '') {
       <article class="rz-card scholarships">
         <div class="hub-heading"><div class="rz-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg></div><h3>Scholarships &amp; Opportunities</h3></div>
         <p class="rz-description">Upcoming deadlines &amp; opportunities</p>
-        <div class="entries" id="featured-scholarships">
+        <div class="entries" id="featured-scholarships" data-featured-key={JSON.stringify(featuredOpportunities.map(i=>i.url))}>
           {featuredOpportunities.map(item => <a class="entry opportunity" href={item.url} target="_blank" rel="noopener noreferrer"><h4>{item.title} <span class="external" aria-hidden="true">↗</span></h4><div class="opportunity-meta"><span>{item.deadline}</span><span>{item.country}</span><span>{item.funding}</span></div></a>)}
         </div>
         <a class="footer-link" href="/resources/scholarships">View all opportunities ({opportunities.length}) <span aria-hidden="true">→</span></a>
@@ -96,10 +96,13 @@ function openingLines(body: string = '') {
 
 <script>
 import opportunities from '@/data/scholarships.json';
+import { featuredScholarships } from '@/data/scholarship-status';
 function refreshFeatured(){
  const target=document.querySelector('#featured-scholarships'); if(!target)return;
- const now=Date.now(); const today=new Date().toISOString().slice(0,10);
- const items=opportunities.filter(i=>i.date>=today && !['Closed','Unverified'].includes(i.status) && (!i.expiresAt || Date.parse(i.expiresAt)>now)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
+ const items=featuredScholarships(opportunities);
+ const key=JSON.stringify(items.map(i=>i.url));
+ if((target as HTMLElement).dataset.featuredKey===key)return;
+ (target as HTMLElement).dataset.featuredKey=key;
  target.replaceChildren(...items.map(i=>{const a=document.createElement('a');a.className='entry opportunity';a.href=i.url;a.target='_blank';a.rel='noopener noreferrer';const h=document.createElement('h4');h.textContent=i.title+' ';const arrow=document.createElement('span');arrow.className='external';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';h.append(arrow);const meta=document.createElement('div');meta.className='opportunity-meta';for(const value of [i.deadline,i.country,i.funding]){const span=document.createElement('span');span.textContent=value;meta.append(span);}a.append(h,meta);return a;}));
 }
 refreshFeatured(); setInterval(refreshFeatured,60000);

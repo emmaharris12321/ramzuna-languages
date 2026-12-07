@@ -10,6 +10,7 @@ import AccordionList from '@/components/page/AccordionList.astro';
 import CtaBanner from '@/components/page/CtaBanner.astro';
 import { studentFaqGroups } from '@/data/studentFaqGroups';
 import { getPage } from '@/data/site';
+import { studentStatus } from '@/data/programme-status';
 
 const page = await getPage('services');
 
@@ -198,13 +199,22 @@ const quickFacts = [
 
 // Shared by the Notice and the CtaBanner, so it only needs updating in one place
 // when applications reopen.
-const closedNotice =
-  'All applications will be posted on this page, LinkedIn and Instagram. Our programme runs over three terms: Spring, Summer and Autumn. Specific dates for these terms are on our homepage. Free learning resources remain available to everyone.';
+const closedNotice = studentStatus.information;
 
 const checkIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />';
+const courseSite = Astro.site ?? new URL('https://ramzunalanguages.org');
+const courseList = {
+  '@type': 'ItemList',
+  name: 'Structured language lessons',
+  itemListElement: structured.filter((service: any) => levelsLink[service.title]).map((service: any, index: number) => ({
+    '@type': 'ListItem', position: index + 1,
+    url: new URL(`${levelsLink[service.title].href.replace(/\/+$/, '')}/`, courseSite).href,
+  })),
+};
+
 ---
 
-<Base mainClass="rz-detail-page rz-detail-study-with-us" title="Free Lessons for Palestinian Students" description="Explore free English, French and German programmes, drop-in sessions and enrolment information for Palestinian students.">
+<Base mainClass="rz-detail-page rz-detail-study-with-us" title="Free Lessons for Palestinian Students" description="Explore free English, French and German programmes, drop-in sessions and enrolment information for Palestinian students." seo={{structuredData: [courseList]}}>
   <PageBanner
     overlap
     image="/assets/img/study-hero-wide.webp"
@@ -217,10 +227,11 @@ const checkIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13
   <Facts items={quickFacts} />
 
   <Notice
-    label="Enrolment closed for autumn"
-    text={`Student applications are now closed. ${closedNotice}`}
-    href="/resources"
-    cta="Explore free resources"
+    label={studentStatus.label}
+    text={`${studentStatus.summary} ${closedNotice}`}
+    href={studentStatus.href}
+    cta={studentStatus.cta}
+    external={studentStatus.open}
   />
 
   <!-- Why study -->
@@ -372,8 +383,8 @@ const checkIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13
   </section>
 
   <CtaBanner
-    title="Student applications are currently closed for the autumn term"
-    actions={[{ href: '/resources', label: 'Explore free resources' }, { href: '#programmes', label: 'Our programmes' }]}
+    title={studentStatus.title}
+    actions={[{ href: studentStatus.href, label: studentStatus.cta, external: studentStatus.open }, { href: '#programmes', label: 'Our programmes' }]}
   >
     {closedNotice}
   </CtaBanner>

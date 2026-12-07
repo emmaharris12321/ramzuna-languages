@@ -11,6 +11,7 @@ import TestimonialsCarousel from '@/components/sections/TestimonialsCarousel.ast
 import BlogTeaser from '@/components/sections/BlogTeaser.astro';
 import CTA from '@/components/sections/CTA.astro';
 import { getHomepage } from '@/data/site';
+import { combinedStatus } from '@/data/programme-status';
 
 const page = await getHomepage();
 ---
@@ -32,7 +33,7 @@ const page = await getHomepage();
   <GetInvolvedHome />
   <BlogTeaser />
   <TestimonialsCarousel />
-  {page.cta && <CTA {...page.cta} />}
+  {page.cta && <CTA {...page.cta} title={combinedStatus.homeTitle} description={combinedStatus.homeText} />}
 
   <!-- Closing Quote -->
   <section class="quote-section-photo py-12 lg:py-16">

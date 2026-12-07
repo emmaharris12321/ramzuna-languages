@@ -11,6 +11,7 @@ const footerLinks = {
     { text: 'Palestinian Voices', url: '/palestinian-voices' },
     { text: 'Resources', url: '/resources' },
     { text: 'Blog', url: '/blog' },
+    { text: 'Search', url: '/search' },
   ],
   support: [
     { text: 'Study With Us', url: '/study-with-us' },
@@ -57,7 +58,7 @@ const socialLinks = [
         <a href={site.url} class="footer-identity">
           {site.logo && (
             <span class="footer-logo">
-              <img src={site.logo.src} alt={site.logo.alt} width="44" height="44" />
+              <img src={site.logo.src} alt="" width="44" height="44" />
             </span>
           )}
           <span>{site.name}</span>

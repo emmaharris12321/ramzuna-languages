@@ -1,5 +1,6 @@
 ---
 import HomeSectionFrame from './HomeSectionFrame.astro';
+import { teacherStatus } from '@/data/programme-status';
 ---
 <HomeSectionFrame title="Get Involved" badge="Join the effort" label="Get involved" orientation="collection">
 <div class="involvement-grid">
@@ -8,7 +9,7 @@ import HomeSectionFrame from './HomeSectionFrame.astro';
   <h3>Teach with Us</h3>
   <p class="rz-description">
     Teach English, French or German to Palestinian students.
-    Autumn applications are closed — explore the role for when they reopen.
+    {teacherStatus.cardNote}
   </p>
   <a href="/teach-with-us" class="rz-button">
     Learn More

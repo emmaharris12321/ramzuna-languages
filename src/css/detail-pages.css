@@ -77,7 +77,7 @@
   #main-content.rz-detail-our-name .poem-lang-btn { min-height: 44px; padding-inline: .75rem; }
   /* Preserve the existing overlap between hero and quick facts. The notice
      is separate from that composition and gets its own breathing room. */
-  #main-content.rz-detail-study-with-us > section[aria-label="Enrolment closed for autumn"] { padding-block: 2rem; }
+  #main-content.rz-detail-study-with-us > section.rz-application-notice { padding-block: 2rem; }
 }
 @media (max-width: 359px) {
   #main-content.rz-detail-page > section:not(:first-child):not(.quote-section-photo) > .container { width: 92%; }
@@ -281,12 +281,12 @@
   box-shadow: var(--rz-editorial-shadow);
 }
 #main-content.rz-detail-teach-with-us .rz-teacher-support-copy .rz-detail-head { margin-bottom: 0; }
-#main-content.rz-detail-teach-with-us > section[aria-label="Applications closed for autumn"] > .container > div {
+#main-content.rz-detail-teach-with-us > section.rz-application-notice > .container > div {
   border-radius: var(--rz-editorial-radius);
   box-shadow: var(--rz-editorial-shadow);
   padding: var(--rz-editorial-pad);
 }
-#main-content.rz-detail-teach-with-us > section[aria-label="Applications closed for autumn"] a {
+#main-content.rz-detail-teach-with-us > section.rz-application-notice a {
   max-width: 100%; white-space: normal; text-align: center;
 }
 #main-content.rz-detail-resources .rz-resource-grid {

@@ -1,8 +1,9 @@
 ---
 import Base from '@/layouts/Base.astro';
 import opportunities from '@/data/scholarships.json';
-const today = new Date().toISOString().slice(0,10);
-const items = opportunities.map(item => ({...item, status: item.status !== 'Unverified' && item.date && (item.date < today || (item.expiresAt && Date.parse(item.expiresAt) <= Date.now())) ? 'Closed' : item.status})).sort((a,b) => Number(a.status === 'Closed')-Number(b.status === 'Closed') || (a.date || '9999').localeCompare(b.date || '9999'));
+import { opportunityStatus } from '@/data/scholarship-status';
+const now = new Date();
+const items = opportunities.map(item => ({...item, status: opportunityStatus(item, now)})).sort((a,b) => Number(a.status === 'Closed')-Number(b.status === 'Closed') || (a.date || '9999').localeCompare(b.date || '9999'));
 const levelGroups = ['Bachelor’s','Master’s','PhD','Postdoctoral & Research','Professional Training','Emergency & Educational Support','Funding Directories','Other / unspecified'];
 const fieldGroups = ['Humanities','Social Sciences','Law & Human Rights','Business & Economics','Natural & Physical Sciences','Engineering & Technology','Computer Science & AI','Medicine & Health Sciences','Education','Environment & Agriculture','Arts & Design','Not specified'];
 const levelMap: Record<string,string[]> = {'Undergraduate':['Bachelor’s'],'Bachelor’s':['Bachelor’s'],'Master’s':['Master’s'],'PhD':['PhD'],'Integrated degree':['Bachelor’s','Master’s'],'Associate degree':['Bachelor’s'],'Research fellowship':['Postdoctoral & Research'],'Postdoctoral research':['Postdoctoral & Research'],'Postdoctoral':['Postdoctoral & Research'],'Senior research':['Postdoctoral & Research'],'Independent researchers and creative practitioners':['Postdoctoral & Research'],'Academic rescue':['Emergency & Educational Support'],'Professional & community fellowships':['Professional Training'],'Short course':['Professional Training'],'Pre-university':['Emergency & Educational Support']};
@@ -39,6 +40,7 @@ const filters = [ ['kind','Opportunity type',[...new Set(items.map(i=>i.kind))]]
 </section>
 </Base>
 <script>
+import { opportunityStatus } from '@/data/scholarship-status';
 const form = document.querySelector<HTMLFormElement>('#scholarship-filters');
 if(form){
 const cards = Array.from(document.querySelectorAll<HTMLElement>('#scholarship-results .listing'));
@@ -46,6 +48,9 @@ const count = document.querySelector('#result-count'); const empty = document.qu
 const pagination = document.querySelector<HTMLElement>('#scholarship-pagination');
 const pageSize = 12;
 let page = 1;
+const incomingQuery = new URLSearchParams(location.search).get('q');
+const searchInput = form.querySelector<HTMLInputElement>('input[name="q"]');
+if (incomingQuery && searchInput) searchInput.value = incomingQuery;
 function update(reset = false, focus = false){
   if(!form)return;
   if(reset)page=1;
@@ -71,7 +76,7 @@ function update(reset = false, focus = false){
   }
   if(focus && count){count.setAttribute('tabindex','-1'); (count as HTMLElement).focus({preventScroll:true}); count.scrollIntoView({block:'start'});}
 }
-function refreshStatuses(){const now=Date.now();const today=new Date().toISOString().slice(0,10);for(const card of cards){if(card.dataset.status!=='Unverified' && ((card.dataset.date && card.dataset.date<today)||(card.dataset.expires && Date.parse(card.dataset.expires)<=now))){card.dataset.status='Closed';const label=card.querySelector('.application-status');if(label)label.textContent='Closed';}}const select=form?.querySelector<HTMLSelectElement>('select[name="status"]');if(select && cards.some(c=>c.dataset.status==='Closed') && !Array.from(select.options).some(o=>o.value==='Closed'))select.add(new Option('Closed','Closed'));update();}
+function refreshStatuses(){const now=new Date();for(const card of cards){const status=opportunityStatus({status:card.dataset.status||'',date:card.dataset.date,expiresAt:card.dataset.expires},now);if(status!==card.dataset.status){card.dataset.status=status;const label=card.querySelector('.application-status');if(label)label.textContent=status;}}const select=form?.querySelector<HTMLSelectElement>('select[name="status"]');if(select && cards.some(c=>c.dataset.status==='Closed') && !Array.from(select.options).some(o=>o.value==='Closed'))select.add(new Option('Closed','Closed'));update();}
 form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.addEventListener('click',()=>{const select=form.querySelector<HTMLSelectElement>('select[name="status"]');if(select){select.value=button.dataset.quick||'';update(true);}})); refreshStatuses();setInterval(refreshStatuses,60000);form.hidden=false; form.addEventListener('input',()=>update(true)); form.addEventListener('change',()=>update(true)); form.addEventListener('submit',e=>e.preventDefault()); form.addEventListener('reset',()=>requestAnimationFrame(()=>update(true))); update(); }
 </script>
 <style>

@@ -1,0 +1,30 @@
+/* Small interaction-only changes; existing section/card geometry is untouched. */
+[data-desktop-panel][hidden], #cookie-consent[hidden], #back-to-top[hidden] { display: none !important; }
+[data-header] [data-desktop-toggle][aria-expanded="true"] svg,
+[data-header] [data-mobile-submenu-toggle][aria-expanded="true"] svg { transform: rotate(180deg); }
+/* Avoid sticky navigation obscuring anchors or keyboard focus. */
+html { scroll-padding-top: 6rem; }
+:focus-visible { outline-offset: 3px; }
+[data-header] :focus-visible { outline: 2px solid #38664f; outline-offset: 3px; }
+.dark [data-header] :focus-visible { outline-color: #b8d4bf; }
+@media (max-width: 1023px) {
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); }
+  body.rz-reading-mode { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body.rz-reading-mode #back-to-top { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+  [data-mobile-menu] { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  [data-mobile-menu] a, [data-mobile-submenu-toggle] { min-height: 44px; }
+  [data-header] > div:first-child { gap: .25rem; }
+  [data-header] > div:first-child > div:first-child { min-width: 0; }
+  [data-header] > div:first-child > div:last-child { gap: .25rem; }
+}
+@media(max-width: 359px) {
+  [data-header] > div:first-child > div:first-child a { gap: .4rem; }
+  [data-header] > div:first-child > div:first-child a > span:last-child { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[data-faq-toggle] + [hidden] { display: none !important; }
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  [data-mobile-menu] { max-height: calc(100vh - 8rem); max-height: calc(100dvh - 8rem); overflow-y: auto; }
+  [data-mobile-menu] a, [data-mobile-submenu-toggle] { min-height:44px; }
+}

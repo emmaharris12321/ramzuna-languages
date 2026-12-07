@@ -3,7 +3,7 @@
 interface Props { label: string; text: string; href: string; cta: string; external?: boolean }
 const { label, text, href, cta, external = false } = Astro.props;
 ---
-<section class="py-6 sm:py-10 lg:py-12" aria-label={label}>
+<section class="rz-application-notice py-6 sm:py-10 lg:py-12" aria-label={label}>
   <div class="container mx-auto px-4 lg:px-8">
     <div class="mx-auto flex max-w-4xl flex-col gap-3 rounded-xl border border-gray-200 border-l-4 border-l-accent-600 bg-white p-[var(--rz-pad-card)] shadow-sm md:flex-row md:items-center md:justify-between md:gap-8 dark:border-gray-800 dark:border-l-accent-400 dark:bg-gray-900">
       <div class="min-w-0">

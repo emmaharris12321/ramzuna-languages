@@ -1,0 +1,108 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import pages from '@/data/search-pages.json';
+import opportunities from '@/data/scholarships.json';
+const posts = await getCollection('blog', ({data}) => !data.draft);
+const voices = await getCollection('voices', ({data}) => !data.draft);
+const entries = [
+  ...pages,
+  ...posts.map(({id,data}) => ({title:data.title, description:data.description, url:`/blog/${id}`, category:'Blog', keywords:`${data.category} ${data.author.name}`})),
+  ...voices.map(({id,data}) => ({title:data.title, description:data.excerpt || `${data.tag} by ${data.author}`, url:`/voices/${id}`, category:'Palestinian Voices', keywords:`${data.author} ${data.arabicTitle || ''} ${data.frenchTitle || ''} ${data.tag}`})),
+  ...opportunities.map(item => ({title:item.title, description:`${item.country} · ${item.levels.join(', ')} · ${item.funding}`, url:`/resources/scholarships?q=${encodeURIComponent(item.title)}`, category:'Scholarships', keywords:`${item.fields.join(' ')} ${item.eligibility} ${item.kind} ${item.note || ''}`})),
+];
+const categories = [...new Set(entries.map(e => e.category))].sort();
+---
+<Base title="Search Ramzunā" description="Find language lessons, resources, scholarships, articles and Palestinian voices." mainClass="rz-search-page">
+  <section class="search-shell">
+    <header class="search-head">
+      <p class="eyebrow">Explore Ramzunā</p>
+      <h1>Search the website</h1>
+      <p>Find lessons, programmes, scholarships, resources and stories from our community.</p>
+    </header>
+    <form id="site-search" role="search" action="/search" method="get" hidden>
+      <label for="site-query">Search Ramzunā</label>
+      <div class="search-input-row">
+        <input id="site-query" type="search" name="q" placeholder="e.g. English B1, scholarships, poetry" autocomplete="off" />
+        <button type="submit">Search</button>
+      </div>
+      <label for="site-category">Filter by category</label>
+      <select id="site-category" name="category"><option value="">All categories</option>{categories.map(c => <option value={c}>{c}</option>)}</select>
+      <button type="reset" class="clear-search">Clear search and filters</button>
+    </form>
+    <noscript><p>Search filtering requires JavaScript. You can browse all indexed links below instead.</p></noscript>
+    <p id="site-search-count" role="status" aria-live="polite" aria-atomic="true">{entries.length} pages and listings</p>
+    <ul id="site-search-results" class="search-results">
+      {entries.map(e => <li data-search-entry data-category={e.category} data-keywords={e.keywords}>
+        <p class="result-category">{e.category}</p>
+        <a class="result-title" href={e.url}>{e.title}<span aria-hidden="true"> →</span></a>
+        <p class="result-description">{e.description}</p>
+      </li>)}
+    </ul>
+    <p id="site-search-empty" hidden>No matching results. Try a shorter search or choose all categories.</p>
+    <button id="site-search-more" type="button" hidden>Show more results</button>
+  </section>
+</Base>
+<style>
+.search-shell { width: min(100% - 2rem, 48rem); margin-inline:auto; padding-block: var(--rz-section-space,3rem); }
+.search-head { margin-bottom: 1.75rem; }
+.eyebrow,.result-category {color:#38664f;font-size:.875rem;font-weight:600;}
+.search-head h1 {margin-block:.5rem .8rem;font-family:var(--rz-font-heading);color:#38664f;}
+.search-head > p:last-child {line-height:1.65;}
+#site-search {display:grid;gap:.65rem;padding:1.25rem;border:1px solid #d3dfd3;border-radius:1rem;background:#eaf0e9;}
+#site-search label {font-weight:600;}
+.search-input-row {display:flex;gap:.6rem;align-items:stretch;}
+#site-search input,#site-search select {min-width:0;width:100%;min-height:44px;padding:.6rem .7rem;background:#fffdfa;border:1px solid #82988b;border-radius:.5rem;font:inherit;color:#243d35;}
+#site-search button[type=submit],#site-search-more {background:#38664f;color:white;border-radius:.5rem;min-height:44px;padding:.6rem 1rem;font-weight:600;cursor:pointer;}
+.clear-search {justify-self:start;min-height:44px;color:#38664f;text-decoration:underline;cursor:pointer;}
+#site-search-count {margin:1.5rem 0 .7rem;font-size:.9rem;font-weight:600;}
+.search-results {list-style:none;padding:0;margin:0;border-top:1px solid #d3dfd3;}
+.search-results li {padding:1.1rem 0;border-bottom:1px solid #d3dfd3;overflow-wrap:anywhere;}
+.result-title {display:inline-block;font-family:var(--rz-font-heading);font-size:1.18rem;font-weight:600;color:#38664f;line-height:1.4;padding-block:.2rem;}
+.result-title:hover {text-decoration:underline;}
+.result-description {font-size:.94rem;line-height:1.6;margin-top:.35rem;}
+#site-search-more {display:block;margin:1.25rem auto 0;}
+#site-search-empty {padding-block:1rem;}
+[hidden] {display:none!important;}
+:global(.dark) #site-search {background:#202d26;border-color:#46534e;}
+:global(.dark) #site-search input,:global(.dark) #site-search select {background:#16241d;color:#eef1e6;border-color:#71867a;}
+:global(.dark) .result-title,:global(.dark) .eyebrow,:global(.dark) .result-category,:global(.dark) .clear-search,:global(.dark) .search-head h1 {color:#b8d4bf;}
+:global(.dark) .search-results,:global(.dark) .search-results li {border-color:#46534e;}
+@media(max-width:360px){.search-input-row{flex-wrap:wrap;}.search-input-row button{width:100%;}#site-search{padding:1rem;}}
+</style>
+<script>
+  import { rankSearch } from '@/scripts/search-match.mjs';
+  const form = document.querySelector<HTMLFormElement>('#site-search');
+  const input = document.querySelector<HTMLInputElement>('#site-query');
+  const category = document.querySelector<HTMLSelectElement>('#site-category');
+  const results = document.querySelector('#site-search-results');
+  const count = document.querySelector('#site-search-count');
+  const empty = document.querySelector<HTMLElement>('#site-search-empty');
+  const more = document.querySelector<HTMLButtonElement>('#site-search-more');
+  if(form && input && category && results && count && empty && more){
+    const rows = Array.from(results.querySelectorAll<HTMLElement>('[data-search-entry]')).map((el, index) => ({el,index,title:el.querySelector('.result-title')?.textContent || '',description:el.querySelector('.result-description')?.textContent || '',category:el.dataset.category || '',keywords:el.dataset.keywords || ''}));
+    const params = new URLSearchParams(location.search);
+    input.value = params.get('q') || '';
+    if(Array.from(category.options).some(o=>o.value===params.get('category')))category.value=params.get('category') || '';
+    let limit=20;
+    function render(reset=true){
+      if(!input || !category || !results || !count || !empty || !more)return;
+      if(reset)limit=20;
+      const matches=rows.filter(r=>!category.value || r.category===category.value).map(r=>({...r,score:rankSearch(r,input.value)})).filter(r=>r.score>0).sort((a,b)=>b.score-a.score || a.index-b.index);
+      const visible=matches.slice(0,limit);
+      rows.forEach(r=>r.el.hidden=true);
+      visible.forEach(r=>{r.el.hidden=false;results.appendChild(r.el);});
+      count.textContent=`${matches.length} matching ${matches.length===1?'result':'results'}${matches.length>limit?` · showing ${visible.length}`:''}`;
+      empty.hidden=matches.length!==0;
+      more.hidden=matches.length<=limit;
+    }
+    function syncUrl(){if(!input||!category)return;const q=new URLSearchParams();if(input.value.trim())q.set('q',input.value.trim());if(category.value)q.set('category',category.value);history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():''));}
+    let timer: ReturnType<typeof setTimeout>;
+    input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>render(),180);});
+    category.addEventListener('change',()=>render());
+    form.addEventListener('submit',event=>{event.preventDefault();clearTimeout(timer);render();syncUrl();});
+    form.addEventListener('reset',()=>{clearTimeout(timer);requestAnimationFrame(()=>{if(input&&category){input.value='';category.value='';}render();syncUrl();});});
+    more.addEventListener('click',()=>{const old=limit;limit+=20;render(false);const links=results.querySelectorAll<HTMLAnchorElement>('li:not([hidden]) a');links[old]?.focus();});
+    form.hidden=false;render();
+  }
+</script>

@@ -91,9 +91,11 @@ terms:
   description: Lessons run in structured terms. 
   items:
   - name: Autumn Term
-    dates: 27 September – 20 December 2026
+    start: "2026-09-27"
+    end: "2026-12-20"
   - name: Spring Term
-    dates: 31 January – 9 May 2027
+    start: "2027-01-31"
+    end: "2027-05-09"
   - name: Summer Term
     dates: Dates to be announced
     tbd: true
@@ -240,8 +242,6 @@ faq:
     answer: We are funded entirely by individual donations and partner organisations. Every donation goes toward coordination,
       learning materials, and reaching new students.
 cta:
-  title: Applications Are Currently Closed for the Autumn Term
-  description: Student enrolment and volunteer applications are currently closed for the autumn term. Please check our website for future enrolment updates. In the meantime, explore our programmes and free learning resources.
   primaryCta:
     text: Free Learning Resources
     url: /resources

@@ -8,6 +8,7 @@ import StepList from '@/components/page/StepList.astro';
 import AccordionList from '@/components/page/AccordionList.astro';
 import CtaBanner from '@/components/page/CtaBanner.astro';
 import { teacherFAQs } from '@/data/selectedTeacherFAQs';
+import { teacherStatus } from '@/data/programme-status';
 
 const perks = [
   {
@@ -43,19 +44,19 @@ const steps = [
   {
     number: '04',
     title: 'Start teaching',
-    description: 'Begin sharing your knowledge in weekly 2-hour classes, with ongoing coordinator support.',
+    description: 'Begin sharing your knowledge in classes you love, with ongoing coordinator support.',
   },
 ];
 
 const requirements = [
   'Commitment to agreed sessions and reliable communication with coordinators',
+  'Teaching qualifications or tutoring experience',
   'A reliable internet connection for online sessions',
   'Patient, encouraging and sensitive to trauma-informed teaching',
+  'Comfortable tailoring methods to individual learner needs',
   'Commitment to completing attendance records after each session',
-  'While teaching or tutoring experience is an asset, it is not required',
 ];
 
-const waitlist = 'https://forms.gle/r9dahwJBcRy9Dcym9';
 const sections = [
   { href: '#why', label: 'Why teach' },
   { href: '#how', label: 'How it works' },
@@ -73,7 +74,7 @@ const perkRows = perks.map((p, i) => ({ title: p.title, text: p.description, ico
 const requirementRows = requirements.map((text) => ({ text }));
 ---
 
-<Base mainClass="rz-detail-page rz-detail-teach-with-us" title="Volunteer to Teach Palestinian Students" description="Become an English, French, or German tutor for Palestinian students. Volunteer with Ramzunā Languages and help build real language skills, from anywhere in the world.">
+<Base mainClass="rz-detail-page rz-detail-teach-with-us" title="Volunteer to Teach Palestinian Students" description="Become an English, French, or German teacher for Palestinian students. Volunteer with Ramzunā Languages and help build real language skills, from anywhere in the world.">
   <PageBanner
     image="/assets/img/mission-video-call.jpg"
     imageClass="object-[70%_30%]"
@@ -83,10 +84,10 @@ const requirementRows = requirements.map((text) => ({ text }));
   />
 
   <Notice
-    label="Applications closed for autumn"
-    text="Teacher applications are currently closed. Join the waiting list and we will let you know the moment they reopen."
-    href={waitlist}
-    cta="Join the waiting list"
+    label={teacherStatus.label}
+    text={teacherStatus.notice}
+    href={teacherStatus.href}
+    cta={teacherStatus.cta}
     external={true}
   />
 
@@ -108,7 +109,7 @@ const requirementRows = requirements.map((text) => ({ text }));
     <div class="container mx-auto px-4 lg:px-8">
       <div class="rz-detail-image-pair mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-2 lg:gap-14">
         <div class="rz-teacher-support-copy">
-          <SectionIntro badge="Ongoing support" title="Lesson-planning resources for our educators" description="Every volunteer educator gets access to a shared library of lesson plans and ready-made guides — covering error correction, grammar and skills lessons, and tips for keeping students engaged." />
+          <SectionIntro badge="Ongoing support" title="Lesson-planning resources for our educators" description="Every volunteer educator gets access to a shared library of ready-made guides — covering error correction, grammar and skills lessons, and tips for keeping students engaged." />
         </div>
         <img src="/assets/img/teacher-resources-preview.jpg" alt="A preview of the shared lesson-planning resource library available to Ramzunā volunteer educators, including guides on error correction, grammar lessons, keeping students motivated, and listening, reading, and speaking skills" class="h-auto w-full rounded-2xl border border-gray-200 object-cover shadow-sm dark:border-gray-800" loading="lazy" />
       </div>
@@ -130,10 +131,10 @@ const requirementRows = requirements.map((text) => ({ text }));
   </section>
 
   <CtaBanner
-    title="Applications are currently closed for the autumn term"
-    actions={[{ href: waitlist, label: 'Join the waiting list', external: true }, { href: '/donate', label: 'Make a donation' }]}
+    title={teacherStatus.title}
+    actions={[{ href: teacherStatus.href, label: teacherStatus.cta, external: true }, { href: '/donate', label: 'Make a donation' }]}
   >
-    Thank you for your interest in teaching with us. Teacher applications are closed right now, but <strong class="font-semibold text-white">you can still register on our waiting list</strong> to be notified the moment they reopen.
+    Thank you for your interest in teaching with us. {teacherStatus.open ? 'Applications are open — use the application link to tell us about your teaching experience.' : <>We are not reviewing new applications right now, but <strong class="font-semibold text-white">you can still register on our waiting list</strong> to be notified the moment they reopen.</>}
     <span class="mt-4 block">Prefer to help another way? See <a href="/get-involved" class="font-semibold text-white underline underline-offset-4">ways to support us</a> or <a href="/study-with-us#programmes" class="font-semibold text-white underline underline-offset-4">our programmes</a>.</span>
   </CtaBanner>
 

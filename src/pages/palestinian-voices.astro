@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import voiceArt from '@/data/voice-art.json';
 
 const voicePosts = await getCollection('voices', ({ data }) => !data.draft);
 
@@ -28,35 +29,11 @@ const writers: Writer[] = [
 
 // Each poem has its own illustration in /public/assets/img/voices-art/ (jpg).
 // New poems without an entry fall back to one of the general illustrations.
-const poemArt: Record<string, string> = {
-  'amira-to-my-brother': 'brother',
-  'arwa-kindle-the-spark-echoes': 'spark',
-  'aya-obsessions': 'obsessions',
-  'mais-i-am-still-here': 'mais2',
-  'mais-meeting-my-new-self': 'mais',
-  'marah-a-day-of-breathing-life-chapter-1': 'marah-1',
-  'marah-a-day-of-breathing-life-chapter-2': 'marah-2',
-  'marah-a-day-of-breathing-life-chapter-3': 'marah-3',
-  'marah-a-day-of-breathing-life-chapter-4': 'marah-4',
-  'marah-a-day-of-breathing-life-chapter-5': 'marah-5',
-  'marah-a-day-of-breathing-life-chapter-6': 'marah-6',
-  'menna-street-suffering': 'street',
-  'noor-a-letter-from-gaza-to-santa-claus': 'letter',
-  'noor-between-north-and-south': 'compass',
-  'noor-grey': 'cloud',
-  'noor-just-write': 'pen',
-  'noor-midnight': 'moon',
-  'noor-to-my-beloved-home': 'home',
-  'saja-independence': 'inde',
-  'shahed-ash': 'ash',
-  'shahed-the-door-i-no-longer-knock-on': 'door',
-  'shams-a-spring-in-autumn': 'flower',
-  'shams-the-sun-of-hope': 'hope',
-};
-const fallbackArt = ['olive', 'hope', 'moon', 'blossom'];
+const poemArt: Record<string, string> = voiceArt;
+const fallbackArt = ['hope', 'moon', 'flower'];
 function artFor(id: string) {
   const hash = [...id].reduce((n, c) => n + c.charCodeAt(0), 0);
-  return `/assets/img/voices-art/${poemArt[id] ?? fallbackArt[hash % fallbackArt.length]}.jpg`;
+  return poemArt[id] ?? `/assets/img/voices-art/${fallbackArt[hash % fallbackArt.length]}.jpg`;
 }
 
 const authors = writers

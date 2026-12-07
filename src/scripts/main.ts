@@ -8,12 +8,47 @@ const initDarkMode = (): void => {
   const toggles = document.querySelectorAll<HTMLElement>('[data-dark-toggle]');
   if (!toggles.length) return;
 
+  const sync = () => toggles.forEach(toggle => toggle.setAttribute('aria-pressed', String(document.documentElement.classList.contains('dark'))));
+  sync();
   toggles.forEach((toggle) => {
     toggle.addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch {}
+      sync();
     });
   });
+};
+
+// Desktop navigation: explicit disclosure state, usable by touch and keyboard.
+const initDesktopMenu = (): void => {
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-desktop-disclosure]'));
+  const setOpen = (group: HTMLElement, open: boolean) => {
+    group.querySelector('[data-desktop-toggle]')?.setAttribute('aria-expanded', String(open));
+    const panel = group.querySelector<HTMLElement>('[data-desktop-panel]');
+    if (panel) panel.hidden = !open;
+  };
+  groups.forEach(group => {
+    const button = group.querySelector<HTMLButtonElement>('[data-desktop-toggle]');
+    if (!button) return;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      groups.forEach(other => setOpen(other, other === group && open));
+    });
+    group.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault(); setOpen(group, false); button.focus();
+      }
+    });
+    group.addEventListener('focusout', event => {
+      if (event.relatedTarget instanceof Node && !group.contains(event.relatedTarget)) setOpen(group, false);
+    });
+  });
+  document.addEventListener('click', event => groups.forEach(group => {
+    if (event.target instanceof Node && !group.contains(event.target)) setOpen(group, false);
+  }));
+  const wide = window.matchMedia('(min-width: 1280px)');
+  const close = () => groups.forEach(group => setOpen(group, false));
+  if (wide.addEventListener) wide.addEventListener('change', close); else wide.addListener(close);
 };
 
 // Mobile Menu
@@ -41,8 +76,14 @@ const initMobileMenu = (): void => {
   menu.addEventListener('click', (event) => {
     if ((event.target as Element).closest('a')) setOpen(false);
   });
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
-    if (event.matches) setOpen(false);
+  const wide = window.matchMedia('(min-width: 1280px)');
+  const onWide = (event: MediaQueryListEvent) => { if (event.matches) setOpen(false); };
+  if (wide.addEventListener) wide.addEventListener('change', onWide); else wide.addListener(onWide);
+  document.addEventListener('click', event => {
+    if (event.target instanceof Node && !menu.contains(event.target) && !toggleBtn.contains(event.target)) setOpen(false);
+  });
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget) && !toggleBtn.contains(event.relatedTarget)) setOpen(false);
   });
 };
 
@@ -59,7 +100,7 @@ const initMobileSubmenu = (): void => {
 
       const isOpen = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!isOpen));
-      submenu.classList.toggle('hidden');
+      submenu.classList.toggle('hidden', isOpen);
       if (icon) icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
     });
   });
@@ -85,7 +126,7 @@ const initHeader = (): void => {
 // Scroll animations
 const initScrollAnimations = (): void => {
   const elements = document.querySelectorAll<HTMLElement>('[data-animate]');
-  if (!elements.length) return;
+  if (!elements.length || !('IntersectionObserver' in window)) return;
 
   // Check for reduced motion preference - show all content immediately
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -104,6 +145,7 @@ const initScrollAnimations = (): void => {
       el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
       const delay = el.dataset.delay || '0';
       el.style.transitionDelay = `${delay}ms`;
+      el.addEventListener('focusin', () => { el.style.opacity = '1'; el.style.transform = 'none'; el.style.transitionDelay = '0ms'; }, {once:true});
     }
   });
 
@@ -132,7 +174,7 @@ const initScrollAnimations = (): void => {
 // Scroll spy - highlights active nav item
 const initScrollSpy = (): void => {
   const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
-  if (!navLinks.length) return;
+  if (!navLinks.length || !('IntersectionObserver' in window)) return;
 
   const sections: HTMLElement[] = [];
   navLinks.forEach((link) => {
@@ -230,37 +272,26 @@ const initQuoteForm = (): void => {
 
 // FAQ accordion
 const initFaqAccordion = (): void => {
-  const toggles = document.querySelectorAll<HTMLButtonElement>('[data-faq-toggle]');
-  if (!toggles.length) return;
-
-  toggles.forEach((toggle) => {
+  const toggles = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-faq-toggle]'));
+  const setOpen = (toggle: HTMLButtonElement, open: boolean) => {
+    const panel = toggle.nextElementSibling as HTMLElement | null;
+    if (!panel) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    panel.style.maxHeight = open ? 'none' : '0px';
+    panel.style.opacity = open ? '1' : '0';
+    const icon = toggle.querySelector<HTMLElement>('[data-faq-icon]');
+    if (icon) { icon.setAttribute('aria-hidden','true'); icon.style.transform = open ? 'rotate(45deg)' : 'rotate(0deg)'; }
+  };
+  toggles.forEach((toggle, index) => {
+    const panel = toggle.nextElementSibling as HTMLElement | null;
+    if (!panel) return;
+    if (!panel.id) panel.id = `rz-faq-panel-${index+1}`;
+    toggle.setAttribute('aria-controls', panel.id);
+    setOpen(toggle, false);
     toggle.addEventListener('click', () => {
-      const content = toggle.nextElementSibling as HTMLElement;
-      const icon = toggle.querySelector('[data-faq-icon]') as HTMLElement;
-      if (!content) return;
-
-      const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
-
-      // Close all other items
-      toggles.forEach((other) => {
-        const otherContent = other.nextElementSibling as HTMLElement;
-        const otherIcon = other.querySelector('[data-faq-icon]') as HTMLElement;
-        if (otherContent && other !== toggle) {
-          otherContent.style.maxHeight = '0px';
-          otherContent.style.opacity = '0';
-          if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
-        }
-      });
-
-      if (isOpen) {
-        content.style.maxHeight = '0px';
-        content.style.opacity = '0';
-        if (icon) icon.style.transform = 'rotate(0deg)';
-      } else {
-        content.style.maxHeight = content.scrollHeight + 'px';
-        content.style.opacity = '1';
-        if (icon) icon.style.transform = 'rotate(45deg)';
-      }
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggles.forEach(other => setOpen(other, other === toggle && open));
     });
   });
 };
@@ -273,11 +304,12 @@ const initCookieConsent = (): void => {
     if (localStorage.getItem('cookie-consent')) { banner.remove(); return; }
   } catch {}
 
-  setTimeout(() => { banner.style.transform = 'translateY(0)'; }, 1500);
+  setTimeout(() => { banner.hidden = false; }, 1500);
 
   const hide = (): void => {
-    banner.style.transform = 'translateY(100%)';
-    setTimeout(() => banner.remove(), 300);
+    banner.hidden = true;
+    banner.remove();
+    document.getElementById('main-content')?.focus({preventScroll:true});
   };
 
   banner.querySelector('[data-cookie-accept]')?.addEventListener('click', () => {
@@ -370,6 +402,9 @@ const initTestimonialCarousel = (): void => {
 const initCounters = (): void => {
   const counters = document.querySelectorAll<HTMLElement>('[data-counter]');
   if (!counters.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    counters.forEach(el => { el.textContent = el.dataset.counter || el.textContent; }); return;
+  }
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -454,7 +489,10 @@ const initBackToTop = (): void => {
   };
 
   window.addEventListener('scroll', toggle, { passive: true });
-  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  btn.addEventListener('click', () => {
+    document.querySelector<HTMLElement>('[data-header] a')?.focus({preventScroll:true});
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
   toggle();
 };
 
@@ -744,12 +782,13 @@ const initImageShimmer = (): void => {
 // Initialize everything
 document.addEventListener('DOMContentLoaded', () => {
   initDarkMode();
+  initDesktopMenu();
   initMobileMenu();
   initMobileSubmenu();
   initHeader();
   initSmoothScroll();
   initScrollSpy();
-  initTypewriter();
+  // Keep the main heading stable for reading and assistive technology.
   initBackToTop();
   initScrollProgress();
   initTestimonialCarousel();

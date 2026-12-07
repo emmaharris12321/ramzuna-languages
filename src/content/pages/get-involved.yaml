@@ -63,8 +63,6 @@ pricing:
 
 # CTA Section
 cta:
-  title: Enrolment and Volunteer Applications Are Currently Closed for the Autumn Term
-  description: "Student enrolment and volunteer applications are currently closed. Explore our programmes to learn more, or support our work while applications are paused."
   primaryCta:
     text: Our Programmes
     url: "/study-with-us#programmes"
