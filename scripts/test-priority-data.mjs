@@ -30,6 +30,6 @@ const open={...settings,students:{open:true,applicationUrl:'https://example.org/
 const mixed=await programme(open);
 assert.equal(mixed.studentStatus.cta,'Apply to study');
 assert.equal(mixed.teacherStatus.cta,'Join the waiting list');
-assert.match(mixed.combinedStatus.summary,/enrolment is currently open and volunteer applications are currently closed/);
+assert.match(mixed.combinedStatus.summary,/enrolment is currently open and volunteer teacher applications are currently closed/);
 await assert.rejects(()=>programme({...settings,students:{open:true,applicationUrl:''}}),/valid HTTPS/);
 console.log('20 calendar, scholarship and programme status assertions passed.');

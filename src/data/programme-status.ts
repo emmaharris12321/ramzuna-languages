@@ -35,13 +35,13 @@ export const teacherStatus = {
 };
 const bothClosed = !studentOpen && !teacherOpen;
 const bothOpen = studentOpen && teacherOpen;
-const statusText = `Student enrolment and volunteer applications are currently ${bothOpen ? 'open' : 'closed'}${forTerm}.`;
-const separateStatus = `Student enrolment is currently ${studentOpen ? 'open' : 'closed'} and volunteer applications are currently ${teacherOpen ? 'open' : 'closed'}${forTerm}.`;
+const statusText = `Student enrolment and volunteer teacher applications are currently ${bothOpen ? 'open' : 'closed'}${forTerm}.`;
+const separateStatus = `Student enrolment is currently ${studentOpen ? 'open' : 'closed'} and volunteer teacher applications are currently ${teacherOpen ? 'open' : 'closed'}${forTerm}.`;
 export const combinedStatus = {
   label: bothClosed ? `Closed${shortTerm}` : bothOpen ? `Open${shortTerm}` : 'Application updates',
   summary: bothClosed || bothOpen ? statusText : separateStatus,
-  homeTitle: bothClosed ? `Applications Are Currently Closed${termTitle ? ` for the ${termTitle} Term` : ''}` : bothOpen ? 'Applications Are Open' : 'Student and Volunteer Applications',
-  involvedTitle: bothClosed ? `Enrolment and Volunteer Applications Are Currently Closed${termTitle ? ` for the ${termTitle} Term` : ''}` : bothOpen ? 'Enrolment and Volunteer Applications Are Open' : 'Enrolment and Volunteer Application Updates',
+  homeTitle: bothClosed ? `Student and Teacher Applications Are Currently Closed${termTitle ? ` for the ${termTitle} Term` : ''}` : bothOpen ? 'Student and Teacher Applications Are Open' : 'Student and Volunteer Teacher Applications',
+  involvedTitle: bothClosed ? `Enrolment and Volunteer Teacher Applications Are Currently Closed${termTitle ? ` for the ${termTitle} Term` : ''}` : bothOpen ? 'Enrolment and Volunteer Teacher Applications Are Open' : 'Enrolment and Volunteer Teacher Application Updates',
   homeText: bothClosed ? `${statusText} Please check our website for future enrolment updates. In the meantime, explore our programmes and free learning resources.` : `${bothOpen ? statusText : separateStatus} Visit Study with Us or Teach with Us for details. Free learning resources remain available.`,
-  involvedText: bothClosed ? 'Student enrolment and volunteer applications are currently closed. Explore our programmes to learn more, or support our work while applications are paused.' : `${bothOpen ? statusText : separateStatus} Visit Study with Us or Teach with Us for details.`,
+  involvedText: bothClosed ? 'Student enrolment and volunteer teacher applications are currently closed. Explore our programmes to learn more, or support our work while applications are paused.' : `${bothOpen ? statusText : separateStatus} Visit Study with Us or Teach with Us for details.`,
 };

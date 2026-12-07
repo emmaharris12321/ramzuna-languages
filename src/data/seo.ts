@@ -28,6 +28,7 @@ const pageTitles: Record<string, string> = {
   '/palestinian-voices': 'Palestinian Voices: Poetry, Stories and Writing',
   '/blog': 'Blog: Language Learning, Education and Palestinian Stories',
   '/our-approach': 'Our Approach to Free Language Education',
+  '/join-our-team': 'Join Our Team: Volunteer Coordination and Grant Writing',
   '/our-name': 'Our Name: The Story Behind Ramzunā',
 };
 export function seoFor(pathname: string, title: string, description: string, origin: URL, name: string, options: SEOOptions = {}) {
@@ -60,6 +61,7 @@ export function breadcrumbs(route: string, title: string, origin: URL) {
     if (/^\/resources\/(german-lesson-|grenzenlos-deutsch)/.test(route)) items.push({name:'German learning path',path:'/resources/german-async'});
     if (route === '/resources/english-b1-festivals') items.push({name:'English lesson plans',path:'/resources/english-lesson-plans'});
   }
+  if (route === '/join-our-team') items.push({name:'Get Involved',path:'/get-involved'});
   if (/-classes$/.test(route)) items.push({name:'Study with Us',path:'/study-with-us'});
   items.push({name: title, path: route});
   return {'@type':'BreadcrumbList', itemListElement:items.map((item,i)=>({'@type':'ListItem',position:i+1,name:item.name,item:new URL(canonicalPath(item.path),origin).href}))};

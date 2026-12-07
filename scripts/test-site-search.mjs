@@ -13,6 +13,9 @@ const rank=q=>pages.map(p=>({...p,score:rankSearch(p,q)})).filter(p=>p.score>0).
 assert.equal(rank('English B1')[0].url,'/resources/english-b1-festivals');
 assert.ok(rank('German alphabet').some(p=>p.url==='/resources/german-lesson-4'));
 assert.equal(rank('teach with us')[0].url,'/teach-with-us');
+assert.equal(rank('join our team')[0].url,'/join-our-team');
+assert.equal(rank('grant researcher writer')[0].url,'/join-our-team');
+assert.equal(rank('1342814')[0].url,'/join-our-team');
 assert.equal(rank('scholarships')[0].url,'/resources/scholarships');
 assert.equal(rank('unmatchable_x9x9').length,0);
 assert.ok(rank('Ramzuna').length>0);

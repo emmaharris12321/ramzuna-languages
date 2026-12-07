@@ -5,7 +5,7 @@ const checks = [
  ['/','/',true,true], ['/services','/study-with-us/',false,true], ['/services/','/study-with-us/',false,true],
  ['/search','/search/',false,false], ['/search/','/search/',false,false], ['/404','/404/',false,false], ['/404.html','/404.html',false,false],
  ['/faq','/faq/',false,true], ['/faq-students/','/faq-students/',false,true], ['/blog/example','/blog/example/',true,true],
- ['/resources/scholarships/','/resources/scholarships/',true,true], ['/resources/german-lesson-9-extension','/resources/german-lesson-9-extension/',true,true],
+ ['/join-our-team','/join-our-team/',true,true], ['/resources/scholarships/','/resources/scholarships/',true,true], ['/resources/german-lesson-9-extension','/resources/german-lesson-9-extension/',true,true],
 ];
 for (const [route, canonical, sitemap, indexable] of checks) {
  assert.equal(canonicalPath(route), canonical); assert.equal(inSitemap(route), sitemap); assert.equal(isIndexable(route), indexable);
