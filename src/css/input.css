@@ -46,12 +46,13 @@ main summary h3:not([class*="uppercase"]) { font-size: 1.125rem; line-height: 1.
     scroll-behavior: smooth;
   }
 
-  /* One base size everywhere: 16px on phones, tablets and desktop alike.
+  /* One base size everywhere: 103% of the user’s browser default (16.48px
+     at the usual 16px default), on phones, tablets and desktop alike.
      (Previously the root was bumped to 18px at 1280px+, which scaled every
      rem-based size on computers and made text inconsistent between devices.)
      Do not add per-breakpoint root font-size rules here. */
   html {
-    font-size: 16px;
+    font-size: 103%;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -516,4 +517,12 @@ main .table-scroll-hint[hidden] { display: none; }
     padding-top: var(--rz-section-space);
     padding-bottom: var(--rz-section-space);
   }
+}
+
+/* Reserve the sticky mobile action bar once, outside the footer. */
+@media (max-width: 1023px) {
+  body { padding-bottom: calc(45px + 1rem + env(safe-area-inset-bottom, 0px)); }
+  #mobile-cta { padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom, 0px)); }
+  #mobile-cta a { min-height: 44px; padding-block: .5rem; min-width: 0; }
+  #back-to-top { bottom: calc(45px + 1.75rem + env(safe-area-inset-bottom, 0px)); }
 }
