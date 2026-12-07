@@ -385,64 +385,159 @@ main, footer { overflow-wrap: break-word; }
   #cookie-consent .shrink-0 > button { flex: 1 1 0; min-height: 44px; }
 }
 
-/* Use BlogTeaser's mobile card proportions below Tailwind's sm breakpoint.
-   Scope to page content so the menu, cookie banner and fixed CTA stay intact. */
-@media (width < 40rem) {
-  #main-content {
-    --card-inset: 1.5rem;
-    --card-gap: 2rem;
-    --card-edge: 1rem;
-    --card-shadow: 0 4px 16px -4px rgb(0 0 0 / 10%);
-  }
+/* ------------------------------------------------------------------
+   Tables on phones (lesson pages). Tables stay inside the screen:
+   1) tighter cells and slightly smaller text;
+   2) if a table still would not fit (long German words, 4 columns),
+      main.ts adds .is-stacked and each row becomes a small card with the
+      column heading as a label. Wide tables never stretch the page.
+   ------------------------------------------------------------------ */
+.table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-  /* Standard .container sections already supply px-4. */
-  #main-content .ramzuna-programmes .rz-wrap {
-    padding-inline: var(--card-edge);
+@media (max-width: 640px) {
+  .table-wrap { margin-block: 16px; }
+  .table-wrap table { table-layout: auto; width: 100%; }
+  .table-wrap table caption { font-size: 0.8125rem; margin-bottom: 8px; }
+  .table-wrap table th,
+  .table-wrap table td {
+    padding: 8px 5px;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    overflow-wrap: break-word;
   }
-  #main-content :is(.lesson-two .wrap, .lesson-five .wrap, .german-path .path-wrap) {
-    width: calc(100% - 2 * var(--card-edge));
-  }
+  .table-wrap table th:first-child,
+  .table-wrap table td:first-child { padding-left: 8px; }
+  .table-wrap table th:last-child,
+  .table-wrap table td:last-child { padding-right: 8px; }
+}
 
-  #main-content :is(
-    .rounded-2xl:not(.h-16, .inline-flex, .bg-black, .ring-1.relative, .p-2\.5),
-    .rounded-3xl, .rounded-xl.shadow-sm, .rz-card, .tm-card, .poem-quote-card,
-    .listing, .listing-policy, .leads, .start-card, .unit, .lesson-card,
-    .offline-note, .pdf-item, .person-card, .letter-card, .number-card,
-    article.profile, article.reading, .word-grid li, .colour-grid li, .grammar-grid article, .dialogue, .word-mark,
-    .fill-sentences, .fill-text, .rz-hub .entry
-  ) {
+.table-wrap table.is-stacked,
+.table-wrap table.is-stacked tbody,
+.table-wrap table.is-stacked tr,
+.table-wrap table.is-stacked th,
+.table-wrap table.is-stacked td { display: block; width: 100%; }
+.table-wrap table.is-stacked { background: transparent; }
+.table-wrap table.is-stacked thead {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.table-wrap table.is-stacked tr {
+  background: var(--paper, #fff);
+  border: 1px solid var(--line, #dce1d6);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  padding: 4px 0;
+  overflow: hidden;
+}
+.table-wrap table.is-stacked th,
+.table-wrap table.is-stacked td {
+  border: 0;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  text-align: right;
+}
+.table-wrap table.is-stacked td[data-label]::before,
+.table-wrap table.is-stacked th[data-label]::before {
+  content: attr(data-label);
+  flex: 0 0 auto;
+  max-width: 45%;
+  color: var(--muted, #58665d);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* First cell of each row is the card title */
+.table-wrap table.is-stacked tr > :first-child {
+  display: block;
+  text-align: left;
+  font-weight: 700;
+  padding: 8px 12px 6px;
+  border-bottom: 1px solid var(--line, #dce1d6);
+  margin-bottom: 2px;
+}
+.table-wrap table.is-stacked tr > :first-child::before { display: none; }
+
+/* Caption of a stacked table: full width, not squeezed into a column */
+.table-wrap table.is-stacked caption { display: block; width: 100%; text-align: left; }
+
+/* ==================================================================
+   PHONE LAYOUT (<= 639px)
+   Goal: cards and boxes stay compact and do not each fill a whole
+   screen. Desktop and tablet layouts are untouched.
+   1) .swipe-row   – a group of cards becomes one swipeable row; each
+      card is ~80% wide so the next one peeks in.
+   2) safety net   – oversized sections/cards on every other page.
+   3) bottom bars  – slimmer cookie banner and Contact/Donate bar.
+   ================================================================== */
+@media (max-width: 639px) {
+  /* 1) Swipeable card rows */
+  .swipe-row {
+    --gutter: 1rem;
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 0.75rem !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.25rem var(--gutter) 0.75rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .swipe-row::-webkit-scrollbar { display: none; }
+  .swipe-row > * {
+    flex: 0 0 78%;
     min-width: 0;
-    border-radius: 1rem;
-    box-shadow: var(--card-shadow);
-    overflow-wrap: anywhere;
+    scroll-snap-align: start;
   }
+  .band .swipe-row { --gutter: 1.25rem; }
 
-  /* Keep full-bleed media and full-card links flush with their frames. */
-  #main-content :is(
-    .rounded-2xl:is(.p-5, .p-6, .p-8, .p-10), .rounded-3xl.py-10,
-    .rounded-xl.shadow-sm.bg-white, .rz-card, .tm-card, .poem-quote-card,
-    .listing, .listing-policy, .leads, .start-card, .offline-note, .pdf-item,
-    .lesson-card > :is(a, div), .person-card, .letter-card, .number-card,
-    article.profile, article.reading, .word-grid li, .colour-grid li, .grammar-grid article, .dialogue,
-    .word-mark, .fill-sentences, .fill-text
-  ) {
-    padding: var(--card-inset);
+  /* Homepage programme cards: same swipe row + smaller cards */
+  .ramzuna-programmes .rz-grid {
+    display: flex !important;
+    gap: 0.75rem !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem 0.75rem;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
   }
+  .ramzuna-programmes .rz-grid::-webkit-scrollbar { display: none; }
+  .ramzuna-programmes .rz-grid > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .ramzuna-programmes .rz-section .rz-card,
+  .ramzuna-programmes .rz-section.rz-teaching .rz-card {
+    min-height: 0;
+    padding: 16px;
+  }
+  .ramzuna-programmes .rz-section { padding-block: 24px; }
+  /* Cards of different lengths keep their own height (no empty space) */
+  .ramzuna-programmes .rz-hub .rz-grid { align-items: flex-start; }
 
-  #main-content :is(
-    .grid:has(> :is(.rounded-2xl, .rounded-3xl, .rounded-xl.shadow-sm)),
-    .rz-grid, .listing-grid, .lesson-grid, .pdf-items, .people-grid,
-    .word-grid, .colour-grid, .letter-grid, .number-grid, .grammar-grid, .profiles
-  ) {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--card-gap);
+  /* 2) Safety net for other pages: big sections and big cards */
+  section.py-16, section.py-20, section.py-24, section.py-28 {
+    padding-block: 2.5rem;
   }
+  .rounded-2xl.p-8, .rounded-3xl.p-8, .rounded-3xl.p-10, .rounded-2xl.p-10 { padding: 1.25rem; }
+  .rounded-2xl.p-6, .rounded-xl.p-6 { padding: 1rem; }
+  .card { padding: 1rem; }
+  /* Primary buttons keep a good tap size without stretching edge to edge */
+  .btn, .btn-primary, .btn-secondary, .btn-accent { min-height: 44px; }
 
-  /* Keep nested entries and carousel slides compact. */
-  #main-content .rz-hub .entries { gap: 1rem; }
-  #main-content .lesson-meta { flex-wrap: wrap; }
-  #main-content .person-card { flex-direction: column; }
-  #main-content :is(.person-card, .number-card, .letter-card, .profile, .reading, .dialogue) audio {
-    max-width: 100%;
-  }
+  /* 3) Bottom bars */
+  #mobile-cta { padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom)); }
+  #mobile-cta a { padding-block: 0.6rem; }
+  body { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+  #back-to-top { bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+  #cookie-consent { padding: 0.625rem 0.875rem max(0.625rem, env(safe-area-inset-bottom)); }
+  #cookie-consent > div { gap: 0.5rem; }
+  #cookie-consent p { font-size: 0.8125rem; line-height: 1.35; }
+  #cookie-consent .shrink-0 { gap: 0.5rem; }
+  #cookie-consent .shrink-0 > button { min-height: 40px; padding-block: 0.4rem; }
 }

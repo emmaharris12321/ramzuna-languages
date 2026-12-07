@@ -1,0 +1,15 @@
+---
+// Numbered steps in a clean grid: big numeral, title, text. Same layout on phone (stacked) and desktop (columns).
+interface Props { steps: { number: string; title: string; description: string }[] }
+const { steps } = Astro.props;
+const cols = steps.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4';
+---
+<ol role="list" class:list={['grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2 sm:gap-y-12', cols]}>
+  {steps.map((step) => (
+    <li class="border-t-2 border-[color:var(--eyebrow)] pt-3 sm:pt-6">
+      <span class="font-display text-3xl font-semibold leading-none sm:text-5xl text-[color:var(--eyebrow)]" aria-hidden="true">{step.number}</span>
+      <h3 class="mt-2 font-display text-xl sm:mt-5 sm:text-2xl font-semibold leading-snug text-[color:var(--fg)]">{step.title}</h3>
+      <p class="mt-1.5 text-base leading-relaxed sm:mt-3 sm:text-lg text-[color:var(--muted)]">{step.description}</p>
+    </li>
+  ))}
+</ol>
