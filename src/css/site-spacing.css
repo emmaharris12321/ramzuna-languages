@@ -1,0 +1,100 @@
+/* A shared content rail for every interior route. The homepage is the
+   reference, not a target: Base only adds rz-spaced away from /. */
+#main-content.rz-spaced {
+  --rz-content-width: 82%;
+  --rz-content-max: 1120px;
+  --rz-comfort-pad: clamp(1.25rem, .95rem + 1.6vw, 2rem);
+  --rz-pad-card: var(--rz-comfort-pad);
+  min-width: 0;
+}
+@media (max-width: 359px) {
+  #main-content.rz-spaced { --rz-content-width: 90%; }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  /* Collections retain enough room for two columns on tablets. */
+  #main-content.rz-spaced { --rz-content-width: 86%; }
+}
+@media (min-width: 900px) {
+  #main-content.rz-spaced { --rz-content-width: calc(100% - 64px); }
+}
+/* Set the width of the outer content rail, not every nested container. Keep
+   the original section backgrounds, vertical padding, and narrow inner prose. */
+#main-content.rz-spaced > :is(section,header,div) > .container,
+#main-content.rz-spaced > article > :is(section,header,div) > .container,
+#main-content.rz-spaced > .directory.container,
+#main-content.rz-spaced > .container,
+#main-content.rz-spaced > .band > div,
+#main-content.rz-spaced > :is(section,div) > .max-w-6xl.mx-auto {
+  box-sizing: border-box;
+  width: var(--rz-content-width);
+  max-width: var(--rz-content-max);
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+/* The original templates contain these higher-specificity phone overrides. */
+@media (max-width: 639px) {
+  #main-content.rz-spaced.rz-detail-page > section:not(:first-child):not(.quote-section-photo) > .container,
+  #main-content.rz-spaced.rz-site-extension > .directory.container,
+  #main-content.rz-spaced.rz-site-extension .band > div,
+  #main-content.rz-spaced.rz-site-lesson.rz-detail-grenzenlos-deutsch > section > .container,
+  #main-content.rz-spaced.rz-detail-get-involved #ways > div,
+  #main-content.rz-spaced.rz-detail-voice-article > article > div > .container,
+  #main-content.rz-spaced.rz-detail-voice-article > div > .container {
+    width: var(--rz-content-width);
+    padding-inline: 0;
+    margin-inline: auto;
+  }
+}
+/* Explicit compact reading rails (search, articles, and lesson paths). */
+#main-content.rz-spaced.rz-search-page .search-shell { width: var(--rz-content-width); max-width: 48rem; }
+#main-content.rz-spaced.rz-detail-german-async .path-wrap { width: var(--rz-content-width); max-width: var(--rz-content-max); }
+#main-content.rz-spaced.rz-site-lesson :is(.lesson-two,.lesson-five) .wrap { width: var(--rz-content-width); max-width: 55rem; }
+#main-content.rz-spaced .prose { min-width: 0; overflow-wrap: break-word; }
+/* Preserve the narrower intentional collection measure instead of forcing
+   every component to fill the new site-wide maximum. */
+#main-content.rz-spaced > section > .container.max-w-4xl { max-width: min(56rem, var(--rz-content-max)); }
+#main-content.rz-spaced > section > .container.max-w-5xl { max-width: min(64rem, var(--rz-content-max)); }
+#main-content.rz-spaced > section > .team-rail { max-width: min(70rem, var(--rz-content-max)); }
+/* Internal card padding: shared editorial panels, rows, programme cards and
+   scholarship listings inherit the comfort token from detail-pages.css. */
+#main-content.rz-spaced.rz-detail-page :is(.rz-impact-panel,.rz-poet-card) { padding: var(--rz-comfort-pad); }
+#main-content.rz-spaced.rz-detail-page .rz-portfolio-panel { padding: var(--rz-comfort-pad); }
+#main-content.rz-spaced.rz-detail-page .rz-name-quote { padding-inline: var(--rz-comfort-pad); }
+@media (min-width: 640px) {
+  #main-content.rz-spaced.rz-detail-page .rz-portfolio-panel { padding: max(3rem, var(--rz-comfort-pad)); }
+  #main-content.rz-spaced.rz-detail-page .rz-name-quote { padding-inline: max(3rem, var(--rz-comfort-pad)); }
+}
+#main-content.rz-spaced section[aria-label="At a glance"] dl > div { padding-inline: .875rem; padding-block: 1rem; }
+@media (min-width: 640px) {
+  #main-content.rz-spaced section[aria-label="At a glance"] dl > div { padding-inline: 1.25rem; padding-block: 1.5rem; }
+}
+#main-content.rz-spaced.rz-detail-our-name .rz-poem-toggle { padding: var(--rz-comfort-pad); }
+#main-content.rz-spaced .rz-detail-faq .acc > summary { padding-inline: var(--rz-comfort-pad); padding-block: 1rem; }
+#main-content.rz-spaced .rz-detail-faq .acc > summary + div { padding-inline: var(--rz-comfort-pad); padding-bottom: var(--rz-comfort-pad); }
+#main-content.rz-spaced .rz-detail-faq .acc > summary h3 { min-width: 0; overflow-wrap: break-word; }
+#main-content.rz-spaced .rz-application-notice > .container > div,
+#main-content.rz-spaced #site-search { padding: var(--rz-comfort-pad); }
+/* Large utility-based panels outside the editorial component family. Do not
+   shrink an existing generous desktop card, or pad image-only wrappers. */
+@media (max-width: 639px) {
+  #main-content.rz-spaced :is(.rounded-xl,.rounded-2xl,.rounded-3xl):is(.p-5,.p-6,.p-7,.p-8,.p-10,.p-12) { padding: var(--rz-comfort-pad); }
+  #main-content.rz-spaced .rz-detail-faq .acc > summary { gap: .75rem; }
+  #main-content.rz-spaced.rz-detail-scholarships .level-options { grid-template-columns: minmax(0,1fr); }
+  #main-content.rz-spaced.rz-detail-scholarships .overview > div { padding: .875rem; }
+  #main-content.rz-spaced.rz-detail-about .rz-demographic-grid { grid-template-columns: minmax(0,1fr); }
+  #main-content.rz-spaced.rz-detail-about .rz-impact-panel .truncate { white-space: normal; overflow: visible; }
+  /* Compact cards with long headings need their full reading width. */
+  #main-content.rz-spaced.rz-detail-get-involved .rz-involvement-grid { grid-template-columns: minmax(0,1fr); }
+  #main-content.rz-spaced.rz-detail-get-involved .rz-involvement-card:last-child { grid-column: auto; }
+  #main-content.rz-spaced .rz-application-notice a { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
+}
+/* Native comparison tables must scroll within the table frame, never widen
+   the page. Retain the reading-card alternatives and existing table min widths. */
+#main-content.rz-spaced .table-wrap { max-width: 100%; min-width: 0; overflow-x: auto; }
+#main-content.rz-spaced .table-wrap th,
+#main-content.rz-spaced .table-wrap td { padding: .75rem .875rem; }
+@media (max-width: 639px) {
+  #main-content.rz-spaced .table-wrap th,
+  #main-content.rz-spaced .table-wrap td { padding: .7rem .65rem; }
+}

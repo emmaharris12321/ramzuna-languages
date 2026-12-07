@@ -8,6 +8,7 @@ const site = await getSite();
 import '@/css/input.css';
 import '@/css/detail-pages.css';
 import '@/css/accessibility.css';
+import '@/css/site-spacing.css';
 
 interface Props {
   title: string;
@@ -122,7 +123,7 @@ if (seo.structuredData) graph.push(...seo.structuredData);
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg">Skip to content</a>
     <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 z-[60] h-0.5 bg-primary-600 transition-none" style="width: 0%;"></div>
     <Header />
-    <main id="main-content" tabindex="-1" class={mainClass}>
+    <main id="main-content" tabindex="-1" class:list={[mainClass, route !== '/' && 'rz-spaced']}>
       <slot />
     </main>
     <Footer />

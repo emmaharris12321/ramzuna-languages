@@ -46,11 +46,10 @@
   overflow-wrap: break-word;
 }
 @media (max-width: 639px) {
-  /* Inset content, full-width backgrounds. Keep detail-rich text a little
-     wider than the testimonial rail so paragraphs do not become too tall. */
+  /* Shared inset rail, with full-width section backgrounds. */
   #main-content.rz-detail-page > section:not(:first-child):not(.quote-section-photo) > .container {
     box-sizing: border-box;
-    width: 88%;
+    width: var(--rz-content-width, 82%);
     max-width: 36.25rem;
     margin-inline: auto;
     padding-inline: 0;
@@ -80,7 +79,7 @@
   #main-content.rz-detail-study-with-us > section.rz-application-notice { padding-block: 2rem; }
 }
 @media (max-width: 359px) {
-  #main-content.rz-detail-page > section:not(:first-child):not(.quote-section-photo) > .container { width: 92%; }
+  #main-content.rz-detail-page > section:not(:first-child):not(.quote-section-photo) > .container { width: var(--rz-content-width, 90%); }
 }
 @media (min-width: 640px) {
   #main-content.rz-detail-page {
@@ -103,7 +102,7 @@
 /* Homepage-derived visual vocabulary. Only explicitly marked elements on
    the four detail pages opt in; the original homepage is not restyled. */
 #main-content.rz-detail-page {
-  --rz-editorial-pad: clamp(1rem, 2.5vw, 1.5rem);
+  --rz-editorial-pad: var(--rz-comfort-pad, clamp(1rem, 2.5vw, 1.5rem));
   --rz-editorial-title: clamp(1.125rem, 1.04rem + .35vw, 1.375rem);
   --rz-editorial-radius: 1rem;
   --rz-editorial-shadow: 0 4px 14px #2a262209;
@@ -418,14 +417,14 @@
 #main-content.rz-site-policy .prose a { overflow-wrap: anywhere; }
 #main-content.rz-detail-contact a[href^="mailto:"] { max-width: 100%; }
 #main-content.rz-detail-contact a[href^="mailto:"] > span { min-width: 0; overflow-wrap: anywhere; }
-#main-content.rz-detail-german-async .path-wrap { width: 88%; max-width: 70rem; }
+#main-content.rz-detail-german-async .path-wrap { width: var(--rz-content-width, 82%); max-width: 70rem; }
 #main-content.rz-detail-german-async .unit { padding: var(--rz-editorial-pad); border-radius: 1rem; }
 #main-content.rz-detail-german-async .routine { padding-block: var(--rz-detail-band-space); }
 #main-content.rz-detail-german-async .lesson-card { border-radius: .875rem; }
 #main-content.rz-detail-german-async .lesson-card h4 { overflow-wrap: anywhere; }
-/* Lesson reading rail is intentionally wider than homepage showcase cards.
+/* Lesson reading rail shares the site margin token.
    Preserve all exercises, audio, native tables, and existing mobile alternatives. */
-#main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .wrap { width: 90%; max-width: 55rem; margin-inline: auto; }
+#main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .wrap { width: var(--rz-content-width, 82%); max-width: 55rem; margin-inline: auto; }
 #main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .lesson-body section { padding-top: var(--rz-detail-band-space); }
 #main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .lesson-hero { padding-block: clamp(2rem,5vw,3.5rem); }
 #main-content.rz-site-lesson :is(.lesson-two,.lesson-five) :is(.dialogue,.reading,.grammar-grid article,.word-card,.number-card,.task-card,.pick-q,.open-q,fieldset) { min-width: 0; border-radius: 1rem; }
@@ -441,7 +440,7 @@
 @media (max-width: 639px) {
   #main-content.rz-site-extension > .directory.container,
   #main-content.rz-site-extension .band > div,
-  #main-content.rz-site-lesson.rz-detail-grenzenlos-deutsch > section > .container { width: 88%; margin-inline: auto; padding-inline: 0; }
+  #main-content.rz-site-lesson.rz-detail-grenzenlos-deutsch > section > .container { width: var(--rz-content-width, 82%); margin-inline: auto; padding-inline: 0; }
   #main-content.rz-site-extension .rz-voices-grid { max-width: 36.25rem; }
   #main-content.rz-site-extension .rz-resource-list a { flex-wrap: wrap; }
   #main-content.rz-site-extension .rz-resource-list a > span:first-child { flex-basis: 65%; }
@@ -454,8 +453,8 @@
 @media (max-width: 359px) {
   #main-content.rz-site-extension > .directory.container,
   #main-content.rz-site-extension .band > div,
-  #main-content.rz-site-lesson.rz-detail-grenzenlos-deutsch > section > .container { width: 92%; }
-  #main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .wrap { width: 92%; }
+  #main-content.rz-site-lesson.rz-detail-grenzenlos-deutsch > section > .container { width: var(--rz-content-width, 90%); }
+  #main-content.rz-site-lesson :is(.lesson-two,.lesson-five) .wrap { width: var(--rz-content-width, 90%); }
   #main-content.rz-detail-scholarships .level-options { grid-template-columns: minmax(0,1fr); }
 }
 #main-content.rz-detail-get-involved .rz-involve-paper { background: var(--rz-extension-paper); color: #7a222b; }
@@ -477,9 +476,9 @@
   #main-content.rz-detail-get-involved .rz-involvement-card:not(:last-child) .rz-editorial-heading { display: block; }
   #main-content.rz-detail-get-involved .rz-involvement-card:not(:last-child) .rz-editorial-icon { margin-bottom: .75rem; }
   #main-content.rz-detail-get-involved .rz-involvement-grid { gap: .875rem; }
-  #main-content.rz-detail-get-involved #ways > div { width: calc(100% - 2rem); }
+  #main-content.rz-detail-get-involved #ways > div { width: var(--rz-content-width, 82%); }
   #main-content.rz-detail-voice-article > article > div > .container,
-  #main-content.rz-detail-voice-article > div > .container { width: 90%; margin-inline: auto; padding-inline: 0; }
+  #main-content.rz-detail-voice-article > div > .container { width: var(--rz-content-width, 82%); margin-inline: auto; padding-inline: 0; }
   #main-content.rz-detail-voice-article .poem-quote-card { border-radius: 1rem; padding: var(--rz-editorial-pad); }
 }
 #main-content.rz-detail-voice-article > article > div,
