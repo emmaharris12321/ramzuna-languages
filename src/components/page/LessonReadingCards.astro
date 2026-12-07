@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+  labels: [string, string];
+  rows: string[][];
+}
+const { title, labels, rows } = Astro.props;
+---
+<div class="reading-cards" role="group" aria-label={title}>
+  <p class="reading-caption">{title}</p>
+  <ul class="reading-list">
+    {rows.map(row => (
+      <li class="reading-card">
+        <p class="reading-title">{row[0]}</p>
+        <dl>
+          <dt>{labels[0]}</dt><dd>{row[1]}</dd>
+          <dt>{labels[1]}</dt><dd>{row[2]}</dd>
+        </dl>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .reading-cards { display: none; }
+  @media (max-width: 639px) {
+    .reading-cards { display: block; width: 100%; max-width: 580px; min-width: 0; margin: 1.25rem auto; }
+    .reading-caption { margin: 0 0 .75rem; font-size: var(--rz-text-small); color: var(--muted, #58665d); }
+    .reading-list { display: grid; grid-template-columns: minmax(0, 1fr); list-style: none; padding: 0; margin: 0; gap: .75rem; }
+    .reading-card { min-width: 0; padding: var(--rz-pad-card); border: 1px solid var(--line, #d3dfd3); border-radius: 16px; background: var(--paper, #fffdfa); overflow-wrap: break-word; }
+    .reading-title { font-weight: 600; color: var(--ink, #243d35); margin: 0 0 .75rem; line-height: 1.45; }
+    dl { margin: 0; padding-top: .75rem; border-top: 1px solid var(--line, #d3dfd3); }
+    dt { font-size: var(--rz-text-small); font-weight: 600; color: var(--muted, #58665d); margin: 0 0 .2rem; }
+    dd { font-size: var(--rz-text-body); line-height: 1.5; margin: 0; }
+    dd + dt { margin-top: .65rem; }
+  }
+</style>

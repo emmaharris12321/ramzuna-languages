@@ -1,0 +1,60 @@
+---
+interface Props {
+  title: string;
+  badge: string;
+  label: string;
+  compactTitle?: boolean;
+  orientation?: 'reading' | 'collection';
+}
+const { title, badge, label, compactTitle = false, orientation = 'reading' } = Astro.props;
+---
+<section class="home-section" aria-label={label}>
+  <div class:list={['home-wrap', orientation === 'collection' && 'collection-wrap']}>
+    <header class="home-head">
+      <p class="home-badge">{badge}</p>
+      <h2 class:list={[compactTitle && 'compact-title']}>{title}</h2>
+    </header>
+    <slot />
+  </div>
+</section>
+<style>
+  .home-section {
+    box-sizing: border-box;
+    width: 100%;
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    background: #f7f1e8;
+    color: #2a2622;
+  }
+  .home-wrap {
+    width: 82%;
+    max-width: 580px;
+    margin-inline: auto;
+    min-width: 0;
+  }
+  .home-head { text-align: center; margin: 0 auto 1.5rem; max-width: 42rem; }
+  .home-badge {
+    display: inline-flex; margin: 0 0 1rem; padding: 4px 12px;
+    border-radius: 9999px; background: #d9e6da; color: #38664f;
+    font-size: var(--rz-text-small); font-weight: 500; line-height: 1.5;
+  }
+  .home-head h2 {
+    margin: 0; color: #38664f; font-family: var(--rz-font-heading);
+    font-size: var(--rz-h2); font-weight: 600; line-height: 1.25;
+    overflow-wrap: break-word;
+  }
+  .home-head h2.compact-title { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+  .home-head::after {
+    content: ''; display: block; width: 36px; height: 2px;
+    margin: 14px auto 0; background: #7a222b; opacity: .35;
+  }
+  @media (max-width: 359px) { .home-wrap { width: 90%; } }
+  @media (min-width: 900px) {
+    .home-wrap { width: calc(100% - 64px); max-width: 1120px; }
+  }
+  /* Blog-style collections use a wider rail, while the reading panels stay inset. */
+  .home-wrap.collection-wrap { width: calc(100% - 2rem); max-width: 1120px; }
+  @media (min-width: 1024px) { .home-wrap.collection-wrap { width: calc(100% - 4rem); } }
+  :global(.dark) .home-section { background: #17231e; color: #f3f4f6; }
+  :global(.dark) .home-head h2 { color: #b8d5c2; }
+  :global(.dark) .home-badge { background: #304638; color: #d6e8d9; }
+</style>

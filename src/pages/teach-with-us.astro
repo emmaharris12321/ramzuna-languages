@@ -92,26 +92,26 @@ const requirementRows = requirements.map((text) => ({ text }));
     external={true}
   />
 
-  <section id="why" class="rz-page-section scroll-mt-24 bg-cream-200 py-9 sm:py-20 lg:py-24 dark:bg-gray-900">
+  <section id="why" class="scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 bg-accent-600">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionIntro badge="Why teach with us" title="Teaching that works for you" />
-      <RowList items={perkRows} surface="white" />
+      <RowList items={perkRows} surface="burgundy" />
     </div>
   </section>
 
-  <section id="how" class="rz-page-section scroll-mt-24 py-9 sm:py-20 lg:py-24">
+  <section id="how" class="scroll-mt-24 py-9 sm:py-20 lg:py-24">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionIntro badge="Getting started" title="Before you start teaching" description="Four steps to complete before your first class." />
       <StepList steps={steps} />
     </div>
   </section>
 
-  <section id="support" class="rz-page-section scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
+  <section id="support" class="scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
     <div class="container mx-auto px-4 lg:px-8">
       <div class="mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-2 lg:gap-14">
         <div>
           <p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Ongoing support</p>
-          <h2 class="rz-subtitle mt-2 font-display font-semibold text-gray-900 dark:text-white">Lesson-planning resources for our educators</h2>
+          <h2 class="mt-2 font-display text-[1.75rem] font-semibold leading-[1.2] text-gray-900 sm:text-3xl dark:text-white">Lesson-planning resources for our educators</h2>
           <p class="mt-4 text-base leading-relaxed text-gray-600 dark:text-gray-400">Every volunteer educator gets access to a shared library of ready-made guides — covering error correction, grammar and skills lessons, and tips for keeping students engaged.</p>
         </div>
         <img src="/assets/img/teacher-resources-preview.jpg" alt="A preview of the shared lesson-planning resource library available to Ramzunā volunteer educators, including guides on error correction, grammar lessons, keeping students motivated, and listening, reading, and speaking skills" class="h-auto w-full rounded-2xl border border-gray-200 object-cover shadow-sm dark:border-gray-800" loading="lazy" />
@@ -119,14 +119,14 @@ const requirementRows = requirements.map((text) => ({ text }));
     </div>
   </section>
 
-  <section id="requirements" class="rz-page-section scroll-mt-24 py-9 sm:py-20 lg:py-24">
+  <section id="requirements" class="scroll-mt-24 py-9 sm:py-20 lg:py-24">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionIntro badge="What we look for" title="The makings of a great teacher" description="Here are the requirements and responsibilities." />
       <RowList items={requirementRows} />
     </div>
   </section>
 
-  <section id="faq" class="rz-page-section scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
+  <section id="faq" class="scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
     <div class="container mx-auto px-4 lg:px-8">
       <SectionIntro badge="Questions" title="FAQs" description="Practical information about volunteering and teaching with Ramzunā Languages." />
       <AccordionList items={teacherFAQs} />

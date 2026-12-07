@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import LessonReadingCards from '@/components/page/LessonReadingCards.astro';
 import '@/styles/german-lesson-five.css';
 import '@/styles/english-lesson-b1.css';
 
@@ -411,7 +412,8 @@ const gapText = [
         <p class="eyebrow">02 / VOCABULARY</p>
         <h2 id="vocab-title">Key words for the reading.</h2>
         <p>Read the words and the examples. You will meet all six words in the reading text, and you can use them in your speaking and writing.</p>
-        <div class="table-wrap table-wrap--wide">
+        <LessonReadingCards title="Vocabulary for “Festivals and heritage”" labels={['Meaning (B1 Definition)', 'Example from / for Context']} rows={vocab} />
+        <div class="table-wrap table-wrap--reading">
           <table>
             <caption>Vocabulary for “Festivals and heritage”</caption>
             <thead>
@@ -510,7 +512,8 @@ const gapText = [
         <div class="tip warn"><strong>Common mistake:</strong> <span class="wrong">✗ The festival has started in 2005.</span> <span class="right">✓ The festival started in 2005.</span> Don’t use the Present Perfect with a finished time such as 2005, last year or yesterday.</div>
 
         <h3 class="subheading">See both tenses in the reading text</h3>
-        <div class="table-wrap table-wrap--wide">
+        <LessonReadingCards title="Sentences from the reading text" labels={['Tense', 'Why?']} rows={textExamples.map(r => [r[0], r[1] === 'ps' ? 'Past Simple' : 'Present Perfect', r[2]])} />
+        <div class="table-wrap table-wrap--reading">
           <table>
             <caption>Sentences from the reading text</caption>
             <thead><tr><th scope="col">Sentence from the text</th><th scope="col">Tense</th><th scope="col">Why?</th></tr></thead>
