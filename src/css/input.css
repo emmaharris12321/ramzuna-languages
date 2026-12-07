@@ -10,6 +10,9 @@
   /* ONE type scale for the whole site. Change a size here and every page follows.
      Phones:   H1 32 / H2 28 / H3 20 / body 16 / small 14
      Tablet+:  H1 48 / H2 36 / H3 20 / body 16 / small 14 */
+  /* Inner padding of every card/box on phones = the testimonials card (18px).
+     Page gutters stay 16px, also as in testimonials. */
+  --rz-pad-card: 1.125rem;
   --rz-h1: 2rem;
   --rz-h2: 1.75rem;
   --rz-h3: 1.25rem;
@@ -454,7 +457,7 @@ main, footer { overflow-wrap: break-word; }
 .table-wrap table.is-stacked th,
 .table-wrap table.is-stacked td {
   border: 0;
-  padding: 8px 14px;
+  padding: 8px var(--rz-pad-card);
   font-size: var(--rz-text-body);
   line-height: 1.45;
   display: block;
@@ -477,7 +480,7 @@ main, footer { overflow-wrap: break-word; }
   display: block;
   text-align: left;
   font-weight: 700;
-  padding: 10px 14px 8px;
+  padding: 10px var(--rz-pad-card) 8px;
   border-bottom: 1px solid var(--line, #dce1d6);
   margin-bottom: 2px;
 }
@@ -535,7 +538,7 @@ main, footer { overflow-wrap: break-word; }
   .ramzuna-programmes .rz-section .rz-card,
   .ramzuna-programmes .rz-section.rz-teaching .rz-card {
     min-height: 0;
-    padding: 16px;
+    padding: var(--rz-pad-card);
   }
   .ramzuna-programmes .rz-section { padding-block: 24px; }
   /* Cards of different lengths keep their own height (no empty space) */
@@ -545,9 +548,13 @@ main, footer { overflow-wrap: break-word; }
   section.py-16, section.py-20, section.py-24, section.py-28 {
     padding-block: 2.5rem;
   }
-  .rounded-2xl.p-8, .rounded-3xl.p-8, .rounded-3xl.p-10, .rounded-2xl.p-10 { padding: 1.25rem; }
-  .rounded-2xl.p-6, .rounded-xl.p-6 { padding: 1rem; }
-  .card { padding: 1rem; }
+  .rounded-2xl.p-8, .rounded-3xl.p-8, .rounded-3xl.p-10, .rounded-2xl.p-10 { padding: var(--rz-pad-card); }
+  .rounded-2xl.p-6, .rounded-xl.p-6 { padding: var(--rz-pad-card); }
+  /* Any other big rounded box with generous padding gets the same 18px */
+  [class*="rounded-2xl"]:is(.p-5, .p-6, .p-7, .p-8, .p-10, .p-12),
+  [class*="rounded-3xl"]:is(.p-5, .p-6, .p-7, .p-8, .p-10, .p-12),
+  [class*="rounded-xl"]:is(.p-5, .p-6, .p-7, .p-8) { padding: var(--rz-pad-card); }
+  .card { padding: var(--rz-pad-card); }
   /* Primary buttons keep a good tap size without stretching edge to edge */
   .btn, .btn-primary, .btn-secondary, .btn-accent { min-height: 44px; }
 

@@ -40,3 +40,10 @@ Single source of truth: src/css/input.css (--rz-h1 / --rz-h2 / --rz-h3). Every p
 - Heading rule rewritten with plain selectors (no `:not(summary *)`), so it works in older Safari and Firefox too.
 - Homepage card titles now use the shared --rz-h3 token (they were a stray 19px).
 - Tested in Chromium only (Safari/Firefox engines were not available here); please glance at it in Safari.
+
+## Round 4: padding matches the testimonials
+- Phones: page gutters stay 16px, and the inside of every card / notice / accordion / stacked table row
+  is 18px, exactly as in the testimonials card. One token: --rz-pad-card in src/css/input.css.
+- Covers: Study/Teach cards and lists, FAQ accordions, notices, curriculum boxes, homepage programme cards,
+  stacked table cards, and any other large rounded box.
+- Tablet/desktop padding is unchanged.
