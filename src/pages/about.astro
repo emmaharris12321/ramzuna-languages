@@ -41,7 +41,7 @@ const valueStyles = [
 ];
 ---
 
-<Base title={page.title} description={page.description}>
+<Base mainClass="rz-detail-page rz-detail-about" title={page.title} description={page.description}>
   <!-- Page Header -->
   <PageBanner
     title={page.title}
@@ -52,9 +52,9 @@ const valueStyles = [
   />
 
   <!-- About Us intro -->
-  <section class="pb-4 pt-20 lg:pt-28">
+  <section class="rz-detail-intro pb-4 pt-20 lg:pt-28">
     <div class="container mx-auto px-4 lg:px-8">
-      <div class="mx-auto max-w-xl text-center">
+      <div class="rz-detail-head mx-auto max-w-xl text-center">
         <div class="mb-4 inline-flex items-center rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
           {page.story.badge}
         </div>
@@ -69,11 +69,11 @@ const valueStyles = [
   </section>
 
   <!-- Our Story (image + text) -->
-  <section class="py-16 lg:py-20">
+  <section class="rz-detail-band rz-detail-story py-16 lg:py-20">
     <div class="container mx-auto px-4 lg:px-8">
-      <div class="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="rz-detail-image-pair mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div class="order-1 mx-auto w-full max-w-lg">
-          <div class="aspect-[4/3] w-full">
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl">
             <img
               src="/assets/img/community-drawing.jpg"
               alt="A colourful drawing made by our community showing students and volunteers holding up words in Arabic, English, Spanish and Japanese"
@@ -83,7 +83,7 @@ const valueStyles = [
           </div>
           <p class="mt-2 text-center text-xs text-gray-400 dark:text-gray-500">Artwork by Raneem (@raneem_gaza)</p>
         </div>
-        <div class="order-2">
+        <div class="rz-story-copy order-2">
           <p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">
             {page.story.ourStory.title}
           </p>
@@ -99,10 +99,10 @@ const valueStyles = [
   </section>
 
   <!-- Our Mission (text + image) -->
-  <section class="py-16 lg:py-20">
+  <section class="rz-detail-band rz-detail-story py-16 lg:py-20">
     <div class="container mx-auto px-4 lg:px-8">
-      <div class="mx-auto grid max-w-5xl items-center justify-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div class="order-2 lg:order-1">
+      <div class="rz-detail-image-pair mx-auto grid max-w-5xl items-center justify-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div class="rz-story-copy order-2 lg:order-1">
           <p class="text-sm font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400">
             {page.story.ourMission.title}
           </p>
@@ -113,7 +113,7 @@ const valueStyles = [
             <p class="mt-4 text-base leading-relaxed text-gray-600 dark:text-gray-400">{p}</p>
           ))}
         </div>
-        <div class="order-1 mx-auto aspect-[4/3] w-full max-w-lg lg:order-2">
+        <div class="order-1 mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-2xl lg:order-2">
           <img
             src="/assets/img/mission-video-call.jpg"
             alt="Illustration of a volunteer educator teaching a Palestinian student over video call"
@@ -126,25 +126,26 @@ const valueStyles = [
   </section>
 
   <!-- Values -->
-  <section class="bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
+  <section class="rz-detail-band rz-detail-band-large bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
     <div class="container mx-auto px-4 lg:px-8">
-      <div class="mx-auto max-w-3xl text-center">
+      <div class="rz-detail-head mx-auto max-w-3xl text-center">
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">{page.values.title}</h2>
         <p class="mt-4 text-base text-gray-600 dark:text-gray-400">{page.values.description}</p>
       </div>
-      <div class="mx-auto mt-16 grid max-w-4xl gap-8 sm:grid-cols-2">
+      <div class="rz-detail-card-grid mx-auto mt-16 grid max-w-4xl gap-8 sm:grid-cols-2">
         {page.values.items.map((value: any, i: number) => {
           const style = valueStyles[i % valueStyles.length];
           return (
             <div
               class:list={[
-                'rounded-2xl border-t-4 bg-white p-8 shadow-sm transition-transform hover:-translate-y-1 dark:bg-gray-900',
-                style.tone === 'primary' ? 'border-primary-500' : 'border-accent-500',
+                'rz-editorial-card',
+                style.tone === 'primary' ? 'rz-tone-green' : 'rz-tone-paper',
               ]}
             >
+              <div class="rz-editorial-heading">
               <div
                 class:list={[
-                  'mb-5 flex h-12 w-12 items-center justify-center rounded-xl',
+                  'rz-editorial-icon flex items-center justify-center rounded-xl',
                   style.tone === 'primary'
                     ? 'bg-primary-100 text-primary-600 dark:bg-primary-900/50 dark:text-primary-400'
                     : 'bg-accent-100 text-accent-600 dark:bg-accent-900/50 dark:text-accent-400',
@@ -152,15 +153,16 @@ const valueStyles = [
               >
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" set:html={style.icon} />
               </div>
-              <h3 class="text-[1.1875rem] sm:text-lg font-semibold text-gray-900 dark:text-white">{value.title}</h3>
-              <p class="mt-2 text-gray-600 dark:text-gray-400">{value.description}</p>
+              <h3 class="rz-editorial-title">{value.title}</h3>
+              </div>
+              <p class="rz-editorial-copy">{value.description}</p>
             </div>
           );
         })}
       </div>
 
       <!-- UN Sustainable Development Goals -->
-      <div class="mx-auto mt-16 max-w-4xl text-center">
+      <div class="rz-detail-subsection mx-auto mt-16 max-w-4xl text-center">
         <p class="text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
           Aligned with the UN Sustainable Development Goals
         </p>
@@ -180,9 +182,9 @@ const valueStyles = [
   </section>
 
   <!-- Our Impact -->
-  <section class="bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
+  <section class="rz-detail-band rz-detail-band-large bg-cream-100 py-20 lg:py-28 dark:bg-gray-900">
     <div class="container mx-auto px-4 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
+      <div class="rz-detail-head mx-auto max-w-2xl text-center">
         <img
           src="/assets/img/ramzuna-heritage-banner.png"
           alt="Ramzunā Languages crest with a keffiyeh and olive-branch pattern"
@@ -200,9 +202,9 @@ const valueStyles = [
         </p>
       </div>
 
-      <div class="mx-auto mt-14 grid max-w-4xl gap-8 sm:grid-cols-2">
+      <div class="rz-detail-card-grid mx-auto mt-14 grid max-w-4xl gap-8 sm:grid-cols-2">
         <!-- Teacher nationality stat card -->
-        <div class="overflow-hidden rounded-2xl bg-primary-600 p-8 text-white shadow-soft-lg dark:bg-primary-800">
+        <div class="rz-impact-panel overflow-hidden rounded-2xl bg-primary-600 p-8 text-white shadow-soft-lg dark:bg-primary-800">
           <p class="text-sm font-semibold uppercase tracking-wider text-primary-100">Volunteer Educators</p>
           <p class="mt-1 font-display text-4xl font-bold">19 Countries</p>
           <p class="mt-2 text-base sm:text-sm leading-relaxed text-primary-100">
@@ -227,13 +229,13 @@ const valueStyles = [
         </div>
 
         <!-- Student demographics stat card -->
-        <div class="overflow-hidden rounded-2xl bg-accent-600 p-8 text-white shadow-soft-lg dark:bg-accent-800">
+        <div class="rz-impact-panel overflow-hidden rounded-2xl bg-accent-600 p-8 text-white shadow-soft-lg dark:bg-accent-800">
           <p class="text-sm font-semibold uppercase tracking-wider text-accent-100">Student Demographics</p>
           <p class="mt-1 font-display text-4xl font-bold">91% Women</p>
           <p class="mt-2 text-base sm:text-sm leading-relaxed text-accent-100">
             Share of learners by gender, by term, 2026.
           </p>
-          <div class="mt-8 grid grid-cols-2 gap-6">
+          <div class="rz-demographic-grid mt-8 grid grid-cols-2 gap-6">
             {demographics.map((d) => (
               <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-accent-100">{d.term}</p>
@@ -257,38 +259,34 @@ const valueStyles = [
         </div>
       </div>
 
-      <div class="mx-auto mt-8 grid max-w-4xl gap-6 sm:grid-cols-2">
-        <div class="rounded-2xl bg-white p-8 shadow-sm dark:bg-gray-800">
-          <div class="flex items-start gap-4">
+      <div class="rz-detail-card-grid mx-auto mt-8 grid max-w-4xl gap-6 sm:grid-cols-2">
+        <div class="rz-editorial-card rz-tone-green">
+          <div class="rz-editorial-heading">
             <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-accent-600 text-sm font-semibold text-white">1</span>
-            <div>
-              <h3 class="font-display text-[1.1875rem] sm:text-lg font-semibold italic text-primary-600 dark:text-primary-400">
+              <h3 class="rz-editorial-title">
                 Advancing Language Instruction and Equality in Education
               </h3>
-              <p class="mt-3 text-justify text-gray-600 dark:text-gray-400">
+          </div>
+              <p class="rz-editorial-copy mt-3">
                 In 2026, our programmes have welcomed an inspiring number of women.
               </p>
-              <p class="mt-2 text-justify text-gray-600 dark:text-gray-400">
+              <p class="rz-editorial-copy mt-2">
                 We are equally encouraged by the growing participation of male learners, reflecting the inclusive and dynamic nature of Ramzunā Languages.
               </p>
-            </div>
-          </div>
         </div>
-        <div class="rounded-2xl bg-white p-8 shadow-sm dark:bg-gray-800">
-          <div class="flex items-start gap-4">
+        <div class="rz-editorial-card rz-tone-green">
+          <div class="rz-editorial-heading">
             <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-accent-600 text-sm font-semibold text-white">2</span>
-            <div>
-              <h3 class="font-display text-[1.1875rem] sm:text-lg font-semibold italic text-primary-600 dark:text-primary-400">
+              <h3 class="rz-editorial-title">
                 Global Community
               </h3>
-              <p class="mt-3 text-justify text-gray-600 dark:text-gray-400">
+          </div>
+              <p class="rz-editorial-copy mt-3">
                 At Ramzunā Languages, we are proud to have teachers from around the world, empowering and contributing to our students&rsquo; success.
               </p>
-              <p class="mt-2 text-justify text-gray-600 dark:text-gray-400">
+              <p class="rz-editorial-copy mt-2">
                 We are also delighted to report a 35% increase in our teaching staff for 2026.
               </p>
-            </div>
-          </div>
         </div>
       </div>
     </div>
