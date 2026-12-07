@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import '@/css/homepage-mobile.css';
 import Hero from '@/components/sections/Hero.astro';
 import ImpactStats from '@/components/sections/ImpactStats.astro';
 import ProgrammesAndInvolved from '@/components/sections/ProgrammesAndInvolved.astro';
@@ -13,7 +14,7 @@ import { getHomepage } from '@/data/site';
 const page = await getHomepage();
 ---
 
-<Base title="Free English, French & German Lessons for Palestinian Students" description="Ramzunā Languages is dedicated to providing free English, French and German education to Palestinian students through level-specific drop-in sessions and one-to-one lessons.">
+<Base mainClass="home-layout" title="Free English, French & German Lessons for Palestinian Students" description="Ramzunā Languages is dedicated to providing free English, French and German education to Palestinian students through level-specific drop-in sessions and one-to-one lessons.">
   <Hero {...page.hero} />
   {page.impact && <ImpactStats {...page.impact} />}
   <!-- Wave Divider -->

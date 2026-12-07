@@ -9,9 +9,10 @@ import '@/css/input.css';
 interface Props {
   title: string;
   description?: string;
+  mainClass?: string;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, mainClass } = Astro.props;
 ---
 
 <!doctype html>
@@ -90,7 +91,7 @@ const { title, description = site.description } = Astro.props;
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-primary-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg">Skip to content</a>
     <div id="scroll-progress" class="fixed top-0 left-0 z-[60] h-0.5 bg-primary-600 transition-none" style="width: 0%;"></div>
     <Header />
-    <main id="main-content" tabindex="-1">
+    <main id="main-content" class={mainClass} tabindex="-1">
       <slot />
     </main>
     <Footer />
