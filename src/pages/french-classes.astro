@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import { studentStatus } from '@/data/programme-status';
 
 interface Track {
   icon: string;
@@ -228,10 +229,12 @@ const formats = [
                   </div>
 
                   <a
-                    href="/contact"
+                    href={studentStatus.open ? studentStatus.href : "/study-with-us"}
+                    target={studentStatus.open ? "_blank" : undefined}
+                    rel={studentStatus.open ? "noopener noreferrer" : undefined}
                     class="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-700"
                   >
-                    Enrol at {level.code} <span aria-hidden="true">→</span>
+                    {studentStatus.open ? `Apply to study at ${level.code}` : "View enrolment information"} <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </div>

@@ -45,3 +45,9 @@ export const combinedStatus = {
   homeText: bothClosed ? `${statusText} Please check our website for future enrolment updates. In the meantime, explore our programmes and free learning resources.` : `${bothOpen ? statusText : separateStatus} Visit Study with Us or Teach with Us for details. Free learning resources remain available.`,
   involvedText: bothClosed ? 'Student enrolment and volunteer teacher applications are currently closed. Explore our programmes to learn more, or support our work while applications are paused.' : `${bothOpen ? statusText : separateStatus} Visit Study with Us or Teach with Us for details.`,
 };
+
+// Current application links; consumers may retain their normal navigation when closed.
+export const openApplicationActions = [
+  ...(studentOpen ? [{ href: studentStatus.href, label: studentStatus.cta, external: true }] : []),
+  ...(teacherOpen ? [{ href: teacherStatus.href, label: teacherStatus.cta, external: true }] : []),
+];

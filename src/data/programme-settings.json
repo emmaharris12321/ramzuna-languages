@@ -1,6 +1,13 @@
 {
-  "applicationTerm": "autumn",
-  "students": { "open": false, "applicationUrl": "" },
-  "teachers": { "open": false, "applicationUrl": "", "waitingListUrl": "https://forms.gle/r9dahwJBcRy9Dcym9" },
+  "applicationTerm": "",
+  "students": {
+    "open": true,
+    "applicationUrl": "https://ee-eu.kobotoolbox.org/x/gDBB3MNp"
+  },
+  "teachers": {
+    "open": true,
+    "applicationUrl": "https://forms.gle/gWMDbDcHY2fAHiEr8",
+    "waitingListUrl": "https://forms.gle/r9dahwJBcRy9Dcym9"
+  },
   "countriesRepresented": "19+"
 }

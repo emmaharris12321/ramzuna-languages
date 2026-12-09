@@ -12,7 +12,7 @@ import TestimonialsCarousel from '@/components/sections/TestimonialsCarousel.ast
 import BlogTeaser from '@/components/sections/BlogTeaser.astro';
 import CTA from '@/components/sections/CTA.astro';
 import { getHomepage } from '@/data/site';
-import { combinedStatus } from '@/data/programme-status';
+import { combinedStatus, studentStatus, teacherStatus } from '@/data/programme-status';
 
 const page = await getHomepage();
 ---
@@ -35,7 +35,7 @@ const page = await getHomepage();
   <HomePalestinianVoices />
   <BlogTeaser />
   <TestimonialsCarousel />
-  {page.cta && <CTA {...page.cta} title={combinedStatus.homeTitle} description={combinedStatus.homeText} />}
+  {page.cta && <CTA {...page.cta} title={combinedStatus.homeTitle} description={combinedStatus.homeText} primaryCta={studentStatus.open ? { text: studentStatus.cta, url: studentStatus.href } : page.cta.primaryCta} secondaryCta={teacherStatus.open ? { text: teacherStatus.cta, url: teacherStatus.href } : page.cta.secondaryCta} />}
 
   <!-- Closing Quote -->
   <section class="quote-section-photo py-12 lg:py-16">

@@ -1,0 +1,25 @@
+---
+import SectionIntro from './SectionIntro.astro';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const flowchart = 'https://drive.google.com/file/d/1xfZhoN55mR7J6H6amiJ06zlGcG1KB2CG/view';
+const scheme = 'https://refugeap-network.net/pal-eap-scheme/';
+---
+<section id="external-recognition" class="rz-detail-band bg-cream-100 py-12 lg:py-16 dark:bg-gray-900/50" aria-label="External recognition">
+  <div class="container mx-auto px-4 lg:px-8">
+    {!compact && <SectionIntro badge="External recognition" title="Part of a wider educational community" />}
+    <article class="rz-editorial-card rz-tone-green mx-auto max-w-4xl">
+      <div class="rz-editorial-heading">
+        <span class="rz-editorial-icon flex items-center justify-center rounded-xl bg-primary-100 text-primary-700 dark:bg-primary-900/50 dark:text-primary-300">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg>
+        </span>
+        {compact ? <h2 class="rz-editorial-title">Recognised in the Pal-EAP student guidance</h2> : <h3 class="rz-editorial-title">Pal-EAP Scheme</h3>}
+      </div>
+      <p class="rz-editorial-copy mt-3">Ramzunā Languages is featured in the 2026 Pal-EAP student guidance flowchart as a suggested provider of informal English language classes for Palestinian students from Gaza preparing to meet the English language conditions of UK university offers.</p>
+      <div class="mt-4 flex flex-col items-start gap-1">
+        <a href={flowchart} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 font-semibold text-primary-700 hover:underline dark:text-primary-300">View the student guidance flowchart <span aria-hidden="true">↗</span></a>
+        {!compact && <a href={scheme} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 font-semibold text-primary-700 hover:underline dark:text-primary-300">Learn more about Pal-EAP <span aria-hidden="true">↗</span></a>}
+      </div>
+    </article>
+  </div>
+</section>

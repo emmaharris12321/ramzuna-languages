@@ -8,7 +8,7 @@ import SectionHead from '@/components/sections/SectionHead.astro';
 import ClosingCta from '@/components/sections/ClosingCta.astro';
 import { teacherFAQs } from '@/data/selectedTeacherFAQs';
 import { getPage } from '@/data/site';
-import { combinedStatus, teacherStatus } from '@/data/programme-status';
+import { combinedStatus, teacherStatus, studentStatus, openApplicationActions } from '@/data/programme-status';
 
 const page = await getPage('get-involved');
 
@@ -56,8 +56,10 @@ const ways = [
   <StatusCard
     label={combinedStatus.label}
     text={combinedStatus.summary}
-    href="/donate"
-    cta="Support our work"
+    href={teacherStatus.open ? teacherStatus.href : studentStatus.open ? studentStatus.href : "/donate"}
+    cta={teacherStatus.open ? teacherStatus.cta : studentStatus.open ? studentStatus.cta : "Support our work"}
+    external={teacherStatus.open || studentStatus.open}
+    tone={teacherStatus.open || studentStatus.open ? "open" : "closed"}
   />
 
   <Band id="ways" tone="paper">
@@ -86,7 +88,7 @@ const ways = [
     <ClosingCta
       title={combinedStatus.involvedTitle}
       text={combinedStatus.involvedText}
-      actions={[
+      actions={openApplicationActions.length ? openApplicationActions : [
         { href: page.cta.primaryCta.url, label: page.cta.primaryCta.text },
         ...(page.cta.secondaryCta ? [{ href: page.cta.secondaryCta.url, label: page.cta.secondaryCta.text, external: page.cta.secondaryCta.url.startsWith('http') }] : []),
       ]}

@@ -46,7 +46,7 @@ export const teacherFaqGroups: FaqGroup[] = [
       { q: 'I missed the training deadline. What should I do?', a: ['Unfortunately, we cannot accept applications once the training deadline has passed. You are welcome to apply again for the next term when applications reopen.'] },
       { q: 'Are applications open all year round?', a: [
         'No. Applications open twice a year, one month before the beginning of each term. We announce reopening dates on our website and social media.',
-        `If applications are closed, you can [join the waiting list](${teacherStatus.waitlist}) to express your interest. Teachers on the waiting list receive priority notification when applications reopen and may be contacted if a place becomes available earlier.`,
+        teacherStatus.open ? `Applications are currently open. [Apply to teach](${teacherStatus.href}).` : `If applications are closed, you can [join the waiting list](${teacherStatus.waitlist}) to express your interest. Teachers on the waiting list receive priority notification when applications reopen and may be contacted if a place becomes available earlier.`,
       ] },
     ],
   },

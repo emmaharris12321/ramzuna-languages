@@ -198,8 +198,8 @@ const quickFacts = [
 ];
 
 // Shared by the Notice and the CtaBanner, so it only needs updating in one place
-// when applications reopen.
-const closedNotice = studentStatus.information;
+// when application details change.
+const applicationInformation = studentStatus.information;
 
 const checkIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />';
 const courseSite = Astro.site ?? new URL('https://ramzunalanguages.org');
@@ -228,7 +228,7 @@ const courseList = {
 
   <Notice
     label={studentStatus.label}
-    text={`${studentStatus.summary} ${closedNotice}`}
+    text={`${studentStatus.summary} ${applicationInformation}`}
     href={studentStatus.href}
     cta={studentStatus.cta}
     external={studentStatus.open}
@@ -386,7 +386,7 @@ const courseList = {
     title={studentStatus.title}
     actions={[{ href: studentStatus.href, label: studentStatus.cta, external: studentStatus.open }, { href: '#programmes', label: 'Our programmes' }]}
   >
-    {closedNotice}
+    {applicationInformation}
   </CtaBanner>
 
   <!-- Closing Quote -->

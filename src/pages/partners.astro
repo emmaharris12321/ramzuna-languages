@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import ExternalRecognition from '@/components/page/ExternalRecognition.astro';
 import { getHomepage } from '@/data/site';
 import settings from '@/data/programme-settings.json';
 const { impact } = await getHomepage();
@@ -128,6 +129,8 @@ const reasons = [
       </div>
     </div>
   </section>
+
+  <ExternalRecognition compact />
 
   <!-- CTA -->
   <section class="rz-detail-band bg-primary-600 py-16 lg:py-24 dark:bg-primary-900">
