@@ -1,3 +1,11 @@
+## 2026-12-12: Student FAQs, curriculum flexibility and Palestinian scholarships
+
+- Updated the student-facing FAQ and English curriculum section to explain that educators may select and adapt learning activities in response to learner needs, while curriculum objectives, intended learning outcomes and overall lesson organisation remain consistent.
+- Refined the curriculum introduction to reflect the site's structured, outcomes-led approach.
+- Updated Goldsmiths 2027 and HESPAL cycle information using current provider guidance.
+- Added listings for the Polish Government Bilateral Scholarships for Palestine, HESPAL at the University of Stirling, and Strathclyde's scholarship for displaced Palestinian students. Where a 2027 call is not yet confirmed, the listing explicitly says so.
+- Changed scholarship directory link text to “Further information” because some entries lead to specialist scholarship directories as well as provider pages.
+
 # Changelog
 
 All notable changes to the SwiftMove template are documented in this file.
@@ -45,3 +53,12 @@ _Post-release maintenance without a version bump: upgraded to Astro 6.0 (2026-03
 ## 2026-11-04 — Lessons 9 and 10
 
 Added full editable Lesson 9 (Freunde) main, audio-guided Lesson 9 extension, and Lesson 10 (Studium) using the user-supplied media and verified original sequence. Added PDF study sheets 9–10; preserved asynchronous PDF downloads and updated curriculum navigation to all ten lessons. See `UPDATE-LESSONS-9-10.md`.
+
+## Scholarship directory expansion – December 2026
+- Added the Dr Mai Yamani Scholarship at SOAS with the published 2027/28 deadline, funding structure and Palestine-priority criteria.
+- Updated St Andrews STEPS with its official scholarship catalogue page, confirmed 8 April 2027 deadline, two-award funding package and eligibility requirements.
+- Updated the Imperial Bseisu listing with the 2027/28 invitation window, 2 April deadline and full-tuition-only award terms.
+- Updated the Bseisu Foundation umbrella listing to distinguish partner-specific awards and staged publication of 2027/28 details.
+- Added the Oxford Brookes Gaza Scholarship as a monitored opportunity, explicitly noting that a current application round and award terms are not yet published.
+- Refined the central HESPAL listing to distinguish the confirmed 2026/27 criteria from the not-yet-published 2027/28 call.
+- Existing entries already cover the Dima Alhaj Scholarship, Durham Palestine Educational Trust, Saïd Foundation, Chevening, Sussex, King's and Stirling HESPAL, Polish Government Bilateral Scholarships, and Strathclyde humanitarian/sanctuary funding; these were retained rather than duplicated.
