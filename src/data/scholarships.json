@@ -128,7 +128,7 @@
     "title": "The Dima Alhaj Scholarship 2027–28",
     "country": "Scotland, UK",
     "deadline": "8 Apr 2027 · 23:45 BST",
-    "note": "Opens 12 Jan 2027. Two awards for Palestinian nationals residing in Palestine (one undergraduate, one taught postgraduate): tuition, £9,010 annual stipend, university accommodation, visa and health surcharge costs, and flight. Postgraduate applicants need an unconditional offer by the deadline.",
+    "note": "Opens 12 Jan 2027 at 10:00 GMT. One undergraduate and one taught postgraduate award for Palestinian nationals domiciled in Palestine with international fee status: tuition, £9,010 annual stipend, university accommodation, visa and health surcharge costs, and flight to Glasgow. Postgraduate applicants need an unconditional offer by the deadline; programme application must be started before scholarship application. PhD and part-time programmes excluded.",
     "url": "https://www.gla.ac.uk/scholarships/thedimaalhajscholarship/",
     "levels": [
       "Undergraduate",
@@ -139,11 +139,11 @@
     "status": "Upcoming",
     "date": "2027-04-08",
     "kind": "Programme",
-    "review": "Existing listing; confirm current details with provider.",
+    "review": "Official Glasgow 2027/28 eligibility, funding and opening/closing times checked 15 Dec 2026.",
     "fields": [
       "Not specified"
     ],
-    "expiresAt": null
+    "expiresAt": "2027-04-08T23:45:00+01:00"
   },
   {
     "title": "Gaza-Palestine Postgraduate Taught Scholarship 2027",
@@ -294,8 +294,8 @@
   {
     "title": "Rhodes Scholarships – Syria, Jordan, Lebanon and Palestine",
     "country": "United Kingdom",
-    "deadline": "Applications closed · next dates pending",
-    "note": "Postgraduate study at Oxford; last deadline 27 August 2026.",
+    "deadline": "Closed · 27 Aug 2026, 23:59 GMT",
+    "note": "Postgraduate study at Oxford. Two constituency awards per year, one reserved exclusively for Syrian candidates. Palestinian candidates can compete for the other award. The October 2027 entry round is closed; next dates not announced.",
     "url": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/syria-jordan-lebanon-and-palestine/",
     "levels": [
       "Master’s",
@@ -304,13 +304,13 @@
     "funding": "Fully funded",
     "eligibility": "Regional eligibility",
     "status": "Closed",
-    "date": "",
+    "date": "2026-08-27",
     "kind": "Programme",
-    "review": "Existing listing; confirm current details with provider.",
+    "review": "Rhodes Trust official constituency page checked 15 Dec 2026.",
     "fields": [
       "Not specified"
     ],
-    "expiresAt": null
+    "expiresAt": "2026-08-27T23:59:00Z"
   },
   {
     "title": "Chevening Scholarships – Palestine",
@@ -326,7 +326,7 @@
     "status": "Closed",
     "date": "",
     "kind": "Programme",
-    "review": "Existing listing; confirm current details with provider.",
+    "review": "Official Chevening Palestine page confirms 2027/28 applications are closed as of 15 Dec 2026. Next round not confirmed.",
     "fields": [
       "Not specified"
     ],
@@ -813,24 +813,24 @@
     "expiresAt": null
   },
   {
-    "title": "MBZUAI Graduate Scholarships",
+    "title": "MBZUAI Graduate Scholarships – general application round",
     "country": "United Arab Emirates",
-    "url": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions/",
+    "url": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions",
     "levels": [
       "Master’s",
       "PhD"
     ],
     "funding": "Fully funded",
     "eligibility": "International applicants",
-    "note": "Eligible research degrees: full tuition, international MSc stipend AED 15,500/month; applied AI professional master’s excluded. AED 200 fee after screening; waiver at 75% or higher, reimbursed upon enrolment. Computational Biology listed separately.",
+    "note": "Eligible MSc and PhD research programmes; excludes the separate Computational Biology and MSc Human-Computer Interaction deadlines and the fee-paying Master in Applied Artificial Intelligence. Eligible international MSc students receive AED 15,500 per month, tuition coverage and other benefits. Only one application per cycle. The 15 December deadline remains applicable to the general round.",
     "date": "2026-12-15",
     "status": "Open",
     "deadline": "15 Dec 2026 · 17:00 UAE time",
     "kind": "Programme",
-    "review": "Details from preceding admissions review; confirm programme-specific conditions.",
+    "review": "Official admissions and funding terms checked 15 Dec 2026: https://mbzuai.ac.ae/admissions/fees-funding-and-scholarships/",
     "fields": [
-      "Engineering and technology",
-      "Medicine and health sciences"
+      "Computer science",
+      "Engineering and technology"
     ],
     "expiresAt": "2026-12-15T17:00:00+04:00"
   },
@@ -896,12 +896,12 @@
     "expiresAt": null
   },
   {
-    "title": "WINTOUR – International Master in Wine Tourism",
+    "title": "WINTOUR – International Master in Wine Tourism Transitions and Innovations (2027–29)",
     "country": "Europe",
     "date": "2026-12-17",
-    "deadline": "17 Dec 2026 (reported)",
-    "note": "Competitive Erasmus Mundus funding; tourism and hospitality. Official deadline not independently verified.",
-    "url": "https://wintour-master.eu/en/apply/emjm-scholarships",
+    "deadline": "17 Dec 2026 · 23:59 CET",
+    "note": "Erasmus Mundus joint Master’s in Spain, France and Portugal. Competitive scholarships cover participation fees and a monthly allowance. Applicants worldwide may apply; a relevant qualifying bachelor’s degree and B2 English are required. The first call is the scholarship round; later rounds may be self-funded.",
+    "url": "https://www.wintour-master.eu/en/apply/emjm-scholarships/",
     "fields": [
       "Business, economics and management",
       "Arts, humanities and languages"
@@ -910,11 +910,11 @@
       "Master’s"
     ],
     "funding": "Fully funded",
-    "status": "Unverified",
+    "status": "Open",
     "eligibility": "International applicants",
-    "review": "Reported by Scholarships for Ghazza Initiative: https://scholarship-finder.fly.dev/s/2905; check provider.",
+    "review": "Call dates confirmed by the Erasmus+ national office in Montenegro (https://www.erasmusplus.ac.me/open-call-for-applications-international-masters-on-wine-tourism-transitions-and-innovations/?lang=en). Exact closing time and general eligibility corroborated by GradMe’s published excerpts of the consortium rules. Consortium page and application form could not be directly retrieved on 15 Dec 2026; check before applying.",
     "kind": "Programme",
-    "expiresAt": null
+    "expiresAt": "2026-12-17T23:59:00+01:00"
   },
   {
     "title": "EMLE – European Master in Law and Economics",
@@ -1323,23 +1323,24 @@
   {
     "title": "MBZUAI Computational Biology Scholarships",
     "country": "United Arab Emirates",
-    "url": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions/",
+    "url": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions",
     "levels": [
       "Master’s",
       "PhD"
     ],
     "funding": "Fully funded",
     "eligibility": "International applicants",
-    "note": "Eligible research degrees in computational biology; tuition and stipend. International MSc stipend AED 15,500/month. Apply through graduate admissions; only one application per cycle.",
+    "note": "MSc and PhD in Computational Biology. Eligible international MSc students receive tuition coverage and AED 15,500 per month; PhD funding also includes tuition and a stipend. Other benefits include annual return airfare, health insurance and eligible visa support. Submit only one graduate application per cycle.",
     "date": "2027-01-22",
     "deadline": "22 Jan 2027 · 17:00 UAE time",
     "status": "Open",
     "fields": [
-      "Engineering and technology",
-      "Medicine and health sciences"
+      "Computer science",
+      "Medicine and health sciences",
+      "Natural sciences"
     ],
     "expiresAt": "2027-01-22T17:00:00+04:00",
-    "review": "Confirm programme-specific requirements and funding terms.",
+    "review": "Official admissions deadline and funding checked 15 Dec 2026: https://mbzuai.ac.ae/admissions/fees-funding-and-scholarships/",
     "kind": "Programme"
   },
   {
@@ -2189,7 +2190,7 @@
   {
     "title": "Global Korea Scholarship",
     "country": "South Korea",
-    "url": "https://www.studyinkorea.go.kr/",
+    "url": "https://www.studyinkorea.go.kr/swb/plan/scholarship.do?tab=gks-tab1",
     "kind": "Scholarship programme",
     "levels": [
       "Bachelor’s",
@@ -2197,16 +2198,16 @@
       "PhD"
     ],
     "status": "Check provider",
-    "note": "Check current country allocations and embassy or university application routes.",
-    "funding": "Unspecified",
+    "note": "Korean government funding includes tuition, Korean-language training, airfare and monthly allowances. The 2027 undergraduate call was published 9 September 2026; the normal application period has passed. The general 2027 graduate call, country allocations for Palestine and local deadlines were not confirmed. Monitor Study in Korea and the Palestinian Ministry of Education and Higher Education for embassy/university routes.",
+    "funding": "Fully funded",
     "eligibility": "Check provider",
     "fields": [
       "All disciplines"
     ],
     "date": null,
     "expiresAt": null,
-    "deadline": "Check provider",
-    "review": "Current award terms and eligibility must be confirmed with the provider."
+    "deadline": "2027 graduate call pending · undergraduate round closed",
+    "review": "Official GKS overview and 2027 undergraduate announcement checked 15 Dec 2026; no general 2027 graduate guidelines located. Not marked open."
   },
   {
     "title": "Fulbright",
@@ -3176,20 +3177,21 @@
   {
     "title": "Polish Government Bilateral Scholarships for Palestine",
     "country": "Poland",
-    "deadline": "To be confirmed",
-    "note": "A Palestinian-specific opportunity reported under Polish bilateral cultural and scientific cooperation agreements. ScholarPal describes undergraduate and postgraduate study at Polish public universities, with a tuition waiver, monthly stipend and accommodation support; its listing currently identifies Bachelor's-level eligibility. The application timetable and eligibility should be confirmed with the Polish National Agency for Academic Exchange (NAWA) and the relevant Palestinian authorities before applying.",
-    "url": "https://scholarpal.io/scholarships/polish-government-bilateral-scholarships-for-palestine",
+    "deadline": "Closed · 15 Feb 2026",
+    "note": "The Palestinian Ministry of Education and Higher Education announced scholarships for Bachelor’s and Master’s degrees in various disciplines in Poland for 2026/27. The ministry deadline for submitting documents was 15 February 2026. No 2027/28 call confirmed. Check the ministry announcement for application and funding details; do not rely on third-party funding estimates.",
+    "url": "https://www.mohe.pna.ps/scholarships/Post/6090",
     "levels": [
-      "Bachelor’s"
+      "Bachelor’s",
+      "Master’s"
     ],
-    "funding": "Tuition waiver and stipend",
+    "funding": "Unspecified",
     "eligibility": "Palestinian-specific",
-    "status": "Check provider",
-    "date": "",
+    "status": "Closed",
+    "date": "2026-02-15",
     "kind": "Programme",
-    "review": "Discovery information from ScholarPal; current call, official eligibility and funding terms not independently confirmed. See NAWA's official student portal: https://nawa.gov.pl/en/students.",
+    "review": "Official Palestinian ministry notice dated 3 Feb 2026 confirms programme and deadline. Checked 15 Dec 2026. Next call and award amounts not verified.",
     "fields": [
-      "Not specified"
+      "All disciplines"
     ],
     "expiresAt": null
   },
@@ -3292,6 +3294,89 @@
     "review": "The university’s public giving page confirms the existence and intended purpose of the fund; it does not publish a current student application process.",
     "fields": [
       "Not specified"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "MBZUAI – MSc Human-Computer Interaction Scholarship",
+    "country": "United Arab Emirates",
+    "deadline": "28 Feb 2027 · 17:00 GST",
+    "note": "Fall 2027 MSc in Human-Computer Interaction. Eligible MSc students receive full tuition coverage, a monthly stipend (AED 15,500 for international students), annual return airfare, health insurance and eligible visa support. Admission and funding are merit-based; only one graduate application per cycle.",
+    "url": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-02-28",
+    "kind": "Programme",
+    "review": "Official programme-specific deadline and general MSc funding confirmed 15 Dec 2026: https://mbzuai.ac.ae/admissions/fees-funding-and-scholarships/",
+    "fields": [
+      "Computer science",
+      "Engineering and technology"
+    ],
+    "expiresAt": "2027-02-28T17:00:00+04:00"
+  },
+  {
+    "title": "University of Bristol – Think Big Scholarships 2027–28",
+    "country": "United Kingdom",
+    "deadline": "19 Mar 2027 · 13:00 GMT",
+    "note": "Tuition discounts: undergraduate awards of £6,500 or £13,000 (up to four years); postgraduate awards of £3,000, £6,500, £13,000 or £26,000 for the first year. Applicants must have overseas fee status and apply for an eligible course before submitting the scholarship application using their application ID. An admission offer is not required at the scholarship application stage. Living costs are not covered by the standard awards.",
+    "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+    "levels": [
+      "Undergraduate",
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-03-19",
+    "kind": "Programme",
+    "review": "Official 2027/28 award amounts, eligibility and closing time confirmed 15 Dec 2026. Applications opened 27 Oct 2026.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": "2027-03-19T13:00:00Z"
+  },
+  {
+    "title": "University of Bergamo – Palestine Student Grants 2026–27",
+    "country": "Italy",
+    "deadline": "Closed · 14 Sep 2026, 10:00 local time",
+    "note": "Two Master’s grants for Palestinian students residing in the Palestinian Territories. €20,000 gross over two academic years, tuition exemption (regional fee remains), weekday lunch, public transport pass for 2026/27, health insurance and university support. Clinical Psychology excluded. Final ranking published; no 2027/28 call verified.",
+    "url": "https://www.unibg.it/bandi/call-for-applications-palestine-student-grants-academic-year-20262027",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Full tuition + living support",
+    "eligibility": "Palestinian-specific",
+    "status": "Closed",
+    "date": "2026-09-14",
+    "kind": "Programme",
+    "review": "Official university call and deadline checked 15 Dec 2026. Archived for future monitoring, not open for applications.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Valencia – International Refugee Plan Scholarships 2026–27",
+    "country": "Spain",
+    "deadline": "Closed · 24 Apr 2026",
+    "note": "The 2026/27 call was for up to seven renewals for previous scholarship recipients, not a new applicant competition. It supports study by people fleeing conflict or serious rights violations, particularly Palestinians. Funding includes tuition, residence hall accommodation and meals, and insurance. A future new-applicant call has not been confirmed.",
+    "url": "https://www.uv.es/uvcooperation/en/scholarships-grants-awards/students-cooperation-countries/international-refuge-plan-scholarships/2026-2027.html",
+    "levels": [
+      "Undergraduate",
+      "Master’s"
+    ],
+    "funding": "Full tuition + living support",
+    "eligibility": "Refugees and displaced students",
+    "status": "Closed",
+    "date": "2026-04-24",
+    "kind": "Programme",
+    "review": "Official university call, renewal restrictions and deadline checked 15 Dec 2026. Archived for monitoring only.",
+    "fields": [
+      "All disciplines"
     ],
     "expiresAt": null
   }
