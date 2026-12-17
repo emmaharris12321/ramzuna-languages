@@ -1536,149 +1536,174 @@
     "kind": "Programme"
   }, 
   {
-    "title": "France Excellence Jérusalem Doctoral Scholarship 2027",
+    "title": "France Excellence Jérusalem Doctoral Scholarship 2027–28",
     "country": "France",
     "levels": [
       "PhD"
     ],
     "funding": "Fully funded",
     "date": "2027-01-08",
-    "deadline": "8 Jan 2027, 18:00 (time zone unspecified)",
-    "note": "Up to three years; €1,850/month at 2026 rate, 2027 rate pending. Registration fee exemption, travel and insurance. Palestinian nationality and/or Palestinian university studies, residence requirements including evidence for displaced applicants, Master’s, B2 thesis language and French doctoral school pre-admission. Apply to universitaire@consulfrance-jerusalem.org with required PDFs.",
-    "url": "/scholarships/france-excellence-jerusalem-phd-2027.docx",
+    "deadline": "8 Jan 2027 · 18:00 (time zone unspecified)",
+    "note": "Up to three years of doctoral funding. Monthly allowance of €1,850 at the 2026 rate, with the 2027 amount pending. Covers national university tuition fees at eligible institutions, return airfare, onward transportation in France, health and liability insurance, visa fee waiver and accommodation assistance. A deduction applies when accommodation is provided. Advanced technology research and co-funded applications receive priority.",
+    "url": "https://dev.institutfrancais-jerusalem.org/wp-content/uploads/2026/10/France_Excellence_JER_PHD_2027_EN.docx.pdf",
     "status": "Open",
-    "eligibility": "Palestinian applicants",
+    "eligibility": "Palestinian-specific",
     "fields": [
       "All disciplines"
     ],
-    "review": "Original French call provided by user. Read full documentation requirements; housing is not automatically free. Deadline time zone not specified.",
+    "review": "Official 2027–28 doctoral call verified. Applicants must hold Palestinian nationality and/or have studied at a Palestinian higher education institution, meet permanent residency requirements, hold or be completing a Master's degree, demonstrate B2 proficiency in the thesis language and obtain French doctoral admission or pre-admission. Applicants in exile must provide prior residence evidence. Dual French-Palestinian applicants are excluded. Submit the required documents to universitaire@consulfrance-jerusalem.org. Combined documents must not exceed 5 MB. Other full scholarships cannot be combined.",
     "expiresAt": null,
     "kind": "Programme"
   },
   {
-    "title": "Axel Adler Scholarship — University of Gothenburg",
+    "title": "Axel Adler Scholarship – University of Gothenburg 2027",
     "country": "Sweden",
     "levels": [
       "Undergraduate",
       "Master’s"
     ],
-    "funding": "Partial or variable",
+    "funding": "Tuition only",
     "date": "2027-01-15",
-    "deadline": "15 Jan 2027 (admission)",
-    "note": "Full tuition waiver for eligible fee-paying international applicants to campus-based Bachelor’s or Master’s programmes; no travel or living costs. Rank University of Gothenburg first and submit admission application by 15 Jan 2027; fee and supporting documents by 1 Feb. Eligible applicants receive scholarship instructions around 10 Feb. Enter CV and motivation letter in application system. Eligible undergraduate programmes include Software Engineering and Management, Computer Science and AI, International Relations, Business and Economics, and selected artistic degrees. Sustainability scholarship available for eligible Master’s programmes through same application. Results 12 Apr (Master’s) and 15 Apr (Bachelor’s). Cannot combine with another tuition scholarship.",
+    "deadline": "15 Jan 2027 · admission; scholarship 8 Mar 2027",
+    "note": "Full tuition waiver for eligible fee-paying international students, including FAS+ insurance. Living expenses, accommodation and travel are excluded. Rank an eligible campus-based University of Gothenburg programme as your first choice by 15 January 2027. Pay the application fee and submit supporting documents by 1 February. Scholarship applications run from 10 February to 8 March 2027.",
     "url": "https://www.gu.se/en/study-in-gothenburg/apply/scholarships-for-fee-paying-students/axel-adler-scholarship",
     "status": "Open",
     "eligibility": "International applicants",
     "fields": [
-      "All disciplines"
+      "Multiple disciplines – eligible programmes only",
+      "Computer science and artificial intelligence",
+      "Engineering and technology",
+      "Business, economics and management",
+      "International relations",
+      "Arts and design",
+      "Environment and sustainability"
     ],
-    "review": "Official scholarship and admissions dates verified 15 Dec 2026: https://www.gu.se/node/48487 . Exact scholarship form deadline not confirmed on public HTML page; follow invitation. 15 Jan is admission prerequisite. Dedicated Gaza relocation assistance not confirmed.",
+    "review": "Official 2027 requirements PDF confirms the scholarship application window. Eligible applicants receive instructions around 10 February. A CV and motivation letter must be entered directly into the scholarship system. Bachelor's eligibility is restricted to specified programmes. An additional sustainability scholarship is available for qualifying Master's applicants. Results are scheduled for 12 April for Master's and 15 April for Bachelor's applicants. Cannot be combined with another tuition scholarship.",
     "expiresAt": null,
     "kind": "Programme"
   },
   {
-    "title": "AUC Fellowships for Refugees",
+    "title": "American University in Cairo – Fellowships for Refugees 2027–28",
     "country": "Egypt",
     "levels": [
       "Master’s"
     ],
     "funding": "Fully funded",
     "date": "2027-01-17",
-    "deadline": "17 Jan 2027; second cycle 6 Apr–6 May",
-    "note": "Tuition up to nine credits per semester, stipend, housing support and insurance. Refugee status and financial need, full-time graduate admission, GPA 3.2 for renewal and 12 hours academic work weekly. Confirm accepted Palestinian refugee documentation.",
+    "deadline": "17 Jan 2027 · first cycle; second cycle 6 Apr–6 May",
+    "note": "Competitive fellowships for refugees demonstrating financial need and pursuing full-time Master's degrees at the American University in Cairo. Covers tuition for up to nine credits per semester, a stipend, student services fees, medical services and health insurance, and needs-based accommodation or housing allowance. Remedial English courses may also be covered.",
     "url": "https://www.aucegypt.edu/admissions/fellowships/listings/refugees",
     "status": "Upcoming",
     "eligibility": "Refugees and displaced students",
     "fields": [
       "All disciplines"
     ],
-    "review": "First cycle opens 22 Dec 2026; second cycle availability not guaranteed. Check provider after first deadline.",
+    "review": "Official Fall 2027 fellowship calendar verified. First cycle opens 22 December 2026 and closes 17 January 2027. Second cycle runs 6 April–6 May 2027, subject to remaining fellowship availability. Applicants must have refugee status and meet graduate admission requirements. Recipients must maintain full-time enrolment, a minimum GPA of 3.2 and complete 12 hours of academic work weekly. Accepted documentation for Palestinian refugees is not specified on the public fellowship page.",
     "expiresAt": null,
     "kind": "Programme"
   },
   {
-    "title": "White Rose Doctoral Training Partnership — ESRC Studentships",
+    "title": "White Rose Doctoral Training Partnership – ESRC Studentships 2027",
     "country": "United Kingdom",
     "levels": [
       "PhD",
       "Master’s"
     ],
-    "funding": "Partial or variable",
+    "funding": "Fully funded",
     "date": "2027-01-20",
-    "deadline": "20 Jan 2027, 17:00 GMT",
-    "note": "Seven partner universities; 3.5–4.5 years including integrated Master’s/PhD routes. Indicative stipend around £20,000 annually. International awards capped at 30%; university nomination and potentially earlier departmental deadlines. Confirm overseas tuition coverage.",
+    "deadline": "20 Jan 2027 · 17:00 GMT",
+    "note": "Fully funded social science doctoral studentships across seven UK partner universities, including integrated Master's and PhD training routes. Covers full international tuition through partner-university fee contributions, a tax-free maintenance stipend at the UKRI rate and research training support. International awards are capped at 30%. Visa fees, Immigration Health Surcharge, flights and relocation expenses are excluded.",
     "url": "https://wrdtp.ac.uk/how-to-apply/",
     "status": "Open",
     "eligibility": "International applicants",
     "fields": [
-      "Law, politics and social sciences"
+      "Law, politics and social sciences",
+      "Education",
+      "Business, economics and management",
+      "International development",
+      "Geography and environment",
+      "Public policy",
+      "Sociology"
     ],
-    "review": "Based on prior research; confirm current conditions with the provider.",
+    "review": "Official 2027 competition and international fee coverage verified. Applicants must submit both a PhD admission application and a separate WRDTP studentship form through their partner university. University nomination is required. Earlier departmental deadlines may apply. Master's funding is available only through integrated doctoral training routes. Existing PhD students and distance-learning applicants are ineligible. Award decisions are expected by 23 April 2027.",
     "expiresAt": "2027-01-20T17:00:00Z",
     "kind": "Programme"
   },
   {
-    "title": "Yenching Academy — Peking University",
+    "title": "Yenching Academy of Peking University – China Studies Fellowship 2027",
     "country": "China",
     "levels": [
       "Master’s"
     ],
     "funding": "Fully funded",
     "date": "2026-12-01",
-    "deadline": "1 Dec 2026, 12:00 Beijing time",
-    "note": "China Studies; tuition, accommodation, stipend, insurance, travel and research support. First-year funding guaranteed for awardees; second year conditional. Bachelor’s in any discipline.",
+    "deadline": "1 Dec 2026 · 12:00 Beijing time (extended)",
+    "note": "Interdisciplinary Master's fellowship in China Studies covering tuition, accommodation, monthly stipend, one return journey and field study costs. Applicants may hold a bachelor's degree in any discipline. Second-year fellowship support is conditional on academic standing and continued residence in Beijing.",
     "url": "https://yenchingacademy.pku.edu.cn/ADMISSIONS.htm",
-    "status": "Open",
+    "status": "Closed",
     "eligibility": "International applicants",
     "fields": [
-      "Law, politics and social sciences"
+      "Law, politics and social sciences",
+      "International relations",
+      "Business, economics and management",
+      "History and archaeology",
+      "Arts, humanities and languages",
+      "Philosophy and religion",
+      "China and East Asian studies"
     ],
-    "review": "Deadline extension reported in prior research; confirm official announcement.",
+    "review": "The official 2027 international application deadline was extended from 30 November to 1 December 2026 following an application portal outage. The international round has closed. The separate January deadline displayed on the admissions page does not apply to general international applicants. Second-year funding is subject to additional conditions.",
     "expiresAt": "2026-12-01T04:00:00Z",
     "kind": "Programme"
   },
   {
-    "title": "Nanyang President’s Graduate Scholarship",
+    "title": "Nanyang President’s Graduate Scholarship 2027–28",
     "country": "Singapore",
     "levels": [
       "PhD"
     ],
     "funding": "Fully funded",
     "date": "2026-12-31",
-    "deadline": "31 Dec 2026 (NIE: 30 Dec)",
-    "note": "Full tuition and reported S$4,300 monthly stipend, conference and other allowances; up to four years. Exceptional Bachelor’s results, nomination and graduate duties for international students.",
+    "deadline": "31 Dec 2026 · NIE applicants 30 Dec 2026",
+    "note": "Full-time doctoral scholarship covering tuition and a monthly stipend of S$4,300 for international recipients at the published rate. Additional benefits include up to S$5,000 annually for overseas conferences, S$500 annual book allowance, S$1,500 one-time IT allowance and S$600 thesis allowance. Renewable for up to four years. Priority for campus accommodation. No service bond.",
     "url": "https://www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/npgs",
     "status": "Open",
     "eligibility": "International applicants",
     "fields": [
       "All disciplines"
     ],
-    "review": "Based on prior research; confirm current conditions with the provider.",
+    "review": "Official 2027–28 application period verified. Applications opened 1 November 2026, with a separate National Institute of Education deadline of 30 December. Open to all nationalities. Applicants require a bachelor's degree with highest distinction or equivalent. Scholarship selection is by nomination and interview. International recipients must perform teaching or laboratory supervision duties under the Graduate Assistantship Programme. Renewal depends on satisfactory progress and funding availability.",
     "expiresAt": null,
     "kind": "Programme"
-  },
+  }
+]
+ [
   {
-    "title": "Radboud Scholarship Programme",
+    "title": "Radboud Scholarship Programme 2027–28",
     "country": "Netherlands",
     "levels": [
       "Master’s"
     ],
-    "funding": "Partial or variable",
+    "funding": "Partially funded",
     "date": "2027-01-31",
-    "deadline": "31 Jan 2027 · 23:59 CET; complete application by 14 Feb · 23:59 CET",
-    "note": "2027–28: up to 32 awards. Tuition reduced to €2,771 (provisional); visa, residence permit, health and liability insurance covered. No living allowance. Non-EU/EEA passport holders not eligible for lower statutory tuition; prior degree outside the Netherlands and no previous Dutch education except qualifying exchanges. Full-time English-taught Master’s starting 1 Sep 2027; Erasmus Mundus and joint-degree programmes excluded. Indicate scholarship in OSIRIS admission application, upload CV and two references. Initial submission by 31 Jan; pay handling fee and complete application by 14 Feb. Renewal for second year requires passing all first-year courses. May combine with NL Scholarship. Palestinian applicants eligible in principle.",
+    "deadline": "31 Jan 2027 · 23:59 CET; completion by 14 Feb 2027",
+    "note": "Up to 32 scholarships reducing annual tuition to €2,771, subject to confirmation. Covers visa, residence permit, health insurance and liability insurance. Living expenses are excluded. Open to eligible non-EU/EEA applicants pursuing English-taught Master's programmes starting September 2027. Erasmus Mundus and joint-degree programmes are excluded. May be combined with the NL Scholarship.",
     "url": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
     "status": "Open",
     "eligibility": "International applicants",
     "fields": [
-      "All disciplines"
+      "Arts, humanities and languages",
+      "Law, politics and social sciences",
+      "Business, economics and management",
+      "Philosophy, theology and religious studies",
+      "Natural and mathematical sciences",
+      "Computer science"
     ],
-    "review": "Verified 15 Dec 2026 against official Radboud scholarship page. Reduced tuition amount provisional; dedicated Gaza relocation assistance not confirmed.",
+    "review": "Official 2027–28 call verified. Indicate scholarship interest in the OSIRIS admission application and upload a CV and two reference letters. Initial submission is due 31 January 2027 at 23:59 CET. Complete all requirements, including handling fee payment, by 14 February at 23:59 CET. Applicants must generally have completed their bachelor's degree outside the Netherlands, with no previous Dutch education except qualifying exchanges. Second-year renewal requires passing all first-year courses. Results expected before mid-April 2027.",
     "expiresAt": "2027-01-31T22:59:00Z",
     "kind": "Programme"
   },
   {
-    "title": "UIII Scholarships and Indonesian AID INSANI",
+    "title": "UIII Scholarships and Indonesian AID INSANI 2027",
     "country": "Indonesia",
     "levels": [
       "Master’s",
@@ -1686,102 +1711,119 @@
     ],
     "funding": "Partial or variable",
     "date": "2027-03-31",
-    "deadline": "31 Mar 2027 (admission); 22–29 Apr scholarship",
-    "note": "UIII admission open 23 Sep 2026–31 Mar 2027; scholarship application 22–29 Apr 2027 after offer letters issued 19–22 Apr. Palestine explicitly included in Indonesian AID INSANI target countries; general UIII scholarship is for master’s only, age max 35, excludes applicants already holding or enrolled in a master’s. INSANI is programme-dependent for master’s/PhD. Islamic studies, education, politics, economics and law. Confirm precise award coverage and programme-specific entry/fee requirements before applying.",
+    "deadline": "31 Mar 2027 · admission; scholarship 22–29 Apr 2027",
+    "note": "Universitas Islam Internasional Indonesia offers several graduate scholarship schemes. Palestine is explicitly included among Indonesian AID INSANI target countries, with Master's and doctoral opportunities. The general UIII scholarship supports non-executive Master's programmes for four semesters, with a maximum applicant age of 35. Admission must be secured before the scholarship application stage.",
     "url": "https://admissions.uiii.ac.id/home/en",
     "status": "Open",
-    "eligibility": "Palestinians eligible",
+    "eligibility": "International applicants",
     "fields": [
-      "Law, politics and social sciences"
+      "Islamic studies",
+      "Education",
+      "Law, politics and social sciences",
+      "Business, economics and management",
+      "Science and technology"
     ],
-    "review": "Official admissions and INSANI country list checked 15 Dec 2026. Admission open; scholarship application opens in April. No dedicated Gaza evacuation arrangement verified.",
+    "review": "Official admissions calendar and INSANI target-country list verified. Admission applications close 31 March 2027. Offer letters are scheduled for 19–22 April, followed by scholarship applications from 22–29 April. The general UIII Master's scholarship excludes applicants who already hold or are currently pursuing a Master's degree. Scholarship applicants must meet minimum English requirements. The admissions portal lists a US$50 international application fee. Exact 2027 financial benefits and programme eligibility vary by funding scheme and require confirmation.",
     "expiresAt": null,
     "kind": "Programme"
   },
   {
-    "title": "Lusail University — Qatar Scholarships",
+    "title": "Lusail University – Qatar Scholarships",
     "country": "Qatar",
     "levels": [
       "Undergraduate"
     ],
     "funding": "Fully funded",
-    "date": null,
-    "deadline": "2027 deadline unconfirmed",
-    "note": "Reported full tuition, stipend, housing, flights and insurance. Secondary average at least 90%, age 18–22, non-resident of Qatar, interview and language test. Confirm current Palestinian eligibility and documentation requirements.",
+    "date": "",
+    "deadline": "2027 scholarship application dates pending",
+    "note": "Fully funded undergraduate scholarships across 12 eligible programmes. Covers full tuition, furnished on-campus accommodation, monthly stipend, return airfare and medical insurance. Applicants must have a secondary school average of at least 90%, be aged 18–22, reside outside Qatar, hold no previous university degree and pass a personal interview and language assessment.",
     "url": "https://www.lu.edu.qa/international-students.php",
-    "status": "Unverified",
+    "status": "Check provider",
     "eligibility": "International applicants",
     "fields": [
-      "All disciplines"
+      "Education",
+      "Counselling and mental health",
+      "Law, politics and social sciences",
+      "Business, economics and management",
+      "Cybersecurity",
+      "Artificial intelligence"
     ],
-    "review": "Based on prior research; confirm current conditions with the provider.",
+    "review": "Official Lusail University eligibility requirements and Qatar Scholarships funding package verified. Programmes are offered in Arabic, English and French depending on the degree. Application documentation includes authenticated secondary school qualifications, a police clearance certificate, guardian authorisation, certified birth certificate and valid passport. Current 2027 scholarship dates and Palestinian-specific documentation arrangements remain unconfirmed.",
     "expiresAt": null,
     "kind": "Programme"
   },
   {
-    "title": "UIN Malang International Student Scholarship",
+    "title": "UIN Malang International Student Scholarship 2027",
     "country": "Indonesia",
     "levels": [
       "Undergraduate",
       "Master’s",
       "PhD"
     ],
-    "funding": "Partial or variable",
+    "funding": "Partially funded",
     "date": "2026-11-30",
-    "deadline": "30 Nov 2026 (closed)",
-    "note": "Tuition, registration, examinations, dormitory and Indonesian language preparation; living expenses excluded. Monitor next cycle.",
-    "url": "https://io.uin-malang.ac.id/",
+    "deadline": "30 Nov 2026 · 23:59 WIB",
+    "note": "Covers tuition, registration, examination fees, student dormitory and one semester of Indonesian language preparation. Living expenses are explicitly excluded. Scholarship duration is eight semesters for Bachelor's students, four semesters for Master's students and six semesters for PhD students, subject to satisfactory performance.",
+    "url": "https://io.uin-malang.ac.id/en/iss-2027/",
     "status": "Closed",
     "eligibility": "International applicants",
     "fields": [
-      "All disciplines"
+      "Islamic studies",
+      "Education",
+      "Arts, humanities and languages",
+      "Law, politics and social sciences",
+      "Business, economics and management",
+      "Natural sciences",
+      "Engineering and technology"
     ],
-    "review": "Based on prior research; confirm current conditions with the provider.",
-    "expiresAt": null,
+    "review": "Official ISS 2027 call verified. Applications closed 30 November 2026 at 23:59 Western Indonesian Time. Continued funding depends on academic performance and compliance with university regulations. Applicants must meet programme-specific language and admission requirements. Next application cycle has not been confirmed.",
+    "expiresAt": "2026-11-30T16:59:00Z",
     "kind": "Programme"
   },
   {
-    "title": "Peking University International Graduate Scholarships",
+    "title": "Peking University International Graduate Scholarships 2027",
     "country": "China",
     "levels": [
       "Master’s",
       "PhD"
     ],
-    "funding": "Partial or variable",
+    "funding": "Full or partial",
     "date": "2026-12-25",
-    "deadline": "25 Dec 2026 (general admission)",
-    "note": "Chinese Government, Beijing Government and university scholarships; full or partial awards. English or Chinese programmes, direct PhD possible in science and engineering. CNY 800 application fee per programme; degree authentication required.",
+    "deadline": "25 Dec 2026 · general admission, Beijing time",
+    "note": "International graduate applicants may apply for Chinese Government, Beijing Government and Peking University scholarships. Depending on the award, benefits include full or partial tuition waivers, accommodation, monthly living allowances and medical insurance. English- and Chinese-taught programmes are available. Direct PhD admission from a bachelor's degree is possible in science and engineering.",
     "url": "https://isd.pku.edu.cn/cn/detail.php?id=729",
     "status": "Open",
     "eligibility": "International applicants",
     "fields": [
       "All disciplines"
     ],
-    "review": "Programme and scholarship deadlines may differ; general admission deadline is not a universal funding deadline.",
+    "review": "Official 2027 international graduate admission guidelines verified. General applications run from 26 October to 25 December 2026. Individual English-taught Master's programmes and scholarship schemes may have different deadlines. The non-refundable application fee is CNY 800 per programme, with a maximum of two applications. Overseas degree authentication is required. Medical graduate programmes follow separate Health Science Center guidelines.",
     "expiresAt": null,
     "kind": "Programme"
   },
   {
-    "title": "Kochi University of Technology Special Scholarship Program",
+    "title": "Kochi University of Technology – Special Scholarship Program 2027",
     "country": "Japan",
     "levels": [
       "PhD"
     ],
     "funding": "Fully funded",
     "date": "2027-04-09",
-    "deadline": "9 Apr 2027 · documents must arrive by post",
-    "note": "Three-year English-medium doctoral programme for October 2027 entry. ¥150,000/month for three years, waiver of entrance examination (¥15,000), enrolment (¥300,000) and annual tuition (¥535,800); eligible international applicants living abroad receive ¥150,000 towards travel and initial living expenses. Accommodation, insurance and alumni fees remain payable. Master’s-equivalent degree required by enrolment; age 35 or younger in principle; strong academic record, research skills and supervisor permission required. IELTS 5.5 (writing 5.5) or TOEFL iBT 72 (writing 17), or accepted equivalent; waiver possible. Submit online pre-application to no more than two supervisors, preferably by 12 February 2027 (eight weeks before deadline); after approval choose one supervisor and send formal documents by post to arrive by 9 April. Applicants facing postal restrictions should contact international@ml.kochi-tech.ac.jp before applying. No dedicated Gaza evacuation support confirmed.",
+    "deadline": "9 Apr 2027 · postal documents must arrive",
+    "note": "Three-year English-medium doctoral scholarship starting October 2027. Provides ¥150,000 monthly, full exemption from the ¥15,000 entrance examination fee, ¥300,000 enrolment fee and ¥535,800 annual tuition. Eligible international applicants living abroad receive an additional ¥150,000 towards travel and initial living expenses. Accommodation, insurance and alumni fees remain payable. Prior supervisor approval is mandatory.",
     "url": "https://www.kochi-tech.ac.jp/english/admission/application-guideline-bef28apr.html",
     "status": "Open",
     "eligibility": "International applicants",
     "fields": [
       "Engineering and technology",
+      "Computer science",
+      "Natural and applied sciences",
       "Business, economics and management"
     ],
-    "review": "Official October 2027 intake guidelines updated 16 October 2026, checked 15 December 2026. Palestinian applicants eligible in principle under international criteria, subject to individual admission and security export control requirements. No cutoff hour published. Recommended pre-application date is calculated from the provider’s eight-week recommendation. Later intake is not included in this deadline.",
+    "review": "Official October 2027 intake verified. Applicants should generally be aged 35 or younger and hold a Master's-equivalent degree by enrolment. Minimum English requirements include IELTS 5.5 with writing 5.5 or TOEFL iBT 72 with writing 17, subject to accepted alternatives and exemptions. Submit online pre-applications to no more than two supervisors, preferably by 12 February 2027. After approval, choose one supervisor and send formal documents by post to arrive by 9 April. Applicants facing postal restrictions should contact international@ml.kochi-tech.ac.jp.",
     "expiresAt": null,
     "kind": "Programme"
-  },
+  }
   {
     "title": "Tsinghua University International Graduate Scholarships",
     "country": "China",
