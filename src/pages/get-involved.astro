@@ -8,7 +8,7 @@ import SectionHead from '@/components/sections/SectionHead.astro';
 import ClosingCta from '@/components/sections/ClosingCta.astro';
 import VolunteerRoles from '@/components/page/VolunteerRoles.astro';
 import { teacherFAQs } from '@/data/selectedTeacherFAQs';
-import { classSchedule, classSchedulingNote, classTimeEquivalents, classTimeZoneNote, teacherJoiningSteps, volunteerInvitation } from '@/data/teacher-programme';
+import { classSchedule, classSchedulingNote, classTimeEquivalents, classTimeZoneNote, teacherJoiningSteps, volunteerInvitation, volunteerHeadline, volunteerRoleCta } from '@/data/teacher-programme';
 import { getPage } from '@/data/site';
 import { combinedStatus, teacherStatus, studentStatus, openApplicationActions } from '@/data/programme-status';
 
@@ -16,10 +16,10 @@ const page = await getPage('get-involved');
 
 const ways = [
   {
-    title: 'Teach with Us',
+    title: volunteerHeadline,
     description: `${volunteerInvitation} ${teacherStatus.involvementNote}`,
     href: '/teach-with-us#volunteer-roles',
-    label: 'Explore volunteering opportunities',
+    label: volunteerRoleCta,
     tile: 'rz-involve-paper',
     text: 'rz-involve-body',
     badge: 'rz-involve-icon',

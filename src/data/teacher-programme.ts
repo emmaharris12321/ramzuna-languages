@@ -1,6 +1,8 @@
 // Shared volunteer recruitment and scheduling information.
 export const teacherJoiningTeaser = '5-minute application, self-paced training and teaching resources provided.';
-export const volunteerInvitation = 'Help Palestinian students through English, French or German lessons, conversation sessions, creative writing, book and film clubs or exam preparation.';
+export const volunteerHeadline = 'Your skills. Their opportunities.';
+export const volunteerRoleCta = 'Find your volunteering role';
+export const volunteerInvitation = 'Share your strengths with Palestinian students: teach English, French or German, lead conversations, facilitate creative writing, host book and film clubs, or help with exam preparation.';
 export const teacherQualificationNote = 'For English teaching, qualifications such as CELTA or TEFL are preferred, not mandatory. Relevant teaching or tutoring experience is valued; our own General English curriculum is provided to guide your lessons.';
 export const volunteerRoles = [
   { title: 'Language teachers', description: 'Deliver structured English, French or German lessons. For General English, our own curriculum gives you clear learning objectives and guidance, so you do not have to build a course from scratch. CELTA or TEFL qualifications are preferred, not required.' },

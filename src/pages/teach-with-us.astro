@@ -9,7 +9,7 @@ import AccordionList from '@/components/page/AccordionList.astro';
 import CtaBanner from '@/components/page/CtaBanner.astro';
 import VolunteerRoles from '@/components/page/VolunteerRoles.astro';
 import { teacherFAQs } from '@/data/selectedTeacherFAQs';
-import { teacherJoiningSteps, teacherQualificationNote, volunteerInvitation } from '@/data/teacher-programme';
+import { teacherJoiningSteps, teacherQualificationNote, volunteerInvitation, volunteerHeadline } from '@/data/teacher-programme';
 import { teacherStatus } from '@/data/programme-status';
 
 const perks = [
@@ -59,7 +59,7 @@ const requirementRows = requirements.map((text) => ({ text }));
   <PageBanner
     image="/assets/img/mission-video-call.jpg"
     imageClass="object-[70%_30%]"
-    title="Teach with Us"
+    title={volunteerHeadline}
     intro={volunteerInvitation}
     crumbs={[{ text: 'Home', href: '/' }, { text: 'Teach with Us' }]}
   />

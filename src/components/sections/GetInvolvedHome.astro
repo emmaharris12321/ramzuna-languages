@@ -1,20 +1,20 @@
 ---
 import HomeSectionFrame from './HomeSectionFrame.astro';
 import { teacherStatus } from '@/data/programme-status';
-import { teacherJoiningTeaser, volunteerInvitation } from '@/data/teacher-programme';
+import { teacherJoiningTeaser, volunteerInvitation, volunteerHeadline, volunteerRoleCta } from '@/data/teacher-programme';
 ---
 <HomeSectionFrame title="Get Involved" badge="Join the effort" label="Get involved" orientation="collection">
 <div class="involvement-grid">
 <article class="rz-card">
   <div class="rz-icon" aria-hidden="true">👥</div>
-  <h3>Teach with Us</h3>
+  <h3>{volunteerHeadline}</h3>
   <p class="rz-description">
     {volunteerInvitation}
     {teacherStatus.cardNote}
   </p>
   <p class="rz-description">{teacherJoiningTeaser}</p>
   <a href="/teach-with-us#volunteer-roles" class="rz-button">
-    Explore volunteering opportunities
+    {volunteerRoleCta}
     <span class="rz-arrow" aria-hidden="true">→</span>
   </a>
 </article>
