@@ -6,8 +6,9 @@ import StatusCard from '@/components/sections/StatusCard.astro';
 import Band from '@/components/sections/Band.astro';
 import SectionHead from '@/components/sections/SectionHead.astro';
 import ClosingCta from '@/components/sections/ClosingCta.astro';
+import VolunteerRoles from '@/components/page/VolunteerRoles.astro';
 import { teacherFAQs } from '@/data/selectedTeacherFAQs';
-import { classSchedule, classSchedulingNote, classTimeEquivalents, classTimeZoneNote, teacherJoiningSteps } from '@/data/teacher-programme';
+import { classSchedule, classSchedulingNote, classTimeEquivalents, classTimeZoneNote, teacherJoiningSteps, volunteerInvitation } from '@/data/teacher-programme';
 import { getPage } from '@/data/site';
 import { combinedStatus, teacherStatus, studentStatus, openApplicationActions } from '@/data/programme-status';
 
@@ -16,9 +17,9 @@ const page = await getPage('get-involved');
 const ways = [
   {
     title: 'Teach with Us',
-    description: `Share your knowledge and teach English, French or German to Palestinian students. ${teacherStatus.involvementNote}`, 
-    href: '/teach-with-us',
-    label: 'Learn more',
+    description: `${volunteerInvitation} ${teacherStatus.involvementNote}`,
+    href: '/teach-with-us#volunteer-roles',
+    label: 'Explore volunteering opportunities',
     tile: 'rz-involve-paper',
     text: 'rz-involve-body',
     badge: 'rz-involve-icon',
@@ -77,6 +78,12 @@ const ways = [
         </a>
       ))}
     </div>
+    <section id="volunteer-roles" class="mt-6 scroll-mt-32" aria-labelledby="volunteer-roles-heading">
+      <h3 id="volunteer-roles-heading" class="font-display text-xl font-semibold text-[color:var(--fg)] sm:text-2xl">Find a volunteering role that matches your skills</h3>
+      <p class="mt-2 mb-4 text-base leading-relaxed text-[color:var(--muted)]">You do not need to lead a traditional language lesson to contribute. Training, resources and coordinator support are available.</p>
+      <VolunteerRoles headingLevel="h4" />
+      <a href={teacherStatus.href} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#38664f] px-4 py-2.5 font-semibold text-white hover:underline dark:bg-[#b8d5c2] dark:text-[#23402f]">{teacherStatus.cta}<span aria-hidden="true">→</span></a>
+    </section>
     <div class="mt-6 grid gap-4 md:grid-cols-2">
       <section id="class-times" class="rz-editorial-card min-w-0 scroll-mt-32" aria-labelledby="class-times-heading">
         <h3 id="class-times-heading" class="rz-editorial-title">When do classes happen?</h3>

@@ -7,14 +7,15 @@ import RowList from '@/components/page/RowList.astro';
 import StepList from '@/components/page/StepList.astro';
 import AccordionList from '@/components/page/AccordionList.astro';
 import CtaBanner from '@/components/page/CtaBanner.astro';
+import VolunteerRoles from '@/components/page/VolunteerRoles.astro';
 import { teacherFAQs } from '@/data/selectedTeacherFAQs';
-import { teacherJoiningSteps } from '@/data/teacher-programme';
+import { teacherJoiningSteps, teacherQualificationNote, volunteerInvitation } from '@/data/teacher-programme';
 import { teacherStatus } from '@/data/programme-status';
 
 const perks = [
   {
     title: 'Flexible hours',
-    description: 'Teach when it suits you. Pick up sessions around your studies, work, or schedule. Teach your matched students one-to-one or in a mini-group, or lead level-specific drop-in sessions, according to programme needs.',
+    description: 'Agree on regular sessions around your studies or work, with weekday and weekend options depending on programme needs and availability.',
   },
   {
     title: 'Meaningful impact',
@@ -27,8 +28,9 @@ const perks = [
 ];
 
 const requirements = [
-  'Commitment to agreed sessions and reliable communication with coordinators',
-  'Teaching qualifications or tutoring experience',
+  'Commitment to agreed sessions for the minimum three-month term, and reliable communication with coordinators',
+  teacherQualificationNote,
+  'Prior teaching experience is required for exam preparation tutors.',
   'A reliable internet connection for online sessions',
   'Patient, encouraging and sensitive to trauma-informed teaching',
   'Comfortable tailoring methods to individual learner needs',
@@ -36,6 +38,7 @@ const requirements = [
 ];
 
 const sections = [
+  { href: '#volunteer-roles', label: 'Volunteer roles' },
   { href: '#why', label: 'Why teach' },
   { href: '#how', label: 'How it works' },
   { href: '#support', label: 'Support' },
@@ -52,12 +55,12 @@ const perkRows = perks.map((p, i) => ({ title: p.title, text: p.description, ico
 const requirementRows = requirements.map((text) => ({ text }));
 ---
 
-<Base mainClass="rz-detail-page rz-detail-teach-with-us" title="Volunteer to Teach Palestinian Students" description="Become an English, French, or German teacher for Palestinian students. Volunteer with Ramzunā Languages and help build real language skills, from anywhere in the world.">
+<Base mainClass="rz-detail-page rz-detail-teach-with-us" title="Volunteer to Teach Palestinian Students" description="Volunteer with Ramzunā Languages as a language teacher, conversation facilitator, creative writer, book or film club facilitator, or exam preparation tutor.">
   <PageBanner
     image="/assets/img/mission-video-call.jpg"
     imageClass="object-[70%_30%]"
     title="Teach with Us"
-    intro="Share your knowledge and help Palestinian students build the language skills they need."
+    intro={volunteerInvitation}
     crumbs={[{ text: 'Home', href: '/' }, { text: 'Teach with Us' }]}
   />
 
@@ -68,6 +71,13 @@ const requirementRows = requirements.map((text) => ({ text }));
     cta={teacherStatus.cta}
     external={true}
   />
+
+  <section id="volunteer-roles" class="rz-detail-band scroll-mt-24 py-9 sm:py-20 lg:py-24">
+    <div class="container mx-auto px-4 lg:px-8">
+      <SectionIntro title="Find a volunteering role that matches your skills" description="Not every volunteer needs to lead a traditional language lesson. Choose a format that fits your strengths, with training and ongoing support." />
+      <div class="mx-auto max-w-5xl"><VolunteerRoles /></div>
+    </div>
+  </section>
 
   <section id="why" class="rz-detail-band scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
     <div class="container mx-auto px-4 lg:px-8">
@@ -87,7 +97,7 @@ const requirementRows = requirements.map((text) => ({ text }));
     <div class="container mx-auto px-4 lg:px-8">
       <div class="rz-detail-image-pair mx-auto grid max-w-5xl items-center gap-8 lg:grid-cols-2 lg:gap-14">
         <div class="rz-teacher-support-copy">
-          <SectionIntro badge="Ongoing support" title="Lesson-planning resources for our educators" description="Every volunteer educator gets access to a shared library of ready-made guides — covering error correction, grammar and skills lessons, and tips for keeping students engaged." />
+          <SectionIntro badge="Ongoing support" title="Lesson-planning resources for our educators" description="General English teachers receive our own curriculum, so they can plan around clear learning objectives rather than starting from scratch. Every volunteer educator also has access to a shared library of guides, activities and tips for keeping students engaged." />
         </div>
         <img src="/assets/img/teacher-resources-preview.jpg" alt="A preview of the shared lesson-planning resource library available to Ramzunā volunteer educators, including guides on error correction, grammar lessons, keeping students motivated, and listening, reading, and speaking skills" class="h-auto w-full rounded-2xl border border-gray-200 object-cover shadow-sm dark:border-gray-800" loading="lazy" />
       </div>
@@ -96,7 +106,7 @@ const requirementRows = requirements.map((text) => ({ text }));
 
   <section id="requirements" class="rz-detail-band scroll-mt-24 py-9 sm:py-20 lg:py-24">
     <div class="container mx-auto px-4 lg:px-8">
-      <SectionIntro badge="What we look for" title="The makings of a great teacher" description="Here are the requirements and responsibilities." />
+      <SectionIntro badge="What we look for" title="What we look for in volunteers" description="You can contribute in different ways; these requirements help us keep learning consistent and supportive." />
       <RowList items={requirementRows} surface="cream" />
     </div>
   </section>
@@ -112,7 +122,7 @@ const requirementRows = requirements.map((text) => ({ text }));
     title={teacherStatus.title}
     actions={[{ href: teacherStatus.href, label: teacherStatus.cta, external: true }, { href: '/donate', label: 'Make a donation' }]}
   >
-    Thank you for your interest in teaching with us. {teacherStatus.open ? 'Applications are open — use the application link to tell us about your teaching experience.' : <>We are not reviewing new applications right now, but <strong class="font-semibold text-white">you can still register on our waiting list</strong> to be notified the moment they reopen.</>}
+    Thank you for your interest in teaching with us. {teacherStatus.open ? 'Applications are open — tell us about your skills and the volunteering role that interests you. The application takes about 5 minutes.' : <>We are not reviewing new applications right now, but <strong class="font-semibold text-white">you can still register on our waiting list</strong> to be notified the moment they reopen.</>}
     <span class="mt-4 block">Prefer to help another way? See <a href="/get-involved" class="font-semibold text-white underline underline-offset-4">ways to support us</a> or <a href="/study-with-us#programmes" class="font-semibold text-white underline underline-offset-4">our programmes</a>.</span>
   </CtaBanner>
 

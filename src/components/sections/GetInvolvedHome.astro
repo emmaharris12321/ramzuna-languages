@@ -1,7 +1,7 @@
 ---
 import HomeSectionFrame from './HomeSectionFrame.astro';
 import { teacherStatus } from '@/data/programme-status';
-import { teacherJoiningTeaser } from '@/data/teacher-programme';
+import { teacherJoiningTeaser, volunteerInvitation } from '@/data/teacher-programme';
 ---
 <HomeSectionFrame title="Get Involved" badge="Join the effort" label="Get involved" orientation="collection">
 <div class="involvement-grid">
@@ -9,12 +9,12 @@ import { teacherJoiningTeaser } from '@/data/teacher-programme';
   <div class="rz-icon" aria-hidden="true">👥</div>
   <h3>Teach with Us</h3>
   <p class="rz-description">
-    Teach English, French or German to Palestinian students.
+    {volunteerInvitation}
     {teacherStatus.cardNote}
   </p>
   <p class="rz-description">{teacherJoiningTeaser}</p>
-  <a href="/teach-with-us" class="rz-button">
-    Learn More
+  <a href="/teach-with-us#volunteer-roles" class="rz-button">
+    Explore volunteering opportunities
     <span class="rz-arrow" aria-hidden="true">→</span>
   </a>
 </article>

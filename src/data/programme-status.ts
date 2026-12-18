@@ -26,12 +26,12 @@ export const teacherStatus = {
   open: teacherOpen,
   label: `Applications ${teacherOpen ? 'open' : 'closed'}${shortTerm}`,
   title: `Applications are currently ${teacherOpen ? 'open' : 'closed'}${forTerm}`,
-  notice: teacherOpen ? 'We are accepting new volunteer teacher applications. Apply using the link below.' : 'We are not reviewing new volunteer teacher applications right now. Join the waiting list and we will let you know the moment they reopen.',
-  cardNote: teacherOpen ? 'Applications are open — explore the role and apply.' : `${termTitle ? `${termTitle} applications` : 'Applications'} are closed — explore the role for when they reopen.`,
-  involvementNote: teacherOpen ? 'Applications are open — read about the role and apply.' : `Applications are closed${forTerm} — read about the role for when they reopen.`,
+  notice: teacherOpen ? 'Choose a role that matches your skills. The application takes just 5 minutes, and self-paced training and teaching resources are provided.' : 'We are not reviewing new volunteer applications right now. Register your interest and we will notify you when applications reopen.',
+  cardNote: teacherOpen ? 'Applications are open.' : `${termTitle ? `${termTitle} applications` : 'Applications'} are currently closed.`,
+  involvementNote: teacherOpen ? 'Applications are open.' : `Applications are currently closed${forTerm}.`,
   href: teacherOpen ? settings.teachers.applicationUrl : settings.teachers.waitingListUrl,
   waitlist: settings.teachers.waitingListUrl,
-  cta: teacherOpen ? 'Apply to teach' : 'Join the waiting list',
+  cta: teacherOpen ? 'Start your 5-minute application' : 'Get notified when applications open',
 };
 const bothClosed = !studentOpen && !teacherOpen;
 const bothOpen = studentOpen && teacherOpen;

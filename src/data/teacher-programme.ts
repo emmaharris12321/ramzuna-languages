@@ -1,8 +1,17 @@
 // Shared volunteer recruitment and scheduling information.
-export const teacherJoiningTeaser = 'Apply in 5 minutes, train at your own pace and start teaching when the term begins.';
+export const teacherJoiningTeaser = '5-minute application, self-paced training and teaching resources provided.';
+export const volunteerInvitation = 'Help Palestinian students through English, French or German lessons, conversation sessions, creative writing, book and film clubs or exam preparation.';
+export const teacherQualificationNote = 'For English teaching, qualifications such as CELTA or TEFL are preferred, not mandatory. Relevant teaching or tutoring experience is valued; our own General English curriculum is provided to guide your lessons.';
+export const volunteerRoles = [
+  { title: 'Language teachers', description: 'Deliver structured English, French or German lessons. For General English, our own curriculum gives you clear learning objectives and guidance, so you do not have to build a course from scratch. CELTA or TEFL qualifications are preferred, not required.' },
+  { title: 'Conversation facilitators', description: 'Encourage students to speak with confidence through guided discussions, debates and interactive activities. Resources, discussion prompts and activity ideas are available.' },
+  { title: 'Creative writing facilitators', description: 'Help students express themselves through poetry, personal essays, storytelling and other creative writing activities, with constructive feedback.' },
+  { title: 'Book and film club facilitators', description: 'Lead discussions about books or films and help students build reading or listening comprehension, vocabulary and confidence.' },
+  { title: 'Exam preparation tutors', description: 'Help learners prepare for language exams through practice tasks, exam strategies and focused feedback.', requirement: 'Prior teaching experience is required for exam preparation.' },
+];
 
 export const teacherJoiningSteps = [
-  { number: '01', title: 'Quick application (5 minutes)', description: 'Tell us about your teaching experience, the language you can offer and your availability.' },
+  { number: '01', title: 'Quick application (5 minutes)', description: 'Tell us about your skills, preferred volunteering role, the language you can offer and your availability.' },
   { number: '02', title: 'Self-paced training', description: 'Complete our compulsory training in trauma-informed practice and education in emergencies at your own pace.' },
   { number: '03', title: 'Start teaching', description: 'Begin teaching when the term starts, with ongoing coordinator support.' },
 ];

@@ -1,0 +1,15 @@
+---
+import { volunteerRoles } from '@/data/teacher-programme';
+interface Props { headingLevel?: 'h3' | 'h4' }
+const { headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+<ul role="list" class="grid gap-3 sm:grid-cols-2 sm:gap-4">
+  {volunteerRoles.map((role, index) => (
+    <li class:list={['rz-editorial-card min-w-0', index === 0 && 'rz-tone-green', index === volunteerRoles.length - 1 && 'sm:col-span-2']}>
+      <Heading class="rz-editorial-title">{role.title}</Heading>
+      <p class="rz-editorial-copy mt-2">{role.description}</p>
+      {role.requirement && <p class="rz-editorial-copy mt-2 font-semibold">{role.requirement}</p>}
+    </li>
+  ))}
+</ul>

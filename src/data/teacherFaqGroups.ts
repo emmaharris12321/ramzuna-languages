@@ -1,5 +1,5 @@
 import { teacherStatus } from './programme-status';
-import { classSchedule, classSchedulingNote } from './teacher-programme';
+import { classSchedule, classSchedulingNote, teacherQualificationNote } from './teacher-programme';
 
 interface FaqItem {
   q: string;
@@ -23,7 +23,7 @@ export const teacherFaqGroups: FaqGroup[] = [
     items: [
       { q: 'Where are the students based and how old are they?', a: ['Our students are all Palestinians. While most are in Gaza, we also accept students from the West Bank and those who have been displaced due to the war. Our students are predominantly aged between 13 and 30.'] },
       { q: 'What are the students’ objectives?', a: ['Students’ objectives vary according to their circumstances and needs. These may include improving language skills, preparing for official examinations, or strengthening their remote career prospects. We match students with teachers according to experience, qualifications, and teaching preferences.'] },
-      { q: 'Do you provide a curriculum and teaching resources?', a: ['Ramzunā Languages has developed its own curriculum for General English lessons. For conversation sessions, volunteers have access to curated resources, discussion topics and activity ideas.'] },
+      { q: 'Do you provide a curriculum and teaching resources?', a: ['Ramzunā Languages has developed its own curriculum for General English lessons, which is provided to teachers to guide their planning. For conversation sessions, volunteers have access to curated resources, discussion topics and activity ideas.'] },
       { q: 'Are volunteers expected to assess or grade students?', a: ['Teachers are expected to assess their students. We provide the student’s initial level and a specific assessment resource for teachers to use. Conversation partners are not expected to conduct assessments; their partners’ levels are provided in advance.'] },
       { q: 'How should I record and report my student’s progress?', a: ['Teachers receive a specific progress-recording resource, which they must complete by the end of the term.'] },
     ],
@@ -42,13 +42,14 @@ export const teacherFaqGroups: FaqGroup[] = [
       { q: 'Why do I need trauma-informed and EIE training?', a: ['The training is a crucial part of the recruitment process. It explains potential triggers for students, offers strategies to minimise them, and provides guidance on teaching students from conflict-affected regions.'] },
       { q: 'Do you accept volunteers whose first language is not English?', a: ['Yes. We welcome volunteers whose first language is not English, provided that they have an advanced level of English.'] },
       { q: 'What level of English proficiency is required for volunteers?', a: ['Volunteers need an advanced level of English so that they can communicate clearly and support students effectively.'] },
-      { q: 'Are volunteer teaching positions paid?', a: ['No. All teaching and conversation-partner positions are entirely voluntary and unpaid.'] },
+      { q: 'Are volunteer teaching positions paid?', a: ['No. All teaching, conversation, creative writing, book and film club, and exam preparation roles are entirely voluntary and unpaid.'] },
       { q: 'I will not be able to complete the training by the deadline. What should I do?', a: ['Contact us as soon as possible, before the deadline. Because we receive a high volume of applications, failure to complete the training on time will usually mean that your application cannot progress.'] },
       { q: 'I missed the training deadline. What should I do?', a: ['Unfortunately, we cannot accept applications once the training deadline has passed. You are welcome to apply again for the next term when applications reopen.'] },
       { q: 'Are applications open all year round?', a: [
         'No. Applications open twice a year, one month before the beginning of each term. We announce reopening dates on our website and social media.',
-        teacherStatus.open ? `Applications are currently open. [Apply to teach](${teacherStatus.href}).` : `If applications are closed, you can [join the waiting list](${teacherStatus.waitlist}) to express your interest. Teachers on the waiting list receive priority notification when applications reopen and may be contacted if a place becomes available earlier.`,
+        teacherStatus.open ? `Applications are currently open. [Start your 5-minute application](${teacherStatus.href}).` : `If applications are closed, you can [register to be notified when applications reopen](${teacherStatus.waitlist}) to express your interest. Teachers on the waiting list receive priority notification when applications reopen and may be contacted if a place becomes available earlier.`,
       ] },
+      { q: 'Do I need a CELTA or TEFL qualification to volunteer?', a: [teacherQualificationNote, 'Prior teaching experience is required for exam preparation tutors.'] },
     ],
   },
   {
