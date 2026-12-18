@@ -8,6 +8,7 @@ import StepList from '@/components/page/StepList.astro';
 import AccordionList from '@/components/page/AccordionList.astro';
 import CtaBanner from '@/components/page/CtaBanner.astro';
 import { teacherFAQs } from '@/data/selectedTeacherFAQs';
+import { teacherJoiningSteps } from '@/data/teacher-programme';
 import { teacherStatus } from '@/data/programme-status';
 
 const perks = [
@@ -22,29 +23,6 @@ const perks = [
   {
     title: 'A warm community',
     description: 'Join a global network of volunteer teachers and language partners united around the same cause.',
-  },
-];
-
-const steps = [
-  {
-    number: '01',
-    title: 'Apply online',
-    description: 'Fill in a short application telling us about your teaching experience and the language you can offer.',
-  },
-  {
-    number: '02',
-    title: 'Trauma-informed training',
-    description: 'Complete our compulsory trauma-informed training before you start teaching.',
-  },
-  {
-    number: '03',
-    title: 'Choose your teaching format',
-    description: 'Teach matched students one-to-one or in a mini-group, or lead a level-specific drop-in exam preparation, conversation, creative writing or book/film session.',
-  },
-  {
-    number: '04',
-    title: 'Start teaching',
-    description: 'Begin sharing your knowledge in classes you love, with ongoing coordinator support.',
   },
 ];
 
@@ -100,8 +78,8 @@ const requirementRows = requirements.map((text) => ({ text }));
 
   <section id="how" class="rz-detail-band scroll-mt-24 py-9 sm:py-20 lg:py-24">
     <div class="container mx-auto px-4 lg:px-8">
-      <SectionIntro badge="Getting started" title="Before you start teaching" description="Four steps to complete before your first class." />
-      <StepList steps={steps} />
+      <SectionIntro badge="Getting started" title="How joining works" />
+      <StepList steps={teacherJoiningSteps} />
     </div>
   </section>
 

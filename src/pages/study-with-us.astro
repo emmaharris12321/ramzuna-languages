@@ -54,7 +54,7 @@ const studentFAQs = [
   {
     q: 'Are lesson activities fixed, or can they be adapted?',
     a: [
-      'Our lessons follow a structured curriculum with defined learning outcomes and a consistent organisation. Within that framework, volunteer educators have professional flexibility to select, adapt and sequence activities in response to students’ needs, language levels and pace of learning. This allows lessons to remain purposeful and coherent while making the learning experience responsive to each group.',
+      'General English lessons follow our own structured curriculum, with defined learning outcomes. Teachers adapt activities to students’ needs, language levels and pace of learning. Conversation sessions are flexible and supported by resources, discussion topics and speaking activities suited to each level.',
     ],
   },
   {
@@ -71,9 +71,7 @@ const studentFAQs = [
   },
   {
     q: 'When do lessons take place?',
-    a: [
-      'For personalised classes, there are no fixed lesson times. Teachers and students are matched by availability, and sessions usually happen in the morning, in the afternoon, or at weekends. We generally avoid evenings or nights, which can be difficult for students in Gaza.',
-    ],
+    a: at(lessons, 6, 'lessons').a,
   },
   at(progress, 3, 'progress'),
   { ...at(progress, 6, 'progress'), q: 'Can I keep the same teacher for my next term?' },
@@ -97,15 +95,15 @@ const anchors: Record<string, string> = {
 // Drop-in sessions include exam preparation, conversation and creative sessions.
 const dropInTitles = new Set(Object.keys(anchors));
 
-// Which classes follow Ramzunā's own English programme curriculum, and which are freer.
-// Exam preparation is deliberately untagged: it follows the exam syllabus rather than either format.
-const curriculumTag: Record<string, 'follows' | 'free'> = {
+// Distinguish structured English lessons from resource-supported and creative sessions.
+// Exam preparation is deliberately untagged: it follows the exam syllabus.
+const curriculumTag: Record<string, 'follows' | 'resources' | 'free'> = {
   'General English Lessons': 'follows',
-  'Level-Specific Conversation Sessions': 'follows',
+  'Level-Specific Conversation Sessions': 'resources',
   'Creative Writing Classes': 'free',
   'Book or Film Language Clubs': 'free',
 };
-const tagText = { follows: 'Follows our curriculum', free: 'Freer format' };
+const tagText = { follows: 'Follows our curriculum', resources: 'Resources available', free: 'Freer format' };
 
 // Badges and "view levels" links for each programme card
 const badge: Record<string, string> = {
@@ -134,7 +132,7 @@ const dropIn = allItems.filter((i) => dropInTitles.has(i.title));
 // Curriculum lists are derived from the same tags used on the cards,
 // so the badges and the Curriculum section can never disagree.
 const curriculumFollows = allItems.filter((i) => curriculumTag[i.title] === 'follows').map((i) => i.title as string);
-const curriculumFree = allItems.filter((i) => curriculumTag[i.title] === 'free').map((i) => i.title as string);
+const curriculumFree = allItems.filter((i) => curriculumTag[i.title] === 'resources' || curriculumTag[i.title] === 'free').map((i) => i.title as string);
 
 // ---------------------------------------------------------------------------
 // Page content
@@ -350,7 +348,7 @@ const courseList = {
   <!-- Curriculum -->
   <section id="curriculum" class="rz-detail-band scroll-mt-24 bg-white py-9 sm:py-20 lg:py-24 dark:bg-gray-950">
     <div class="container mx-auto px-4 lg:px-8">
-      <SectionIntro badge="Curriculum" title="English programme curriculum" description="Ramzunā Languages has developed its own English programme curriculum. Here is which classes follow it, how it is developed, how we assess students before they begin, and how learning is assessed at the end of the programme." />
+      <SectionIntro badge="Learning support" title="English programme curriculum and resources" description="Ramzunā Languages has developed its own curriculum for General English lessons, alongside resources to support flexible learning sessions." />
       <div class="rz-study-curriculum mx-auto mb-8 grid max-w-4xl gap-4 sm:grid-cols-2">
         <div class="rz-editorial-card rz-tone-green">
           <h3 class="rz-editorial-title">Classes that follow the curriculum</h3>
@@ -365,8 +363,8 @@ const courseList = {
           </ul>
         </div>
         <div class="rz-editorial-card rz-tone-paper">
-          <h3 class="rz-editorial-title">Freer, creative classes</h3>
-          <p class="rz-editorial-copy mt-2">These classes do not follow the curriculum step by step. Teachers have more freedom to shape sessions around the group and the topic.</p>
+          <h3 class="rz-editorial-title">Flexible, resource-supported sessions</h3>
+          <p class="rz-editorial-copy mt-2">Educators have access to resources and can shape activities around the group’s level, interests and chosen topics.</p>
           <ul role="list" class="mt-3 space-y-2">
             {curriculumFree.map((item) => (
               <li class="rz-programme-feature flex items-start gap-2.5">

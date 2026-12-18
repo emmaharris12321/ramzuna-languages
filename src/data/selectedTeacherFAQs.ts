@@ -2,7 +2,7 @@ import { teacherFaqGroups } from './teacherFaqGroups';
 
 const [learning, application, logistics, commitment, matching, groups, safeguarding, attendance] = teacherFaqGroups.map(group => group.items);
 export const teacherFAQs = [
-  { q: 'Do you provide the curriculum and teaching materials?', a: ['Ramzunā Languages has developed its own English programme curriculum.', ...learning[2].a, ...logistics[4].a] },
+  learning[2],
   { ...application[4], q: 'Are volunteer positions paid?' },
   { q: 'When do sessions take place, and how are scheduling difficulties resolved?', a: [...logistics[2].a, ...matching[4].a] },
   { q: 'Which platforms do we use for lessons and communication?', a: [...logistics[3].a, ...matching[2].a, ...groups[1].a] },

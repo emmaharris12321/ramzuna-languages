@@ -44,9 +44,10 @@ servicesGrid:
 
     - icon: specialty
       title: Level-Specific Conversation Sessions
-      description: Build confidence speaking with learners at a similar level.
+      description: Build confidence speaking with learners at a similar level, supported by a range of conversation resources.
       features:
         - Four CEFR levels, A2+ to C1
+        - Resources and discussion prompts available
         - Guided and open discussions
         - Debates
         - Vocabulary and speaking practice

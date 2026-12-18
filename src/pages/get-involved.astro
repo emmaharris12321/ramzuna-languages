@@ -7,6 +7,7 @@ import Band from '@/components/sections/Band.astro';
 import SectionHead from '@/components/sections/SectionHead.astro';
 import ClosingCta from '@/components/sections/ClosingCta.astro';
 import { teacherFAQs } from '@/data/selectedTeacherFAQs';
+import { classSchedule, classSchedulingNote, classTimeEquivalents, classTimeZoneNote, teacherJoiningSteps } from '@/data/teacher-programme';
 import { getPage } from '@/data/site';
 import { combinedStatus, teacherStatus, studentStatus, openApplicationActions } from '@/data/programme-status';
 
@@ -75,6 +76,35 @@ const ways = [
           <span class="rz-involvement-link mt-auto inline-flex items-center gap-2 font-semibold underline-offset-4 group-hover:underline">{w.label} <span aria-hidden="true">→</span></span>
         </a>
       ))}
+    </div>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <section id="class-times" class="rz-editorial-card min-w-0 scroll-mt-32" aria-labelledby="class-times-heading">
+        <h3 id="class-times-heading" class="rz-editorial-title">When do classes happen?</h3>
+        <p class="rz-editorial-copy mt-3">{classSchedule} {classSchedulingNote}</p>
+        <dl class="mt-4 space-y-3 border-t border-[color:var(--line)] pt-3 text-sm leading-relaxed">
+          {classTimeEquivalents.map(({ label, times }) => (
+            <div>
+              <dt class="font-semibold">{label}</dt>
+              <dd class="mt-0.5 text-[color:var(--muted)]">{times}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-3 text-sm leading-relaxed text-[color:var(--muted)]">{classTimeZoneNote}</p>
+      </section>
+      <section id="how-to-join" class="rz-editorial-card rz-tone-green min-w-0 scroll-mt-32" aria-labelledby="how-to-join-heading">
+        <h3 id="how-to-join-heading" class="rz-editorial-title">How joining works</h3>
+        <ol role="list" class="mt-4 space-y-4">
+          {teacherJoiningSteps.map((step) => (
+            <li class="flex items-start gap-3">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#38664f] text-sm font-semibold text-white dark:bg-[#b8d5c2] dark:text-[#23402f]" aria-hidden="true">{step.number}</span>
+              <div class="min-w-0">
+                <h4 class="font-semibold leading-snug">{step.title}</h4>
+                <p class="rz-editorial-copy mt-1">{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
     <div class="rz-editorial-card rz-tone-green mt-6 flex flex-wrap items-center justify-between gap-3">
       <div class="min-w-0 flex-1 basis-56"><h3 class="rz-editorial-title text-[#38664f] dark:text-[#b8d5c2]">Join Our Team</h3><p class="mt-1 text-sm leading-relaxed">Support our work beyond teaching, through volunteer coordination or grant research and writing.</p></div>

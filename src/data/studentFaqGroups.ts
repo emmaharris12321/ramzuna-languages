@@ -1,4 +1,5 @@
 import { studentStatus } from './programme-status';
+import { classSchedule, classSchedulingNote } from './teacher-programme';
 import settings from './programme-settings.json';
 
 interface FaqItem {
@@ -40,7 +41,7 @@ export const studentFaqGroups: FaqGroup[] = [
       { q: 'How do you match me with a teacher?', a: ['We match you with a volunteer educator based on your language, level, and availability, so lessons fit your goals and schedule.'] },
       { q: 'Where are the volunteer educators from?', a: [`Our volunteer educators come from ${settings.countriesRepresented} countries.`] },
       { q: 'Can I ask for a same-gender volunteer?', a: ['Yes. If you would feel more comfortable with a same-gender educator, let us know in your application and we will take this into account when matching you.'] },
-      { q: 'Are the volunteers who teach students background-checked?', a: ['Yes. Volunteers who teach students who are minors are required to provide a valid, current background check before they begin teaching, alongside safeguarding training and a signed volunteer agreement.'] },
+      { q: 'Are the volunteers who teach students background-checked?', a: ['Yes. Volunteers who teach students who are minors are required to provide a valid, current background check before they begin teaching, alongside safeguarding training.'] },
     ],
   },
   {
@@ -55,7 +56,7 @@ export const studentFaqGroups: FaqGroup[] = [
       { q: 'Can I request to be in a mini-group with a family member?', a: ['Yes. If you would like to learn alongside a sibling or other family member, mention this in your application or contact us, and we will try to place you together where possible.'] },
       { q: 'How are mini-groups structured? Are they really effective?', a: ['Mini-groups keep the same overall topic for everyone but let your teacher adjust the level of support and challenge for each student, using activities like debates, role-plays, and collaborative tasks to keep everyone engaged. It is a format that works well: it builds peer support and conversation practice while keeping lessons personalised to your level.'] },
       { q: 'I want more practice — can I have a second volunteer?', a: ['No. Each student or mini-group is matched with one volunteer educator at a time, so your teacher can build a consistent picture of your progress and needs.'] },
-      { q: 'When do lessons usually take place?', a: ['There are no fixed lesson times. Teachers and students are matched by availability, and sessions usually happen in the morning, in the afternoon, or at weekends — we generally avoid evenings or nights, which can be difficult for students in Gaza.'] },
+      { q: 'When do lessons usually take place?', a: [classSchedule, classSchedulingNote] },
       { q: 'How will my teacher and I communicate?', a: ['Live lessons are typically held over Google Meet, Zoom, or Microsoft Teams, and WhatsApp is used for day-to-day communication, since it is the most widely used messaging tool in Palestine.'] },
     ],
   },
@@ -70,7 +71,7 @@ export const studentFaqGroups: FaqGroup[] = [
       { q: 'What happens if I do not complete my portfolio or assessments?', a: ['Completing your portfolio and assessments is what allows us to confirm your progress. If it is not completed, we will not be able to issue a certificate or confirm a new level for you at the end of the term.'] },
       { q: 'Can I receive a certificate?', a: ['Yes. Certificates are provided to students who complete their term’s requirements, including their portfolio and assessments.'] },
       { q: 'Can I get help preparing for an exam?', a: ['Yes. If you are preparing for an official exam such as IELTS, TOEFL, DELF, DALF, or a Goethe-Institut exam, you can join drop-in sessions for focused coaching and practice tests. Exam preparation is for upper-intermediate and advanced learners (B2–C1).'] },
-      { q: 'Will I get a textbook or study materials?', a: ['Yes. Every student receives a textbook and a curated collection of learning resources, matched to your level and goals.'] },
+      { q: 'What learning materials are available?', a: ['Our General English lessons follow Ramzunā Languages’ own curriculum. Conversation sessions are supported by resources selected for your level and speaking practice.'] },
       { q: 'If I make progress, can I keep the same teacher for my next term?', a: ['Yes — if your teacher is also continuing to volunteer with us, you can usually continue learning together into the next term.'] },
     ],
   },

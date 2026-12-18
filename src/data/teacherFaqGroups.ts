@@ -1,4 +1,5 @@
 import { teacherStatus } from './programme-status';
+import { classSchedule, classSchedulingNote } from './teacher-programme';
 
 interface FaqItem {
   q: string;
@@ -22,7 +23,7 @@ export const teacherFaqGroups: FaqGroup[] = [
     items: [
       { q: 'Where are the students based and how old are they?', a: ['Our students are all Palestinians. While most are in Gaza, we also accept students from the West Bank and those who have been displaced due to the war. Our students are predominantly aged between 13 and 30.'] },
       { q: 'What are the students’ objectives?', a: ['Students’ objectives vary according to their circumstances and needs. These may include improving language skills, preparing for official examinations, or strengthening their remote career prospects. We match students with teachers according to experience, qualifications, and teaching preferences.'] },
-      { q: 'Do you provide any textbooks?', a: ['Yes. We provide a textbook and a curated collection of teaching resources, although you are also welcome to use suitable resources of your own. At the start of the term, teachers receive learning objectives for their students.'] },
+      { q: 'Do you provide a curriculum and teaching resources?', a: ['Ramzunā Languages has developed its own curriculum for General English lessons. For conversation sessions, volunteers have access to curated resources, discussion topics and activity ideas.'] },
       { q: 'Are volunteers expected to assess or grade students?', a: ['Teachers are expected to assess their students. We provide the student’s initial level and a specific assessment resource for teachers to use. Conversation partners are not expected to conduct assessments; their partners’ levels are provided in advance.'] },
       { q: 'How should I record and report my student’s progress?', a: ['Teachers receive a specific progress-recording resource, which they must complete by the end of the term.'] },
     ],
@@ -34,9 +35,9 @@ export const teacherFaqGroups: FaqGroup[] = [
     description: 'The recruitment process, required training, and safeguarding checks.',
     items: [
       { q: 'After I apply, what are the next steps?', a: [
-        'After we review your application, you will be invited to complete training in trauma-informed practice and education in emergencies.',
-        'Once we have reviewed your responses and confirmed your understanding of the training, you will sign a volunteer agreement.',
-        'Finally, you will be invited to a group introductory meeting before you begin teaching. If your student is a minor, you will also need to provide a valid, current background check.',
+        'The application takes about 5 minutes. After we review it, you will be invited to complete self-paced training in trauma-informed practice and education in emergencies.',
+        'Once you have completed the training, you will start teaching when the term begins.',
+        'If your student is a minor, you will also need to provide a valid, current background check before you begin teaching.',
       ] },
       { q: 'Why do I need trauma-informed and EIE training?', a: ['The training is a crucial part of the recruitment process. It explains potential triggers for students, offers strategies to minimise them, and provides guidance on teaching students from conflict-affected regions.'] },
       { q: 'Do you accept volunteers whose first language is not English?', a: ['Yes. We welcome volunteers whose first language is not English, provided that they have an advanced level of English.'] },
@@ -58,9 +59,9 @@ export const teacherFaqGroups: FaqGroup[] = [
     items: [
       { q: 'Are lessons group-based or one-to-one?', a: ['Teaching arrangements depend on the programme. English follows regular, structured lessons; French and German may use different formats. Level-specific drop-in sessions include exam preparation, conversation sessions, creative writing classes, and book and film language clubs.'] },
       { q: 'What are the lesson times?', a: ['We do not set fixed lesson dates. Instead, teachers and students are matched according to their availability.'] },
-      { q: 'When do sessions usually take place?', a: ['Sessions usually take place in the morning, in the afternoon, or at weekends. We generally advise against evening or night-time sessions because these can be difficult for students in Gaza. However, the final schedule depends on everyone’s circumstances, and we match volunteers and students with similar availability.'] },
+      { q: 'When do sessions usually take place?', a: [classSchedule, classSchedulingNote] },
       { q: 'Which platforms are classes held on?', a: ['Live lessons usually take place on Google Meet, Zoom or Microsoft Teams. WhatsApp is used for day-to-day communication, as it is the most widely used messaging app in Palestine.'] },
-      { q: 'Am I expected to plan my own lessons?', a: ['Yes. Teachers are expected to plan their lessons using the textbook and curated resources we provide, as well as any suitable resources of their own. Conversation partners should also prepare topics and prompts so that their conversations have a clear purpose.'] },
+      { q: 'Am I expected to plan my own lessons?', a: ['Yes. General English teachers plan their lessons around our curriculum, adapting activities to their students’ needs. Conversation partners can use the available resources to prepare purposeful topics and prompts.'] },
       { q: 'Are sessions affected by public holidays, Ramadan, or time-zone changes?', a: ['Time-zone changes do not alter the programme’s general expectations. For Ramadan and public holidays, agree any changes directly with your students. We do not impose a single schedule because arrangements depend on each group’s circumstances.'] },
     ],
   },
@@ -72,7 +73,7 @@ export const teacherFaqGroups: FaqGroup[] = [
     items: [
       { q: 'Can I volunteer for more than 2 hours a week?', a: ['Certainly. If you are available and can commit for three months, you may choose to volunteer for more than 2 hours each week.'] },
       { q: 'What happens after three months?', a: ['Three months is the minimum period for which we ask teachers to volunteer. However, we would be delighted if you chose to continue teaching your student beyond the initial term.'] },
-      { q: 'Can I pause or end my volunteering commitment early?', a: ['Volunteers are expected to complete the minimum commitment set out in the code of conduct. This consistency is important for students’ stability. If exceptional circumstances make this impossible, contact us as soon as possible.'] },
+      { q: 'Can I pause or end my volunteering commitment early?', a: ['Volunteers are expected to complete the minimum three-month commitment. This consistency is important for students’ stability. If exceptional circumstances make this impossible, contact us as soon as possible.'] },
       { q: 'Can volunteers receive a reference or certificate?', a: ['Certificates and awards are provided when volunteers reach the relevant milestones. A certificate depends on completing the required number of weeks and, for teachers, fulfilling the student-assessment requirements. References are considered individually rather than issued automatically.'] },
     ],
   },
@@ -82,8 +83,8 @@ export const teacherFaqGroups: FaqGroup[] = [
     title: 'After Matching & Ongoing Support',
     description: 'Communication, scheduling difficulties, attendance, and support with your student.',
     items: [
-      { q: 'I have just received my match email. What do I do next?', a: ['First, read the teacher handbook carefully, as it contains the information you need. Then contact your student or group and arrange an introductory meeting.'] },
-      { q: 'Who should I contact if I need support during my placement?', a: ['Begin by checking the teacher handbook, textbook, Google Classroom, and online resources. If you still cannot find the information you need, contact the Ramzunā Languages team for support.'] },
+      { q: 'I have just received my match email. What do I do next?', a: ['First, read the teacher handbook carefully, as it contains the information you need. Then contact your student or group to agree on a time for your first class.'] },
+      { q: 'Who should I contact if I need support during my placement?', a: ['Begin by checking the teacher handbook, Google Classroom, and online resources. If you still cannot find the information you need, contact the Ramzunā Languages team for support.'] },
       { q: 'I do not check my email often. Do we have to communicate by email?', a: ['Not with your students. You can message them on WhatsApp or any other platform you both agree on, though WhatsApp is usually the easiest. Ramzunā Languages, however, contacts volunteers by email, so please check your inbox regularly.'] },
       { q: 'My student is not responding to my messages. What can I do?', a: ['Wait four days after your message. If you still have not received a response, contact us so that we can follow up.'] },
       { q: 'My student and I cannot find a suitable time for our sessions. What should we do?', a: ['Continue discussing possible times and look for a workable compromise. If you genuinely cannot find a suitable arrangement, email us for support.'] },
@@ -109,7 +110,7 @@ export const teacherFaqGroups: FaqGroup[] = [
       { q: 'How can I keep both students engaged and motivated during a session?', a: ['Vary the pace and activity type, give each student a clear role, and avoid allowing one person to dominate. Use pair exchanges, turn-taking, shared problem-solving, and brief individual tasks. Build activities around the students’ interests and celebrate progress.'] },
       { q: 'How should I manage different proficiency levels within a mini-group?', a: ['Keep the same overall topic but adjust the level of support and challenge. Give students differentiated tasks, ask questions of varying difficulty, provide sentence starters where needed, and offer extension activities to more advanced students.'] },
       { q: 'Where can I find more teaching tips and activity ideas?', a: ['You will receive access to Google Classroom and a curated list of teaching resources, activities, and useful websites.'] },
-      { q: 'Do you provide session plans designed specifically for groups?', a: ['No. We provide a textbook and curated resources, but volunteers are responsible for creating session plans that suit their group.'] },
+      { q: 'Do you provide session plans designed specifically for groups?', a: ['No. We provide our own curriculum for General English lessons and resources for conversation sessions, but volunteers are responsible for creating session plans that suit their group.'] },
       { q: 'How should I give feedback to students in a mini-group?', a: ['Give regular positive feedback and recognise each student’s progress. Do not correct every mistake, as this can discourage participation. Focus on errors that affect understanding, recur frequently, or relate directly to the lesson’s language focus. At the end of the session, briefly highlight what went well and one or two priorities for improvement.'] },
     ],
   },

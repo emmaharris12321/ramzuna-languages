@@ -323,7 +323,7 @@
 }
 @media (min-width: 1024px) {
   #main-content.rz-detail-resources .rz-resource-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  #main-content.rz-detail-teach-with-us .rz-detail-steps { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #main-content.rz-detail-teach-with-us .rz-detail-steps { grid-template-columns: repeat(3,minmax(0,1fr)); }
   #main-content.rz-detail-teach-with-us .rz-teacher-support-copy .rz-detail-head { text-align: left; }
   #main-content.rz-detail-teach-with-us .rz-teacher-support-copy .rz-detail-head::after { margin-left: 0; }
 }
