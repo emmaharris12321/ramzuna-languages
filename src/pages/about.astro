@@ -7,19 +7,20 @@ import { getPage } from '@/data/site';
 const page = await getPage('about');
 
 const teacherCountries = [
-  { flag: '🇬🇧', name: 'United Kingdom', pct: 29.73 },
-  { flag: '🇺🇸', name: 'United States', pct: 13.51 },
-  { flag: '🇵🇸', name: 'Palestine', pct: 10.81 },
-  { flag: '🇪🇬', name: 'Egypt', pct: 8.11 },
-  { flag: '🇩🇿', name: 'Algeria', pct: 8.11 },
-  { flag: '🇫🇷', name: 'France', pct: 5.41 },
-  { flag: '🇵🇭', name: 'Philippines', pct: 5.41 },
+  { flag: '🇬🇧', name: 'United Kingdom', pct: 23.1 },
+  { flag: '🇺🇸', name: 'United States', pct: 15.4 },
+  { flag: '🇩🇿', name: 'Algeria', pct: 7.7 },
+  { flag: '🇵🇸', name: 'Palestine', pct: 7.7 },
+  { flag: '🇪🇬', name: 'Egypt', pct: 5.1 },
+  { flag: '🇲🇦', name: 'Morocco', pct: 5.1 },
+  { flag: '🇹🇳', name: 'Tunisia', pct: 5.1 },
 ];
 const teacherMaxPct = Math.max(...teacherCountries.map((c) => c.pct));
 
 const demographics = [
   { term: 'Spring Term', women: 91, men: 9 },
   { term: 'Summer Term', women: 77, men: 23 },
+  { term: 'Autumn Term', women: 89, men: 11 },
 ];
 
 const valueStyles = [
@@ -225,7 +226,7 @@ const valueStyles = [
             ))}
           </div>
           <p class="mt-6 text-xs leading-relaxed text-primary-100">
-            Also represented (2.70% each): 🇬🇷 Greece, 🇲🇦 Morocco, 🇨🇦 Canada, 🇿🇦 South Africa, 🇱🇸 Lesotho, 🇵🇰 Pakistan, 🇧🇩 Bangladesh, 🇪🇸 Spain, 🇹🇳 Tunisia, 🇮🇹 Italy, 🇮🇳 India &amp; 🇩🇪 Germany.
+            Also represented (2.60% each): 🇬🇷 Greece, 🇫🇷 France, 🇰🇼 Kuwait, 🇿🇦 South Africa, 🇱🇸 Lesotho, 🇵🇰 Pakistan, 🇧🇩 Bangladesh, 🇪🇸 Spain, 🇮🇹 Italy, 🇵🇭 Philippines &amp; 🇩🇪 Germany.
           </p>
         </div>
 
