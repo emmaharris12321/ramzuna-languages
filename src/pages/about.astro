@@ -7,13 +7,14 @@ import { getPage } from '@/data/site';
 const page = await getPage('about');
 
 const teacherCountries = [
-  { flag: '🇬🇧', name: 'United Kingdom', pct: 23.1 },
-  { flag: '🇺🇸', name: 'United States', pct: 15.4 },
-  { flag: '🇩🇿', name: 'Algeria', pct: 7.7 },
-  { flag: '🇵🇸', name: 'Palestine', pct: 7.7 },
-  { flag: '🇪🇬', name: 'Egypt', pct: 5.1 },
-  { flag: '🇲🇦', name: 'Morocco', pct: 5.1 },
-  { flag: '🇹🇳', name: 'Tunisia', pct: 5.1 },
+  { flag: '🇬🇧', name: 'United Kingdom', pct: 27.3 },
+  { flag: '🇺🇸', name: 'United States', pct: 13.6 },
+  { flag: '🇩🇿', name: 'Algeria', pct: 6.8 },
+  { flag: '🇵🇸', name: 'Palestine', pct: 6.8 },
+  { flag: '🇪🇬', name: 'Egypt', pct: 4.5 },
+  { flag: '🇲🇦', name: 'Morocco', pct: 4.5 },
+  { flag: '🇹🇳', name: 'Tunisia', pct: 4.5 },
+  { flag: '🇪🇸', name: 'Spain', pct: 4.5 },
 ];
 const teacherMaxPct = Math.max(...teacherCountries.map((c) => c.pct));
 
@@ -208,7 +209,7 @@ const valueStyles = [
         <!-- Teacher nationality stat card -->
         <div class="rz-impact-panel overflow-hidden rounded-2xl bg-primary-600 p-8 text-white shadow-soft-lg dark:bg-primary-800">
           <p class="text-sm font-semibold uppercase tracking-wider text-primary-100">Volunteer Educators</p>
-          <p class="mt-1 font-display text-4xl font-bold">19 Countries</p>
+          <p class="mt-1 font-display text-4xl font-bold">20 Countries</p>
           <p class="mt-2 text-base sm:text-sm leading-relaxed text-primary-100">
             Where our volunteer teachers were based in 2026.
           </p>
@@ -226,7 +227,7 @@ const valueStyles = [
             ))}
           </div>
           <p class="mt-6 text-xs leading-relaxed text-primary-100">
-            Also represented (2.60% each): 🇬🇷 Greece, 🇫🇷 France, 🇰🇼 Kuwait, 🇿🇦 South Africa, 🇱🇸 Lesotho, 🇵🇰 Pakistan, 🇧🇩 Bangladesh, 🇪🇸 Spain, 🇮🇹 Italy, 🇵🇭 Philippines &amp; 🇩🇪 Germany.
+            Also represented (2.3% each): 🇬🇷 Greece, 🇫🇷 France, 🇰🇼 Kuwait, 🇿🇦 South Africa, 🇱🇸 Lesotho, 🇵🇰 Pakistan, 🇧🇩 Bangladesh, 🇪🇨 Ecuador, 🇮🇹 Italy, 🇵🇭 Philippines &amp; 🇩🇪 Germany.
           </p>
         </div>
 
