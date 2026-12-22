@@ -52,13 +52,6 @@ servicesGrid:
         - Debates
         - Vocabulary and speaking practice
 
-    - icon: specialty
-      title: Creative Writing Classes
-      description: Explore language through imaginative writing and constructive feedback.
-      features:
-        - Poetry, memoirs and personal essays, literary journalism, or stage plays
-        - Focus on core techniques, such as plot and pacing, voice, tone, dialogue, setting, and figurative language.
-        - Vocabulary and expression
 
     - icon: specialty
       title: Book or Film Language Clubs
@@ -80,7 +73,7 @@ process:
       description: We assess your level based on the audio recording you submit with your application.
     - number: '3'
       title: Be Matched with a Tutor & Access Drop-in Classes
-      description: Start your personalised and structured lessons, and gain access to drop-in exam preparation, conversation and creative classes.
+      description: Start your personalised and structured lessons, and gain access to drop-in exam preparation and conversation classes.
     - number: '4'
       title: Start Learning
       description: Learn and improve your language skills.

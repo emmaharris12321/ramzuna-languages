@@ -52,13 +52,11 @@ services:
     - text: Exam preparation
       url: /study-with-us#exam-preparation
   - icon: chat
-    title: Creative Lessons
+    title: Conversation Lessons
     description: NEW.
     links:
     - text: Conversation sessions
       url: /study-with-us#conversation
-    - text: Creative writing classes
-      url: /study-with-us#creative-writing
     - text: Book/film language clubs
       url: /study-with-us#language-clubs
   - icon: megaphone
