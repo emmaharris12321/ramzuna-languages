@@ -1,0 +1,41 @@
+/* Decorative brand accents, independent of application or funding status. */
+.scholarship-tone {
+  --sch-ink:#38664f;
+  --sch-tint:#eaf0e9;
+  --sch-line:#cbdccc;
+  --sch-paper:#fbfdf9;
+}
+.scholarship-tone[data-tone="burgundy"],
+#featured-scholarships > .scholarship-tone:nth-child(3n + 2) {
+  --sch-ink:#7a222b;
+  --sch-tint:#f2e4e4;
+  --sch-line:#e3cbcd;
+  --sch-paper:#fffafb;
+}
+.scholarship-tone[data-tone="terracotta"],
+#featured-scholarships > .scholarship-tone:nth-child(3n) {
+  --sch-ink:#934b32;
+  --sch-tint:#f5e7db;
+  --sch-line:#e5cdbb;
+  --sch-paper:#fffcf8;
+}
+.dark .scholarship-tone {
+  --sch-ink:#b7d7c0;
+  --sch-tint:#2c4036;
+  --sch-line:#456251;
+  --sch-paper:#222e28;
+}
+.dark .scholarship-tone[data-tone="burgundy"],
+.dark #featured-scholarships > .scholarship-tone:nth-child(3n + 2) {
+  --sch-ink:#efb6bc;
+  --sch-tint:#462c33;
+  --sch-line:#74515a;
+  --sch-paper:#30262a;
+}
+.dark .scholarship-tone[data-tone="terracotta"],
+.dark #featured-scholarships > .scholarship-tone:nth-child(3n) {
+  --sch-ink:#efc0a4;
+  --sch-tint:#49372b;
+  --sch-line:#795b45;
+  --sch-paper:#322b25;
+}
