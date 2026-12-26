@@ -92,8 +92,8 @@ form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.
 /* Scope the white canvas to the scholarships route; dark mode remains dark. */
 :global(#main-content.rz-detail-scholarships) { background:#fff; }
 :global(.dark #main-content.rz-detail-scholarships) { background:#18211e; }
-.directory { max-width:1200px; color:#202832; --directory-surface:#fff; --rz-extension-paper:var(--directory-surface); --rz-detail-card-gap:12px; --line:var(--rz-extension-line); --paper:var(--directory-surface); --green:var(--rz-extension-green); --accent:var(--rz-extension-accent); --muted:#53625b; }
-.directory .listing { --rz-editorial-pad:var(--listing-pad); --rz-editorial-title:clamp(1.05rem,1rem + .35vw,1.3rem); --rz-editorial-radius:12px; }
+.directory { max-width:1200px; color:#202832; --directory-surface:#fff; --rz-extension-paper:var(--directory-surface); --rz-detail-card-gap:clamp(1.25rem,2.4vw,1.9rem); --line:var(--rz-extension-line); --paper:var(--directory-surface); --green:var(--rz-extension-green); --accent:var(--rz-extension-accent); --muted:#53625b; }
+.directory .listing { --rz-editorial-pad:var(--listing-pad); --rz-editorial-title:clamp(1.05rem,1rem + .35vw,1.3rem); --rz-editorial-radius:20px; }
 :global(#main-content.rz-detail-scholarships) .listing { border-inline-start-color:var(--accent); }
 .intro { max-width:760px; margin:24px 0; }
 .intro h1 { font-family:var(--rz-font-heading); font-size:clamp(2rem,4vw,3.25rem); line-height:1.2; margin:10px 0 16px; }
@@ -135,14 +135,17 @@ form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.
 
 /* A white, full-width directory with restrained Ramzunā colour accents.
    Natural card heights prevent long programme names and eligibility text from clipping. */
-.listing-grid { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:12px; margin:16px 0 32px; }
+.listing-grid { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:var(--rz-detail-card-gap); margin:22px 0 40px; }
 .listing {
   --line:var(--sch-line); --accent:var(--sch-ink); --rz-extension-line:var(--sch-line);
   --rz-extension-paper:var(--directory-surface);
-  --listing-pad:clamp(.875rem,1.35vw,1.25rem);
-  display:flex; flex-direction:column; gap:.75rem; min-width:0;
-  padding:var(--listing-pad); border:1px solid var(--line); border-inline-start:4px solid var(--accent);
-  border-radius:12px; background:var(--directory-surface); box-shadow:0 2px 8px #20283208;
+  --listing-pad:clamp(1.05rem,2vw,1.65rem);
+  display:flex; flex-direction:column; gap:1rem; min-width:0;
+  padding:var(--listing-pad); border:1px solid var(--line); border-inline-start:4px solid var(--accent); border-block-end-width:3px;
+  border-radius:20px; background:var(--directory-surface);
+  /* External shadows and a thicker lower edge give the white card a raised,
+     softly rounded profile rather than a recessed or hollow look. */
+  box-shadow:0 4px 0 -2px var(--sch-line), 0 12px 24px -11px #20283232, 0 2px 5px #2028320a;
 }
 .listing-main { display:grid; grid-template-columns:minmax(0,1fr); gap:.875rem; align-items:start; min-width:0; }
 .listing-heading { display:grid; align-content:start; gap:.5rem; min-width:0; }
@@ -162,7 +165,7 @@ form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.
 .essentials :is(dt,dd) { padding:.2rem 0; margin:0; min-width:0; overflow-wrap:anywhere; }
 .essentials dt { color:var(--muted); font-weight:400; }
 .essentials dd { font-weight:500; }
-.listing-footer { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.35rem .875rem; align-items:start; border-top:1px solid var(--line); padding-top:.35rem; min-width:0; }
+.listing-footer { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.35rem .875rem; align-items:start; border-top:1px solid var(--line); padding-top:.65rem; min-width:0; }
 .listing-details { min-width:0; }
 .listing-details summary { display:flex; align-items:center; justify-content:flex-start; gap:.65rem; color:var(--accent); font-weight:600; font-size:.85rem; line-height:1.45; list-style:none; cursor:pointer; padding:.25rem 0; min-height:44px; }
 .listing-details summary::-webkit-details-marker { display:none; }
@@ -185,7 +188,7 @@ form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.
   .essentials :is(dt,dd):nth-child(5),.essentials :is(dt,dd):nth-child(6) { grid-column:3; }
 }
 @media(min-width:920px) {
-  .listing-main { grid-template-columns:minmax(0,1.25fr) minmax(0,.82fr) minmax(0,1.08fr); gap:1.25rem; }
+  .listing-main { grid-template-columns:minmax(0,1.25fr) minmax(0,.82fr) minmax(0,1.08fr); gap:1.4rem; }
   .essentials { grid-column:auto; grid-template-columns:minmax(4.5rem,30%) minmax(0,1fr); gap:.2rem .65rem; border-inline-start:1px solid var(--line); padding-inline-start:1rem; }
   .essentials :is(dt,dd):nth-child(n) { grid-row:auto; grid-column:auto; }
 }
@@ -202,6 +205,7 @@ form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.
 [hidden] { display:none!important; }
 @media(max-width:480px) { .level-options { grid-template-columns:repeat(2,minmax(0,1fr)); } .level-options span { padding:8px; font-size:.8rem; } }
 :global(.dark) .directory { color:#f5f5f4; --muted:#c2ccc4; --directory-surface:#202a27; }
+:global(.dark) .directory .listing { box-shadow:0 4px 0 -2px var(--sch-line), 0 12px 24px -10px #00000080, 0 2px 5px #00000026; }
 :global(.dark) .listing .application-status { background:transparent; color:#d5dcd6; border-color:#56615a; }
 :global(.dark) .listing[data-status="Open"] .application-status { background:transparent; color:#c7e5d0; border-color:#566c5e; }
 :global(.dark) .listing[data-status="Upcoming"] .application-status { background:transparent; color:#f5dc9d; border-color:#716346; }

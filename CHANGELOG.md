@@ -1,3 +1,9 @@
+## 2026-12-26 — More generously spaced, raised scholarship cards
+
+- Enlarged the responsive gap between white horizontal scholarship rows (roughly 20–31 px at typical browser font sizes, previously 12 px).
+- Increased internal padding and corner rounding to 20 px. Introduced layered outward shadows and a thicker coloured lower edge, giving the cards a fuller raised appearance rather than an inset look. Kept the green, burgundy and terracotta border accents and dark-mode surfaces.
+- CSS-only change to the scholarship directory; retained all 323 records, responsive structure, filters, pagination, links, expandable details and other pages without modification. Standalone layout preview regenerated; its listing markup and client script are identical to the previous preview.
+
 ## 2026-12-26 — Scholarship directory horizontal redesign
 
 - Replaced tinted two-column cards with white full-width listings and green, burgundy and terracotta border accents. The deadline and official information action use outline treatments rather than filled panels. Status labels retain their semantic colours.
