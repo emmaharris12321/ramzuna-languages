@@ -1,3 +1,8 @@
+## 2026-12-26 — LingvoBerry English learning resources
+
+- Added LingvoBerry's Arabic-explained English course under English → Courses & general learning, and its graded reading library under English → Reading & news, using the supplied URLs and descriptions.
+- Added optional descriptive copy to the existing resource entries and included it in resource search. The existing layout, topic/format filters and automatically calculated resource counts are retained; all other pages, assets and scholarship listings are unchanged.
+
 ## 2026-12-26 — Refined, elevated scholarship directory
 
 - Further increased spacing between cards and gave them a fuller profile: 22–28 px corners, a stronger 5 px coloured lower rim and layered external shadows, with restrained hover elevation and reduced-motion support. White cards and green, burgundy and terracotta border accents remain.
