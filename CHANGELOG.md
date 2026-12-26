@@ -1,20 +1,3 @@
-## 2026-12-26 — LingvoBerry English learning resources
-
-- Added LingvoBerry's Arabic-explained English course under English → Courses & general learning, and its graded reading library under English → Reading & news, using the supplied URLs and descriptions.
-- Added optional descriptive copy to the existing resource entries and included it in resource search. The existing layout, topic/format filters and automatically calculated resource counts are retained; all other pages, assets and scholarship listings are unchanged.
-
-## 2026-12-26 — Refined, elevated scholarship directory
-
-- Further increased spacing between cards and gave them a fuller profile: 22–28 px corners, a stronger 5 px coloured lower rim and layered external shadows, with restrained hover elevation and reduced-motion support. White cards and green, burgundy and terracotta border accents remain.
-- Removed the inset deadline box; clearer horizontal title, deadline and funding/level/eligibility sections use simple dividers, larger typography and a stronger official-information action. Mobile keeps full-width stacked cards, wider content rail with consistent side gutters, and two-column level choices where space permits.
-- Reordered the existing search and status controls for faster access; made clear filters available without opening advanced filters. All existing scholarship data, application details, links, search/filter logic and pagination are unchanged. Only the scholarship route and this changelog are modified.
-
-## 2026-12-26 — More generously spaced, raised scholarship cards
-
-- Enlarged the responsive gap between white horizontal scholarship rows (roughly 20–31 px at typical browser font sizes, previously 12 px).
-- Increased internal padding and corner rounding to 20 px. Introduced layered outward shadows and a thicker coloured lower edge, giving the cards a fuller raised appearance rather than an inset look. Kept the green, burgundy and terracotta border accents and dark-mode surfaces.
-- CSS-only change to the scholarship directory; retained all 323 records, responsive structure, filters, pagination, links, expandable details and other pages without modification. Standalone layout preview regenerated; its listing markup and client script are identical to the previous preview.
-
 ## 2026-12-26 — Scholarship directory horizontal redesign
 
 - Replaced tinted two-column cards with white full-width listings and green, burgundy and terracotta border accents. The deadline and official information action use outline treatments rather than filled panels. Status labels retain their semantic colours.

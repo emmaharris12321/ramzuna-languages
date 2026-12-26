@@ -4,7 +4,7 @@ import Base from '@/layouts/Base.astro';
 const collections = ['English', 'IELTS', 'French', 'German', 'Italian'] as const;
 type Collection = (typeof collections)[number];
 type Format = 'Website' | 'Video' | 'Podcast' | 'PDF' | 'Document';
-type Single = [title: string, url: string, format?: Format, description?: string];
+type Single = [title: string, url: string, format?: Format];
 type Provider = { name: string; links: [title: string, url: string, objective: string | null, format: Format | null][] };
 type Entry = Single | Provider;
 
@@ -30,14 +30,12 @@ const directory: Record<Collection, Record<string, Entry[]>> = {
       ["Rong-Chang English","https://www.rong-chang.com/"],
       ["Ramzuna Languages – Padlet","https://padlet.com/RamzunaLang/ramzuna-languages-3zub7vag84jcw9ad/wish/O7A9Qmw39K0JW6x3"],
       ["engVid","https://www.engvid.com"],
-      ["LingvoBerry: free English course explained in Arabic","https://lingvoberry.com/ar/english-course?l=tw6kpk","Website","5-minute lessons from A0 to C1 with a rule, new words with pictures and a chapter of a real book. No sign-up is needed to start."],
     ],
     "Reading & news": [
       ["VOA Learning English","https://learningenglish.voanews.com"],
       ["News in Levels","https://www.newsinlevels.com"],
       ["Breaking News English","https://breakingnewsenglish.com"],
       ["Engoo","https://yvoronoy.github.io/awesome-english/go/engoo/"],
-      ["LingvoBerry: graded English reading library","https://lingvoberry.com/ar/read/en?l=n65ka6","Website","Library of graded English books and short stories by level, from A0 to C1. Free to start."],
     ],
     "Listening & podcasts": [
       ["Spotlight English","https://spotlightenglish.com"],
@@ -209,9 +207,9 @@ const sections = collections.map(collection => ({
   groups: Object.entries(directory[collection]).map(([name, entries]) => ({
     name,
     entries: entries.map(entry => Array.isArray(entry)
-      ? { name: '', links: [{ title: entry[0], url: entry[1], group: name, format: entry[2] ?? 'Website', description: entry[3] ?? '' }] }
+      ? { name: '', links: [{ title: entry[0], url: entry[1], group: name, format: entry[2] ?? 'Website' }] }
       : { name: entry.name, links: entry.links.map(([title, url, goal, format]) => ({
-          title, url, group: goal ?? name, format: format ?? 'Website', description: '',
+          title, url, group: goal ?? name, format: format ?? 'Website',
         })) })
       .sort((a, b) => (a.name || a.links[0].title).localeCompare(b.name || b.links[0].title)),
   })),
@@ -345,16 +343,13 @@ const resources = sections.flatMap(section => section.groups.flatMap(group =>
                     <ul class="rz-resource-list mt-3 divide-y divide-gray-100 overflow-hidden rounded-2xl bg-white shadow-sm dark:divide-gray-700 dark:bg-gray-800">
                       {group.entries.flatMap(entry => entry.links.map(resource => (
                         <li data-resource data-group={resource.group} data-format={resource.format}
-                          data-search-text={`${entry.name} ${resource.title} ${section.collection} ${resource.group} ${resource.format} ${resource.description}`.toLowerCase()}>
+                          data-search-text={`${entry.name} ${resource.title} ${section.collection} ${resource.group} ${resource.format}`.toLowerCase()}>
                           <a href={resource.url} target="_blank" rel="noopener noreferrer"
                             class="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 dark:hover:bg-primary-900/20">
                             <span class="min-w-0 flex-1">
                               <span class="block font-medium text-gray-900 group-hover:text-primary-700 dark:text-white dark:group-hover:text-primary-300">
                                 {entry.name ? `${entry.name} · ${resource.title}` : resource.title}
                               </span>
-                              {resource.description && (
-                                <span class="mt-1 block text-base leading-relaxed text-gray-600 sm:text-sm dark:text-gray-400">{resource.description}</span>
-                              )}
                               {resource.group !== group.name && (
                                 <span class="block text-base sm:text-sm text-gray-500 dark:text-gray-400">Also for: {resource.group}</span>
                               )}
