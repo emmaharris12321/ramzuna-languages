@@ -28,12 +28,18 @@ const filters = [ ['kind','Opportunity type',[...new Set(items.map(i=>i.kind))]]
   <p id="result-count" role="status" aria-live="polite">{items.length} listings</p>
   <div class="listing-grid" id="scholarship-results">
     {items.map((item,index) => <article class="listing scholarship-tone" data-tone={['green','burgundy','terracotta'][index % 3]} data-kind={item.kind} data-field={JSON.stringify(browseFields(item))} data-level={JSON.stringify(browseLevels(item))} data-country={item.country} data-funding={item.funding} data-eligibility={item.eligibility} data-status={item.status} data-date={item.date} data-expires={item.expiresAt || ""}>
-      <div class="meta"><span>{item.country} · {item.kind}</span><span class="application-status">{item.status}</span></div>
-      <h2>{item.title}</h2>
-      <div class="deadline-block"><svg class="deadline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><div><span class="deadline-label">Application deadline</span><p class="deadline">{item.deadline}</p></div></div>
-      <dl class="essentials"><dt>Funding</dt><dd>{item.funding}</dd><dt>Study level</dt><dd>{item.levels.join(' · ')}</dd><dt>Eligibility</dt><dd>{item.eligibility}</dd></dl>
-      <details class="listing-details"><summary>Eligibility &amp; application details <span class="detail-chevron" aria-hidden="true"></span></summary><p>{item.note}</p><p><strong>Field:</strong> {item.fields.join(', ')}</p>{item.review && <p class="review">{item.review}</p>}</details>
-      <a class="official" href={item.url} target="_blank" rel="noopener noreferrer">Further information <span aria-hidden="true">↗</span></a>
+      <div class="listing-main">
+        <div class="listing-heading">
+          <div class="meta"><span>{item.country} · {item.kind}</span><span class="application-status">{item.status}</span></div>
+          <h2>{item.title}</h2>
+        </div>
+        <div class="deadline-block"><svg class="deadline-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><div><span class="deadline-label">Application deadline</span><p class="deadline">{item.deadline}</p></div></div>
+        <dl class="essentials"><dt>Funding</dt><dd>{item.funding}</dd><dt>Study level</dt><dd>{item.levels.join(' · ')}</dd><dt>Eligibility</dt><dd>{item.eligibility}</dd></dl>
+      </div>
+      <div class="listing-footer">
+        <details class="listing-details"><summary>Eligibility &amp; application details <span class="detail-chevron" aria-hidden="true"></span></summary><p>{item.note}</p><p><strong>Field:</strong> {item.fields.join(', ')}</p>{item.review && <p class="review">{item.review}</p>}</details>
+        <a class="official" href={item.url} target="_blank" rel="noopener noreferrer">Further information <span aria-hidden="true">↗</span></a>
+      </div>
     </article>)}
   </div>
   <nav id="scholarship-pagination" class="pagination" aria-label="Scholarship pages" hidden></nav>
@@ -83,7 +89,12 @@ function refreshStatuses(){const now=new Date();for(const card of cards){const s
 form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.addEventListener('click',()=>{const select=form.querySelector<HTMLSelectElement>('select[name="status"]');if(select){select.value=button.dataset.quick||'';update(true);}})); refreshStatuses();setInterval(refreshStatuses,60000);form.hidden=false; form.addEventListener('input',()=>update(true)); form.addEventListener('change',()=>update(true)); form.addEventListener('submit',e=>e.preventDefault()); form.addEventListener('reset',()=>requestAnimationFrame(()=>update(true))); update(); }
 </script>
 <style>
-.directory { max-width:1200px; color:#202832; --line:var(--rz-extension-line); --paper:var(--rz-extension-paper); --green:var(--rz-extension-green); --accent:var(--rz-extension-accent); --muted:#53625b; }
+/* Scope the white canvas to the scholarships route; dark mode remains dark. */
+:global(#main-content.rz-detail-scholarships) { background:#fff; }
+:global(.dark #main-content.rz-detail-scholarships) { background:#18211e; }
+.directory { max-width:1200px; color:#202832; --directory-surface:#fff; --rz-extension-paper:var(--directory-surface); --rz-detail-card-gap:12px; --line:var(--rz-extension-line); --paper:var(--directory-surface); --green:var(--rz-extension-green); --accent:var(--rz-extension-accent); --muted:#53625b; }
+.directory .listing { --rz-editorial-pad:var(--listing-pad); --rz-editorial-title:clamp(1.05rem,1rem + .35vw,1.3rem); --rz-editorial-radius:12px; }
+:global(#main-content.rz-detail-scholarships) .listing { border-inline-start-color:var(--accent); }
 .intro { max-width:760px; margin:24px 0; }
 .intro h1 { font-family:var(--rz-font-heading); font-size:clamp(2rem,4vw,3.25rem); line-height:1.2; margin:10px 0 16px; }
 .eyebrow,.back { color:var(--accent); font-weight:600; }
@@ -122,39 +133,66 @@ form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.
 .discipline { max-width:480px; }
 .browse-note { font-size:.8rem; margin-top:8px; color:var(--muted); }
 
-/* Equal intrinsic rows: all visible, collapsed listings share the tallest
-   required height, without fixed heights, text clamping or nested scrolling. */
-.listing-grid { display:grid; grid-template-columns:minmax(0,1fr); grid-auto-rows:1fr; align-items:stretch; gap:16px; margin:16px 0 32px; }
-.listing-grid:has(> .listing:not([hidden]) .listing-details[open]) { grid-auto-rows:auto; }
-.listing { display:flex; flex-direction:column; gap:.875rem; border:1px solid var(--line); border-radius:var(--rz-editorial-radius); padding:var(--rz-editorial-pad); background:var(--paper); min-width:0; box-shadow:var(--rz-editorial-shadow); }
-.listing { --line:var(--sch-line); --accent:var(--sch-ink); --green:var(--sch-tint); --paper:var(--sch-paper); --rz-extension-line:var(--sch-line); --rz-extension-paper:var(--sch-paper); box-shadow:inset 0 3px 0 var(--sch-ink), var(--rz-editorial-shadow); }
-.listing h2 { font-family:var(--rz-font-heading); font-size:var(--rz-editorial-title); color:var(--accent); line-height:1.35; margin:0; overflow-wrap:anywhere; }
-.meta { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:.5rem; color:var(--muted); font-size:.8125rem; line-height:1.45; }
-.meta > span:first-child { flex:1 1 9rem; min-width:0; overflow-wrap:anywhere; }
-.application-status { flex:0 1 auto; max-width:100%; font-size:.75rem; line-height:1.35; font-weight:600; border:1px solid var(--line); border-radius:999px; padding:.3rem .65rem; background:#f4f5f3; overflow-wrap:anywhere; color:#53625b; border-color:#dce3de; }
-.listing[data-status="Open"] .application-status { color:#286044; background:#edf5ef; border-color:#d5e7d9; }
-.listing[data-status="Upcoming"] .application-status { color:#77551c; background:#fcf2df; border-color:#e7d7b7; }
-.listing[data-status="Closed"] .application-status { color:#626a64; background:#f1f2f1; border-color:#dce3de; }
-.deadline-block { display:flex; align-items:flex-start; gap:.65rem; border:1px solid var(--line); border-radius:10px; padding:.8rem; background:var(--green); color:var(--accent); }
-.deadline-icon { width:1.2rem; height:1.2rem; flex:none; margin-top:.1rem; }
+/* A white, full-width directory with restrained Ramzunā colour accents.
+   Natural card heights prevent long programme names and eligibility text from clipping. */
+.listing-grid { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:12px; margin:16px 0 32px; }
+.listing {
+  --line:var(--sch-line); --accent:var(--sch-ink); --rz-extension-line:var(--sch-line);
+  --rz-extension-paper:var(--directory-surface);
+  --listing-pad:clamp(.875rem,1.35vw,1.25rem);
+  display:flex; flex-direction:column; gap:.75rem; min-width:0;
+  padding:var(--listing-pad); border:1px solid var(--line); border-inline-start:4px solid var(--accent);
+  border-radius:12px; background:var(--directory-surface); box-shadow:0 2px 8px #20283208;
+}
+.listing-main { display:grid; grid-template-columns:minmax(0,1fr); gap:.875rem; align-items:start; min-width:0; }
+.listing-heading { display:grid; align-content:start; gap:.5rem; min-width:0; }
+.listing h2 { font-family:var(--rz-font-heading); font-size:clamp(1.05rem,1rem + .35vw,1.3rem); color:inherit; line-height:1.35; margin:0; overflow-wrap:anywhere; }
+.meta { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .55rem; color:var(--muted); font-size:.8rem; line-height:1.45; }
+.meta > span:first-child { min-width:0; overflow-wrap:anywhere; }
+.application-status { flex:0 1 auto; max-width:100%; font-size:.75rem; line-height:1.35; font-weight:600; border:1px solid #adb8b0; border-radius:999px; padding:.2rem .55rem; background:transparent; overflow-wrap:anywhere; color:#53625b; }
+.listing[data-status="Open"] .application-status { color:#286044; border-color:#83af92; }
+.listing[data-status="Upcoming"] .application-status { color:#77551c; border-color:#c3a46b; }
+.listing[data-status="Closed"] .application-status { color:#626a64; border-color:#adb8b0; }
+.deadline-block { display:flex; align-items:flex-start; gap:.55rem; border:1px solid var(--line); border-radius:9px; padding:.7rem; background:transparent; color:var(--accent); min-width:0; }
+.deadline-icon { width:1.125rem; height:1.125rem; flex:none; margin-top:.1rem; }
 .deadline-block > div { min-width:0; }
 .deadline-label { display:block; font-size:.75rem; color:var(--muted); line-height:1.4; }
-.deadline-block .deadline { font-size:.9375rem; font-weight:600; line-height:1.45; margin:.2rem 0 0; overflow-wrap:anywhere; }
-.essentials { display:grid; grid-template-columns:minmax(4.5rem,31%) minmax(0,1fr); gap:0 .75rem; font-size:.875rem; line-height:1.5; margin:0; }
-.essentials :is(dt,dd) { border-bottom:1px solid var(--line); padding:.6rem 0; margin:0; min-width:0; overflow-wrap:anywhere; }
-.essentials dt { color:var(--muted); font-weight:500; }
+.deadline-block .deadline { font-size:.9rem; font-weight:600; line-height:1.45; margin:.2rem 0 0; overflow-wrap:anywhere; }
+.essentials { display:grid; grid-template-columns:minmax(4.5rem,32%) minmax(0,1fr); gap:.25rem .65rem; font-size:.825rem; line-height:1.45; margin:0; min-width:0; }
+.essentials :is(dt,dd) { padding:.2rem 0; margin:0; min-width:0; overflow-wrap:anywhere; }
+.essentials dt { color:var(--muted); font-weight:400; }
 .essentials dd { font-weight:500; }
-.essentials :nth-last-child(-n+2) { border-bottom:0; }
-.listing-details { margin-top:auto; border-top:1px solid var(--line); padding-top:.25rem; min-width:0; }
-.listing-details summary { display:flex; align-items:center; justify-content:space-between; gap:.6rem; color:var(--accent); font-weight:600; font-size:.875rem; line-height:1.45; list-style:none; cursor:pointer; }
+.listing-footer { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.35rem .875rem; align-items:start; border-top:1px solid var(--line); padding-top:.35rem; min-width:0; }
+.listing-details { min-width:0; }
+.listing-details summary { display:flex; align-items:center; justify-content:flex-start; gap:.65rem; color:var(--accent); font-weight:600; font-size:.85rem; line-height:1.45; list-style:none; cursor:pointer; padding:.25rem 0; min-height:44px; }
 .listing-details summary::-webkit-details-marker { display:none; }
 .detail-chevron { width:.5rem; height:.5rem; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); flex:none; margin-right:.2rem; }
 .listing-details[open] .detail-chevron { transform:rotate(225deg); }
 .listing-details p { margin:.6rem 0; font-size:.875rem; overflow-wrap:anywhere; }
 .listing .review { font-size:.8rem; color:var(--muted); }
-.listing a.official { display:flex; justify-content:space-between; align-items:center; gap:.6rem; border:1px solid var(--line); border-radius:8px; padding:.65rem .8rem; font-size:.875rem; line-height:1.45; color:var(--accent); background:var(--green); font-weight:600; text-decoration:none; }
+.listing a.official { display:flex; justify-content:space-between; align-items:center; gap:.7rem; border:1px solid var(--accent); border-radius:8px; padding:.5rem .75rem; font-size:.85rem; line-height:1.45; color:var(--accent); background:transparent; font-weight:600; text-decoration:none; min-width:0; }
 .official span { flex:none; }
-.listing a.official:hover { border-color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.listing a.official:hover { background:var(--sch-tint); text-decoration:underline; text-underline-offset:3px; }
+.listing-footer:has(.listing-details[open]) .listing-details { grid-column:1/-1; }
+.listing-footer:has(.listing-details[open]) .official { grid-column:2; justify-self:end; }
+@media(min-width:640px) {
+  .listing-main { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:.85rem 1rem; }
+  .essentials { grid-column:1/-1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.25rem .85rem; }
+  .essentials dt { grid-row:1; }
+  .essentials dd { grid-row:2; }
+  .essentials :is(dt,dd):nth-child(1),.essentials :is(dt,dd):nth-child(2) { grid-column:1; }
+  .essentials :is(dt,dd):nth-child(3),.essentials :is(dt,dd):nth-child(4) { grid-column:2; }
+  .essentials :is(dt,dd):nth-child(5),.essentials :is(dt,dd):nth-child(6) { grid-column:3; }
+}
+@media(min-width:920px) {
+  .listing-main { grid-template-columns:minmax(0,1.25fr) minmax(0,.82fr) minmax(0,1.08fr); gap:1.25rem; }
+  .essentials { grid-column:auto; grid-template-columns:minmax(4.5rem,30%) minmax(0,1fr); gap:.2rem .65rem; border-inline-start:1px solid var(--line); padding-inline-start:1rem; }
+  .essentials :is(dt,dd):nth-child(n) { grid-row:auto; grid-column:auto; }
+}
+@media(max-width:639px) {
+  .listing-footer { grid-template-columns:minmax(0,1fr); }
+  .listing-footer:has(.listing-details[open]) .official { grid-column:1; justify-self:stretch; }
+}
 .directory :is(a,button,input,select,summary):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .pagination { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:24px 0 36px; }
 .pagination :global(button) { min-width:42px; min-height:44px; padding:8px 12px; border:1px solid #aeb9b2; border-radius:8px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
@@ -162,12 +200,11 @@ form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.
 .pagination :global(button:disabled) { opacity:.45; cursor:default; }
 #result-count { scroll-margin-top:100px; color:var(--muted); font-size:.9375rem; }
 [hidden] { display:none!important; }
-@media(min-width:701px) { .listing-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:480px) { .level-options { grid-template-columns:repeat(2,minmax(0,1fr)); } .level-options span { padding:8px; font-size:.8rem; } }
-:global(.dark) .directory { color:#f5f5f4; --muted:#c2ccc4; }
-:global(.dark) .listing .application-status { background:#343b37; color:#d5dcd6; border-color:#56615a; }
-:global(.dark) .listing[data-status="Open"] .application-status { background:#34483b; color:#c7e5d0; border-color:#566c5e; }
-:global(.dark) .listing[data-status="Upcoming"] .application-status { background:#483e2b; color:#f5dc9d; border-color:#716346; }
-:global(.dark) .listing[data-status="Closed"] .application-status { background:#343b37; color:#d5dcd6; border-color:#56615a; }
+:global(.dark) .directory { color:#f5f5f4; --muted:#c2ccc4; --directory-surface:#202a27; }
+:global(.dark) .listing .application-status { background:transparent; color:#d5dcd6; border-color:#56615a; }
+:global(.dark) .listing[data-status="Open"] .application-status { background:transparent; color:#c7e5d0; border-color:#566c5e; }
+:global(.dark) .listing[data-status="Upcoming"] .application-status { background:transparent; color:#f5dc9d; border-color:#716346; }
+:global(.dark) .listing[data-status="Closed"] .application-status { background:transparent; color:#d5dcd6; border-color:#56615a; }
 :global(.dark) select option { background:#202a27; color:white; }
 </style>

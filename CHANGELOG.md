@@ -1,3 +1,10 @@
+## 2026-12-26 — Scholarship directory horizontal redesign
+
+- Replaced tinted two-column cards with white full-width listings and green, burgundy and terracotta border accents. The deadline and official information action use outline treatments rather than filled panels. Status labels retain their semantic colours.
+- Wide screens use horizontal title/status, deadline and funding/level/eligibility sections; tablets use a two-column arrangement with facts beneath; narrow screens stack the content. Expandable details use the full row. Natural heights and wrapping are retained; dark mode uses a neutral dark surface.
+- Scope limited to the scholarship directory page. The 323-record database, frontmatter, search/filter form and client-side filtering/pagination/status script are unchanged, as are the homepage, navigation and other resources.
+- Validated the rendered HTML structure for all 323 records against the database, checked the client script syntax and tested search, pagination, status and country filters using a mocked DOM. A full Astro build could not run because dependencies were unavailable in the local package cache; actual browser visual testing was not available. Standalone layout preview generated separately.
+
 ## 2026-12-26 — Upcoming scholarship status review
 
 - Reviewed 31 upcoming listings. Promoted the two American University in Cairo fellowship records (Fellowships for Refugees and Swiss Fellowship for Inclusive Development) to Open based on the official Fall 2027 calendar (22 Dec 2026–17 Jan 2027; second cycle 6 Apr–6 May, subject to availability).
