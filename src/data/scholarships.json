@@ -18,64 +18,63 @@
       "All disciplines",
       "Education",
       "Linguistics"
-    ], 
+    ],
     "expiresAt": null
   },
- {
-  "title": "France Excellence Eiffel Scholarship 2027–28",
-  "country": "France",
-  "deadline": "6 Jan 2027 · Nomination-Dependent",
-  "note": "Monthly stipend of €1,200 for Master’s and €2,000 for PhD, international and domestic travel, health insurance and accommodation assistance. Registration fee exemptions apply to eligible public university programmes. French institution nomination required; internal deadlines may be earlier.",
-  "url": "https://www.campusfrance.org/fr/actu/appel-a-candidatures-france-excellence-eiffel-2027",
-  "levels": [
-    "Master’s",
-    "PhD"
-  ],
-  "funding": "Partial or variable",
-  "eligibility": "International applicants. The age limit for a master’s degree is 29 and for a PhD it’s 35.", 
-  "status": "Varies",
-  "date": "2027-01-06",
-  "kind": "Programme",
-  "review": "Verified against the official 2027 call and scholarship regulations. Tuition fees are not directly covered. Only French higher education institutions can submit applications.",
-  "fields": [
-    "Biology and Health",
-    "Ecological Transition",
-    "Mathematics and Digital Sciences",
-    "Engineering Sciences",
-    "French History, Language and French Civilisation",
-    "Law and Political Science",
-    "Economics and Management"
-  ],
-  "expiresAt": null
-}, 
   {
-  "title": "The Salam Scholarships 2027–28",
-  "country": "Northern Ireland, UK",
-  "deadline": "15 Jan 2027 · 23:59 UK time",
-  "note": "Covers full tuition, accommodation, monthly living stipend, annual travel grant, visa and health surcharge costs, a £1,000 materials grant and an additional £1,000 annual research grant for PhD students. Separate course deadlines apply. Medicine admission deadline has already passed.",
-  "url": "https://www.ulster.ac.uk/scholarships/the-salam-scholarships",
-  "levels": [
-    "Undergraduate",
-    "Master’s",
-    "PhD"
-  ],
-  "funding": "Fully funded",
-  "eligibility": "Palestinian women with demonstrated financial needs.",
-  "status": "Open",
-  "date": "2027-01-15",
-  "kind": "Programme",
-  "review": "Verified against Ulster University's official 2027–28 call. Six scholarships planned, including two Graduate Entry Medicine awards. Palestinian or Jerusalem ID required. Women displaced from Gaza due to the war remain eligible.",
-  "fields": [
-    "All disciplines"
-  ],
-  "expiresAt": null
-}, 
- 
+    "title": "France Excellence Eiffel Scholarship 2027–28",
+    "country": "France",
+    "deadline": "6 Jan 2027 · Nomination-Dependent",
+    "note": "Monthly stipend of €1,200 for Master’s and €2,000 for PhD, international and domestic travel, health insurance and accommodation assistance. Registration fee exemptions apply to eligible public university programmes. French institution nomination required; internal deadlines may be earlier.",
+    "url": "https://www.campusfrance.org/fr/actu/appel-a-candidatures-france-excellence-eiffel-2027",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants. The age limit for a master’s degree is 29 and for a PhD it’s 35.",
+    "status": "Varies",
+    "date": "2027-01-06",
+    "kind": "Programme",
+    "review": "Verified against the official 2027 call and scholarship regulations. Tuition fees are not directly covered. Only French higher education institutions can submit applications.",
+    "fields": [
+      "Biology and Health",
+      "Ecological Transition",
+      "Mathematics and Digital Sciences",
+      "Engineering Sciences",
+      "French History, Language and French Civilisation",
+      "Law and Political Science",
+      "Economics and Management"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "The Salam Scholarships 2027–28",
+    "country": "Northern Ireland, UK",
+    "deadline": "15 Jan 2027 · 23:59 UK time",
+    "note": "Covers full tuition, accommodation, monthly living stipend, annual travel grant, visa and health surcharge costs, a £1,000 materials grant and an additional £1,000 annual research grant for PhD students. Separate course deadlines apply. Medicine admission deadline has already passed.",
+    "url": "https://www.ulster.ac.uk/scholarships/the-salam-scholarships",
+    "levels": [
+      "Undergraduate",
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinian women with demonstrated financial needs.",
+    "status": "Open",
+    "date": "2027-01-15",
+    "kind": "Programme",
+    "review": "Verified against Ulster University's official 2027–28 call. Six scholarships planned, including two Graduate Entry Medicine awards. Palestinian or Jerusalem ID required. Women displaced from Gaza due to the war remain eligible.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
   {
     "title": "Doha Institute for Graduate Studies – Tamim Scholarship 2027–28",
     "country": "Qatar",
-    "deadline": "15 Jan 2027 · admission deadline",
-    "note": "Merit-based scholarship covering 100% of tuition fees, student accommodation, monthly stipend and health insurance for international students. Admitted applicants are contacted separately to apply for funding. Executive Master’s programmes are excluded.",
+    "deadline": "15 Jan 2027 · admission deadline; scholarship application after admission",
+    "note": "Tamim is the single master’s scholarship scheme named in the Doha Institute’s March 2026 scholarship policy. Eligible international students may receive 100% tuition and university housing coverage, a monthly living allowance and health insurance. Students residing in Qatar may instead receive 10–100% tuition waivers. Scholarship duration is normally four semesters; executive master’s, diploma and specialised certificate programmes are excluded. Apply for admission through https://www.dohainstitute.edu.qa/en/admissions-office/pages/apply.aspx first; admitted students are contacted to complete the scholarship application. Funding is not automatic and depends on eligibility and academic progress.",
     "url": "https://www.dohainstitute.edu.qa/ar/Admissions-Office/Pages/Scholarships.aspx",
     "levels": [
       "Master’s"
@@ -85,7 +84,7 @@
     "status": "Open",
     "date": "2027-01-15",
     "kind": "Programme",
-    "review": "International funding benefits verified through the official scholarship page. Deadline corroborated by Al-Quds University for 2027–28. Qatar residents may receive partial tuition exemptions. Doctoral funding is administered separately.",
+    "review": "Checked 26 Dec 2026 against official provider information. Institute news confirms 1 Sep 2026–15 Jan 2027 admissions: https://www.dohainstitute.edu.qa/ar/News-and-Events/Pages/News-Details.aspx?Title=shafiq_ghabra_scholarship_2026_2027. Revised official scholarship policy (26 Mar 2026): https://www.dohainstitute.edu.qa/admin/AcademicPoliciesDocuments/DIAcademicPolicies_Scholarships_AR.2026-03-27.pdf names Tamim as the single master’s scheme; do not list Sanad separately. Al-Quds University also confirms the deadline. International airfare is not explicitly confirmed in the revised policy. Doctoral funding is separate. No dedicated Gaza relocation assistance confirmed.",
     "fields": [
       "Social sciences and humanities",
       "Economics and development",
@@ -93,7 +92,11 @@
       "Politics and international relations",
       "Psychology and social work",
       "Media and communication",
-      "Conflict management and humanitarian action"
+      "Conflict management and humanitarian action",
+      "Law, politics and social sciences",
+      "Arts, humanities and languages",
+      "Business, economics and management",
+      "Social sciences"
     ],
     "expiresAt": null
   },
@@ -125,8 +128,7 @@
       "Sustainable Development"
     ],
     "expiresAt": null
-  }, 
-
+  },
   {
     "title": "Goldsmiths Palestinian Scholarship 2027",
     "country": "United Kingdom",
@@ -197,7 +199,7 @@
       "All disciplines"
     ],
     "expiresAt": "2027-05-18T13:00:00+01:00"
-  }, 
+  },
   {
     "title": "Bseisu Foundation Scholarships 2027–28",
     "country": "Multiple countries",
@@ -214,7 +216,7 @@
     "status": "Varies",
     "date": "",
     "kind": "Directory",
-    "review": "Official directory verified. Opportunities across the UK, Ireland, USA, Middle East and Malaysia. The 2027–28 portfolio is being published progressively. Individual eligibility, funding and deadlines vary by partner. Direct applications to the Foundation are not accepted.",
+    "review": "Checked 26 Dec 2026. Official partner directory; confirmed separate 2027/28 opportunities at Warwick WMG and Glasgow, in addition to course-dependent Cambridge and Imperial awards. Partner-level rules apply; direct Foundation applications are not accepted.",
     "fields": [
       "Engineering and technology",
       "Natural and mathematical sciences",
@@ -317,8 +319,7 @@
       "Varies by programme"
     ],
     "expiresAt": null
-  }, 
-
+  },
   {
     "title": "Palestine Community Foundation – Scholarship Directory",
     "country": "Multiple destinations",
@@ -379,8 +380,7 @@
       "All disciplines"
     ],
     "expiresAt": null
-  }, 
- 
+  },
   {
     "title": "LSE Access to Education Scholarships – Palestinian Students 2027–28",
     "country": "United Kingdom",
@@ -416,7 +416,7 @@
     "status": "Closed",
     "date": "2026-10-20",
     "kind": "Scholarship",
-    "review": "Official 2027–28 call verified. Applicants must reside in Palestine, hold a Palestinian or Jerusalem ID, have a minimum undergraduate GPA of 80% or 3.0 or equivalent, and hold no previous Master's or higher qualification. Three eligible courses and a qualifying English-language test are required. Applicants may have applied to Ireland Fellows only once previously.",
+    "review": "Checked 26 Dec 2026. Official Representative Office page confirms 2027/28 applications closed: https://api.ireland.ie/en/ramallah/about/ireland-palestine-scholarship-programme/. Applicants must reside in Palestine, hold Palestinian or Jerusalem ID, meet minimum undergraduate grade, hold no previous Master’s or higher qualification, select three eligible courses and satisfy English-language and prior-application rules.",
     "fields": [
       "Multiple disciplines – eligible course directory"
     ],
@@ -482,7 +482,7 @@
       "Varies by partner university"
     ],
     "expiresAt": null
-  }, 
+  },
   {
     "title": "Amideast Palestine – Scholarships and Exchange Programmes",
     "country": "Multiple destinations",
@@ -529,7 +529,6 @@
     ],
     "expiresAt": null
   },
-
   {
     "title": "Saïd Foundation Scholarships 2027–28",
     "country": "United Kingdom",
@@ -570,7 +569,6 @@
     ],
     "expiresAt": null
   },
-  
   {
     "title": "Bseisu–University of Cambridge Scholarship 2027–28",
     "country": "United Kingdom",
@@ -593,7 +591,7 @@
       "Biological and medical sciences"
     ],
     "expiresAt": null
-  }, 
+  },
   {
     "title": "Clarendon Scholarships",
     "country": "United Kingdom",
@@ -678,7 +676,6 @@
     ],
     "expiresAt": null
   },
-
   {
     "title": "St Andrews Education for Palestinian Students (STEPS) 2027",
     "country": "Scotland, United Kingdom",
@@ -773,8 +770,7 @@
       "Engineering and technology"
     ],
     "expiresAt": "2026-12-15T17:00:00+04:00"
-  }, 
-
+  },
   {
     "title": "MBZUAI Undergraduate Scholarships 2027",
     "country": "United Arab Emirates",
@@ -934,8 +930,7 @@
     "review": "Official 2027 scholarship application dates verified. Non-European applicants must apply by 3 January 2027. European applicants have until 7 February 2027. Separate reduced-tuition scholarships are available but do not cover living expenses. The fully funded classification refers specifically to the Erasmus Mundus scholarship.",
     "kind": "Programme",
     "expiresAt": null
-  }, 
-
+  },
   {
     "title": "GroundwatCh – Groundwater and Global Change 2027–29",
     "country": "Portugal, Netherlands and Germany",
@@ -1128,8 +1123,7 @@
     "kind": "Programme",
     "review": "Official 2027–28 scholarship conditions verified. Partial tuition coverage only. Students must undertake their MSc thesis within the Microelectronics Department. Students achieving a thesis grade of at least 9.0 out of 10 will be offered a PhD position in the department. Scholarship results expected by the end of March 2027.",
     "expiresAt": "2026-12-01T22:59:00Z"
-  }, 
- 
+  },
   {
     "title": "Warwick Postgraduate Research Scholarships 2027",
     "country": "United Kingdom",
@@ -1249,8 +1243,7 @@
     "kind": "Programme",
     "review": "Official September 2027 intake verified. The programme offers 95 Erasmus Mundus scholarships across four intakes from 2024 to 2027. Scholarship consideration is automatic unless declined. IELTS 6.5, TOEFL iBT 90 or accepted equivalent required. An official English-medium instruction letter may be accepted. Two references must be submitted within 15 calendar days after the application deadline. Interviews are scheduled for April 2027. Previous EMJM scholarship recipients are ineligible.",
     "expiresAt": null
-  }, 
- 
+  },
   {
     "title": "JSPS Postdoctoral Fellowship – Standard Programme 2027",
     "country": "Japan",
@@ -1369,8 +1362,7 @@
     "expiresAt": "2027-01-22T17:00:00+04:00",
     "review": "Official MSc and PhD admissions deadlines and scholarship benefits verified. An AED 200 application fee applies after the screening exam, subject to waiver and reimbursement conditions. Continued funding requires satisfactory academic progress. External funding normally replaces the university stipend. Separate free accommodation is not explicitly confirmed.",
     "kind": "Programme"
-  }, 
- 
+  },
   {
     "title": "Internet Society Fellowship 2027",
     "country": "International / online",
@@ -1421,7 +1413,7 @@
     "kind": "Programme"
   },
   {
-    "title": "Padua International Excellence Scholarship 2027–28",
+    "title": "Padua International Excellence Scholarship 2027–28 – open-access programmes",
     "country": "Italy",
     "url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
     "levels": [
@@ -1430,15 +1422,15 @@
     ],
     "funding": "Full tuition + living support",
     "eligibility": "International applicants",
-    "note": "Up to 73 scholarships under the published scheme. Includes an annual €8,000 gross allowance and tuition fee exemption for up to two years for Master's programmes or three years for Bachelor's and single-cycle degrees. Regional fees and stamp duty remain payable. Automatic consideration for qualifying English-taught programmes. Second-call scholarship allocations are exceptional and subject to committee discretion.",
+    "note": "Up to 73 university-wide Excellence Scholarships plus up to 29 departmental awards across eligible English-taught programmes. €8,000 gross annually plus tuition waiver for up to two years (Master’s) or three years (Bachelor’s/single-cycle); administrative regional tax/stamp duty remain payable; no separate travel/insurance reimbursement. Non-Italian citizenship, foreign entry qualification and residency conditions apply; automatic consideration with eligible admission. Second-round funding is exceptional; verify available awards for your course.",
     "date": "2027-03-01",
-    "deadline": "1 Mar 2027 · second admission call, subject to programme",
+    "deadline": "1 Mar 2027 · second admission call; funding exceptional",
     "status": "Check provider",
     "fields": [
-      "Multiple disciplines – English-taught programmes"
+      "All disciplines"
     ],
     "expiresAt": null,
-    "review": "Official scholarship conditions and published 2027–28 admission calendar verified. Applicants must hold qualifying foreign educational credentials, reside outside Italy and meet citizenship conditions. Most awards are allocated during the first application call. Second-call admission runs from 1 December 2026 to 1 March 2027 for applicable programmes. Remaining scholarship availability is not guaranteed.",
+    "review": "Checked 26 Dec 2026. Official 2027–28 call: https://protocollo.unipd.it/albo/viewer?view=files%2F017498687-UNPD0Z9-db3a893a-5e2b-4c2a-a969-e9db56d164e5-001.pdf; admission window 1 Dec 2026–1 Mar 2027: https://www.unipd.it/en/ammissione-studenti-internazionali. First round closed 15 Nov 2026. Second-round allocations only exceptionally for programmes without a first-round award. No guaranteed funding or dedicated Gaza relocation support.",
     "kind": "Programme"
   },
   {
@@ -1534,7 +1526,7 @@
     "review": "Official 2027 application period verified.",
     "expiresAt": null,
     "kind": "Programme"
-  }, 
+  },
   {
     "title": "France Excellence Jérusalem Doctoral Scholarship 2027–28",
     "country": "France",
@@ -1590,15 +1582,15 @@
     ],
     "funding": "Fully funded",
     "date": "2027-01-17",
-    "deadline": "17 Jan 2027 · first cycle; second cycle 6 Apr–6 May",
+    "deadline": "17 Jan 2027 · first cycle opened 22 Dec 2026; next cycle 6 Apr–6 May",
     "note": "Competitive fellowships for refugees demonstrating financial need and pursuing full-time Master's degrees at the American University in Cairo. Covers tuition for up to nine credits per semester, a stipend, student services fees, medical services and health insurance, and needs-based accommodation or housing allowance. Remedial English courses may also be covered.",
     "url": "https://www.aucegypt.edu/admissions/fellowships/listings/refugees",
-    "status": "Upcoming",
+    "status": "Open",
     "eligibility": "Refugees and displaced students",
     "fields": [
       "All disciplines"
     ],
-    "review": "Official Fall 2027 fellowship calendar verified. First cycle opens 22 December 2026 and closes 17 January 2027. Second cycle runs 6 April–6 May 2027, subject to remaining fellowship availability. Applicants must have refugee status and meet graduate admission requirements. Recipients must maintain full-time enrolment, a minimum GPA of 3.2 and complete 12 hours of academic work weekly. Accepted documentation for Palestinian refugees is not specified on the public fellowship page.",
+    "review": "Reverified 26 Dec 2026 against the official fellowship listing and Fall 2027 fellowship calendar: https://www.aucegypt.edu/admissions/fellowships/deadlines. First cycle opened 22 Dec 2026 and closes 17 Jan 2027; exact cutoff time not stated. Second cycle runs 6 Apr–6 May 2027, subject to availability. Applicants must have refugee status and meet graduate admission requirements. Apply separately for graduate admission and the fellowship. Recipients must maintain full-time enrolment, a minimum GPA of 3.2 and complete 12 hours of academic work weekly. Accepted documentation for Palestinian refugees is not specified on the public fellowship page; contact gradserv@aucegypt.edu. Status based on official calendar; authenticated application form not inspected. No dedicated Gaza relocation assistance confirmed.",
     "expiresAt": null,
     "kind": "Programme"
   },
@@ -1982,8 +1974,8 @@
     "funding": "Fully funded",
     "date": "2027-02-20",
     "deadline": "20 Feb 2027",
-    "note": "Tuition, accommodation, medical insurance and monthly stipend (CNY 3,000 Master’s; 3,500 PhD). Age under 35/40 respectively. English-medium education certificate may substitute for language test; IELTS 6.0 or TOEFL 80 otherwise. Apply online to CSC Type B (agency 10213) and HIT. CNY 600 fee reported in doctoral prospectus. Supervisor acceptance encouraged; research proposal and notarised translations required. Airfare not expressly covered.",
-    "url": "https://studyathit.hit.edu.cn/18366/list.htm",
+    "note": "Full tuition, on-campus dormitory, medical insurance and monthly stipend (CNY 3,000 MSc; 3,500 PhD). Non-Chinese applicants with bachelor’s degree under 35 or master’s degree under 40, respectively. English-medium education certificate may substitute for language test; IELTS 6.0 (each band at least 5.5) or TOEFL iBT 80 otherwise. Apply in CSC (Type B, agency 10213) and HIT systems. Application fee must be paid; supervisor acceptance is optional but encouraged. Research plan and notarised translations required. Airfare not expressly covered.",
+    "url": "https://studyathit.hit.edu.cn/18340/list.htm",
     "eligibility": "International applicants",
     "fields": [
       "Engineering",
@@ -1991,7 +1983,7 @@
       "Natural sciences",
       "Business and economics"
     ],
-    "review": "Based on preceding research; confirm fee by degree level, exact deadline time and documentation exemptions.",
+    "review": "Checked 26 Dec 2026 against the official 2027 call. Application window 1 Nov 2026–20 Feb 2027 confirmed from the specific CSC notice. The notice requires a paid application but does not state the amount; confirm in the portal. Do not apply for multiple HIT scholarship programmes simultaneously. No stipend paid before arrival. No dedicated Gaza relocation assistance confirmed.",
     "status": "Open",
     "expiresAt": null,
     "kind": "Programme"
@@ -3179,24 +3171,24 @@
     "expiresAt": null
   },
   {
-    "title": "Queen’s Belfast Copty Scholarships",
+    "title": "Queen’s University Belfast – Copty Scholarship 2027–28",
     "country": "United Kingdom",
-    "deadline": "Next call not confirmed",
-    "note": "Previous awards covered tuition and accommodation; Palestinian degree, residence and experience criteria apply.",
-    "url": "https://www.qub.ac.uk/sites/institute-for-global-peace-security-justice/Study/sandb/copty/",
+    "deadline": "25 Feb 2027 · 17:00 GMT (earlier of conflicting official dates)",
+    "note": "At least one award for a one-year taught Master’s programme. Covers international tuition, one-person Queen’s accommodation and a £7,000 stipend. Palestinian nationality; current or previous residence in Gaza, the West Bank or East Jerusalem; undergraduate degree from a university in those territories equivalent to UK 2:1 (guide: 3.3 GPA or 82.5%); no completed Master’s or in-person university study outside those territories exceeding one semester. Relevant work/voluntary experience and career plan required. Obtain a conditional or unconditional course offer first, then apply separately for the scholarship and submit supporting documents.",
+    "url": "https://www.qub.ac.uk/Study/funding-scholarships/Non-facultydepartments/external/CoptyScholarship.html",
     "levels": [
       "Master’s"
     ],
-    "funding": "Partial or variable",
+    "funding": "Fully funded",
     "eligibility": "Palestinian-specific",
-    "status": "Check provider",
-    "date": null,
+    "status": "Open",
+    "date": "2027-02-25",
     "kind": "Programme",
-    "review": "",
+    "review": "Checked 26 Dec 2026. Official 2027 call marked open. Funding page header/close metadata lists 25 Feb 17:00; instructions and Institute page list 26 Feb 17:00: https://www.qub.ac.uk/sites/institute-for-peace-security-justice/Study/sandb/copty/. Eligibility text also retains a 2026/27 study-year reference. Use the earlier date conservatively and confirm intake/deadline with copty@qub.ac.uk. Allow 2–3 weeks for course offer. No dedicated Gaza relocation assistance confirmed.",
     "fields": [
       "All disciplines"
     ],
-    "expiresAt": null
+    "expiresAt": "2027-02-25T17:00:00Z"
   },
   {
     "title": "Italian Government MAECI Scholarships",
@@ -3389,8 +3381,8 @@
     "title": "MBZUAI – MSc Human-Computer Interaction Scholarship",
     "country": "United Arab Emirates",
     "deadline": "28 Feb 2027 · 17:00 GST",
-    "note": "Fall 2027 MSc in Human-Computer Interaction. Eligible MSc students receive full tuition coverage, a monthly stipend (AED 15,500 for international students), annual return airfare, health insurance and eligible visa support. Admission and funding are merit-based; only one graduate application per cycle.",
-    "url": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions",
+    "note": "Fall 2027 MSc in Human-Computer Interaction. Eligible international MSc students receive full tuition coverage, AED 15,500 monthly stipend, annual return airfare, health insurance and UAE residence visa/Emirates ID sponsorship where eligible. Applicants need a recognised STEM bachelor’s degree and minimum CGPA 3.0/4 or equivalent. English proficiency required (e.g. IELTS Academic 6.5); test exemptions subject to university approval, and Duolingo 120 accepted only where other approved tests are inaccessible. Only one graduate application per cycle. AED 200 fee after the screening exam, waived at a score of at least 75% or reimbursed on enrolment.",
+    "url": "https://mbzuai.ac.ae/admissions/graduate-masters-admissions/",
     "levels": [
       "Master’s"
     ],
@@ -3399,7 +3391,7 @@
     "status": "Open",
     "date": "2027-02-28",
     "kind": "Programme",
-    "review": "Official programme-specific deadline and general MSc funding confirmed 15 Dec 2026: https://mbzuai.ac.ae/admissions/fees-funding-and-scholarships/",
+    "review": "Checked 26 Dec 2026 against the official 2027 call. Applications opened 23 Nov 2026 at 08:00 GST and close 28 Feb 2027 at 17:00 GST. Programme-specific degree/language criteria: https://mbzuai.ac.ae/academics/msc-programs/masters-in-ai-human-computer-interaction. Decision by 15 May; offer response by 30 May 2027. Merit-based eligibility and ongoing conditions apply; separate accommodation is not explicitly guaranteed. This is not the fee-paying Master in Applied Artificial Intelligence. No dedicated Gaza relocation assistance confirmed.",
     "fields": [
       "Computer science",
       "Engineering and technology"
@@ -4287,11 +4279,10 @@
     "fields": [
       "Natural sciences",
       "Engineering and technology",
-      "Computer science",
-      "Law, politics and social sciences"
+      "Computer science"
     ],
     "kind": "Programme",
-    "review": "Verified 15 Dec 2026. Official call and news announcement checked; PDF text available but page images could not be retrieved. No dedicated Gaza relocation assistance confirmed.",
+    "review": "Checked 26 Dec 2026. Formal call lists six funded positions: https://www.gssi.it/communication/announcements/item/download/5539_debf19ece431ca037f4e61deaa19b77b. Winter-round announcement says five; formal call count retained with discrepancy flagged. Summer round 11 May 2027 at 15:00 Italian time is conditional on remaining positions and confirmation by 31 Mar; not open by default. No dedicated Gaza relocation support confirmed.",
     "expiresAt": "2027-01-12T14:00:00Z"
   },
   {
@@ -4317,16 +4308,16 @@
     "expiresAt": "2027-01-15T13:00:00Z"
   },
   {
-    "title": "Bocconi Graduate Merit Awards (2027–28)",
+    "title": "Bocconi Graduate Merit Awards (2027–28) – round 2",
     "country": "Italy",
     "date": "2027-01-26",
     "deadline": "26 Jan 2027 · 15:00 CET (round 2; later rounds 11 Mar and 29 Apr)",
-    "note": "Merit-based tuition awards for outstanding international MSc applicants, automatically considered with admission; separate scholarship application not required. Current award amounts and number are not guaranteed and are decided by the university. Most funding goes to earlier relevant rounds. Living allowance not guaranteed. Renewal requires 50 credits by 10 Sep 2028 and continued enrollment. Check programme-specific admissions and award terms.",
+    "note": "The official 2027/28 regulations confirm a 100% waiver of ordinary tuition and academic fees for selected first-year MSc applicants. International applicants assessed automatically on admission dossier and merit; no separate award form or standard living stipend. Earlier rounds are more likely to have funding. Renewal requires at least 50 credits by 10 Sep 2028 and continued enrolment. Programme-specific requirements apply.",
     "url": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/funding/bocconi-graduate-merit-awards-ay-2027-28",
     "levels": [
       "Master’s"
     ],
-    "funding": "Partial or variable",
+    "funding": "Full tuition fees",
     "eligibility": "International applicants",
     "status": "Open",
     "fields": [
@@ -4335,7 +4326,7 @@
       "Law, politics and social sciences"
     ],
     "kind": "Programme",
-    "review": "Verified 15 Dec 2026. Official award rules and admissions schedule checked; next round displayed as precaution, later allocations uncertain. No Gaza relocation assistance confirmed.",
+    "review": "Checked 26 Dec 2026. Official 2027/28 funding regulations and admission calendar verified: https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions. Round 2 dates 30 Oct 2026–26 Jan 2027; later rounds 11 Mar and 29 Apr if applicable. Retained previously recorded 15:00 Italian cutoff; submit early and confirm time in application portal. Award allocation is competitive; no dedicated Gaza relocation assistance confirmed.",
     "expiresAt": "2027-01-26T14:00:00Z"
   },
   {
@@ -4905,17 +4896,16 @@
     "note": "For Egyptian nationals and Palestinian, Yemeni, Syrian or Sudanese refugees residing in Egypt. Covers up to 9 tuition credits/semester for two semesters, student services, medical services and health insurance; no stipend specified. Graduate diploma in public policy or administration, credits may count toward MPP/MPA, not funding for full master’s. GPA 3.2 and 12 hours/week work with Public Policy HUB. Apply for admission and fellowship separately; verify availability in each cycle.",
     "url": "https://www.aucegypt.edu/admissions/fellowships/listings/swiss-fellowship-for-inclusive-development",
     "levels": [
-      "Master’s",
-      "Research fellowship"
+      "Graduate diploma"
     ],
     "funding": "Partial or variable",
-    "status": "Upcoming",
+    "status": "Open",
     "eligibility": "Refugees and displaced students",
     "fields": [
       "Law, politics and social sciences"
     ],
     "kind": "Scholarship",
-    "review": "Official provider information checked 15 Dec 2026; no dedicated Gaza evacuation arrangement verified.",
+    "review": "Reverified 26 Dec 2026 against the official SFID listing and Fall 2027 fellowship calendar: https://www.aucegypt.edu/admissions/fellowships/deadlines. First cycle opened 22 Dec 2026 and closes 17 Jan 2027; exact cutoff time not stated. Second cycle 6 Apr–6 May 2027, subject to availability. Palestinian refugees residing in Egypt are explicitly eligible, alongside Egyptian nationals and eligible Yemeni, Syrian and Sudanese refugees in Egypt. Funding supports a graduate diploma, not an entire MPP or MPA; the diploma credits may count toward those degrees. Apply separately for graduate admission and fellowship. Contact gradserv@aucegypt.edu for documentation and availability. Status based on official calendar; authenticated application form not inspected. No dedicated Gaza relocation assistance confirmed.",
     "expiresAt": null
   },
   {
@@ -5391,7 +5381,7 @@
     "funding": "Partial or variable",
     "date": "2027-01-13",
     "deadline": "13 Jan 2027 (international admission route)",
-    "note": "Full tuition exemption or EUR 9,500 tuition reduction; no living allowance. First-time non-EEA applicants whose tax household is outside EEA. Apply for scholarship in admission form; submit language tests if required. Application fee EUR 150. Master scholarship rounds closed 29 Nov 2026; this entry is undergraduate only. French secondary-school route deadline 1 Apr 2027.",
+    "note": "Full tuition exemption or €9,500 tuition reduction; no living allowance. First-time applicants from outside the EU whose household does not file taxes in the EU; Swiss and Norwegian applicants and dual EU citizens are excluded. Indicate the scholarship in the admission form before submission and provide language results if required. Application fee €150; candidates with documented refugee status may request an exemption. Master’s scholarship rounds closed 29 Nov 2026; this entry is undergraduate only. French secondary-school route deadline 1 Apr 2027.",
     "url": "https://www.sciencespo.fr/students/fr/financer/bourses-aides-financieres/bourse-emile-boutmy/",
     "status": "Open",
     "eligibility": "International applicants",
@@ -5400,7 +5390,7 @@
       "Business, economics and management"
     ],
     "kind": "Scholarship",
-    "review": "Official provider information checked 15 Dec 2026. Palestinian applicants eligible in principle subject to published requirements; no dedicated Gaza evacuation arrangement verified.",
+    "review": "Official 2027 call checked 26 Dec 2026. International secondary-school route deadline 13 Jan 2027; Palestinian applicants eligible in principle subject to the household tax-residence and other published criteria. Official admission and refugee fee-exemption information: https://www.sciencespo.fr/admissions/en/undergraduate/foreign-secondary-schools/ . No dedicated Gaza relocation assistance confirmed.",
     "expiresAt": null
   },
   {
@@ -5640,5 +5630,1416 @@
     "kind": "Scholarship",
     "review": "Official provider information checked 15 Dec 2026. Palestinian applicants eligible in principle subject to published requirements; no dedicated Gaza evacuation arrangement verified.",
     "expiresAt": null
+  },
+  {
+    "title": "Bseisu–WMG Scholarships – University of Warwick 2027–28",
+    "country": "United Kingdom",
+    "deadline": "17 May 2027 · scholarship; course application before 30 Apr",
+    "note": "Two funded one-year WMG Master’s awards for nationals/citizens of Palestine, Lebanon, Jordan or Syria who need financial assistance and can enrol in Sep 2027. Covers tuition, stipend paid in 12 instalments, visa/immigration, economy return flights and UK airport transfers. Submit course application before 30 Apr, obtain eligible offer and apply for scholarship by 17 May; meet English requirement by 1 Jun. Eligible WMG programmes include AI, cyber security, engineering, business management, entrepreneurship, sustainability, project management and logistics.",
+    "url": "https://warwick.ac.uk/study/scholarships-and-bursaries/scholarships/bseisu-wmg-scholarships/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Regional eligibility",
+    "status": "Open",
+    "date": "2027-05-17",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official 2027 call explicitly open; 17 May, 30 Apr and 1 Jun confirmed. Scholarship cutoff time not stated. Non-deferrable.",
+    "fields": [
+      "Engineering and technology",
+      "Computer science",
+      "Business, economics and management"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Bseisu – University of Glasgow Scholarship 2027–28",
+    "country": "United Kingdom",
+    "deadline": "7 May 2027 · 23:59 UK time; portal reopens 5 Jan",
+    "note": "Two awards for full-time taught Master’s study in eligible College of Science and Engineering programmes. Full tuition waiver, £17,424 toward study costs, visa, immigration health surcharge and flights. Nationals of Palestine, Jordan, Lebanon or Syria may be domiciled anywhere; firm conditional/unconditional offer required. Academic applications remain open during the scholarship portal’s holiday closure.",
+    "url": "https://www.gla.ac.uk/scholarships/thebseisu-universityofglasgowscholarship/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Regional eligibility",
+    "status": "Upcoming",
+    "date": "2027-05-07",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. 2027/28 call confirmed, but scholarship system unavailable 23 Dec–5 Jan. Recheck status upon reopening. Decisions due 25 Jun 2027.",
+    "fields": [
+      "Engineering and technology",
+      "Computer science",
+      "Natural sciences"
+    ],
+    "expiresAt": "2027-05-07T22:59:00Z"
+  },
+  {
+    "title": "Padua International Excellence Scholarship 2027–28 – limited-access programmes",
+    "country": "Italy",
+    "deadline": "7 Mar 2027 · first call opens 7 Jan",
+    "note": "Same university-wide Excellence/departmental scheme as open-access programmes (do not count the award totals twice). €8,000 gross per academic year plus tuition waiver, subject to eligibility and programme rules; regional tax/stamp duty and travel/insurance excluded. Foreign entry qualification and citizenship/residency conditions; automatic consideration. For limited-access programmes first call runs 7 Jan–7 Mar. A second period 15 Mar–7 Apr is exceptional and only if a first-round award was not made.",
+    "url": "https://www.unipd.it/en/padua-international-excellence-scholarship-programme",
+    "levels": [
+      "Undergraduate",
+      "Master’s"
+    ],
+    "funding": "Full tuition + living support",
+    "eligibility": "International applicants",
+    "status": "Upcoming",
+    "date": "2027-03-07",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official scholarship call: https://protocollo.unipd.it/albo/viewer?view=files%2F017498687-UNPD0Z9-db3a893a-5e2b-4c2a-a969-e9db56d164e5-001.pdf. Opening scheduled 7 Jan; verify programme-specific call and availability before marking open.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Bocconi Graduate Merit Awards (2027–28) – round 3",
+    "country": "Italy",
+    "deadline": "11 Mar 2027 · later admission round",
+    "note": "Later international MSc admission round opens 27 Jan 2027. Eligible applicants considered automatically for a competitive full ordinary tuition/academic-fee waiver; stipend not included. Earlier rounds have priority in practice; remaining awards are not guaranteed. Do not apply to two rounds simultaneously; follow Bocconi reapplication rules.",
+    "url": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/funding/bocconi-graduate-merit-awards-ay-2027-28",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Full tuition fees",
+    "eligibility": "International applicants",
+    "status": "Upcoming",
+    "date": "2027-03-11",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official admissions calendar: https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions. Recheck remaining awards and application status when round opens.",
+    "fields": [
+      "Business, economics and management",
+      "Computer science",
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Bocconi Graduate Merit Awards (2027–28) – round 4",
+    "country": "Italy",
+    "deadline": "29 Apr 2027 · later admission round",
+    "note": "Later international MSc admission round opens 12 Mar 2027. Eligible applicants considered automatically for a competitive full ordinary tuition/academic-fee waiver; stipend not included. Earlier rounds have priority in practice; remaining awards are not guaranteed. Do not apply to two rounds simultaneously; follow Bocconi reapplication rules.",
+    "url": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/funding/bocconi-graduate-merit-awards-ay-2027-28",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Full tuition fees",
+    "eligibility": "International applicants",
+    "status": "Upcoming",
+    "date": "2027-04-29",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official admissions calendar: https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions. Recheck remaining awards and application status when round opens.",
+    "fields": [
+      "Business, economics and management",
+      "Computer science",
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "InterMaths – Interdisciplinary Mathematics (Erasmus Mundus 2027–29)",
+    "country": "Multiple countries",
+    "deadline": "17 Feb 2027 · 13:00 CET",
+    "note": "Two-year full-time joint Master’s in mathematical modelling and simulation. 18 Erasmus Mundus awards, including at least three reserved across multiple targeted regions (Palestine listed under Neighbourhood South/Region 3, not three Palestine-only awards). Full participation-fee exemption, insurance and €1,400/month for up to 24 months; stipend supports living/travel. Relevant degree and English evidence required; previous EMJM scholarship recipients ineligible for another EMJM award. References due 3 Mar at 13:00 CET; results 30 Apr. Separate consortium fee waivers are not full Erasmus Mundus scholarships.",
+    "url": "https://www.intermaths.eu/erasmus-mundus/apply",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinians eligible",
+    "status": "Open",
+    "date": "2027-02-17",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official consortium call open since 6 Nov 2026; deadline, 18 awards and regional eligibility verified. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Natural sciences",
+      "Engineering and technology"
+    ],
+    "expiresAt": "2027-02-17T12:00:00Z"
+  },
+  {
+    "title": "University of Calabria – UnicalAdmission Scholarship 2027–28",
+    "country": "Italy",
+    "deadline": "2027/28 call not confirmed",
+    "note": "Monitor the early-admission scheme for non-EU applicants resident abroad seeking eligible two-year Master’s programmes. Older official calls included tuition/registration support, accommodation, campus meals and approximately €3,600 allowance; reported 2026/27 deadline was 30 Mar 2026. These are historical figures, not confirmed 2027/28 benefits. Contact welcomeoffice@unical.it.",
+    "url": "https://www.unical.it/internazionale/intenational-students/unical-admission/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "To be confirmed",
+    "eligibility": "International applicants",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official portal inaccessible during verification. Historical official call: https://www.unical.it/media/medias/2025/Bando_Unicaladmission_Lauree_Internazionali_aa25-26_ENG.pdf. Do not publish a 2027 deadline or number of awards until official notice is available.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Sant’Anna–University of Trento – Master’s in International Security Studies (MISS) 2027–28",
+    "country": "Italy",
+    "deadline": "4 Mar 2027 · 12:00 CET (non-EU applicants abroad)",
+    "note": "Two-year English-taught joint Master’s in security studies, law, politics and related disciplines. Five admission places for non-EU citizens residing outside Italy; relevant degree, equivalent grade of at least 75%, B2 English and curriculum/language requirements. €30 application fee. Limited merit awards include tuition waiver and contribution to living expenses; UniTrento publishes €7,200 annual standard non-STEM scholarship. Number of MISS-funded places not yet announced; score of at least 70/100 for scholarship consideration; at least 90/100 for tuition waiver if no scholarship. Automatic consideration through admission.",
+    "url": "https://corsi.unitn.it/en/international-security-studies/enrollment/admission-extra-europeans",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Full tuition + living support",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-03-04",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Partner official 2027 call (22 Dec 2026–4 Mar 2027): https://corsi.unitn.it/sites/cds/files/2026-12/admission-call-master-miss-27-28_0.pdf. Funding information: https://www.unitn.it/en/study/fees-scholarships-accommodation/scholarships-and-awards/scholarships-international-students. Living support is partial; no guaranteed funded place.",
+    "fields": [
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": "2027-03-04T11:00:00Z"
+  },
+  {
+    "title": "Sant’Anna School of Advanced Studies – Palestinian PhD Scholarships (watchlist)",
+    "country": "Italy",
+    "deadline": "Next call not confirmed",
+    "note": "Previous 2025/26 AICS-funded call offered two targeted PhD scholarships in law/gender justice and human rights. A new 2027/28 Palestinian-specific call has not been verified; previous call is not an open application. Monitor school announcements.",
+    "url": "https://phdinlaw.santannapisa.it/2025/09/23/scholarship-for-palestinian-students/",
+    "levels": [
+      "PhD"
+    ],
+    "funding": "To be confirmed",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Historical official call located; main school website blocked direct access; renewal, funding and deadline unconfirmed.",
+    "fields": [
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Gran Sasso Science Institute – PhD in Computer Science (2027–28)",
+    "country": "Italy",
+    "deadline": "26 Feb 2027 · 15:00 CET",
+    "note": "Five four-year funded doctoral positions in theoretical computer science including parameterized algorithms, compiler optimisation and program analysis. €16,243 gross per year, tuition waiver, normally free accommodation first year and accommodation or conditional €350 gross monthly allowance thereafter, weekday meal vouchers, insurance, laptop support up to €1,200 and health service registration reimbursement up to €700. English required; suitable foreign degree with minimum legal duration of four years, subject to selection committee; can graduate by 31 Oct 2027. References due 2 Mar; starts 1 Nov 2027 subject to approval.",
+    "url": "https://gssi.it/communication/announcements/item/26491-phd-call-ay-2027-2028-computer-science",
+    "levels": [
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-02-26",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official call and decree dated 15 Dec 2026: https://gssi.it/communication/announcements/item/download/5559_3dacd566c437d83007a64501cae9180f. Apply at https://www.gssi.it/phd/. No dedicated Gaza relocation support confirmed.",
+    "fields": [
+      "Computer science",
+      "Engineering and technology"
+    ],
+    "expiresAt": "2027-02-26T14:00:00Z"
+  },
+  {
+    "title": "Politecnico di Torino – Mathematical Engineering Scholarships 2027–28",
+    "country": "Italy",
+    "deadline": "29 Jan 2027 · 23:55 CET; MSc application by 28 Jan · 14:00 CET",
+    "note": "Three awards of €16,000 gross total each (not annual) for new MSc Mathematical Engineering students with a suitable foreign first-cycle degree. Apply to the eligible degree in the first admission round (18 Dec–28 Jan) and submit a separate scholarship application by 29 Jan. Standard course application fee €50. Funding is competitive; full tuition/other benefits and instalment terms not verified from detailed call.",
+    "url": "https://www.polito.it/en/education/services-and-life-at-politecnico/right-to-education-and-tuition-fees/scholarships-and-awards?tipo_borsa=S&tipo_iscriz=P&tipo_laurea=M",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-01-29",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official listing confirms award value, eligibility and scholarship window 14 Oct 2026–29 Jan 2027. Detailed PDF blocked; admission calendar: https://www.polito.it/en/education/applying-studying-graduating/admissions-and-enrolment/master-s-degree-programmes/applicants-with-a-non-italian-qualification. Only one admission call per academic year. General second MSc call 1–31 Mar is not an extension of this scholarship.",
+    "fields": [
+      "Natural sciences",
+      "Engineering and technology"
+    ],
+    "expiresAt": "2027-01-29T22:55:00Z"
+  },
+  {
+    "title": "Politecnico di Torino – IUPALS Palestinian Student Scholarships (watchlist)",
+    "country": "Italy",
+    "deadline": "2027/28 call not confirmed",
+    "note": "Past Italian Universities for Palestinian Students initiative for Palestinians residing in the Palestinian territories. In 2025 PoliTO expanded solidarity funding to up to four scholarships of two academic years for candidates on the prior IUPALS ranking. No new 2027/28 call or open application verified. Do not confuse general university admission with a scholarship.",
+    "url": "https://www.polito.it/en/education/international-students/refugees-and-refugee-like/iupals",
+    "levels": [
+      "Undergraduate",
+      "Master’s"
+    ],
+    "funding": "To be confirmed",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official historical IUPALS call and Sept 2025 expansion confirmed; new intake, terms and deadline unannounced.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "EDISU Piemonte – Regional Student Scholarships and Accommodation 2027–28 (watchlist)",
+    "country": "Italy",
+    "deadline": "2027/28 call pending",
+    "note": "Annual need- and merit-based regional student support for eligible applicants at Piedmont universities including Politecnico di Torino. Accommodation may be requested alongside scholarship. International students generally need household income/assets documentation and relevant translated/legalised evidence; exact requirements depend on the new call. Previous main degree-student window was 22 Jul–4 Sep 2026; not a 2027 deadline.",
+    "url": "https://www.edisu.piemonte.it/en/scholarships-and-grants/financial-benefits/scholarship-and-grants",
+    "levels": [
+      "Undergraduate",
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "To be confirmed",
+    "eligibility": "International applicants",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. 2026/27 official competition notice confirmed; 2027/28 dates and values not published. Monitor the regional provider, not generic admission deadline.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Galway – Business Postgraduate Merit Scholarship 2027–28",
+    "country": "Ireland",
+    "deadline": "30 Apr 2027 · main admission round",
+    "note": "Competitive €4,000 tuition reduction for eligible non-EU full-time taught Master’s applicants at J.E. Cairnes School of Business and Economics, September 2027. Converted final grades 70–89.99%; complete admission application by 30 Apr. Automatically considered after admission offer, no separate scholarship form; deposit not required for initial consideration but required to secure award. No living stipend. Palestinian applicants affected by conflict can contact global@universityofgalway.ie about deadline flexibility.",
+    "url": "https://www.universityofgalway.ie/business-public-policy-law/cairnes/schoolsprizes/scholarship-postgraduate-business-university-galway/international-postgraduate-scholarships/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-04-30",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official early round closed 15 Dec 2026; main round closes 30 Apr 2027 and decisions roll from May. Palestinian flexibility: https://www.universityofgalway.ie/global-galway/studyinireland/yourcountry/palestine/.",
+    "fields": [
+      "Business, economics and management"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Galway – Business Postgraduate Excellence Scholarship 2027–28",
+    "country": "Ireland",
+    "deadline": "30 Apr 2027 · main admission round",
+    "note": "Competitive €10,000 tuition reduction for eligible non-EU full-time taught Master’s applicants at J.E. Cairnes School of Business and Economics, September 2027. Converted final grades 90% or above; complete admission application by 30 Apr. Automatically considered after admission offer, no separate scholarship form; deposit not required for initial consideration but required to secure award. No living stipend. Palestinian applicants affected by conflict can contact global@universityofgalway.ie about deadline flexibility.",
+    "url": "https://www.universityofgalway.ie/business-public-policy-law/cairnes/schoolsprizes/scholarship-postgraduate-business-university-galway/international-postgraduate-scholarships/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-04-30",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official early round closed 15 Dec 2026; main round closes 30 Apr 2027 and decisions roll from May. Palestinian flexibility: https://www.universityofgalway.ie/global-galway/studyinireland/yourcountry/palestine/.",
+    "fields": [
+      "Business, economics and management"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Galway – School of Law Global Scholarship 2027–28",
+    "country": "Ireland",
+    "deadline": "31 Mar 2027 · accept offer and pay deposit",
+    "note": "Up to 50% of tuition for high-achieving non-EU taught postgraduate law applicants with First Class Honours or equivalent. Automatic consideration when applicant accepts an eligible offer and pays required deposit before deadline. Results expected early May. No stipend; check equivalency and specific programme.",
+    "url": "https://www.universityofgalway.ie/business-public-policy-law/school-of-law/courses/postgraduatetaughtcourses/postgraduatescholarships/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-03-31",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official School of Law page confirms closing date 31 Mar 2027 (more specific than faculty directory). Contact lawpostgrad@universityofgalway.ie.",
+    "fields": [
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Galway – Global Scholarships 2027–28",
+    "country": "Ireland",
+    "deadline": "Varies by faculty and programme",
+    "note": "Published directory of merit and excellence tuition reductions for non-EU students. Separate awards listed where verified. Check nationality restrictions and course-specific criteria; awards do not generally fund living costs. Palestinian applicant deadline flexibility and assistance: global@universityofgalway.ie.",
+    "url": "https://www.universityofgalway.ie/internationalscholarships/index.html",
+    "levels": [
+      "Undergraduate",
+      "Master’s"
+    ],
+    "funding": "Full or partial",
+    "eligibility": "International applicants",
+    "status": "Directory",
+    "date": null,
+    "kind": "Directory",
+    "review": "Checked 26 Dec 2026. Official 2027/28 directory and Palestinian country page verified. This is a directory, not an additional scholarship or a universal open call.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Galway – Sanctuary Scholarships (watchlist)",
+    "country": "Ireland",
+    "deadline": "2027/28 call not confirmed",
+    "note": "Previous Sanctuary awards included a full tuition waiver except student levy, €4,000 annual stipend and academic mentoring. Targets international protection applicants, refugees and other eligible groups; residency/status conditions apply. Do not assume a direct route from Gaza or abroad. Previous 2026/27 selection closed; monitor next call.",
+    "url": "https://universityofgalway.ie/sanctuary/scholarships/",
+    "levels": [
+      "Undergraduate",
+      "Master’s"
+    ],
+    "funding": "To be confirmed",
+    "eligibility": "Refugees and displaced students",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official page confirms 2026/27 application process closed; no 2027/28 call verified. Contact uni.sanctuary@universityofgalway.ie.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Galway – Palestinian-specific student scholarships (watchlist)",
+    "country": "Ireland",
+    "deadline": "2027/28 call not confirmed",
+    "note": "University announced past undergraduate Palestinian support and doctoral assistance in 2024/25–2025/26. No specific new 2027/28 award, eligibility or deadline found; contact the university rather than assuming renewal.",
+    "url": "https://universityofgalway.ie/sanctuary/israel-palestine/",
+    "levels": [
+      "Undergraduate",
+      "PhD"
+    ],
+    "funding": "To be confirmed",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Historical university commitment located; 2027 intake unconfirmed.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Trinity College Dublin – Global Excellence Postgraduate Scholarship 2027–28",
+    "country": "Ireland",
+    "deadline": "15 Jun 2027 · 23:59 GMT (other regions, including Palestine)",
+    "note": "€2,000–€5,000 one-time tuition reduction for exceptional non-EU fee-paying postgraduate applicants with eligible full-time 2027/28 admission offer. Regional deadlines differ; 15 Jun applies to other regions including Palestine, confirm if residence differs. Business, engineering, natural sciences, computer science and statistics courses excluded from this award; check their school-level funding. Rolling assessment; apply early. No standard living stipend.",
+    "url": "https://www.tcd.ie/study/international/scholarships/postgraduate/gexpg.php",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-06-15",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official 2027/28 page and regional deadline verified. Time zone shown as GMT by provider; confirm local cutoff if uncertain.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": "2027-06-15T23:59:00Z"
+  },
+  {
+    "title": "Trinity College Dublin – Global Excellence Undergraduate Scholarship 2027–28",
+    "country": "Ireland",
+    "deadline": "15 Jun 2027 · 23:59 GMT (other regions, including Palestine)",
+    "note": "€2,000–€5,000 one-time tuition reduction for exceptional non-EU fee-paying undergraduate applicants with eligible full-time 2027/28 admission offer. Regional deadlines differ; 15 Jun applies to other regions including Palestine, confirm if residence differs. Medicine, dentistry, acting, engineering, natural sciences, computer science and statistics courses excluded from this award; check their school-level funding. Rolling assessment; apply early. No standard living stipend.",
+    "url": "https://www.tcd.ie/study/international/scholarships/undergraduate/geug.php",
+    "levels": [
+      "Undergraduate"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-06-15",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official 2027/28 page and regional deadline verified. Time zone shown as GMT by provider; confirm local cutoff if uncertain.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": "2027-06-15T23:59:00Z"
+  },
+  {
+    "title": "Trinity College Dublin – Palestinian/Gaza student support (watchlist)",
+    "country": "Ireland",
+    "deadline": "2027/28 call not confirmed",
+    "note": "Trinity has supported Palestinian students in previous cohorts. No verified current, direct Palestinian-specific fully funded 2027/28 application call located. General international scholarships are separately listed; ask the regional adviser about any renewed targeted schemes.",
+    "url": "https://www.tcd.ie/study/country/palestine/",
+    "levels": [
+      "Undergraduate",
+      "Master’s"
+    ],
+    "funding": "To be confirmed",
+    "eligibility": "Palestinian-specific",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official country and international scholarship pages checked; past initiatives do not establish a renewed open call.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Limerick – International Postgraduate Merit Scholarships 2027–28 (watchlist)",
+    "country": "Ireland",
+    "deadline": "2027/28 award terms not confirmed",
+    "note": "Automatic assessment of non-EU postgraduate applicants at admission. Published 2026/27 faculty schemes offered €2,000 in Science/Engineering, Arts/Humanities/Social Sciences, selected Education/Health Sciences programmes, and €2,500 at Kemmy Business School. These are historical tuition reductions, not confirmed 2027/28 amounts. Check programme admissions and current visa-required deadline.",
+    "url": "https://www.ul.ie/study/postgraduate/international-students/scholarships",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "To be confirmed",
+    "eligibility": "International applicants",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official page still labels amounts 2026/27; international non-EU admission page retains 2026 deadlines. No confirmed blanket 2027/28 date or scholarship allocation.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Limerick – University of Sanctuary Scholarships (watchlist)",
+    "country": "Ireland",
+    "deadline": "2027/28 call not confirmed",
+    "note": "Previous sanctuary funding targeted first-time higher-education applicants with eligible protection/refugee status in Ireland. Not a general scholarship for Palestinians abroad. Verify current residence, protection status, programme and financial support requirements.",
+    "url": "https://www.ul.ie/university-of-sanctuary",
+    "levels": [
+      "Undergraduate",
+      "Master’s"
+    ],
+    "funding": "To be confirmed",
+    "eligibility": "Refugees and displaced students",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official recurring scheme verified; 2027/28 specific call not confirmed.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Maynooth University – Vice President International Scholar Award 2027–28",
+    "country": "Ireland",
+    "deadline": "30 Apr 2027 · applications open 1 Feb",
+    "note": "€7,500 one-year tuition reduction for two exceptional taught postgraduate applicants. Non-EU fee-paying students with eligible on-campus full-time taught postgraduate offer; accept offer and pay deposit by 30 Apr; separate application and personal statement required. No living stipend.",
+    "url": "https://www.maynoothuniversity.ie/international/scholarships",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Upcoming",
+    "date": "2027-04-30",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official 2027 calendar confirmed 1 Feb–30 Apr; not yet open. Recheck at opening.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Maynooth University – International Excellence Scholarship 2027–28",
+    "country": "Ireland",
+    "deadline": "30 Apr 2027 · applications open 1 Feb",
+    "note": "€5,000 one-year tuition reduction for six exceptional taught postgraduate students, one per region including Rest of World. Non-EU fee-paying students with eligible on-campus full-time taught postgraduate offer; accept offer and pay deposit by 30 Apr; separate application and personal statement required. No living stipend.",
+    "url": "https://www.maynoothuniversity.ie/international/scholarships",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Upcoming",
+    "date": "2027-04-30",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official 2027 calendar confirmed 1 Feb–30 Apr; not yet open. Recheck at opening.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Maynooth University – International Merit Scholarship 2027–28",
+    "country": "Ireland",
+    "deadline": "Automatic with admission; course deadlines vary",
+    "note": "€2,000 tuition reduction for qualifying non-EU fee-paying students with a full-time eligible undergraduate/postgraduate offer and required academic equivalence. Automatic assessment with admission; no separate scholarship form. Accept offer within 21 days to secure award; self-funding/other official terms apply.",
+    "url": "https://www.maynoothuniversity.ie/international/scholarships",
+    "levels": [
+      "Undergraduate",
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official international scholarship and admissions pages confirm current 2027/28 terms and admissions: https://www.maynoothuniversity.ie/study-maynooth/how-apply/international-applicants.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Maynooth University – Guaranteed Postgraduate Scholarships 2027–28",
+    "country": "Ireland",
+    "deadline": "Automatic with eligible admission; course deadlines vary",
+    "note": "Guaranteed tuition reductions for non-EU students with eligible full-time postgraduate offer: €3,000 for selected design, data science, HR management and digital innovation/AI degrees; €5,000 for MSc Robotics & Embedded AI. FinTech & AI and Business with Engineering are listed as launching soon; verify they are open before applying. No separate scholarship form or living stipend.",
+    "url": "https://www.maynoothuniversity.ie/international/scholarships",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official eligible-programme list and open postgraduate admissions verified; future programme launches are not assumed open.",
+    "fields": [
+      "Computer science",
+      "Engineering and technology",
+      "Business, economics and management",
+      "Arts, humanities and languages"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Maynooth University – MBA Excellence Scholarship 2027–28",
+    "country": "Ireland",
+    "deadline": "30 May 2027 · MBA offer and separate scholarship application",
+    "note": "Competitive €5,000 MBA tuition reduction available to EU and non-EU applicants. Apply to MBA (MH92D), pass admissions interview, receive conditional/full offer and complete invited separate scholarship application by 30 May. Award conditional on accepting full offer; cannot combine with other Maynooth/Government of Ireland awards. No living stipend.",
+    "url": "https://www.maynoothuniversity.ie/international/scholarships",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-05-30",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official 2027/28 MBA terms published: https://www.maynoothuniversity.ie/sites/default/files/assets/document/MBA%20Scholarship%20T%26C%202027-28.pdf. Decisions by 30 Jun; admission applications open.",
+    "fields": [
+      "Business, economics and management"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Maynooth University – Sanctuary Scholarships 2027–28",
+    "country": "Ireland",
+    "deadline": "Expected opening February 2027; closing date not confirmed",
+    "note": "Sanctuary funding for eligible refugees, asylum seekers and other international protection applicants living in Ireland. Prior scheme supported undergraduate and taught postgraduate students; not a general relocation route for Palestinian applicants abroad. 2027/28 conditions and award terms pending.",
+    "url": "https://www.maynoothuniversity.ie/edi/excellence-exile/university-of-sanctuary",
+    "levels": [
+      "Undergraduate",
+      "Master’s"
+    ],
+    "funding": "To be confirmed",
+    "eligibility": "Refugees and displaced students",
+    "status": "Upcoming",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. Official page expects February 2027 opening; no exact day or deadline has been published.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Government of Ireland International Education Scholarships (GOI-IES) – HEA 2027–28",
+    "country": "Ireland",
+    "deadline": "2027 call not yet published",
+    "note": "Previous cycle offered 60 one-academic-year scholarships for eligible full-time Master’s, postgraduate diploma or PhD applicants. €10,000 living contribution and full tuition/registration waiver in 2026/27; not confirmed for 2027. Applicants previously needed a conditional/final non-EU fee-paying admission offer and domicile of origin outside EU/EEA, Switzerland and UK. Not the separate Ireland–Palestine Scholarship Programme. Obtain eligible university offer while monitoring official call.",
+    "url": "https://hea.ie/policy/internationalisation/goi-ies/",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "To be confirmed",
+    "eligibility": "International applicants",
+    "status": "Check provider",
+    "date": null,
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026. HEA explicitly says 2027 details will be published in due course. Prior 2026 call opened 29 Jan and closed 12 Mar 2026; do not copy these as 2027 dates. Previous call: https://hea.ie/assets/uploads/2026/01/2026-GOI-IES-Call-Document.pdf.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "CAS–ANSO Scholarship 2027 – USTC or UCAS",
+    "country": "China",
+    "url": "https://www.anso.org.cn/News_Media/News/202611/t20261117_865081.html",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "note": "Research-based MSc and PhD funding: tuition waiver, CNY 3,000/month for MSc up to 36 months or CNY 6,000–7,000/month for PhD up to 48 months, health insurance and application fee waiver. Conditional one-way international travel reimbursement and one-time visa/residence permit allowance; no separate accommodation award stated. Non-Chinese citizens; MSc applicants born on or after 1 Jan 1997, PhD applicants on or after 1 Jan 1992. English or Chinese proficiency and host university admission requirements apply. Choose one host, USTC or UCAS, and submit through its admission system; applying to both disqualifies applicants.",
+    "date": "2027-02-28",
+    "status": "Open",
+    "deadline": "28 Feb 2027 · Beijing time (applicants and referees)",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against the official 2027 call. Applications opened 17 Nov 2026. Referees must also submit by 28 Feb (Beijing time). Travel subsidy is unavailable for applicants already in China when applying; sponsor rules govern other travel and visa allowances. Continuing funding depends on annual review. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Computer science",
+      "Natural sciences",
+      "Medicine and health sciences",
+      "Environment, agriculture and sustainability"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Zhejiang University – Chinese Government Scholarship (Type B) 2027",
+    "country": "China",
+    "url": "https://iczu.zju.edu.cn/admissionsen/2026/1110/c95571a3225398/page.htm",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "note": "Full tuition waiver, university housing or accommodation allowance, monthly stipend and comprehensive medical insurance. Non-Chinese graduate applicants must meet university and course requirements; under 35 for MSc and under 40 for PhD. Complete both the CSC system (Type B, agency 10335) and Zhejiang University system; the application fee must be paid before the deadline. International travel not expressly covered.",
+    "date": "2026-12-31",
+    "status": "Open",
+    "deadline": "31 Dec 2026 · Beijing time (inclusive)",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against the official 2027 call. Urgent deadline confirmed; applicants should submit early in Beijing time. Individual programmes may have additional admission requirements. Check fee amount in the university application guide. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Beihang University – CSC High-Level Postgraduate Scholarship 2027",
+    "country": "China",
+    "url": "https://is.buaa.edu.cn/en/info/1416/3091.htm",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "note": "Covers tuition, dormitory or accommodation subsidy, monthly living allowance and medical insurance; excludes international travel. Non-Chinese citizens, holders of a bachelor’s degree under 35 for MSc or master’s degree under 40 for PhD. HSK 5 or above for Chinese-taught programmes; English proficiency evidence for English-taught programmes. Apply through CSC Type B (agency 10006) and Beihang. CNY 400 non-refundable application fee applies, with exemption for fresh Beihang graduates.",
+    "date": "2027-01-22",
+    "status": "Open",
+    "deadline": "22 Jan 2027 · final batch (second batch 28 Dec 2026)",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against the official 2027 call. Applications opened 1 Nov 2026. The second batch closes 28 Dec 2026; final batch closes 22 Jan 2027. Early applications are recommended due to limited quotas. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Computer science",
+      "Natural sciences"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Shanghai Jiao Tong University – Chinese Government Scholarship (Type B) 2027",
+    "country": "China",
+    "url": "https://en.sjtu.edu.cn/study-sjtu/prospective/degree-programs/267",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "note": "CSC funding generally covers tuition, accommodation support, stipend and medical insurance. Non-Chinese graduate applicants must meet programme admission and language requirements; age limits 35 for MSc and 40 for PhD under the university scholarship guidance. Apply through the university and CSC Type B (agency 10248); CNY 800 non-refundable application fee. Applicants not nominated for CSC automatically receive consideration for Shanghai Government and SJTU scholarships, which may be full or partial.",
+    "date": "2027-02-15",
+    "status": "Open",
+    "deadline": "15 Feb 2027 · final CSC deadline, Beijing time",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against the official 2027 call. First CSC round closed 15 Dec 2026; final deadline 15 Feb 2027. Shanghai Government and SJTU scholarship applications close 31 Mar 2027; award amounts and levels vary. University and embassy CSC channels cannot be chosen simultaneously. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Huazhong University of Science and Technology – Chinese Government Scholarship 2027",
+    "country": "China",
+    "url": "https://iso.hust.edu.cn/Scholarships/Chinese_University_Program_CUP_.htm",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "note": "Full tuition, accommodation, stipend and medical insurance. MSc applicants must hold a bachelor’s degree and be under 35; PhD applicants must hold a master’s degree and be under 40. Minimum GPA 3.0/4 or equivalent. English-taught programmes accept IELTS 6.0, TOEFL 80 or Duolingo 120 (or equivalent); applicants educated in the teaching language may be exempt. Supervisor letter optional except for schools requiring it. Apply via the HUST and CSC systems; CNY 800 non-refundable fee after the online language test, before the deadline.",
+    "date": "2027-02-25",
+    "status": "Open",
+    "deadline": "25 Feb 2027",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against the official 2027 call. Applications open 1 Nov 2026–25 Feb 2027. Check programme-specific language, supervisor and admission instructions. Airfare not expressly covered. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Computer science",
+      "Natural sciences",
+      "Business, economics and management",
+      "Law, politics and social sciences",
+      "Medicine and health sciences",
+      "Education",
+      "Arts, humanities and languages"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Xi’an Jiaotong University – CSC High-Level Graduate Scholarship 2027–28",
+    "country": "China",
+    "url": "https://sie.xjtu.edu.cn/en/info/1020/3291.htm",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "note": "Covers tuition, university dormitory, monthly stipend and medical insurance. International MSc and PhD applicants must meet degree, age, programme and language requirements. Apply in both the university and CSC application systems. The CNY 800 non-refundable scholarship application fee is requested after an initial review; some schools require a prospective supervisor recommendation. Confirm the requirements for your chosen programme.",
+    "date": "2027-02-28",
+    "status": "Open",
+    "deadline": "28 Feb 2027 · Beijing time (GMT+8)",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against the official 2027 call. Official graduate notice and separate 2027 admissions guide verified: https://sie.xjtu.edu.cn/en/info/1224/3281.htm. The university confirms limited places; submit early. Other university scholarships may be partial. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Computer science",
+      "Natural sciences",
+      "Business, economics and management",
+      "Law, politics and social sciences",
+      "Medicine and health sciences"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Donghua University – Shanghai Government Scholarship 2027",
+    "country": "China",
+    "url": "https://english.dhu.edu.cn/2019/0122/c5365a209182/page.psp",
+    "levels": [
+      "Bachelor’s",
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Full or partial",
+    "eligibility": "International applicants",
+    "note": "Type A is fully funded: tuition, campus housing, insurance and monthly stipend of CNY 2,500 (Bachelor’s), 3,000 (MSc) or 3,500 (PhD). Type B covers tuition and insurance only. Bachelor’s programmes under this award are Chinese-taught; eligible MSc and PhD courses also available. Non-Chinese applicants: age 16–24 for Bachelor’s, under 35 for MSc and under 40 for PhD; relevant entry qualifications required. Apply through https://admissions.dhu.edu.cn/ and select the scholarship funding source.",
+    "date": "2027-04-15",
+    "status": "Open",
+    "deadline": "15 Apr 2027",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against the official 2027 call. Current 2027 application window 1 Dec 2026–15 Apr 2027 confirmed despite the older URL path. Check programme admissions and application fees. Full or partial award allocation is competitive; do not assume Type A. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Business, economics and management",
+      "Natural sciences",
+      "Arts, humanities and languages"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Science and Technology Beijing – Chancellor Scholarship 2027",
+    "country": "China",
+    "url": "https://iscen.ustb.edu.cn/Notices/3c5896f78ff947a7b600e39a21a863ec.htm",
+    "levels": [
+      "Bachelor’s",
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Full or partial",
+    "eligibility": "International applicants",
+    "note": "Full awards cover tuition, campus accommodation, living allowance and medical insurance; partial awards cover only some of these costs. Non-Chinese applicants under 30 (Bachelor’s), 40 (MSc), or 45 (PhD), with the corresponding entry qualification. Undergraduates must take the China Scholastic Competency Assessment (CSCA). Apply at https://onlineapply.ustb.edu.cn/ and pay the non-refundable application fee. For eligible graduate applicants, USTB recommends prioritising its CSC High-Level Postgraduate Program.",
+    "date": "2027-04-30",
+    "status": "Open",
+    "deadline": "30 Apr 2027",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against the official 2027 call. Applications open 1 Nov 2026–30 Apr 2027. The award amount and full/partial outcome are determined by USTB. Check the current application fee and programme language requirements. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Computer science",
+      "Natural sciences",
+      "Business, economics and management"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Shanghai Maritime University – Shanghai Government Scholarship 2027",
+    "country": "China",
+    "url": "https://en.shmtu.edu.cn/2024/0311/c6274a230382/page.htm",
+    "levels": [
+      "Bachelor’s",
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Full or partial",
+    "eligibility": "International applicants",
+    "note": "Type A covers tuition, accommodation, monthly living allowance and medical insurance. Type B covers only tuition and medical insurance. Non-Chinese applicants under 25 (Bachelor’s), 35 (MSc), or 40 (PhD), with the corresponding academic qualifications. Submit the completed SGS form via https://gjy.shmtu.edu.cn/login along with programme admission documents. Continuing funding is subject to annual evaluation.",
+    "date": "2027-04-30",
+    "status": "Open",
+    "deadline": "30 Apr 2027",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against the official 2027 call. 2027 window confirmed 1 Dec 2026–30 Apr 2027. The date on the URL is older but the notice is explicitly for 2027. Check programme-specific language, admission and fee requirements; Type A allocation is not guaranteed. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Business, economics and management",
+      "Law, politics and social sciences",
+      "Computer science"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Türkiye Scholarships – YTB–IsDB Joint Scholarship 2027",
+    "country": "Türkiye",
+    "url": "https://turkiyeburslari.gov.tr/announcements/ytb-islamic-development-bank-isdb-joint-scholarship-program-2027-applicaiton-period-128",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinians eligible",
+    "note": "Joint YTB–IsDB funding for study in Türkiye. Covers tuition, monthly stipend, accommodation support, health insurance, one year of Turkish language instruction and one round-trip airfare. Palestine is explicitly listed for the Master of Science and high-technology PhD award routes; Palestine is not listed for the associate or bachelor’s routes. Refer to the official country and subject list and the programme-specific academic and language requirements. Apply in the Türkiye Scholarships portal (https://tbbs.turkiyeburslari.gov.tr/) and select Yes under the joint scholarship programmes option.",
+    "date": "2027-02-20",
+    "status": "Upcoming",
+    "deadline": "20 Feb 2027 · opens 10 Jan",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against official provider information. Official 23 Dec 2026 announcement confirms applications run 10 Jan–20 Feb 2027. Official eligible countries and fields PDF: https://storagetbbsweb.blob.core.windows.net/tbbsweb/Contents/YTB-IsDB-Joint-Scholarship-Program-2027.pdf (Palestine listed at master’s and PhD levels). Check your available courses, programme-specific conditions and any funding obligations in the award terms. Not the general Türkiye Bursları or separate IsDB scholarship programme. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Computer science",
+      "Natural sciences",
+      "Environment, agriculture and sustainability",
+      "Business, economics and management",
+      "Law, politics and social sciences",
+      "Medicine and health sciences"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Bilkent University – International Undergraduate Scholarships 2027–28",
+    "country": "Türkiye",
+    "url": "https://w3.bilkent.edu.tr/international/how-to-apply/",
+    "levels": [
+      "Undergraduate"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "note": "Merit-based international undergraduate tuition waivers of 20%, 40%, 60%, 80% or 100%. A limited number of full-tuition recipients may also receive accommodation support; no standard living stipend confirmed. Palestinian secondary school leaving certificates are explicitly recognised, with at least 80% in the relevant academic stream. This is a minimum admission requirement, not a scholarship guarantee. International applicants with current or former Turkish citizenship are ineligible for these awards. Indicate the need for financial assistance when applying.",
+    "date": "2027-07-16",
+    "status": "Upcoming",
+    "deadline": "16 Jul 2027 · applications open 1 Feb",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against official provider information. Official 2027–28 admission window 1 Feb–16 Jul 2027 verified. Scholarship regulations: https://w3.bilkent.edu.tr/international/scholarships-for-international-students/. National qualification criteria: https://w3.bilkent.edu.tr/form/Ulusal_ve_Uluslararasi_Sinavlarda_Aranan_Asgari_Puanlar.pdf. Tuition award maintenance generally requires annual GPA 2.00/4 and satisfactory course load; housing award requires annual GPA 2.50/4. Applicants must check programme criteria, fee requirements and living costs. Not a guaranteed full-cost award; no dedicated Gaza relocation support confirmed.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Bilkent University – Fully Funded MA and PhD in Philosophy 2027",
+    "country": "Türkiye",
+    "url": "https://phil.bilkent.edu.tr/index.php/2026/08/01/apply-for-ma-phd-in-philosophy/",
+    "levels": [
+      "Master’s",
+      "PhD"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "note": "English-taught MA and PhD in Philosophy. All admitted students receive full tuition waiver, year-round monthly stipend and private health insurance; subsidised furnished campus housing (25% discount for MA, 50% for PhD). Stipends up to twice (MA) or three times (PhD) the monthly campus living cost; no fixed 2027 cash amount stated. PhD students also receive meal tickets and may receive annual international conference funding. Applicants from other academic disciplines are welcome. Non-Turkish applicants may substitute GRE for ALES with Institute approval; IELTS Academic minimum 6.5 (each section at least 5.5) or accepted equivalent. PhD applicants have an additional language requirement by registration. Invited entrance exams and interviews are online; no separate funding application.",
+    "date": "2027-05-15",
+    "status": "Upcoming",
+    "deadline": "1 Mar 2027 · early; 15 May 2027 · regular (both 17:30 Ankara time)",
+    "kind": "Programme",
+    "review": "Checked 26 Dec 2026 against official provider information. Fall 2027 applications expected to open shortly after 1 Jan 2027. Official deadline calendar: https://phil.bilkent.edu.tr/index.php/application-information/. Both rounds have the same comprehensive funding pathway; the final deadline controls expiry. Funding details: https://phil.bilkent.edu.tr/index.php/funding-and-scholarship/. Admission requirements: https://phil.bilkent.edu.tr/index.php/admission-requirements/. Continued funding depends on satisfactory progress. No separate airfare or dedicated Gaza relocation support confirmed.",
+    "fields": [
+      "Arts, humanities and languages",
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": "2027-05-15T17:30:00+03:00"
+  },
+  {
+    "title": "CYBERSURE – Cybersecurity (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "4 Jan 2027 · 23:59 CET",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Relevant qualifying degree and English-language evidence required. Non-EU/EEA applicants must have completed their qualifying degree and provide final degree documentation by the application deadline. Full and partial scholarships are available to qualified international applicants. Apply through the consortium admission process.",
+    "url": "https://www.cybersure-master.eu/admission",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-01-04",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Applications opened 16 Nov 2026. The consortium gives a separate 18 Jan deadline for English test results; follow its specific test instructions rather than assuming a general extension. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Computer science",
+      "Engineering and technology"
+    ],
+    "expiresAt": "2027-01-04T23:59:00+01:00"
+  },
+  {
+    "title": "GLOBE – Global Change, Biodiversity and Environmental Management (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "4 Jan 2027 · stage 1",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in global change, conservation and environmental management. The initial application stage collects academic, passport and language information; shortlisted candidates will submit documents at stage 2. B2 English proficiency must be met by the initial deadline. All nationalities are eligible.",
+    "url": "https://globe-master.eu/apply/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-01-04",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Applications opened 28 Sep 2026. Stage 1 deadline is 4 Jan; shortlisted candidates proceed to the document stage in Jan/Feb. Exact closing time not confirmed. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Natural sciences",
+      "Environment, agriculture and sustainability"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "IMSISS – International Master in Security, Intelligence and Strategic Studies (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "7 Jan 2027 · 13:00 GMT",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in international security, intelligence and strategic studies. Submit the programme admission application and the scholarship form, including English language evidence by the deadline. International applicants may apply.",
+    "url": "https://www.securityintelligence-erasmusmundus.eu/apply/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-01-07",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Scholarships open for 2027–29. Scholarship applicants should wait for funding results before paying the self-funded £2,000 deposit; scholarship recipients do not pay that deposit. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": "2027-01-07T13:00:00Z"
+  },
+  {
+    "title": "EDISS – Engineering of Data-intensive Intelligent Software Systems (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "12 Jan 2027 · 15:00 EET (14:00 CET)",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in data-intensive software engineering and intelligent systems. Relevant undergraduate degree, programme-specific requirements and English proficiency apply. Submit the initial application by the stated deadline.",
+    "url": "https://www.master-ediss.eu/admission/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-01-12",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. The consortium allows documents to be updated until 19 Jan at 23:59 Helsinki time, but the application itself must be submitted by 12 Jan. Separate tuition-only round 25 Feb–11 Mar is not the full scholarship round. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Computer science",
+      "Engineering and technology"
+    ],
+    "expiresAt": "2027-01-12T15:00:00+02:00"
+  },
+  {
+    "title": "Euroculture – Society, Politics and Culture in a Global Context (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "15 Jan 2027",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in culture, politics and society. Applicants must already have completed a qualifying bachelor’s degree for the scholarship round. No application fee; submit all required documents and English-language evidence. Two references may arrive within two weeks of application submission, subject to the consortium instructions.",
+    "url": "https://www.euroculturemaster.eu/application-procedure",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-01-15",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. The scholarship round is open. Do not rely on provisional degree documents for scholarship eligibility. Exact closing time not confirmed. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Arts, humanities and languages",
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "WAVES – Water Science, Engineering and Governance (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "15 Jan 2027 · 23:59 CET",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s addressing water challenges, including water vulnerability engineering, water science and water governance/policy. The consortium advertises 18 full Erasmus Mundus awards, including tuition and insurance; no application fee. Check track-specific degree and English requirements.",
+    "url": "https://www.msc-waves.eu/fees-and-funding",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-01-15",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Full scholarship deadline verified separately from later admission calls. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Environment, agriculture and sustainability",
+      "Engineering and technology",
+      "Natural sciences",
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": "2027-01-15T23:59:00+01:00"
+  },
+  {
+    "title": "EMILDAI – European Master in Law, Data and Artificial Intelligence (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "17 Jan 2027",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s combining law, data and artificial intelligence. The consortium announced reinstated funding for the 2027–29 intake: 12 full Erasmus Mundus scholarships, 6 full tuition waivers and 4 partial fee waivers. Fee-waiver awards do not include the full living stipend. Check the programme pathway and admission criteria.",
+    "url": "https://emildai.eu/admissions/how-to-apply/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-01-17",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Current official indexed call and funding announcement confirm the 17 Jan deadline and reinstated awards; direct application page restricted automated access during verification. Exact closing time not confirmed. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Law, politics and social sciences",
+      "Computer science"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "EESIC – Environmental Engineering and International Cooperation (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "18 Jan 2027 · 23:59 CET",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in environmental engineering and international cooperation. Relevant engineering or related degree required; non-EU applicants who have not yet graduated must meet the consortium’s 30 Jun graduation requirement. Additional geographically targeted scholarship funding includes the EU South Mediterranean Region 3, which includes Palestine; awards are not exclusive to Palestinians.",
+    "url": "https://eesic.eu/admission",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinians eligible",
+    "status": "Open",
+    "date": "2027-01-18",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. The 2027–29 scholarship round is open. Check degree and English criteria and the eligibility rules of the targeted awards. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Environment, agriculture and sustainability"
+    ],
+    "expiresAt": "2027-01-18T23:59:00+01:00"
+  },
+  {
+    "title": "CLMCE – Children’s Literature, Media and Cultural Entrepreneurship (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "22 Jan 2027 · 13:00 GMT",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in children’s literature, media and cultural entrepreneurship. Additional scholarships target multiple geographical regions including South Mediterranean Region 3 (Palestine). The consortium advertises 60 regular and up to 30 additional targeted awards across four editions, not per intake. Relevant academic background and language requirements apply.",
+    "url": "https://www.gla.ac.uk/postgraduate/erasmusmundus/clmce/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinians eligible",
+    "status": "Open",
+    "date": "2027-01-22",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Submit the application and all scholarship requirements through the official University of Glasgow consortium page. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Arts, humanities and languages",
+      "Education",
+      "Business, economics and management"
+    ],
+    "expiresAt": "2027-01-22T13:00:00Z"
+  },
+  {
+    "title": "i-MESC – Materials for Energy Storage and Conversion (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "26 Jan 2027 · 12:00 CET (indicative; reconfirm)",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in materials science and energy storage/conversion. Applicants are automatically considered for Erasmus Mundus or industrial scholarships, subject to eligibility and selection; industrial award terms may differ. The programme permits an expired passport or identity document at initial application, with valid documentation required later. Relevant scientific degree and English proficiency required.",
+    "url": "https://i-mesc.eu/application/student",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-01-26",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Applications opened 9 Nov 2026. The consortium explicitly labels its dates indicative; check for any change before submitting. Indicative date is retained for sorting, but no exact automatic expiry timestamp is asserted. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Natural sciences",
+      "Environment, agriculture and sustainability"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "EPOG – Economic Policies for the Global Bifurcation (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "27 Jan 2027 · 13:00 CET",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in economic policies and global transitions. Palestine is explicitly included in the targeted geographic scholarship eligibility list, in addition to general international scholarship consideration. Relevant academic background and English-language requirements apply. Select EPOG rather than the separate GLOBAL COOP programme on the application portal.",
+    "url": "https://www.epog.eu/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinians eligible",
+    "status": "Open",
+    "date": "2027-01-27",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. The EPOG application portal is open and the deadline is confirmed. Targeted funding is shared with other eligible countries. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Business, economics and management",
+      "Law, politics and social sciences",
+      "Environment, agriculture and sustainability"
+    ],
+    "expiresAt": "2027-01-27T13:00:00+01:00"
+  },
+  {
+    "title": "E-PiCo+ – Electric Vehicle Engineering (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "31 Jan 2027 · 23:59 CET",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s specialising in electric vehicle technology, powertrain and control. Full Erasmus Mundus scholarships and separate consortium awards are available; consortium awards may have different coverage. Relevant engineering or scientific degree and language criteria apply.",
+    "url": "https://master-epico.ec-nantes.fr/english-version/admission/deadlines",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-01-31",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. The funded call closes 31 Jan; separate non-funded applications close 30 Apr. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Computer science",
+      "Environment, agriculture and sustainability"
+    ],
+    "expiresAt": "2027-01-31T23:59:00+01:00"
+  },
+  {
+    "title": "EMLex – European Master in Lexicography (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "1 Feb 2027 · inclusive",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in lexicography, dictionaries and language technologies. Approximately 20 Erasmus Mundus scholarships advertised. Applicants must demonstrate proficiency in both English and German: B1 receptive competence in both and B2 productive competence in at least one, in accordance with official language criteria.",
+    "url": "https://www.emlex.eu.usc.gal/web/node/147",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-02-01",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Deadline is inclusive; exact closing time not confirmed. Refer to the official language evidence rules before applying. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Arts, humanities and languages",
+      "Computer science"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "STRAINS – Mechanics and Structural Engineering (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "3 Feb 2027 · 23:59 CET",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in mechanics and structural engineering. Relevant mechanical/civil engineering or equivalent degree and B2 English proficiency required; check admission prerequisites and documentation. Full Erasmus Mundus awards are competitive.",
+    "url": "https://www.master-strains.eu/how-to-apply/application-procedure",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-02-03",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Official consortium 2027–29 call and funded application deadline verified. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Natural sciences"
+    ],
+    "expiresAt": "2027-02-03T23:59:00+01:00"
+  },
+  {
+    "title": "MAIA – Medical Imaging and Artificial Intelligence (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "19 Feb 2027",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in medical imaging and artificial intelligence. Competitive awards include participation fees, insurance and scholarship stipend; the consortium describes an average of 17 scholarships per intake. Relevant engineering, computing or scientific academic background and English evidence required.",
+    "url": "https://maiamaster.org/admission/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-02-19",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Applications opened 24 Nov 2026. Exact closing time not confirmed. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Medicine and health sciences",
+      "Computer science",
+      "Engineering and technology"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "EGEI – Economics of Globalisation and European Integration (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "28 Feb 2027",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in economics of globalisation and European integration. Ten full Erasmus Mundus scholarships advertised. Complete both the preliminary eligibility survey and the subsequent application; check official academic and linguistic requirements.",
+    "url": "https://www.master-egei.eu/how-to-apply/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-02-28",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Full scholarship deadline verified separately from later self-funded application opportunities; exact closing time not confirmed. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Business, economics and management",
+      "Law, politics and social sciences"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "MemBioMed – Membrane Biology and Biomedicine (Erasmus Mundus 2027–29)",
+    "country": "Europe",
+    "deadline": "28 Feb 2027 · 23:59 CET (partner-country applicants)",
+    "note": "Competitive full Erasmus Mundus scholarship: participation fees covered, with up to €1,400/month for up to 24 months towards living, travel, visa and installation expenses. Full awards are not guaranteed. Joint Master’s in membrane biology and biomedicine. Palestinian applicants follow the partner-country deadline. Qualifying degree awarded in 2023 or later and minimum 65% academic score required; final-year students may apply under the published completion conditions. No application fee.",
+    "url": "https://life.univ-cotedazur.eu/international/membiomed/how-to-apply",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-02-28",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Partner-country scholarship deadline is 28 Feb; the 31 Mar programme-country deadline is not the applicable date for Palestinian passport holders. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Natural sciences",
+      "Medicine and health sciences"
+    ],
+    "expiresAt": "2027-02-28T23:59:00+01:00"
+  },
+  {
+    "title": "SSHN Palestine – Scientific High-Level Visiting Fellowship 2027",
+    "country": "France",
+    "deadline": "8 Jan 2027 · submit before the date; exact time unspecified",
+    "note": "One- to eight-month visiting research fellowship in France between 1 May and 31 Dec 2027. Palestinian nationals (excluding dual French-Palestinian nationals) who are PhD candidates or doctorate holders contracted to conduct research and affiliated with a Palestinian higher education or research institution. Published 2026 reference stipend rates are €1,850/month for researchers within five years of their doctorate and €2,055/month for senior researchers; 2027 rates and the applicable doctoral-candidate rate must be confirmed. Round-trip airfare, health/liability insurance and eligible visa costs (except Aramex fee) covered. Not a degree award. Requires French host invitation, home institution approval, research project, valid passport and supporting documents; submit electronic form and PDF file to universitaire@consulfrance-jerusalem.org.",
+    "url": "https://www.institutfrancais-jerusalem.org/chateaubriand/2026/12/08/430/",
+    "levels": [
+      "Research fellowship",
+      "Postdoctoral research",
+      "Senior research"
+    ],
+    "funding": "Fully funded",
+    "eligibility": "Palestinian-specific",
+    "status": "Open",
+    "date": "2027-01-08",
+    "kind": "Fellowship",
+    "review": "Official 2027 call checked 26 Dec 2026. Official call PDF: https://www.institutfrancais-jerusalem.org/chateaubriand/wp-content/uploads/sites/2/2026/12/AAC_SSHN_JERUSALEM_2027-EN.docx.pdf . Application instructions say submit before 8 Jan, although announcement lists 8 Jan; submit by 7 Jan if possible. No simultaneous fellowship; funding is for the researcher, not dependants. Priority for young researchers and first-time fellowship recipients. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "University of Antwerp – Master Mind Scholarship 2027–28",
+    "country": "Belgium",
+    "deadline": "1 Feb 2027",
+    "note": "Five awards available annually at Antwerp. University-specific funding consists of a one-time €5,375 grant and reduced tuition at the standard EEA rate (published €1,229.70 for 2027–28, subject to revision), not a full living-cost or tuition award. All nationalities except Russian citizens may apply; previous degree must be obtained outside Flanders. First master’s study, with no prior master’s in the same field. Select an eligible programme, complete admission documents in Mobility Online, tick the scholarship checkbox and include specific scholarship motivation. No application fee.",
+    "url": "https://www.uantwerpen.be/en/study/scholarships/scholarships-with-uantwerp-participation/master-mind/",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partial or variable",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-02-01",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Applications opened 4 Nov 2026. No recommendation letters required for this scholarship. Shortlisted candidates submit certified documents by 31 May. Institution-specific financial terms take precedence over general Master Mind figures; reconfirm amount and tuition with Antwerp. Admission procedure: https://www.uantwerpen.be/en/study/admission-and-enrolment/admission/procedure/. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Computer science",
+      "Natural sciences",
+      "Medicine and health sciences",
+      "Law, politics and social sciences",
+      "Business, economics and management",
+      "Arts, humanities and languages",
+      "Environment, agriculture and sustainability"
+    ],
+    "expiresAt": null
+  },
+  {
+    "title": "Wallonia-Brussels International – MASTER.IN Scholarship 2027–28",
+    "country": "Belgium",
+    "deadline": "31 Mar 2027 · midnight Brussels time",
+    "note": "Partial financial assistance for 60- or 120-ECTS master’s/advanced master’s in participating French-speaking Belgian institutions. Published 2026–27 reference annual grant €12,744 in 12 instalments (€1,062/month); reduced EEA tuition reference €1,194; both amounts subject to 2027–28 indexation. Health, repatriation and personal liability insurance covered, immigration administrative fee exempt; visa charges must be advanced and are indirectly covered through instalments. Supplementary personal funding may be necessary. International applicants including Palestinians are eligible in principle; Palestine is not a designated priority country. Most recent qualifying degree obtained in country of origin generally within five years; not already enrolled in Belgian higher education. Apply through an eligible host institution, following its admission and scholarship procedures.",
+    "url": "https://www.studyinbelgium.be/en/master-wbi-grants",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Partially funded",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-03-31",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Official 2027–28 call launched. Check eligible host programmes, early admission deadlines, fees and degree requirements. Funding detail: https://www.studyinbelgium.be/en/financial-support-master-wbi-grants . Second-year renewal is conditional on study progress; no full tuition waiver guaranteed. Incompatible with other WBI or ARES funding. No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": "2027-04-01T00:00:00+02:00"
+  },
+  {
+    "title": "Aalto University – Excellence Scholarship 2027",
+    "country": "Finland",
+    "deadline": "5 Jan 2027 · 23:59 EET (22:59 CET)",
+    "note": "Competitive full tuition waiver for fee-paying non-EU/EEA applicants to eligible master’s programmes (tuition €15,000–€20,000 per year depending on field). No living allowance or travel funding; Aalto estimates at least €800/month in living expenses. Mark Yes for scholarship on the master’s application. Bachelor’s degree and relevant programme/language qualifications required; final-year applicants must graduate by 31 Jul 2027. National €100 application fee applies unless exempt.",
+    "url": "https://www.aalto.fi/en/admission-services/apply-to-masters-programmes",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Full tuition fees",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-01-05",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Applications 7 Dec 2026–5 Jan 2027; documents due 12 Jan at 23:59 EET. Very limited awards; programmes may choose not to award any scholarship. Official funding page: https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees . No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "Engineering and technology",
+      "Computer science",
+      "Natural sciences",
+      "Arts, humanities and languages",
+      "Business, economics and management",
+      "Environment, agriculture and sustainability"
+    ],
+    "expiresAt": "2027-01-05T23:59:00+02:00"
+  },
+  {
+    "title": "Vrije Universiteit Amsterdam – VU Fellowship Programme 2027–28",
+    "country": "Netherlands",
+    "deadline": "1 Feb 2027 · 23:59 CET",
+    "note": "Merit-based full tuition waiver for eligible non-EU/EEA fee-paying applicants to full-time English-taught master’s programmes. Applicants need a conditional or unconditional offer before submitting the fellowship application, academic excellence equivalent to Dutch GPA 8 and a qualifying degree obtained outside the Netherlands. Automatically considered for the separate, competitive one-time €5,000 NL Scholarship for first-year living costs; not guaranteed. VUFP itself does not cover living costs. General application fee €100 for international degree holders, subject to published exemptions.",
+    "url": "https://vu.nl/en/education/more-about/incoming-master-scholarships",
+    "levels": [
+      "Master’s"
+    ],
+    "funding": "Full tuition fees",
+    "eligibility": "International applicants",
+    "status": "Open",
+    "date": "2027-02-01",
+    "kind": "Programme",
+    "review": "Official 2027 call checked 26 Dec 2026. Scholarship applications opened 1 Nov 2026. Recommended master’s admission application date 1 Dec 2026 has already passed; applicants without an offer should contact VU about processing time. One programme may be selected for VUFP, and a second year requires completion of all first-year credits. Admission route: https://vu.nl/en/education/more-about/apply-masters-programme . No dedicated Gaza relocation assistance confirmed.",
+    "fields": [
+      "All disciplines"
+    ],
+    "expiresAt": "2027-02-01T23:59:00+01:00"
   }
 ]

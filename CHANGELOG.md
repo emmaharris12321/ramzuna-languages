@@ -1,3 +1,38 @@
+## 2026-12-26 — Upcoming scholarship status review
+
+- Reviewed 31 upcoming listings. Promoted the two American University in Cairo fellowship records (Fellowships for Refugees and Swiss Fellowship for Inclusive Development) to Open based on the official Fall 2027 calendar (22 Dec 2026–17 Jan 2027; second cycle 6 Apr–6 May, subject to availability).
+- Refreshed verification evidence and clarified that SFID funds a graduate diploma rather than a full master’s or research fellowship; credits can count toward MPP/MPA. The authenticated application form was not inspected.
+- Retained all other statuses. PAUSE's institutional round remains pending confirmation of actual submission availability; JSPS standard postdoctoral round remains upcoming pending confirmation of submission arrangements.
+- Total remains 323 listings; no additions or duplicates. Only scholarship JSON and the changelog were changed.
+
+## 2026-12-26 — Selected Erasmus Mundus and European scholarship update
+
+- Added 17 distinct Erasmus Mundus 2027–29 programmes with verified current full-scholarship pathways; retained Europubhealth+, GLOCAL and InterMaths without duplication. i-MESC's deadline is explicitly indicative; EMILDAI official indexed information verified despite restricted direct page access. Targeted regional eligibility covering Palestine is identified where documented.
+- Added five European opportunities: SSHN Palestine research fellowship, Antwerp Master Mind, WBI MASTER.IN, Aalto Excellence and VU Amsterdam Fellowship. Distinguished research-stay support, full tuition waivers, partial grants and conditional additional awards. Previously listed KTH and Émile Boutmy were not duplicated; corrected Boutmy eligibility wording and documented refugee application-fee exemption.
+- Editorial shortlist decision: Utrecht NL Scholarship (https://www.uu.nl/en/masters/general-information/application-and-admission/scholarships-and-grants/nl-scholarship), 1 Feb 2027 23:59 CET, €5,000/€10,000/€15,000 first-year only, retained as optional lead rather than published addition.
+- The directory now contains 323 listings (301 + 22). Only the scholarship data and this changelog were modified; all other source files, page design, filtering and assets were preserved.
+
+## 2026-12-26 — Selected upcoming Türkiye scholarships and Doha Tamim refresh
+
+- Added three distinct, verified upcoming 2027 opportunities: YTB–IsDB Joint Scholarship for Palestine-eligible master’s and PhD study, Bilkent undergraduate tuition awards, and Bilkent fully funded Philosophy MA/PhD (early and regular admission rounds in one record).
+- Refreshed the existing Doha Institute Tamim record, verified the 15 Jan 2027 admission deadline, and distinguished the revised single master’s scheme from older Sanad descriptions. No duplicate record added.
+- The scholarship directory now contains 301 listings. Preserved all other entries and all website source/design files.
+- Editorial watchlist (not published as confirmed opportunities): KAPSARC MPP, announced Jan–Jun 2027, https://kspp.edu.sa/graduate-studies/master-of-public-policy and https://kspp.edu.sa/graduate-studies/scholarship — verify non-Saudi/Palestinian eligibility, exact admission dates, tuition award amount and living costs when the call opens. Shafeeq Al Ghabra / Qaddumi Foundation annual Palestine-resident master’s scholarship at Doha Institute, https://qaddumi.org/en/shafeeq-al-ghabra-scholarship-for-2025-at-the-doha-institute-for-graduate-studies/ — monitor for a separate 2027–28 call and current funding conditions; general Doha admission deadline 15 Jan 2027 is not a confirmed separate award deadline.
+
+## 2026-12-26 — Selected China and UAE scholarship update
+
+- Compared the ten shortlisted Chinese opportunities with the existing directory; added nine distinct verified 2027 awards and refreshed the existing Harbin Institute of Technology CSC listing without duplicating it.
+- Reverified the existing MBZUAI MSc Human-Computer Interaction entry (28 Feb 2027, 17:00 GST); updated funding, application fee, academic and language criteria without creating a duplicate.
+- Clearly distinguished full and partial awards, specified application costs and deadlines where published, and retained all other existing opportunities. The directory now contains 298 listings.
+- Scholarship layout, filters, site search, homepage, resources and all other source files remain unchanged.
+
+## 2026-12-26 — Verified 2027/28 scholarship update
+
+- Updated 6 existing entries and added 31 listings from the requested UK, Irish, Italian and Erasmus Mundus opportunities.
+- Corrected Copty, Padua, Bocconi, GSSI Mathematics, Bseisu directory and Ireland–Palestine records; added university-specific Bseisu funds, GSSI Computer Science, InterMaths, PoliTO Mathematical Engineering and verified Irish/Italian merit awards.
+- Separated admissions from awards and confirmed open calls from upcoming or unverified watchlist entries. Added exact deadlines and expiry timestamps where published; flagged the Copty conflicting dates, GSSI scholarship-count discrepancy and limited Padua second-round funding.
+- Scholarship presentation, homepage, search, filters, design, lesson resources and other source files are unchanged.
+
 ## 2026-12-12: Student FAQs, curriculum flexibility and Palestinian scholarships
 
 - Updated the student-facing FAQ and English curriculum section to explain that educators may select and adapt learning activities in response to learner needs, while curriculum objectives, intended learning outcomes and overall lesson organisation remain consistent.
