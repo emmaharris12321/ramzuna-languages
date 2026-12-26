@@ -474,12 +474,21 @@ const initActionBar = (): void => {
   const bar = document.getElementById('mobile-cta');
   if (!bar) return;
   let last = window.scrollY;
+  let down = false;
+  let atFooter = false;
+  const update = () => bar.classList.toggle('is-away', atFooter || down);
   window.addEventListener('scroll', () => {
     const y = Math.max(window.scrollY, 0);
     if (Math.abs(y - last) < 8) return;
-    bar.classList.toggle('is-away', y > last && y > 120);
+    down = y > last && y > 120;
     last = y;
+    update();
   }, { passive: true });
+  // The footer already links to Contact and Donate, so the bar leaves it clear.
+  const footer = document.querySelector('.rz-footer');
+  if (footer && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { atFooter = entry.isIntersecting; update(); }).observe(footer);
+  }
   bar.addEventListener('focusin', () => bar.classList.remove('is-away'));
 };
 
