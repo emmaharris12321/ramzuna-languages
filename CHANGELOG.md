@@ -1,3 +1,16 @@
+## 2026-12-26 — Homepage visual and mobile polish
+
+- Retained every homepage section, its order, original copy, photographic gallery, artwork, brand colours, links, statistics and existing scripts. Added homepage-only refinements to the existing layout rather than replacing it.
+- Harmonised panel spacing, corner radii, subtle exterior shadows and section rhythm; improved prominent action buttons and the impact band. On phones the existing free-learning badge sits below the photo gallery, leaving its photographic controls clear.
+- Mobile teaching and participation cards use practical widths and larger tap areas; small-screen poetry uses the existing covers with wider reading space. The same three blog stories use compact illustrated rows rather than a sideways-scrolling strip. The original timeline, academic calendar and testimonial controls are retained, with a matching dark appearance for testimonials.
+- The full scholarship directory, language resource directory (including LingvoBerry), search and interior pages are identical to the Mobile Plus release. Only homepage-specific styles and identifying class hooks were changed.
+
+## 2026-12-26 — Mobile browsing continuity and clearer filtering
+
+- Scholarship results show removable active-filter chips, an Edit filters action and compact pagination above and below results on phones. Filters, search and page position are restored from the URL, so refreshed or shared links retain the selected view. The complete listing content, 323 records, visual card treatment and provider links are unchanged.
+- Selecting a language on mobile now hides the language picker until Choose another language is used. Keyboard focus is transferred to the chosen heading or previous selection, and language, topic, format and search are restored via URL parameters. A text-only resource index is available before scripting is ready or when JavaScript is unavailable, using the existing source data; all LingvoBerry and other resource links remain unchanged.
+- Global site search now keeps its URL in sync with live filters and uses larger mobile input and result-loading controls. Desktop content and the previous mobile navigation refinements are retained.
+
 ## 2026-12-26 — Mobile-first navigation and resource browsing
 
 - Improved mobile spacing and reading widths on interior pages while retaining desktop layouts, the existing illustrations and brand colours. Enlarged real navigation/consent touch targets, kept menus scrollable within the device viewport, and prevented floating actions from competing with open menus or consent controls.
