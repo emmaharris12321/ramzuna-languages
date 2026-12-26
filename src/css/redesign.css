@@ -1,0 +1,178 @@
+/* ==================================================================
+   Design refresh. Visual rules only: no content, order or SEO changes.
+   Loaded last (see Base.astro). Delete that import to revert the look.
+   ================================================================== */
+:root {
+  --rz-gutter: 1.25rem;
+  --rz-radius: 14px;
+  --rz-line: #e7ddcc;
+  --rz-stitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' shape-rendering='crispEdges'%3E%3Cpath fill='%237a222b' d='M0 0h24v12H0z'/%3E%3Cpath fill='%23f7f1e8' d='M10 2h4v2h2v2h2v0h-2v2h-2v2h-4V8H8V6H6h2V4h2zM0 5h2v2H0zM22 5h2v2h-2z'/%3E%3Cpath fill='%2338664f' d='M10 4h4v4h-4z'/%3E%3C/svg%3E");
+}
+.dark { --rz-line: #2f3b36; }
+
+/* ---------- Type ---------- */
+main :is(h1, h2, h3), .rz-footer h3 { text-wrap: balance; }
+main p { text-wrap: pretty; }
+
+/* Section labels: quiet wine text instead of a floating pill. */
+main :is(.rz-detail-head .rz-detail-badge, .home-badge),
+main section :is(div, span).inline-flex.rounded-full.px-3.py-1.text-sm.font-medium:not(li *),
+main .tm-section .tm-eyebrow {
+  padding: 0; background: transparent; color: #7a222b;
+  font-size: .875rem; font-weight: 600;
+}
+.dark main :is(.rz-detail-head .rz-detail-badge, .home-badge),
+.dark main section :is(div, span).inline-flex.rounded-full.px-3.py-1.text-sm.font-medium:not(li *),
+.dark main .tm-section .tm-eyebrow { background: transparent; color: #edb9bf; }
+main :is(#how, .bg-accent-500, .bg-primary-600) :is(.rz-detail-badge, .inline-flex.rounded-full.px-3.text-sm) { color: #fff; background: transparent; }
+
+/* ---------- Cards: one radius, a hairline, barely any shadow ---------- */
+main :is(.rounded-2xl.bg-white, .card, article.rounded-2xl, .rz-card:not(.rz-maroon), .poem) {
+  border: 1px solid var(--rz-line);
+  border-radius: var(--rz-radius);
+  box-shadow: 0 1px 2px #2a26220a;
+}
+@media (hover: hover) {
+  main :is(article.rounded-2xl, .poem) { transition: border-color .2s; }
+  main :is(article.rounded-2xl, .poem):hover { border-color: #38664f80; box-shadow: 0 6px 20px -10px #2a262240; }
+}
+
+/* ---------- Buttons ---------- */
+main :is(a, button).rounded-lg:is(.px-4, .px-5, .px-6, .px-7, .px-8):is([class*="bg-"], .border),
+main :is(.rz-button, .voices-link), #mobile-cta a { border-radius: 999px; }
+main :is(a, button).rounded-lg.shadow-lg { box-shadow: none; }
+
+/* ---------- Page banners + stitched seam ---------- */
+main > section:first-child:is(.bg-primary-600, .isolate) { position: relative; }
+main > section:first-child:is(.bg-primary-600, .isolate)::after,
+.rz-footer::before {
+  content: ''; display: block; height: 12px;
+  background: var(--rz-stitch) repeat-x center;
+}
+main > section:first-child:is(.bg-primary-600, .isolate)::after { position: absolute; inset: auto 0 0; }
+.rz-footer.rz-footer { padding-top: 0; }
+.rz-footer::before { margin-bottom: 2.5rem; }
+@media (min-width: 1024px) { .rz-footer::before { margin-bottom: 4rem; } }
+
+/* ---------- Header / menu ---------- */
+[data-mobile-menu] nav > a.block,
+[data-mobile-menu] [data-mobile-submenu-toggle] { min-height: 52px; display: flex; align-items: center; font-family: var(--rz-font-heading); font-size: 1.125rem; }
+[data-mobile-menu] nav > a.block { border-bottom: 1px solid var(--rz-line); }
+[data-mobile-menu] [data-mobile-submenu] a { min-height: 44px; display: flex; align-items: center; font-size: 1rem; }
+
+/* ---------- Home hero ---------- */
+.heritage-controls button { border-radius: 999px; min-width: 44px; }
+
+/* ---------- Mobile action bar ---------- */
+#mobile-cta { transition: transform .25s ease, visibility .25s; }
+#mobile-cta.is-away { transform: translateY(calc(100% + 1.5rem)); visibility: hidden; }
+
+@media (max-width: 1023px) {
+  body { padding-bottom: 0; }
+  body:has(#mobile-cta) .rz-footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  #mobile-cta.fixed {
+    left: .75rem; right: .75rem; bottom: calc(.625rem + env(safe-area-inset-bottom));
+    max-width: 26rem; margin-inline: auto; padding: .375rem;
+    border: 1px solid var(--rz-line); border-radius: 999px;
+    background: #fffdfaf2; box-shadow: 0 10px 30px -12px #2a262260;
+  }
+  .dark #mobile-cta.fixed { background: #111827f2; }
+  #mobile-cta > div { gap: .375rem; }
+  #mobile-cta a { padding-block: .65rem; }
+  #back-to-top { right: .875rem; width: 2.75rem; height: 2.75rem; }
+}
+
+/* ================= Phones ================= */
+@media (max-width: 639px) {
+  /* One gutter everywhere (was a mix of 82%, 88% and nested insets). */
+  #main-content.rz-spaced.rz-spaced { --rz-content-width: calc(100% - 2 * var(--rz-gutter)); --rz-comfort-pad: 1.25rem; }
+  main .home-wrap.home-wrap, .footer-shell.footer-shell { width: calc(100% - 2 * var(--rz-gutter)); max-width: none; }
+  :root { --rz-section-space: 2.75rem; }
+  main section:is(.py-16, .py-20, .py-24, .py-28) { padding-block: 2.75rem; }
+
+  main .home-section, main .tm-section { overflow-x: clip; }
+
+  /* Headings read from the left, like the text under them. */
+  main :is(.rz-detail-head, .home-head),
+  main section .mx-auto.text-center:has(> h2) { text-align: start; }
+  main section .mx-auto.text-center:has(> h2) :is(p, h2) { margin-inline: 0; }
+  main :is(.home-head, #main-content.rz-detail-page .rz-detail-head)::after,
+  main .rz-detail-head.rz-detail-head::after { margin-inline: 0; }
+  main .home-head { max-width: none; margin-bottom: 1.25rem; }
+  main header.home-head, main .tm-section .tm-head { text-align: start; }
+  main header.home-head::after, main .tm-section .tm-head::after { margin-inline: 0; }
+  main .tm-section { padding-inline: var(--rz-gutter); }
+
+  /* Banners */
+  main > section:first-child:is(.bg-primary-600, .isolate) { padding-block: 2.5rem 2.75rem; }
+  main > section:first-child:is(.bg-primary-600, .isolate).pb-20 { padding-bottom: 5rem; }
+  main > section:first-child:is(.bg-primary-600, .isolate) .container { text-align: start; }
+  main > section:first-child:is(.bg-primary-600, .isolate) .container :is(p, h1) { margin-inline: 0; }
+  main > section:first-child:is(.bg-primary-600, .isolate) nav { justify-content: flex-start; }
+
+  /* Home hero: photo edge to edge, "100% Free" sits under it, not on it. */
+  .hero-photo { margin-inline: -1rem; }
+  .hero-photo > div:first-child { border-radius: 0; box-shadow: none; }
+  .hero-photo .heritage-gallery { aspect-ratio: 1; }
+  .hero-photo .hero-free { position: static; margin: 0 1rem; border-radius: 0 0 var(--rz-radius) var(--rz-radius); box-shadow: none; border: 1px solid var(--rz-line); border-top: 0; }
+  .hero-actions > a { flex: 1 1 100%; border-radius: 999px; }
+  .hero-actions { gap: .625rem; }
+
+  /* Closing bands: full-width stacked actions */
+  main .band a.rounded-full, main section .flex-wrap > a.rounded-lg.py-3\.5 { flex: 1 1 100%; }
+
+  /* Home impact numbers: a ruled 2 x 2 ledger */
+  .impact-band ul { row-gap: 0; }
+  .impact-band li { padding-block: .875rem; }
+  .impact-band li:nth-child(even) { border-left: 1px solid #ffffff33; }
+  .impact-band li:nth-child(n+3) { border-top: 1px solid #ffffff33; }
+
+  /* Home "Get involved": full-width cards instead of two squeezed columns */
+  main .involvement-grid.involvement-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  main .involvement-grid .rz-maroon { grid-column: auto; }
+  main .involvement-grid .rz-description { font-size: 1rem; }
+
+  /* Home poems: swipe, so each poem has room to breathe */
+  main .poetry-grid.poetry-grid {
+    display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--rz-gutter)); padding: 2px var(--rz-gutter); scroll-padding-inline: var(--rz-gutter);
+  }
+  main .poetry-grid > * { flex: 0 0 82%; scroll-snap-align: start; }
+
+  /* Filter chips: one swipeable row instead of up to eight stacked ones */
+  main :is([data-blog-filters], [role="group"][aria-label="Filter by writer"]) {
+    flex-wrap: nowrap; justify-content: flex-start; gap: .5rem; overflow-x: auto; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--rz-gutter)); padding: 3px var(--rz-gutter);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--rz-gutter), #000 calc(100% - 2.5rem), transparent);
+  }
+  main :is([data-blog-filters], [role="group"][aria-label="Filter by writer"]) > * { flex: none; min-height: 44px; white-space: nowrap; }
+
+  /* Long card lists: shorter pictures, tighter rhythm */
+  main [data-category] .aspect-\[3\/2\] { aspect-ratio: 2 / 1; }
+  main [data-category] > a > div:last-child { padding: 1rem 1.125rem 1.125rem; }
+  main .mt-16.grid:has(> [data-category]) { margin-top: 1.5rem; gap: 1rem; }
+  main .rz-voices-grid { gap: 1rem; }
+
+  /* Footer */
+  .footer-group h3 { font-size: 1.125rem; }
+  .footer-nav { column-gap: 1.5rem; }
+}
+
+/* Beats the ID-level padding set in detail-pages.css */
+#main-content .rz-detail-head .rz-detail-badge { padding: 0; }
+@media (max-width: 639px) {
+  main .text-center > [dir="rtl"], main [dir="rtl"].text-center { text-align: left; }
+  #main-content.rz-detail-get-involved > section:first-child { padding-top: 0; min-height: 0; }
+  #main-content.rz-detail-get-involved > section:first-child > * { padding-top: 2.5rem; }
+}
+#main-content#main-content .rz-detail-head .rz-detail-badge { padding: 0; }
+main .tm-section .tm-head .tm-eyebrow { padding: 0; background: transparent; }
+
+/* Dark mode contrast */
+.dark main .text-gradient { background-image: linear-gradient(90deg, #a9cbb4, #edb9bf); }
+.dark main .rz-application-notice p.uppercase,
+.dark main [class*="border-l-"] > p.uppercase { color: #edb9bf; }
+
+/* The menu script swaps the icon on tap; if the tap lands on the icon, the old
+   path is detached and the "outside click" handler closes the menu again. */
+[data-mobile-toggle] svg { pointer-events: none; }

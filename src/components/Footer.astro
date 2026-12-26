@@ -142,13 +142,7 @@ const socialLinks = [
   .footer-legal a { display: flex; align-items: center; min-height: 36px; padding: .25rem 0; color: #e9d1d2; font-size: .8125rem; overflow-wrap: anywhere; }
   .rz-footer a:focus-visible { outline: 2px solid #fffdfa; outline-offset: 3px; }
   @media (hover:hover) { .rz-footer a:hover { color: white; text-decoration: underline; text-underline-offset: 4px; } .footer-social a:hover { background: #ffffff2b; } }
-  @media (pointer:coarse), (max-width:639px) { .footer-group a, .footer-legal a, a.footer-contact-line { min-height: 44px; } }
-  @media (max-width:639px) {
-    .footer-shell { width:calc(100% - 2rem); }
-    .footer-contact-line { align-items:center; }
-    .footer-contact-line svg { margin-top:0; }
-    .footer-group a, .footer-legal a { line-height:1.45; display:flex; }
-  }
+  @media (pointer:coarse) { .footer-group a, .footer-legal a, a.footer-contact-line { min-height: 44px; } }
   @media (max-width:359px) { .footer-shell { width: 92%; } .footer-nav, .footer-group:last-child ul { column-gap: .875rem; } }
   @media (min-width:640px) {
     .rz-footer { padding-top: 3.5rem; }

@@ -31,12 +31,12 @@ const sizes = '(min-width: 1280px) 560px, (min-width: 1024px) 45vw, (min-width: 
 ---
 
 <section
-  class="home-hero relative overflow-hidden bg-gradient-to-b from-primary-50 via-cream-100 to-cream-200 dark:from-gray-900 dark:via-gray-900 dark:to-gray-950"
+  class="relative overflow-hidden bg-gradient-to-b from-primary-50 via-cream-100 to-cream-200 dark:from-gray-900 dark:via-gray-900 dark:to-gray-950"
 >
-  <div class="home-hero-inner container mx-auto px-4 py-8 sm:py-16 lg:px-8 lg:py-24">
-    <div class="home-hero-grid grid items-center gap-8 sm:gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+  <div class="container mx-auto px-4 py-8 sm:py-16 lg:px-8 lg:py-24">
+    <div class="grid items-center gap-8 sm:gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
       <!-- Content -->
-      <div class="hero-copy">
+      <div>
         {
           badge && (
             <div
@@ -176,7 +176,7 @@ const sizes = '(min-width: 1280px) 560px, (min-width: 1024px) 45vw, (min-width: 
       {
         image && (
           <div
-            class="hero-media relative"
+            class="hero-photo relative"
           >
             <div class="relative overflow-hidden rounded-2xl shadow-soft-xl ring-1 ring-black/5 dark:ring-white/10">
               <div class="heritage-gallery" data-heritage-gallery aria-label="Palestinian cultural photographs">
@@ -206,7 +206,7 @@ const sizes = '(min-width: 1280px) 560px, (min-width: 1024px) 45vw, (min-width: 
               </div>
             </div>
             <!-- Floating badge -->
-            <div class="hero-free-badge absolute -bottom-5 left-4 rounded-xl bg-white p-3.5 shadow-soft-lg ring-1 ring-black/5 sm:p-4 lg:-left-6 dark:bg-gray-800 dark:ring-white/10">
+            <div class="hero-free absolute -bottom-5 left-4 rounded-xl bg-white p-3.5 shadow-soft-lg ring-1 ring-black/5 sm:p-4 lg:-left-6 dark:bg-gray-800 dark:ring-white/10">
               <div class="flex items-center gap-3">
                 <div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-100 dark:bg-primary-900/50">
                   <svg class="h-6 w-6 text-primary-600 dark:text-primary-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -7,14 +7,8 @@
   --rz-pad-card: var(--rz-comfort-pad);
   min-width: 0;
 }
-@media (max-width: 639px) {
-  #main-content.rz-spaced {
-    --rz-content-width: calc(100% - 2rem);
-    --rz-comfort-pad: clamp(1.05rem, 4vw, 1.35rem);
-  }
-}
-@media (max-width: 639px) {
-  #main-content.rz-spaced .swipe-row { --gutter: 1rem; }
+@media (max-width: 359px) {
+  #main-content.rz-spaced { --rz-content-width: 90%; }
 }
 @media (min-width: 640px) and (max-width: 899px) {
   /* Collections retain enough room for two columns on tablets. */

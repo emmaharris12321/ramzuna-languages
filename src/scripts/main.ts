@@ -469,6 +469,20 @@ const animateCounter = (el: HTMLElement, target: string): void => {
 
   requestAnimationFrame(update);
 };
+// Phone action bar: steps aside while reading down, returns on scroll up.
+const initActionBar = (): void => {
+  const bar = document.getElementById('mobile-cta');
+  if (!bar) return;
+  let last = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = Math.max(window.scrollY, 0);
+    if (Math.abs(y - last) < 8) return;
+    bar.classList.toggle('is-away', y > last && y > 120);
+    last = y;
+  }, { passive: true });
+  bar.addEventListener('focusin', () => bar.classList.remove('is-away'));
+};
+
 // Back to top
 const initBackToTop = (): void => {
   const btn = document.getElementById('back-to-top');
@@ -790,6 +804,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollSpy();
   // Keep the main heading stable for reading and assistive technology.
   initBackToTop();
+  initActionBar();
   initScrollProgress();
   initTestimonialCarousel();
 

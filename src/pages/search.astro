@@ -69,18 +69,6 @@ const categories = [...new Set(entries.map(e => e.category))].sort();
 :global(.dark) .result-title,:global(.dark) .eyebrow,:global(.dark) .result-category,:global(.dark) .clear-search,:global(.dark) .search-head h1 {color:#b8d4bf;}
 :global(.dark) .search-results,:global(.dark) .search-results li {border-color:#46534e;}
 @media(max-width:360px){.search-input-row{flex-wrap:wrap;}.search-input-row button{width:100%;}#site-search{padding:1rem;}}
-
-@media(max-width:639px) {
-  .search-input-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.5rem; }
-  #site-search input,#site-search select { min-height:48px; }
-  #site-search button[type=submit] { min-height:48px; padding-inline:.8rem; }
-  #site-search-more:not([hidden]) { display:block; width:100%; min-height:48px; }
-  .result-title { overflow-wrap:anywhere; }
-}
-@media(max-width:359px) {
-  .search-input-row { grid-template-columns:minmax(0,1fr); }
-  #site-search button[type=submit] { width:100%; }
-}
 </style>
 <script>
   import { rankSearch } from '@/scripts/search-match.mjs';
@@ -108,13 +96,10 @@ const categories = [...new Set(entries.map(e => e.category))].sort();
       empty.hidden=matches.length!==0;
       more.hidden=matches.length<=limit;
     }
-    function syncUrl(){
-      if(!input||!category)return;
-      try{const url=new URL(location.href);if(input.value.trim())url.searchParams.set('q',input.value.trim());else url.searchParams.delete('q');if(category.value)url.searchParams.set('category',category.value);else url.searchParams.delete('category');if(url.href!==location.href)history.replaceState(history.state,'',url.href);}catch{/* Search works even if history is unavailable. */}
-    }
+    function syncUrl(){if(!input||!category)return;const q=new URLSearchParams();if(input.value.trim())q.set('q',input.value.trim());if(category.value)q.set('category',category.value);history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():''));}
     let timer: ReturnType<typeof setTimeout>;
-    input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{render();syncUrl();},180);});
-    category.addEventListener('change',()=>{clearTimeout(timer);render();syncUrl();});
+    input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>render(),180);});
+    category.addEventListener('change',()=>render());
     form.addEventListener('submit',event=>{event.preventDefault();clearTimeout(timer);render();syncUrl();});
     form.addEventListener('reset',()=>{clearTimeout(timer);requestAnimationFrame(()=>{if(input&&category){input.value='';category.value='';}render();syncUrl();});});
     more.addEventListener('click',()=>{const old=limit;limit+=20;render(false);const links=results.querySelectorAll<HTMLAnchorElement>('li:not([hidden]) a');links[old]?.focus();});

@@ -1,6 +1,5 @@
 ---
 import Base from '@/layouts/Base.astro';
-import '@/css/homepage-refinements.css';
 import Hero from '@/components/sections/Hero.astro';
 import ImpactStats from '@/components/sections/ImpactStats.astro';
 import HowWeTeach from '@/components/sections/HowWeTeach.astro';
@@ -18,11 +17,11 @@ import { combinedStatus, studentStatus, teacherStatus } from '@/data/programme-s
 const page = await getHomepage();
 ---
 
-<Base mainClass="rz-home-page" title="Free English, French & German Lessons for Palestinian Students" description="Ramzunā Languages is dedicated to providing free English, French and German education to Palestinian students through level-specific drop-in sessions and one-to-one lessons.">
+<Base title="Free English, French & German Lessons for Palestinian Students" description="Ramzunā Languages is dedicated to providing free English, French and German education to Palestinian students through level-specific drop-in sessions and one-to-one lessons.">
   <Hero {...page.hero} />
   {page.impact && <ImpactStats {...page.impact} />}
   <!-- Wave Divider -->
-  <div class="home-wave relative -mt-1 text-gray-50 dark:text-gray-900" aria-hidden="true">
+  <div class="relative -mt-1 text-gray-50 dark:text-gray-900">
     <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full" preserveAspectRatio="none">
       <path d="M0 40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0V40Z" fill="currentColor" />
     </svg>

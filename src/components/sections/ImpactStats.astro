@@ -35,7 +35,7 @@ const parse = (v: string) => {
 
 <section id="impact" class="impact-band py-6 text-white lg:py-7" aria-label={title || 'Our impact'}>
   <div class="container mx-auto px-4 lg:px-8">
-    <ul class="home-impact-grid grid grid-cols-2 gap-y-5 sm:grid-cols-4 sm:divide-x sm:divide-white/20">
+    <ul class="grid grid-cols-2 gap-y-5 sm:grid-cols-4 sm:divide-x sm:divide-white/20">
       {
         items.map((item) => {
           const parsed = parse(item.value);
