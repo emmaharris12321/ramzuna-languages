@@ -1,3 +1,9 @@
+## 2026-12-26 — Refined, elevated scholarship directory
+
+- Further increased spacing between cards and gave them a fuller profile: 22–28 px corners, a stronger 5 px coloured lower rim and layered external shadows, with restrained hover elevation and reduced-motion support. White cards and green, burgundy and terracotta border accents remain.
+- Removed the inset deadline box; clearer horizontal title, deadline and funding/level/eligibility sections use simple dividers, larger typography and a stronger official-information action. Mobile keeps full-width stacked cards, wider content rail with consistent side gutters, and two-column level choices where space permits.
+- Reordered the existing search and status controls for faster access; made clear filters available without opening advanced filters. All existing scholarship data, application details, links, search/filter logic and pagination are unchanged. Only the scholarship route and this changelog are modified.
+
 ## 2026-12-26 — More generously spaced, raised scholarship cards
 
 - Enlarged the responsive gap between white horizontal scholarship rows (roughly 20–31 px at typical browser font sizes, previously 12 px).

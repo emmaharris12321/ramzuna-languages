@@ -21,9 +21,10 @@ const filters = [ ['kind','Opportunity type',[...new Set(items.map(i=>i.kind))]]
 
   <aside class="listing-policy" aria-labelledby="listing-policy-title"><h2 id="listing-policy-title">Our scholarship listing policy</h2><p>Ramzunā does not currently advertise scholarships for study in Russia, primarily because of the significant financial and banking restrictions that may prevent Palestinian students from reliably receiving financial support or transferring money internationally.</p><p>The inclusion of scholarships in any country does not constitute an endorsement of its government, political system or policies.</p><p>Ramzunā stands in solidarity with the Ukrainian people and remains committed to the freedom, safety and dignity of all people, without distinction.</p><p class="policy-source">Financial context: <a href="https://www.consilium.europa.eu/en/policies/sanctions-against-russia-explained/" target="_blank" rel="noopener noreferrer">EU sanctions explained</a> · <a href="https://ofac.treasury.gov/faqs/1202" target="_blank" rel="noopener noreferrer">Personal remittances guidance</a>.</p></aside>
   <form id="scholarship-filters" class="filters" hidden>
-    <label class="search">Search opportunities<input type="search" name="q" placeholder="Scholarship, university or country" /></label>
-    <fieldset class="academic-browse"><legend>1. Choose your study level</legend><div class="level-options"><label><input type="radio" name="level" value="" checked/><span>All opportunities</span></label>{levelGroups.map(level=><label><input type="radio" name="level" value={level}/><span>{level} <small>{items.filter(i=>browseLevels(i).includes(level)).length}</small></span></label>)}</div><label class="discipline">2. Choose your academic discipline<select name="field"><option value="">All disciplines</option>{fieldGroups.map(field=><option value={field}>{field}</option>)}</select></label><p class="browse-note">General awards are included in subject searches. Broad subject categories reflect provider descriptions; check individual eligibility. Opportunities may belong to more than one category.</p></fieldset><div class="quick"><button type="button" data-quick="Open">Open now</button><button type="button" data-quick="Upcoming">Upcoming</button><button type="button" data-quick="">All opportunities</button></div><details class="filter-more"><summary>Advanced filters</summary><div class="filter-grid">{filters.map(([name,label,values]) => <label>{label}<select name={String(name)}><option value="">All</option>{(values as string[]).sort().map(value=><option value={value}>{value}</option>)}</select></label>)}
-    <button type="reset">Clear filters</button></div></details>
+    <div class="filter-top"><label class="search">Search opportunities<input type="search" name="q" placeholder="Scholarship, university or country" /></label><div class="quick" role="group" aria-label="Application status"><button type="button" data-quick="Open">Open now</button><button type="button" data-quick="Upcoming">Upcoming</button><button type="button" data-quick="">All opportunities</button></div></div>
+    <fieldset class="academic-browse"><legend>Study level</legend><div class="level-options"><label><input type="radio" name="level" value="" checked/><span>All opportunities</span></label>{levelGroups.map(level=><label><input type="radio" name="level" value={level}/><span>{level} <small>{items.filter(i=>browseLevels(i).includes(level)).length}</small></span></label>)}</div><label class="discipline">Academic discipline<select name="field"><option value="">All disciplines</option>{fieldGroups.map(field=><option value={field}>{field}</option>)}</select></label><p class="browse-note">General awards are included in subject searches. Broad subject categories reflect provider descriptions; check individual eligibility. Opportunities may belong to more than one category.</p></fieldset><details class="filter-more"><summary>Advanced filters</summary><div class="filter-grid">{filters.map(([name,label,values]) => <label>{label}<select name={String(name)}><option value="">All</option>{(values as string[]).sort().map(value=><option value={value}>{value}</option>)}</select></label>)}
+    </div></details>
+    <button class="reset-filters" type="reset">Clear filters</button>
   </form>
   <p id="result-count" role="status" aria-live="polite">{items.length} listings</p>
   <div class="listing-grid" id="scholarship-results">
@@ -38,7 +39,7 @@ const filters = [ ['kind','Opportunity type',[...new Set(items.map(i=>i.kind))]]
       </div>
       <div class="listing-footer">
         <details class="listing-details"><summary>Eligibility &amp; application details <span class="detail-chevron" aria-hidden="true"></span></summary><p>{item.note}</p><p><strong>Field:</strong> {item.fields.join(', ')}</p>{item.review && <p class="review">{item.review}</p>}</details>
-        <a class="official" href={item.url} target="_blank" rel="noopener noreferrer">Further information <span aria-hidden="true">↗</span></a>
+        <a class="official" href={item.url} target="_blank" rel="noopener noreferrer">View opportunity <span aria-hidden="true">↗</span></a>
       </div>
     </article>)}
   </div>
@@ -89,123 +90,168 @@ function refreshStatuses(){const now=new Date();for(const card of cards){const s
 form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.addEventListener('click',()=>{const select=form.querySelector<HTMLSelectElement>('select[name="status"]');if(select){select.value=button.dataset.quick||'';update(true);}})); refreshStatuses();setInterval(refreshStatuses,60000);form.hidden=false; form.addEventListener('input',()=>update(true)); form.addEventListener('change',()=>update(true)); form.addEventListener('submit',e=>e.preventDefault()); form.addEventListener('reset',()=>requestAnimationFrame(()=>update(true))); update(); }
 </script>
 <style>
-/* Scope the white canvas to the scholarships route; dark mode remains dark. */
+/* White, elevated scholarship directory. Shared site typography and brand palette are retained. */
 :global(#main-content.rz-detail-scholarships) { background:#fff; }
 :global(.dark #main-content.rz-detail-scholarships) { background:#18211e; }
-.directory { max-width:1200px; color:#202832; --directory-surface:#fff; --rz-extension-paper:var(--directory-surface); --rz-detail-card-gap:clamp(1.25rem,2.4vw,1.9rem); --line:var(--rz-extension-line); --paper:var(--directory-surface); --green:var(--rz-extension-green); --accent:var(--rz-extension-accent); --muted:#53625b; }
-.directory .listing { --rz-editorial-pad:var(--listing-pad); --rz-editorial-title:clamp(1.05rem,1rem + .35vw,1.3rem); --rz-editorial-radius:20px; }
-:global(#main-content.rz-detail-scholarships) .listing { border-inline-start-color:var(--accent); }
-.intro { max-width:760px; margin:24px 0; }
-.intro h1 { font-family:var(--rz-font-heading); font-size:clamp(2rem,4vw,3.25rem); line-height:1.2; margin:10px 0 16px; }
-.eyebrow,.back { color:var(--accent); font-weight:600; }
+:global(#main-content.rz-detail-scholarships.rz-spaced) > .directory.container {
+  width:calc(100% - clamp(2rem,6vw,4rem)); max-width:1120px;
+  padding-inline:0; margin-inline:auto;
+}
+.directory {
+  max-width:1120px; color:#202832;
+  --directory-surface:#fff; --rz-extension-paper:var(--directory-surface);
+  --rz-detail-card-gap:clamp(1.9rem,3.8vw,2.7rem);
+  --line:var(--rz-extension-line); --paper:var(--directory-surface);
+  --green:var(--rz-extension-green); --accent:var(--rz-extension-accent); --muted:#53625b;
+  --rz-editorial-radius:20px;
+}
+.back { color:var(--accent); font-weight:600; text-decoration:none; }
+.back:hover { text-decoration:underline; text-underline-offset:3px; }
+.intro { max-width:760px; margin:clamp(1.5rem,3vw,2.25rem) 0 1.75rem; }
+.intro h1 { font-family:var(--rz-font-heading); font-size:clamp(2rem,4vw,3.25rem); line-height:1.15; margin:10px 0 16px; text-wrap:balance; }
+.eyebrow { color:var(--accent); font-weight:600; font-size:.875rem; }
 .intro p,.listing p { line-height:1.6; }
-.overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border:1px solid var(--line); margin:24px 0; overflow:hidden; }
-.overview div { padding:1rem clamp(.625rem,2vw,1.25rem); display:grid; align-content:start; gap:4px; min-width:0; }
-.overview div+div { border-left:1px solid var(--line); }
-.overview strong { font-size:clamp(1.4rem,2.5vw,1.8rem); color:var(--accent); line-height:1.2; }
-.overview span { font-size:.85rem; color:var(--muted); overflow-wrap:anywhere; }
-.notice { border-left:3px solid var(--accent); padding:12px 16px; margin:24px 0; font-size:.85rem; }
-.listing-policy { border:1px solid var(--line); margin:24px 0; font-size:.875rem; line-height:1.65; }
-.listing-policy h2 { font-family:inherit; font-size:1rem; font-weight:600; color:var(--accent); margin:0 0 8px; }
-.listing-policy p+p { margin-top:8px; }
+.intro > p:last-child { color:var(--muted); font-size:1.05rem; }
+.overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border:1px solid var(--line); margin:1.75rem 0; overflow:hidden; }
+.overview div { padding:clamp(1rem,2.3vw,1.6rem); display:grid; align-content:start; gap:.3rem; min-width:0; }
+.overview div+div { border-inline-start:1px solid var(--line); }
+.overview strong { font-family:var(--rz-font-heading); font-size:clamp(1.65rem,3vw,2.25rem); color:var(--accent); line-height:1.1; font-variant-numeric:tabular-nums; }
+.overview span { font-size:.875rem; color:var(--muted); overflow-wrap:anywhere; }
+.notice { border-inline-start:3px solid var(--accent); padding:.25rem 0 .25rem 1rem; margin:1.75rem 0; font-size:.875rem; line-height:1.65; color:var(--muted); }
+.listing-policy { border:1px solid var(--line); margin:1.75rem 0 2rem; font-size:.875rem; line-height:1.65; }
+:global(#main-content.rz-detail-scholarships) .listing-policy h2 { font-family:inherit; font-size:1rem; font-weight:650; color:var(--accent); margin:0 0 .6rem; }
+.listing-policy p+p { margin-top:.5rem; }
 .policy-source { font-size:.8rem; }
 .policy-source a { text-decoration:underline; color:var(--accent); overflow-wrap:anywhere; }
-.filters { border:1px solid var(--line); margin:24px 0; }
-.filters label { display:grid; gap:6px; font-weight:600; min-width:0; }
-.filters input,.filters select,.filters button { width:100%; min-width:0; padding:10px; border:1px solid #aeb9b2; border-radius:8px; background:transparent; color:inherit; font:inherit; }
-.filters button { align-self:end; cursor:pointer; }
-.filters .search { margin-bottom:14px; }
-.filters input:not([type="radio"]),.filters select { min-height:46px; }
-.quick { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
-.quick button { width:auto; padding:8px 14px; font-size:.875rem; border-radius:20px; }
+
+/* Search and status first; the level and subject controls remain easy to find. */
+.filters { border:1px solid var(--line); margin:2rem 0 2.25rem; display:grid; gap:1.25rem; }
+.filters label { display:grid; gap:.45rem; font-weight:600; min-width:0; }
+.filters input,.filters select,.filters button { width:100%; min-width:0; padding:.7rem .85rem; border:1px solid #aeb9b2; border-radius:12px; background:var(--directory-surface); color:inherit; font:inherit; }
+.filters button { cursor:pointer; }
+.filters input:not([type="radio"]),.filters select { min-height:48px; }
+.filters .search input { font-weight:400; }
+.filter-top { display:grid; grid-template-columns:minmax(0,1fr); align-items:end; gap:.9rem 1.25rem; }
+.quick { display:flex; flex-wrap:wrap; gap:.55rem; }
+.quick button { width:auto; padding:.6rem 1rem; font-size:.875rem; border-radius:999px; font-weight:550; }
 .quick button[aria-pressed=true] { background:#38664f; color:white; border-color:#38664f; }
-.filter-more summary { cursor:pointer; font-weight:600; font-size:.875rem; color:var(--accent); display:list-item; align-content:center; }
-.filter-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:12px; margin-top:16px; }
-.academic-browse { border:0; padding:0; margin:0 0 20px; min-width:0; }
-.academic-browse legend { font-weight:600; margin-bottom:10px; }
-.level-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:8px; margin-bottom:18px; }
+.filter-more { min-width:0; border-top:1px solid var(--line); padding-top:.35rem; }
+.filter-more summary { cursor:pointer; font-weight:600; font-size:.925rem; color:var(--accent); display:list-item; align-content:center; }
+.filter-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:1rem; margin:.6rem 0; }
+.academic-browse { border:0; padding:0; margin:0; min-width:0; }
+.academic-browse legend { font-weight:650; margin-bottom:.65rem; }
+.level-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:.65rem; margin-bottom:1.25rem; }
 .level-options label { position:relative; cursor:pointer; }
 .level-options input { position:absolute; opacity:0; width:1px; height:1px; min-height:0; }
-.level-options span { display:flex; align-items:center; justify-content:space-between; gap:8px; border:1px solid #aeb9b2; border-radius:8px; padding:10px; font-size:.875rem; height:100%; }
-.level-options small { font-weight:400; flex:none; }
+.level-options span { display:flex; align-items:center; justify-content:space-between; gap:.5rem; border:1px solid #aeb9b2; border-radius:12px; padding:.65rem .8rem; font-size:.875rem; height:100%; line-height:1.35; }
+.level-options small { font-weight:400; flex:none; font-variant-numeric:tabular-nums; }
 .level-options input:checked+span { background:#38664f; color:white; border-color:#38664f; }
 .level-options input:focus-visible+span { outline:2px solid var(--accent); outline-offset:3px; }
 .discipline { max-width:480px; }
-.browse-note { font-size:.8rem; margin-top:8px; color:var(--muted); }
+.browse-note { font-size:.8rem; margin-top:.6rem; color:var(--muted); line-height:1.5; }
+.filters .reset-filters { width:auto; justify-self:start; color:var(--accent); font-weight:600; font-size:.875rem; min-height:44px; margin-top:-.6rem; }
+.filters .reset-filters:hover { border-color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+@media (min-width:1000px) { .filter-top { grid-template-columns:minmax(0,1fr) auto; } }
 
-/* A white, full-width directory with restrained Ramzunā colour accents.
-   Natural card heights prevent long programme names and eligibility text from clipping. */
-.listing-grid { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:var(--rz-detail-card-gap); margin:22px 0 40px; }
-.listing {
+/* Card geometry: continuous white surface, tinted outline, coloured lower rim,
+   physically raised shadow. The deadline is deliberately not an inset box. */
+.listing-grid { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:var(--rz-detail-card-gap); margin:1.25rem 0 3rem; }
+.directory .listing {
   --line:var(--sch-line); --accent:var(--sch-ink); --rz-extension-line:var(--sch-line);
   --rz-extension-paper:var(--directory-surface);
-  --listing-pad:clamp(1.05rem,2vw,1.65rem);
-  display:flex; flex-direction:column; gap:1rem; min-width:0;
-  padding:var(--listing-pad); border:1px solid var(--line); border-inline-start:4px solid var(--accent); border-block-end-width:3px;
-  border-radius:20px; background:var(--directory-surface);
-  /* External shadows and a thicker lower edge give the white card a raised,
-     softly rounded profile rather than a recessed or hollow look. */
-  box-shadow:0 4px 0 -2px var(--sch-line), 0 12px 24px -11px #20283232, 0 2px 5px #2028320a;
+  --listing-pad:clamp(1.15rem,2.8vw,2rem);
+  --rz-editorial-pad:var(--listing-pad); --rz-editorial-title:clamp(1.175rem,1.03rem + .55vw,1.48rem);
+  --rz-editorial-radius:clamp(22px,2.5vw,28px);
+  --raised-edge:var(--sch-ink);
+  --raised-edge:color-mix(in srgb,var(--sch-ink) 60%,var(--sch-line));
+  display:flex; flex-direction:column; gap:1.25rem; min-width:0;
+  padding:var(--listing-pad); border:1.5px solid var(--line);
+  border-inline-start:4px solid var(--raised-edge); border-block-end:5px solid var(--raised-edge);
+  border-radius:var(--rz-editorial-radius); background:var(--directory-surface);
+  box-shadow:0 9px 0 -7px var(--sch-line),0 16px 27px -14px #25342b46,0 5px 12px -5px #25342b20;
 }
-.listing-main { display:grid; grid-template-columns:minmax(0,1fr); gap:.875rem; align-items:start; min-width:0; }
-.listing-heading { display:grid; align-content:start; gap:.5rem; min-width:0; }
-.listing h2 { font-family:var(--rz-font-heading); font-size:clamp(1.05rem,1rem + .35vw,1.3rem); color:inherit; line-height:1.35; margin:0; overflow-wrap:anywhere; }
-.meta { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .55rem; color:var(--muted); font-size:.8rem; line-height:1.45; }
+/* The common detail-page border-color rule must not flatten the coloured rim. */
+:global(#main-content.rz-detail-scholarships) .listing { border-inline-start-color:var(--raised-edge); border-block-end-color:var(--raised-edge); }
+.listing-main { display:grid; grid-template-columns:minmax(0,1fr); gap:1.1rem; align-items:stretch; min-width:0; }
+.listing-heading { display:grid; align-content:start; gap:.65rem; min-width:0; }
+.listing h2 { font-family:var(--rz-font-heading); font-size:var(--rz-editorial-title); font-weight:650; color:inherit; line-height:1.3; margin:0; overflow-wrap:anywhere; text-wrap:pretty; }
+.meta { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem .6rem; color:var(--muted); font-size:.85rem; line-height:1.45; }
 .meta > span:first-child { min-width:0; overflow-wrap:anywhere; }
-.application-status { flex:0 1 auto; max-width:100%; font-size:.75rem; line-height:1.35; font-weight:600; border:1px solid #adb8b0; border-radius:999px; padding:.2rem .55rem; background:transparent; overflow-wrap:anywhere; color:#53625b; }
+.application-status { display:inline-flex; align-items:center; gap:.35rem; flex:0 1 auto; max-width:100%; font-size:.75rem; line-height:1.35; font-weight:650; border:1px solid #adb8b0; border-radius:999px; padding:.24rem .6rem; background:transparent; overflow-wrap:anywhere; color:#53625b; }
+.application-status::before { content:""; width:.4rem; height:.4rem; flex:none; border-radius:50%; background:currentColor; }
 .listing[data-status="Open"] .application-status { color:#286044; border-color:#83af92; }
 .listing[data-status="Upcoming"] .application-status { color:#77551c; border-color:#c3a46b; }
 .listing[data-status="Closed"] .application-status { color:#626a64; border-color:#adb8b0; }
-.deadline-block { display:flex; align-items:flex-start; gap:.55rem; border:1px solid var(--line); border-radius:9px; padding:.7rem; background:transparent; color:var(--accent); min-width:0; }
-.deadline-icon { width:1.125rem; height:1.125rem; flex:none; margin-top:.1rem; }
+.deadline-block { display:flex; align-items:flex-start; gap:.65rem; color:var(--accent); min-width:0; border-top:1px solid var(--line); padding-top:1rem; }
+.deadline-icon { width:1.3rem; height:1.3rem; flex:none; margin-top:.05rem; }
 .deadline-block > div { min-width:0; }
-.deadline-label { display:block; font-size:.75rem; color:var(--muted); line-height:1.4; }
-.deadline-block .deadline { font-size:.9rem; font-weight:600; line-height:1.45; margin:.2rem 0 0; overflow-wrap:anywhere; }
-.essentials { display:grid; grid-template-columns:minmax(4.5rem,32%) minmax(0,1fr); gap:.25rem .65rem; font-size:.825rem; line-height:1.45; margin:0; min-width:0; }
-.essentials :is(dt,dd) { padding:.2rem 0; margin:0; min-width:0; overflow-wrap:anywhere; }
-.essentials dt { color:var(--muted); font-weight:400; }
+.deadline-label { display:block; font-size:.8rem; color:var(--muted); line-height:1.3; font-weight:500; }
+.deadline-block .deadline { font-size:clamp(1rem,.95rem + .23vw,1.15rem); font-weight:620; line-height:1.45; margin:.3rem 0 0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.essentials { display:grid; grid-template-columns:minmax(4.5rem,31%) minmax(0,1fr); gap:.45rem .75rem; font-size:.9rem; line-height:1.5; margin:0; min-width:0; border-top:1px solid var(--line); padding-top:1rem; align-content:start; }
+.essentials :is(dt,dd) { padding:0; margin:0; min-width:0; overflow-wrap:anywhere; }
+.essentials dt { color:var(--muted); font-size:.825rem; font-weight:500; }
 .essentials dd { font-weight:500; }
-.listing-footer { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.35rem .875rem; align-items:start; border-top:1px solid var(--line); padding-top:.65rem; min-width:0; }
+.listing-footer { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.65rem 1.25rem; align-items:start; border-top:1px solid var(--line); padding-top:1rem; min-width:0; }
 .listing-details { min-width:0; }
-.listing-details summary { display:flex; align-items:center; justify-content:flex-start; gap:.65rem; color:var(--accent); font-weight:600; font-size:.85rem; line-height:1.45; list-style:none; cursor:pointer; padding:.25rem 0; min-height:44px; }
+.listing-details summary { display:flex; align-items:center; justify-content:flex-start; gap:.75rem; color:var(--accent); font-weight:600; font-size:.91rem; line-height:1.45; list-style:none; cursor:pointer; padding:.4rem 0; min-height:44px; }
 .listing-details summary::-webkit-details-marker { display:none; }
+.listing-details summary:hover { text-decoration:underline; text-underline-offset:3px; }
 .detail-chevron { width:.5rem; height:.5rem; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg); flex:none; margin-right:.2rem; }
 .listing-details[open] .detail-chevron { transform:rotate(225deg); }
-.listing-details p { margin:.6rem 0; font-size:.875rem; overflow-wrap:anywhere; }
-.listing .review { font-size:.8rem; color:var(--muted); }
-.listing a.official { display:flex; justify-content:space-between; align-items:center; gap:.7rem; border:1px solid var(--accent); border-radius:8px; padding:.5rem .75rem; font-size:.85rem; line-height:1.45; color:var(--accent); background:transparent; font-weight:600; text-decoration:none; min-width:0; }
-.official span { flex:none; }
+.listing-details p { margin:.6rem 0; font-size:.925rem; overflow-wrap:anywhere; max-width:75ch; }
+.listing .review { font-size:.85rem; color:var(--muted); }
+.listing a.official { display:flex; justify-content:space-between; align-items:center; gap:1rem; border:1px solid var(--accent); border-block-end-width:3px; border-radius:12px; padding:.65rem 1rem; font-size:.9rem; line-height:1.45; color:var(--accent); background:var(--directory-surface); font-weight:650; text-decoration:none; min-width:0; min-height:46px; }
+.official span { flex:none; font-size:1.05em; }
 .listing a.official:hover { background:var(--sch-tint); text-decoration:underline; text-underline-offset:3px; }
 .listing-footer:has(.listing-details[open]) .listing-details { grid-column:1/-1; }
 .listing-footer:has(.listing-details[open]) .official { grid-column:2; justify-self:end; }
 @media(min-width:640px) {
-  .listing-main { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:.85rem 1rem; }
-  .essentials { grid-column:1/-1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.25rem .85rem; }
+  .listing-main { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:1.2rem 1.5rem; }
+  .deadline-block { border-top:0; padding-top:0; border-inline-start:1px solid var(--line); padding-inline-start:1.25rem; }
+  .essentials { grid-column:1/-1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.3rem 1.25rem; }
   .essentials dt { grid-row:1; }
   .essentials dd { grid-row:2; }
   .essentials :is(dt,dd):nth-child(1),.essentials :is(dt,dd):nth-child(2) { grid-column:1; }
   .essentials :is(dt,dd):nth-child(3),.essentials :is(dt,dd):nth-child(4) { grid-column:2; }
   .essentials :is(dt,dd):nth-child(5),.essentials :is(dt,dd):nth-child(6) { grid-column:3; }
 }
-@media(min-width:920px) {
-  .listing-main { grid-template-columns:minmax(0,1.25fr) minmax(0,.82fr) minmax(0,1.08fr); gap:1.4rem; }
-  .essentials { grid-column:auto; grid-template-columns:minmax(4.5rem,30%) minmax(0,1fr); gap:.2rem .65rem; border-inline-start:1px solid var(--line); padding-inline-start:1rem; }
+@media(min-width:960px) {
+  .listing-main { grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr) minmax(0,1.15fr); gap:1.5rem; }
+  .essentials { grid-column:auto; grid-template-columns:minmax(4.5rem,31%) minmax(0,1fr); gap:.4rem .7rem; border-top:0; padding-top:0; border-inline-start:1px solid var(--line); padding-inline-start:1.25rem; }
   .essentials :is(dt,dd):nth-child(n) { grid-row:auto; grid-column:auto; }
 }
 @media(max-width:639px) {
+  .directory .listing { gap:1rem; }
   .listing-footer { grid-template-columns:minmax(0,1fr); }
   .listing-footer:has(.listing-details[open]) .official { grid-column:1; justify-self:stretch; }
+  .listing a.official { width:100%; }
+  .quick button { padding:.55rem .8rem; }
 }
+/* A wider rail makes two level choices per row practical on ordinary phones. */
+@media(min-width:360px) and (max-width:639px) {
+  :global(#main-content.rz-spaced.rz-detail-scholarships) .level-options { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  .level-options span { font-size:.8rem; padding:.6rem; }
+}
+@media(max-width:359px) {
+  .essentials { grid-template-columns:minmax(0,1fr); gap:.25rem; }
+  .essentials dd+dt { margin-top:.5rem; }
+  .overview span { font-size:.8rem; }
+}
+@media(hover:hover) and (pointer:fine) {
+  .directory .listing { transition:box-shadow .18s ease,transform .18s ease; }
+  .directory .listing:hover { transform:translateY(-2px); box-shadow:0 11px 0 -9px var(--sch-line),0 21px 34px -15px #25342b50,0 6px 13px -5px #25342b26; }
+}
+@media(prefers-reduced-motion:reduce) { .directory .listing { transition:none; } .directory .listing:hover { transform:none; } }
 .directory :is(a,button,input,select,summary):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-.pagination { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:24px 0 36px; }
-.pagination :global(button) { min-width:42px; min-height:44px; padding:8px 12px; border:1px solid #aeb9b2; border-radius:8px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+.pagination { display:flex; flex-wrap:wrap; justify-content:center; gap:.55rem; margin:2rem 0 2.5rem; }
+.pagination :global(button) { min-width:42px; min-height:44px; padding:.5rem .75rem; border:1px solid #aeb9b2; border-radius:10px; background:var(--directory-surface); color:inherit; font:inherit; cursor:pointer; }
 .pagination :global(button[aria-current="page"]) { background:#38664f; color:white; border-color:#38664f; font-weight:600; }
 .pagination :global(button:disabled) { opacity:.45; cursor:default; }
-#result-count { scroll-margin-top:100px; color:var(--muted); font-size:.9375rem; }
+#result-count { scroll-margin-top:100px; color:var(--muted); font-size:1rem; font-weight:550; font-variant-numeric:tabular-nums; margin:0; }
+#no-results { padding:1.5rem 0; color:var(--muted); }
 [hidden] { display:none!important; }
-@media(max-width:480px) { .level-options { grid-template-columns:repeat(2,minmax(0,1fr)); } .level-options span { padding:8px; font-size:.8rem; } }
 :global(.dark) .directory { color:#f5f5f4; --muted:#c2ccc4; --directory-surface:#202a27; }
-:global(.dark) .directory .listing { box-shadow:0 4px 0 -2px var(--sch-line), 0 12px 24px -10px #00000080, 0 2px 5px #00000026; }
+:global(.dark) .directory .listing { --raised-edge:var(--sch-line); --raised-edge:color-mix(in srgb,var(--sch-ink) 36%,var(--sch-line)); box-shadow:0 9px 0 -7px var(--sch-line),0 16px 27px -12px #000000a0,0 5px 12px -5px #00000050; }
 :global(.dark) .listing .application-status { background:transparent; color:#d5dcd6; border-color:#56615a; }
 :global(.dark) .listing[data-status="Open"] .application-status { background:transparent; color:#c7e5d0; border-color:#566c5e; }
 :global(.dark) .listing[data-status="Upcoming"] .application-status { background:transparent; color:#f5dc9d; border-color:#716346; }
