@@ -241,33 +241,33 @@ const resources = sections.flatMap(section => section.groups.flatMap(group =>
     <div class="container mx-auto max-w-5xl px-4 lg:px-8">
 
       <!-- Step 1 -->
-      <div class="mx-auto max-w-2xl text-center">
+      <div class="lang-picker-intro mx-auto max-w-2xl text-center">
         <h2 class="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Choose a language</h2>
         <p class="mt-3 text-base text-gray-600 dark:text-gray-400">Select a language to see websites, videos and podcasts for it. Everything opens in a new tab.</p>
       </div>
 
-      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="group" aria-label="Choose a language">
+      <div class="lang-picker-grid mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="group" aria-label="Choose a language">
         {collections.map((collection, i) => {
           const items = resources.filter(r => r.collection === collection);
           const count = (f: Format) => items.filter(r => r.format === f).length;
           return (
             <button type="button" data-collection-filter={collection} aria-pressed="false"
               class="rz-illustrated-card lang-card group flex flex-col overflow-hidden rounded-2xl bg-white text-left shadow-sm transition-all hover:-translate-y-1 hover:shadow-soft-lg dark:bg-gray-800">
-              <span class="block aspect-[2/1] overflow-hidden bg-primary-700">
+              <span class="lang-illustration block aspect-[2/1] overflow-hidden bg-primary-700">
                 <img src={`/assets/img/lang-art/${collection.toLowerCase()}.svg`} alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </span>
-              <span class="flex flex-1 flex-col p-6">
-                <span class="flex items-baseline justify-between gap-3">
+              <span class="lang-card-body flex flex-1 flex-col p-6">
+                <span class="lang-card-heading flex items-baseline justify-between gap-3">
                   <span class="text-xl font-semibold text-gray-900 dark:text-white">{collection}</span>
                   <span class="text-base sm:text-sm text-gray-500 dark:text-gray-400">{items.length} resources</span>
                 </span>
-                <span class="mt-2 flex-1 text-gray-600 dark:text-gray-400">{langCards[collection].blurb}</span>
-                <span class="mt-4 flex flex-wrap gap-2">
+                <span class="lang-card-description mt-2 flex-1 text-gray-600 dark:text-gray-400">{langCards[collection].blurb}</span>
+                <span class="lang-card-formats mt-4 flex flex-wrap gap-2">
                   {(['Website', 'Video', 'Podcast'] as Format[]).filter(f => count(f) > 0).map(f => (
                     <span class={`format-badge format-${f.toLowerCase()}`}><span aria-hidden="true">{formatIcon[f]}</span> {count(f)} {f === 'Website' ? (count(f) === 1 ? 'website' : 'websites') : f === 'Video' ? (count(f) === 1 ? 'video' : 'videos') : (count(f) === 1 ? 'podcast' : 'podcasts')}</span>
                   ))}
                 </span>
-                <span class:list={['mt-5 inline-flex w-fit items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors', i % 2 === 0 ? 'bg-primary-600 group-hover:bg-primary-700' : 'bg-accent-600 group-hover:bg-accent-700']}>
+                <span class:list={['lang-card-action mt-5 inline-flex w-fit items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors', i % 2 === 0 ? 'bg-primary-600 group-hover:bg-primary-700' : 'bg-accent-600 group-hover:bg-accent-700']}>
                   Open {collection} resources <span aria-hidden="true">→</span>
                 </span>
               </span>
@@ -276,20 +276,33 @@ const resources = sections.flatMap(section => section.groups.flatMap(group =>
         })}
       </div>
 
+      <section class="offline-language-directory" aria-label="Language resource links">
+          <p>Browse the resource links by language.</p>
+          {sections.map(section => (
+            <details><summary>{section.collection}</summary>
+              {section.groups.map(group => (
+                <div><h3>{group.name}</h3><ul>{group.entries.flatMap(entry => entry.links.map(resource => (
+                  <li><a href={resource.url} target="_blank" rel="noopener noreferrer">{entry.name ? `${entry.name} · ${resource.title}` : resource.title}</a>{resource.description && <p>{resource.description}</p>}</li>
+                )))}</ul></div>
+              ))}
+            </details>
+          ))}
+      </section>
+
       <!-- Step 2: the chosen language -->
       <div id="language-panel" class="mt-14 scroll-mt-28" aria-live="polite">
         <p data-lang-hint class="text-center text-gray-500 dark:text-gray-400">Resources for your language will appear here.</p>
 
         <div data-lang-panel hidden>
-          <div class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm sm:flex-row dark:bg-gray-800">
-            <div class="flex flex-1 flex-col justify-center gap-2 p-6 sm:p-8">
+          <div class="lang-panel-summary flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm sm:flex-row dark:bg-gray-800">
+            <div class="lang-panel-copy flex flex-1 flex-col justify-center gap-2 p-6 sm:p-8">
               <button type="button" data-lang-clear class="w-fit text-sm font-medium text-primary-700 underline-offset-2 hover:underline dark:text-primary-300">← Choose another language</button>
-              <h2 data-lang-title class="font-display text-3xl font-semibold text-gray-900 dark:text-white"></h2>
+              <h2 data-lang-title tabindex="-1" class="font-display text-3xl font-semibold text-gray-900 dark:text-white"></h2>
               {collections.map(collection => (
                 <p data-lang-blurb={collection} hidden class="text-gray-600 dark:text-gray-400">{langCards[collection].blurb}</p>
               ))}
             </div>
-            <div class="aspect-[2/1] bg-primary-700 sm:w-[26rem] sm:flex-shrink-0">
+            <div class="lang-panel-image aspect-[2/1] bg-primary-700 sm:w-[26rem] sm:flex-shrink-0">
               {collections.map(collection => (
                 <img data-lang-banner={collection} hidden src={`/assets/img/lang-art/${collection.toLowerCase()}.svg`} alt="" class="h-full w-full object-cover" />
               ))}
@@ -347,8 +360,8 @@ const resources = sections.flatMap(section => section.groups.flatMap(group =>
                         <li data-resource data-group={resource.group} data-format={resource.format}
                           data-search-text={`${entry.name} ${resource.title} ${section.collection} ${resource.group} ${resource.format} ${resource.description}`.toLowerCase()}>
                           <a href={resource.url} target="_blank" rel="noopener noreferrer"
-                            class="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 dark:hover:bg-primary-900/20">
-                            <span class="min-w-0 flex-1">
+                            class="resource-link group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 dark:hover:bg-primary-900/20">
+                            <span class="resource-copy min-w-0 flex-1">
                               <span class="block font-medium text-gray-900 group-hover:text-primary-700 dark:text-white dark:group-hover:text-primary-300">
                                 {entry.name ? `${entry.name} · ${resource.title}` : resource.title}
                               </span>
@@ -359,8 +372,8 @@ const resources = sections.flatMap(section => section.groups.flatMap(group =>
                                 <span class="block text-base sm:text-sm text-gray-500 dark:text-gray-400">Also for: {resource.group}</span>
                               )}
                             </span>
-                            <span class={`format-badge format-${resource.format.toLowerCase()}`}><span aria-hidden="true">{formatIcon[resource.format]}</span> {resource.format}</span>
-                            <span class="hidden w-16 flex-shrink-0 text-right text-sm font-medium text-primary-700 sm:block dark:text-primary-300">Open <span aria-hidden="true">↗</span></span>
+                            <span class={`resource-format format-badge format-${resource.format.toLowerCase()}`}><span aria-hidden="true">{formatIcon[resource.format]}</span> {resource.format}</span>
+                            <span class="resource-open hidden w-16 flex-shrink-0 text-right text-sm font-medium text-primary-700 sm:block dark:text-primary-300">Open <span aria-hidden="true">↗</span></span>
                             <span class="sr-only">(opens in a new tab)</span>
                           </a>
                         </li>
@@ -413,6 +426,55 @@ const resources = sections.flatMap(section => section.groups.flatMap(group =>
   :global(.dark) .format-video { background: rgba(122, 34, 43, 0.35); color: #f5e9e9; }
   :global(.dark) .format-podcast { background: rgba(239, 228, 207, 0.15); color: #efe4cf; }
   :global(.dark) .format-pdf, :global(.dark) .format-document { background: #374151; color: #d1d5db; }
+
+  @media (max-width:639px) {
+    .lang-picker-grid { margin-top:1.25rem; gap:.85rem; }
+    /* Keep the established illustrations as thumbnails, not full-width hero images. */
+    .lang-card { display:grid; grid-template-columns:clamp(64px,19vw,84px) minmax(0,1fr); align-items:stretch; text-align:start; border-radius:16px; }
+    .lang-card .lang-illustration { aspect-ratio:auto; min-width:0; height:100%; }
+    :global(#main-content.rz-detail-language-resources) .lang-card .lang-card-body { padding:.85rem .8rem; min-width:0; }
+    .lang-card-heading { flex-wrap:wrap; gap:.15rem .5rem; align-items:baseline; }
+    .lang-card-heading > span:first-child { font-size:1.05rem; line-height:1.3; }
+    .lang-card-heading > span:last-child { font-size:.8rem; line-height:1.3; }
+    .lang-card-description { margin-top:.3rem; font-size:.875rem; line-height:1.4; overflow-wrap:anywhere; }
+    .lang-card-formats, .lang-card-action { display:none; }
+    #language-panel { margin-top:2rem; scroll-margin-top:.5rem; }
+    .lang-panel-summary { display:grid; grid-template-columns:minmax(0,1fr) clamp(64px,20vw,84px); min-width:0; }
+    .lang-panel-copy { padding:1rem; min-width:0; }
+    .lang-panel-copy [data-lang-clear] { min-height:44px; text-align:start; }
+    .lang-panel-copy [data-lang-title] { font-size:1.4rem; line-height:1.25; overflow-wrap:anywhere; }
+    .lang-panel-copy [data-lang-blurb] { font-size:.875rem; line-height:1.45; }
+    .lang-panel-image { min-width:0; height:100%; aspect-ratio:auto; }
+    [data-start-here] > a { min-height:44px; width:100%; }
+    .topic-chip { min-height:44px; padding:.45rem .8rem; text-wrap:pretty; }
+    [data-format-filter], [data-search] { min-height:48px; }
+    [data-reset] { min-height:44px; }
+    /* A whole-width title/description with a second line for format and action. */
+    .rz-resource-list .resource-link { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.5rem .75rem; align-items:center; padding:.95rem; min-height:56px; }
+    .resource-copy { grid-column:1/-1; width:100%; min-width:0; overflow-wrap:anywhere; }
+    .resource-format { justify-self:start; }
+    .resource-open { display:inline-flex; align-items:center; gap:.25rem; justify-content:end; width:auto; }
+  }
+  @media(prefers-reduced-motion:reduce) { .lang-card, .lang-card img { transition:none; transform:none; } }
+
+  /* Compact mobile navigation: choose a language, then focus on its resources. */
+  .lang-picker-grid { scroll-margin-top:1rem; }
+  [data-lang-title]:focus-visible { outline:2px solid #38664f; outline-offset:4px; }
+  :global(.dark) [data-lang-title]:focus-visible { outline-color:#b8d5c2; }
+  @media(max-width:639px) {
+    [data-language-directory][data-lang-active="true"] .lang-picker-grid,
+    [data-language-directory][data-lang-active="true"] .lang-picker-intro { display:none; }
+    [data-language-directory][data-lang-active="true"] #language-panel { margin-top:0; }
+  }
+  [data-language-directory]:not([data-directory-ready]) :is(.lang-picker-intro,.lang-picker-grid,[data-lang-hint]) { display:none; }
+  [data-language-directory][data-directory-ready="true"] .offline-language-directory { display:none; }
+  .offline-language-directory { margin:1.5rem 0; min-width:0; }
+  .offline-language-directory details { border:1px solid var(--rz-extension-line); border-radius:12px; padding:.6rem 1rem; margin-top:.75rem; }
+  .offline-language-directory summary { min-height:44px; padding:.6rem 0; cursor:pointer; font-weight:600; }
+  .offline-language-directory h3 { margin:.75rem 0 .25rem; }
+  .offline-language-directory li { padding:.45rem 0; overflow-wrap:anywhere; }
+  .offline-language-directory a { color:var(--rz-extension-accent); text-decoration:underline; text-underline-offset:3px; }
+  .offline-language-directory p { font-size:.9rem; line-height:1.5; }
 </style>
 
 <script>
@@ -435,6 +497,15 @@ const resources = sections.flatMap(section => section.groups.flatMap(group =>
     const resultCount = root.querySelector<HTMLElement>('[data-result-count]')!;
     const empty = root.querySelector<HTMLElement>('[data-empty]')!;
     let active: string | null = null;
+
+    function syncUrl(){
+      try{
+        const url=new URL(location.href);
+        const values=[['language',active||''],['topic',active&&topic!=='All'?topic:''],['type',active&&format.value!=='All'?format.value:''],['q',active?search.value.trim():'']];
+        for(const [key,value] of values){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);}
+        if(url.href!==location.href)history.replaceState(history.state,'',url.href);
+      }catch{/* Results still work without URL updates. */}
+    }
 
     function updateObjectives() {
       const available = new Set(sections
@@ -474,22 +545,29 @@ const resources = sections.flatMap(section => section.groups.flatMap(group =>
       startBoxes.forEach(box => { box.hidden = box.dataset.startHere !== active; });
       banners.forEach(el => { el.hidden = el.dataset.langBanner !== active; });
       blurbs.forEach(el => { el.hidden = el.dataset.langBlurb !== active; });
+      root.dataset.langActive = active ? 'true' : 'false';
       hint.hidden = active !== null;
       panel.hidden = active === null;
       title.textContent = active ? `${active} resources` : '';
       resultCount.textContent = `${total} resource${total === 1 ? '' : 's'}`;
       empty.hidden = active === null || total !== 0;
+      syncUrl();
     }
 
     function choose(collection: string | null, scroll: boolean) {
+      const previous=active;
       active = collection;
       search.value = '';
       topic = 'All';
       format.value = 'All';
       updateObjectives();
       update();
-      const target = collection ? root.querySelector('#language-panel') : root;
-      if (scroll) target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const target = collection ? root.querySelector('#language-panel') : root.querySelector('.lang-picker-grid');
+      if (scroll){
+        const focusTarget=collection?title:cards.find(card=>card.dataset.collectionFilter===previous)||cards[0];
+        focusTarget?.focus({preventScroll:true});
+        target?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start' });
+      }
     }
 
     cards.forEach(card => card.addEventListener('click', () => choose(card.dataset.collectionFilter!, true)));
@@ -503,7 +581,17 @@ const resources = sections.flatMap(section => section.groups.flatMap(group =>
       format.value = 'All';
       update();
     });
-    choose(null, false);
+    // A copied link or refreshed tab restores the chosen language and filters.
+    const params=new URLSearchParams(location.search);
+    const requestedLanguage=params.get('language')||'';
+    active=cards.find(card=>card.dataset.collectionFilter?.toLowerCase()===requestedLanguage.toLowerCase())?.dataset.collectionFilter||null;
+    if(active){
+      search.value=params.get('q')||'';
+      topic=params.get('topic')||'All';
+      const requestedType=params.get('type')||'All';
+      if(Array.from(format.options).some(option=>option.value===requestedType))format.value=requestedType;
+    }
+    updateObjectives();update();root.dataset.directoryReady='true';
   }
 
   const init = () => document.querySelectorAll<HTMLElement>('[data-language-directory]').forEach(initialiseDirectory);

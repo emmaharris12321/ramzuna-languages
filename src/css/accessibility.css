@@ -28,3 +28,41 @@ html { scroll-padding-top: 6rem; }
   [data-mobile-menu] { max-height: calc(100vh - 8rem); max-height: calc(100dvh - 8rem); overflow-y: auto; }
   [data-mobile-menu] a, [data-mobile-submenu-toggle] { min-height:44px; }
 }
+
+/* Mobile chrome: larger real hit targets; safe fixed controls and a scrollable menu. */
+@media (max-width: 1279px) {
+  [data-mobile-menu] {
+    max-height: calc(100vh - 7rem - env(safe-area-inset-top, 0px));
+    max-height: calc(100dvh - 7rem - env(safe-area-inset-top, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  [data-mobile-menu] a, [data-mobile-submenu-toggle] { min-height: 48px; }
+  [data-mobile-menu] [data-mobile-submenu] { border-inline-start: 2px solid #d3dfd3; margin-inline-start: .7rem; }
+  .dark [data-mobile-menu] [data-mobile-submenu] { border-color: #46534e; }
+  [data-mobile-menu] [aria-current="page"] { font-weight: 650; color: #38664f; text-decoration: underline; text-underline-offset: 4px; }
+  .dark [data-mobile-menu] [aria-current="page"] { color: #b8d5c2; }
+}
+@media (max-width: 639px) {
+  [data-topbar] > div { height: auto; min-height: 44px; gap: .5rem; padding-inline: .75rem; }
+  [data-topbar] > div > div { gap: .7rem; }
+  [data-topbar] a { min-height: 44px; display: inline-flex; align-items: center; }
+  [data-topbar] > div > a { min-width: 44px; justify-content: center; }
+  [data-topbar] .touch-hit::after { content: none; }
+  [data-header] > div:first-child > div:first-child a { min-width: 0; }
+  [data-header] > div:first-child > div:first-child a > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  #cookie-consent { max-height: 60vh; max-height: 60dvh; overflow-y: auto; overscroll-behavior: contain; }
+  #cookie-consent > div { padding-inline: 0; }
+  #cookie-consent p { font-size: .875rem; line-height: 1.45; }
+  #cookie-consent .shrink-0 > button { min-height: 44px; }
+  #back-to-top { right: max(.75rem, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; }
+  #mobile-cta a { min-height: 44px; }
+  /* Avoid hidden-behind controls still receiving focus when a menu/banner is open. */
+  body:has(#cookie-consent:not([hidden])) :is(#back-to-top,#mobile-cta),
+  body:has([data-mobile-toggle][aria-expanded="true"]) :is(#back-to-top,#mobile-cta),
+  body:has([data-mobile-toggle][aria-expanded="true"]) #cookie-consent,
+  body:has(main :is(input:not([type="radio"]):not([type="checkbox"]),textarea,select):focus) #mobile-cta {
+    visibility: hidden; pointer-events: none !important;
+  }
+}

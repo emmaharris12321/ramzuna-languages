@@ -17,16 +17,20 @@ const filters = [ ['kind','Opportunity type',[...new Set(items.map(i=>i.kind))]]
 <section class="directory container mx-auto px-4 lg:px-8 py-12 lg:py-16">
   <a class="back" href="/">← Home</a>
   <header class="intro"><p class="eyebrow">Explore Ramzunā</p><h1>Scholarships &amp; Opportunities</h1><p>Explore funding for your next step in education. Search opportunities for Palestinian students and check the official provider for eligibility, deadlines and application instructions.</p></header>
+  <a class="browse-jump" href="#scholarship-filters" data-scholarship-jump hidden>Find scholarships <span aria-hidden="true">↓</span></a>
   <div class="overview"><div><strong>{items.length}</strong><span>Scholarships &amp; funding opportunities</span></div><div><strong>{new Set(items.map(i=>i.country)).size}</strong><span>Destination categories</span></div></div><p class="notice">Information is a starting point, not a guarantee of eligibility or funding. Dates and award terms can change. Scholarship programmes and funding directories may contain multiple awards. Listings marked “Check provider”, “Directory” or “Unverified” are not confirmed open.</p>
 
   <aside class="listing-policy" aria-labelledby="listing-policy-title"><h2 id="listing-policy-title">Our scholarship listing policy</h2><p>Ramzunā does not currently advertise scholarships for study in Russia, primarily because of the significant financial and banking restrictions that may prevent Palestinian students from reliably receiving financial support or transferring money internationally.</p><p>The inclusion of scholarships in any country does not constitute an endorsement of its government, political system or policies.</p><p>Ramzunā stands in solidarity with the Ukrainian people and remains committed to the freedom, safety and dignity of all people, without distinction.</p><p class="policy-source">Financial context: <a href="https://www.consilium.europa.eu/en/policies/sanctions-against-russia-explained/" target="_blank" rel="noopener noreferrer">EU sanctions explained</a> · <a href="https://ofac.treasury.gov/faqs/1202" target="_blank" rel="noopener noreferrer">Personal remittances guidance</a>.</p></aside>
   <form id="scholarship-filters" class="filters" hidden>
     <div class="filter-top"><label class="search">Search opportunities<input type="search" name="q" placeholder="Scholarship, university or country" /></label><div class="quick" role="group" aria-label="Application status"><button type="button" data-quick="Open">Open now</button><button type="button" data-quick="Upcoming">Upcoming</button><button type="button" data-quick="">All opportunities</button></div></div>
-    <fieldset class="academic-browse"><legend>Study level</legend><div class="level-options"><label><input type="radio" name="level" value="" checked/><span>All opportunities</span></label>{levelGroups.map(level=><label><input type="radio" name="level" value={level}/><span>{level} <small>{items.filter(i=>browseLevels(i).includes(level)).length}</small></span></label>)}</div><label class="discipline">Academic discipline<select name="field"><option value="">All disciplines</option>{fieldGroups.map(field=><option value={field}>{field}</option>)}</select></label><p class="browse-note">General awards are included in subject searches. Broad subject categories reflect provider descriptions; check individual eligibility. Opportunities may belong to more than one category.</p></fieldset><details class="filter-more"><summary>Advanced filters</summary><div class="filter-grid">{filters.map(([name,label,values]) => <label>{label}<select name={String(name)}><option value="">All</option>{(values as string[]).sort().map(value=><option value={value}>{value}</option>)}</select></label>)}
+    <details class="study-filter-panel" open><summary>Study level &amp; academic discipline <span data-study-selection class="study-selection" hidden></span></summary>
+    <fieldset class="academic-browse"><legend>Study level</legend><div class="level-options"><label><input type="radio" name="level" value="" checked/><span>All opportunities</span></label>{levelGroups.map(level=><label><input type="radio" name="level" value={level}/><span>{level} <small>{items.filter(i=>browseLevels(i).includes(level)).length}</small></span></label>)}</div><label class="discipline">Academic discipline<select name="field"><option value="">All disciplines</option>{fieldGroups.map(field=><option value={field}>{field}</option>)}</select></label><p class="browse-note">General awards are included in subject searches. Broad subject categories reflect provider descriptions; check individual eligibility. Opportunities may belong to more than one category.</p></fieldset></details><details class="filter-more"><summary>Advanced filters</summary><div class="filter-grid">{filters.map(([name,label,values]) => <label>{label}<select name={String(name)}><option value="">All</option>{(values as string[]).sort().map(value=><option value={value}>{value}</option>)}</select></label>)}
     </div></details>
     <button class="reset-filters" type="reset">Clear filters</button>
   </form>
-  <p id="result-count" role="status" aria-live="polite">{items.length} listings</p>
+  <div class="results-toolbar"><p id="result-count" role="status" aria-live="polite" aria-atomic="true">{items.length} listings</p><a class="edit-filters" data-scholarship-edit href="#scholarship-filters" hidden>Edit filters <span aria-hidden="true">↑</span></a></div>
+  <div class="active-filters" id="active-scholarship-filters" role="group" aria-label="Active scholarship filters" hidden></div>
+  <nav id="scholarship-pagination-top" class="pagination pagination-top" aria-label="Scholarship pages, above results" hidden></nav>
   <div class="listing-grid" id="scholarship-results">
     {items.map((item,index) => <article class="listing scholarship-tone" data-tone={['green','burgundy','terracotta'][index % 3]} data-kind={item.kind} data-field={JSON.stringify(browseFields(item))} data-level={JSON.stringify(browseLevels(item))} data-country={item.country} data-funding={item.funding} data-eligibility={item.eligibility} data-status={item.status} data-date={item.date} data-expires={item.expiresAt || ""}>
       <div class="listing-main">
@@ -45,6 +49,7 @@ const filters = [ ['kind','Opportunity type',[...new Set(items.map(i=>i.kind))]]
   </div>
   <nav id="scholarship-pagination" class="pagination" aria-label="Scholarship pages" hidden></nav>
   <p id="no-results" hidden>No matching opportunities. Try broadening your filters.</p>
+  <a class="edit-filters return-to-filters" data-scholarship-edit href="#scholarship-filters" hidden>Back to filters <span aria-hidden="true">↑</span></a>
 </section>
 </Base>
 <script>
@@ -54,17 +59,65 @@ if(form){
 const cards = Array.from(document.querySelectorAll<HTMLElement>('#scholarship-results .listing'));
 const count = document.querySelector('#result-count'); const empty = document.querySelector<HTMLElement>('#no-results');
 const pagination = document.querySelector<HTMLElement>('#scholarship-pagination');
+const paginationTop = document.querySelector<HTMLElement>('#scholarship-pagination-top');
+const activeFilters = document.querySelector<HTMLElement>('#active-scholarship-filters');
 const pageSize = 12;
 let page = 1;
-const incomingQuery = new URLSearchParams(location.search).get('q');
+let renderedPagination = '';
+let renderedFilters = '';
+const filterLabels = [['q','Search'],['status','Status'],['level','Study level'],['field','Discipline'],['country','Destination'],['funding','Funding'],['eligibility','Eligibility'],['kind','Type']] as const;
+const studyPanel = form.querySelector<HTMLDetailsElement>('.study-filter-panel');
+const studySelection = form.querySelector<HTMLElement>('[data-study-selection]');
+// Collapse the secondary controls on first load on phones, keeping search and status visible.
+if (studyPanel && window.matchMedia('(max-width: 639px)').matches) studyPanel.open = false;
+const jump = document.querySelector<HTMLElement>('[data-scholarship-jump]');
+if (jump) jump.hidden = false;
+document.querySelectorAll<HTMLElement>('[data-scholarship-edit]').forEach(link=>link.hidden=false);
 const searchInput = form.querySelector<HTMLInputElement>('input[name="q"]');
-if (incomingQuery && searchInput) searchInput.value = incomingQuery;
+function setFilter(key:string,value:string){
+  if(key==='q'){if(searchInput)searchInput.value=value;return;}
+  if(key==='level'){
+    const radios=Array.from(form?.querySelectorAll<HTMLInputElement>('input[name="level"]')||[]);
+    if(radios.some(r=>r.value===value))radios.forEach(r=>r.checked=r.value===value);
+    return;
+  }
+  const select=form?.querySelector<HTMLSelectElement>(`select[name="${key}"]`);
+  if(select && Array.from(select.options).some(o=>o.value===value))select.value=value;
+}
+const incoming=new URLSearchParams(location.search);
+// Restore only options that still exist; an old or malformed link cannot select an invalid filter.
+for(const [key] of filterLabels){const value=incoming.get(key);if(value!==null)setFilter(key,value);}
+const requestedPage=Number(incoming.get('page')||'1');
+if(Number.isSafeInteger(requestedPage)&&requestedPage>0)page=requestedPage;
+function syncUrl(data:FormData){
+  try{
+    const url=new URL(location.href);
+    for(const [key] of filterLabels){const value=String(data.get(key)||'').trim();if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);}
+    if(page>1)url.searchParams.set('page',String(page));else url.searchParams.delete('page');
+    if(url.href!==location.href)history.replaceState(history.state,'',url.href);
+  }catch{/* Browsing still works if browser history is unavailable. */}
+}
+function showActiveFilters(data:FormData){
+  if(!activeFilters)return;
+  const selected=filterLabels.map(([key,label])=>({key,label,value:String(data.get(key)||'').trim()})).filter(item=>item.value);
+  const signature=JSON.stringify(selected);
+  if(signature===renderedFilters)return;
+  renderedFilters=signature;activeFilters.hidden=selected.length===0;activeFilters.replaceChildren();
+  for(const item of selected){
+    const button=document.createElement('button');button.type='button';button.className='active-filter';
+    const text=document.createElement('span');text.textContent=`${item.label}: ${item.value}`;
+    const remove=document.createElement('span');remove.textContent='×';remove.setAttribute('aria-hidden','true');
+    button.append(text,remove);button.setAttribute('aria-label',`Remove ${item.label} filter: ${item.value}`);
+    button.addEventListener('click',()=>{setFilter(item.key,'');update(true,true);});activeFilters.append(button);
+  }
+}
 function update(reset = false, focus = false){
   if(!form)return;
   if(reset)page=1;
   const data = new FormData(form); const q=String(data.get('q')||'').toLowerCase().trim();
+  if(studySelection){const selected=[data.get('level'),data.get('field')].filter(Boolean).map(String);studySelection.textContent=selected.join(' · ');studySelection.hidden=selected.length===0;}
   const matching=cards.filter(card=>(!q || (card.textContent||'').toLowerCase().includes(q)) && ['country','funding','eligibility','status','kind'].every(key=>!data.get(key)||card.dataset[key]===data.get(key)) && (!data.get('field')||JSON.parse(card.dataset.field||'[]').some((field:string)=>field===data.get('field')||(data.get('field')!=='Not specified' && field==='All disciplines'))) && (!data.get('level')||JSON.parse(card.dataset.level||'[]').includes(data.get('level'))));
-  const n=matching.length; const pages=Math.max(1,Math.ceil(n/pageSize)); page=Math.min(page,pages);
+  const n=matching.length; const pages=Math.max(1,Math.ceil(n/pageSize)); page=Math.max(1,Math.min(Number.isSafeInteger(page)?page:1,pages));
   const start=(page-1)*pageSize; const visible=new Set(matching.slice(start,start+pageSize));
   for(const card of cards)card.hidden=!visible.has(card);
   // Preserve the decorative colour rhythm after filtering and pagination.
@@ -72,17 +125,26 @@ function update(reset = false, focus = false){
   for(const button of form.querySelectorAll<HTMLButtonElement>('[data-quick]'))button.setAttribute('aria-pressed',String(button.dataset.quick===String(data.get('status')||'')));
   if(count)count.textContent=n?`Showing ${start+1}–${Math.min(start+pageSize,n)} of ${n} matching listings (page ${page} of ${pages})`:`0 of ${cards.length} listings`;
   if(empty)empty.hidden=n!==0;
-  if(pagination){
-    pagination.hidden=pages<=1; pagination.replaceChildren();
-    function add(label:string,target:number,disabled=false,current=false){
-      const button=document.createElement('button'); button.type='button'; button.textContent=label; button.disabled=disabled;
-      if(current)button.setAttribute('aria-current','page');
-      if(/^\d+$/.test(label))button.setAttribute('aria-label',`Page ${label}`);
-      button.addEventListener('click',()=>{page=target;update(false,true);}); pagination?.append(button);
+  showActiveFilters(data);syncUrl(data);
+  if(renderedPagination!==`${page}/${pages}`){
+    renderedPagination=`${page}/${pages}`;
+    for(const nav of [paginationTop,pagination]){
+      if(!nav)continue;
+      nav.hidden=pages<=1;nav.replaceChildren();
+      function add(label:string,target:number,disabled=false,current=false){
+        const button=document.createElement('button');button.type='button';button.textContent=label;button.disabled=disabled;
+        if(current)button.setAttribute('aria-current','page');
+        if(/^\d+$/.test(label)){button.className='page-number';button.setAttribute('aria-label',`Page ${label}`);}
+        button.addEventListener('click',()=>{page=target;update(false,true);});nav?.append(button);
+      }
+      add('Previous',page-1,page===1);
+      if(nav===pagination)for(let i=1;i<=pages;i++)add(String(i),i,false,i===page);
+      const pageJump=document.createElement('select');
+      pageJump.className='mobile-page-jump';pageJump.setAttribute('aria-label','Go to scholarship page');
+      for(let i=1;i<=pages;i++){const option=document.createElement('option');option.value=String(i);option.textContent=`Page ${i} of ${pages}`;pageJump.append(option);}
+      pageJump.value=String(page);pageJump.addEventListener('change',()=>{page=Number(pageJump.value);update(false,true);});nav.append(pageJump);
+      add('Next',page+1,page===pages);
     }
-    add('Previous',page-1,page===1);
-    for(let i=1;i<=pages;i++)add(String(i),i,false,i===page);
-    add('Next',page+1,page===pages);
   }
   if(focus && count){count.setAttribute('tabindex','-1'); (count as HTMLElement).focus({preventScroll:true}); count.scrollIntoView({block:'start'});}
 }
@@ -257,4 +319,56 @@ form.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach(button=>button.
 :global(.dark) .listing[data-status="Upcoming"] .application-status { background:transparent; color:#f5dc9d; border-color:#716346; }
 :global(.dark) .listing[data-status="Closed"] .application-status { background:transparent; color:#d5dcd6; border-color:#56615a; }
 :global(.dark) select option { background:#202a27; color:white; }
+
+/* Phone-first controls. The desktop listing composition and all data remain intact. */
+.browse-jump { display:none; }
+.study-filter-panel { min-width:0; border-top:1px solid var(--line); padding-top:.35rem; }
+.study-filter-panel summary { cursor:pointer; font-weight:600; color:var(--accent); min-height:44px; padding-block:.55rem; overflow-wrap:anywhere; }
+.study-filter-panel[open] .academic-browse { margin-top:.6rem; }
+.study-selection { display:block; font-size:.8rem; color:var(--muted); font-weight:500; margin:.2rem 0 0 1.1rem; }
+.filters .level-options label { display:block; }
+.level-options span { width:100%; min-height:44px; }
+.pagination :global(.mobile-page-jump) { display:none; }
+#scholarship-filters { scroll-margin-top:90px; }
+@media (max-width:639px) {
+  .browse-jump:not([hidden]) { display:inline-flex; align-items:center; gap:.65rem; min-height:44px; padding:.55rem .95rem; border:1px solid var(--accent); border-radius:12px; color:var(--accent); font-weight:600; text-decoration:none; }
+  .filters { gap:.8rem; margin-block:1.6rem; }
+  .filter-top { gap:.65rem; }
+  .quick { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; }
+  .quick button { width:100%; min-height:44px; padding:.45rem .35rem; font-size:.8rem; line-height:1.25; overflow-wrap:anywhere; }
+  .filter-more summary { min-height:44px; }
+  .filters .reset-filters { margin-top:0; width:100%; justify-self:stretch; }
+  .listing .meta { font-size:.875rem; }
+  .deadline-label { font-size:.875rem; }
+  .essentials { font-size:.95rem; }
+  .essentials dt { font-size:.875rem; }
+  .listing-details summary { font-size:.95rem; }
+  .listing a.official { min-height:48px; font-size:.95rem; }
+  #result-count { scroll-margin-top:.4rem; }
+  .pagination { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr); align-items:center; gap:.4rem; }
+  .pagination :global(.page-number) { display:none; }
+  .pagination :global(button) { width:100%; min-width:0; min-height:48px; padding:.4rem .3rem; font-size:.8rem; overflow-wrap:anywhere; }
+  .pagination :global(.mobile-page-jump) { display:block; width:100%; min-width:0; min-height:48px; border:1px solid #aeb9b2; border-radius:10px; background:var(--directory-surface); color:inherit; font:inherit; font-size:1rem; padding:.3rem; }
+  .pagination :global(.mobile-page-jump:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
+}
+
+/* Clear active state and quick access from the results, without a fixed overlay. */
+.results-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; min-width:0; }
+.results-toolbar #result-count { min-width:0; flex:1 1 11rem; }
+.edit-filters { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:44px; padding:.45rem .8rem; border:1px solid var(--accent); border-radius:12px; color:var(--accent); font-size:.875rem; font-weight:600; text-decoration:none; }
+.edit-filters:hover { text-decoration:underline; text-underline-offset:3px; }
+.active-filters { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0 1rem; }
+.active-filters :global(.active-filter) { max-width:100%; min-height:44px; padding:.4rem .7rem; display:inline-flex; align-items:center; gap:.65rem; border:1px solid var(--line); border-radius:12px; background:var(--directory-surface); color:var(--accent); font:inherit; font-size:.85rem; font-weight:550; cursor:pointer; text-align:start; }
+.active-filters :global(.active-filter span:first-child) { min-width:0; overflow-wrap:anywhere; }
+.active-filters :global(.active-filter span:last-child) { flex:none; font-size:1.15rem; line-height:1; }
+.active-filters :global(.active-filter:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
+.pagination.pagination-top,.return-to-filters { display:none; }
+@media (max-width:639px) {
+  .results-toolbar { gap:.45rem; }
+  .results-toolbar #result-count { font-size:.92rem; }
+  .results-toolbar .edit-filters { flex:none; }
+  .pagination.pagination-top { display:grid; margin:1rem 0 1.5rem; }
+  .return-to-filters { display:flex; width:100%; margin-top:-1rem; }
+  .active-filters :global(.active-filter) { font-size:.825rem; }
+}
 </style>

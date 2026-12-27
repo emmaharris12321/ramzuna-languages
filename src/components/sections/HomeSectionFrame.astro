@@ -49,13 +49,22 @@ const { title, badge, label, compactTitle = false, continuation = false, orienta
     content: ''; display: block; width: 36px; height: 2px;
     margin: 14px auto 0; background: #7a222b; opacity: .35;
   }
-  @media (max-width: 359px) { .home-wrap { width: 90%; } }
   @media (min-width: 900px) {
     .home-wrap { width: calc(100% - 64px); max-width: 1120px; }
   }
   /* Blog-style collections use a wider rail, while the reading panels stay inset. */
   .home-wrap.collection-wrap { width: calc(100% - 2rem); max-width: 1120px; }
   @media (min-width: 1024px) { .home-wrap.collection-wrap { width: calc(100% - 4rem); } }
+  /* Use one reading rail below the desktop breakpoint, not a narrow inset
+     next to a wide collection. Consecutive sections share one vertical gap. */
+  @media (max-width: 899px) {
+    .home-section { padding-block: 1.65rem; }
+    .home-section.continuation { padding-top: .65rem; }
+    .home-wrap, .home-wrap.collection-wrap { width: min(calc(100% - 2rem), 680px); max-width: none; }
+    .home-head { margin: 0 auto 1rem; }
+    .home-badge { margin: 0 0 .35rem; padding: 3px 10px; }
+    .home-head::after { margin-top: .55rem; }
+  }
   :global(.dark) .home-section { background: #17231e; color: #f3f4f6; }
   :global(.dark) .home-head h2 { color: #b8d5c2; }
   :global(.dark) .home-badge { background: #304638; color: #d6e8d9; }
