@@ -44,6 +44,8 @@ nav:
         url: /our-name
       - text: Our Approach
         url: /our-approach
+      - text: Annual Reports
+        url: /transparency#annual-reports
   - text: Study With Us
     url: /study-with-us
   - text: Get Involved
@@ -74,7 +76,3 @@ nav:
         url: /resources/german-async
   - text: Blog
     url: /blog
-  - text: Annual Reports
-    children:
-      - text: 2026 Annual Impact Report (PDF)
-        url: /reports/annual-impact-report-2026.pdf

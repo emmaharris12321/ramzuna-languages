@@ -1,3 +1,10 @@
+## 2026-12-29 — Refined testimonial layout and About navigation
+
+- Replaced oversized pastel testimonial blocks with compact, wide white panels, centred headings and restrained green/burgundy accents.
+- Positioned arrows on opposite sides of the quotation on desktop and below it on mobile; corrected missing slide indicators by using static, scoped buttons.
+- Moved Annual Reports into the existing About dropdown, linking to the 2026 report's read/download section on Transparency, and restored the original top-level navigation spacing.
+- Preserved every existing quotation, the original 2026 report PDF, all scholarships and other website content.
+
 ## 2026-12-29 — Student and teacher testimonials
 
 - Replaced the mixed testimonial card carousel on the homepage with two full-width editorial bands, one for students and one for teachers.

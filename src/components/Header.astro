@@ -6,9 +6,12 @@ const nav = await getNav();
 const header = await getHeader();
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isCurrent = (url?: string) => !!url && (path === url || (url !== '/' && path.startsWith(url + '/')));
+const isCurrent = (url?: string) => {
+  const target = url?.split('#')[0];
+  return !!target && (path === target || (target !== '/' && path.startsWith(target + '/')));
+};
 const isActive = (item: { url?: string; children?: { url: string }[] }) =>
-  item.children ? item.children.some((c) => path === c.url || path.startsWith(c.url + '/')) : isCurrent(item.url);
+  item.children ? item.children.some((c) => isCurrent(c.url)) : isCurrent(item.url);
 
 interface NavItem {
   text: string;
@@ -65,7 +68,7 @@ interface NavItem {
 
     <!-- Desktop Navigation -->
     <nav
-      class="hidden xl:flex xl:items-center xl:gap-3 xl:whitespace-nowrap 2xl:gap-6"
+      class="hidden xl:flex xl:items-center xl:gap-6"
       aria-label="Main navigation"
     >
       {

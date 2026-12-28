@@ -49,7 +49,12 @@
         </div>
         <div class="tm-controls" role="group" aria-label="Students testimonial navigation" hidden>
           <button class="tm-button tm-prev" type="button" aria-controls="testimonials-students-slides" aria-label="Previous student testimonial">←</button>
-          <div class="tm-dots" role="group" aria-label="Choose a student testimonial"></div>
+          <div class="tm-dots" role="group" aria-label="Choose a student testimonial">
+              <button class="tm-dot" type="button" aria-label="Show testimonial from Laila." aria-controls="testimonials-students-slides" aria-current="true"><span aria-hidden="true"></span></button>
+              <button class="tm-dot" type="button" aria-label="Show testimonial from Mais" aria-controls="testimonials-students-slides"><span aria-hidden="true"></span></button>
+              <button class="tm-dot" type="button" aria-label="Show testimonial from Meena" aria-controls="testimonials-students-slides"><span aria-hidden="true"></span></button>
+              <button class="tm-dot" type="button" aria-label="Show testimonial from Eman" aria-controls="testimonials-students-slides"><span aria-hidden="true"></span></button>
+          </div>
           <button class="tm-button tm-next" type="button" aria-controls="testimonials-students-slides" aria-label="Next student testimonial">→</button>
         </div>
       </div>
@@ -95,7 +100,11 @@
         </div>
         <div class="tm-controls" role="group" aria-label="Teachers testimonial navigation" hidden>
           <button class="tm-button tm-prev" type="button" aria-controls="testimonials-teachers-slides" aria-label="Previous teacher testimonial">←</button>
-          <div class="tm-dots" role="group" aria-label="Choose a teacher testimonial"></div>
+          <div class="tm-dots" role="group" aria-label="Choose a teacher testimonial">
+              <button class="tm-dot" type="button" aria-label="Show testimonial from Nour Fassi" aria-controls="testimonials-teachers-slides" aria-current="true"><span aria-hidden="true"></span></button>
+              <button class="tm-dot" type="button" aria-label="Show testimonial from Anna Froom" aria-controls="testimonials-teachers-slides"><span aria-hidden="true"></span></button>
+              <button class="tm-dot" type="button" aria-label="Show testimonial from Daniela Latini" aria-controls="testimonials-teachers-slides"><span aria-hidden="true"></span></button>
+          </div>
           <button class="tm-button tm-next" type="button" aria-controls="testimonials-teachers-slides" aria-label="Next teacher testimonial">→</button>
         </div>
       </div>
@@ -104,96 +113,119 @@
 </section>
 
 <style>
-  .tm-section, .tm-section * { box-sizing: border-box; }
-  .tm-section { width:100%; min-width:0; font-family:var(--rz-font-body); }
+  .tm-section, .tm-section * { box-sizing:border-box; }
+  .tm-section {
+    width:100%;
+    min-width:0;
+    display:grid;
+    gap:clamp(.9rem,1.8vw,1.4rem);
+    padding-block:clamp(1.3rem,2.4vw,2rem);
+    background:#f7f1e8;
+    font-family:var(--rz-font-body);
+  }
   .tm-band {
     --tm-accent:#38664f;
     --tm-ink:#2a2622;
-    --tm-muted:#4f6256;
-    --tm-bg:#e9efe9;
-    --tm-line:#a9c1b0;
-    --tm-button-hover:#d9e6da;
-    background:var(--tm-bg);
+    --tm-muted:#55645a;
+    --tm-bg:#fffdfa;
+    --tm-line:#d8e2d9;
+    --tm-button-hover:#e8efe9;
+    width:min(calc(100% - 2rem),1120px);
+    min-width:0;
+    margin-inline:auto;
+    padding:clamp(1.15rem,2.2vw,1.8rem) clamp(.9rem,2.5vw,2rem);
     color:var(--tm-ink);
-    padding-block:clamp(1.6rem,3.8vw,3rem);
-    border-block-start:1px solid var(--tm-line);
+    background:var(--tm-bg);
+    border:1px solid var(--tm-line);
+    border-block-start:3px solid var(--tm-accent);
+    border-radius:17px;
+    box-shadow:0 6px 21px -12px #29262235,0 1px 3px #2926220a;
   }
   .tm-band--teachers {
     --tm-accent:#7a222b;
-    --tm-muted:#7a434a;
-    --tm-bg:#f3e7e5;
-    --tm-line:#d8b8b8;
-    --tm-button-hover:#ead6d4;
+    --tm-muted:#735459;
+    --tm-line:#eadcdb;
+    --tm-button-hover:#f5eaea;
   }
-  .tm-wrap {
-    width:min(calc(100% - 2rem),680px);
-    margin-inline:auto;
-    min-width:0;
-    display:grid;
-    gap:1rem;
-    align-items:start;
-  }
-  .tm-head { min-width:0; margin:0; }
-  .tm-head h2 {
+  .tm-wrap { min-width:0; max-width:920px; margin-inline:auto; }
+  .tm-head { margin:0 0 .85rem; text-align:center; }
+  .tm-section .tm-head h2 {
     color:var(--tm-accent);
     font-family:var(--rz-font-heading);
-    font-size:var(--rz-h2);
+    font-size:clamp(1.4rem,1.2rem + .65vw,1.85rem);
     font-weight:600;
-    line-height:1.2;
+    line-height:1.24;
     margin:0;
     text-wrap:balance;
     overflow-wrap:break-word;
   }
-  .tm-head::after {
-    content:"";
-    display:block;
-    width:2.5rem;
-    height:2px;
-    background:var(--tm-accent);
-    margin-top:.7rem;
-    opacity:.55;
+  .tm-content {
+    display:grid;
+    grid-template-columns:44px minmax(0,1fr) 44px;
+    grid-template-areas:"prev slides next" ". dots .";
+    align-items:center;
+    column-gap:clamp(.4rem,2vw,1.25rem);
+    row-gap:.55rem;
+    min-width:0;
   }
-  .tm-content, .tm-slides { min-width:0; }
-  .tm-slides { display:grid; gap:1.25rem; touch-action:pan-y pinch-zoom; }
-  /* Every quotation remains readable without JavaScript. No boxed cards or
-     fixed testimonial heights; the copy determines each band's natural size. */
-  .tm-quote-panel { min-width:0; margin:0; padding:0; }
-  .tm-quote-panel[hidden], .tm-controls[hidden] { display:none !important; }
+  .tm-slides {
+    grid-area:slides;
+    display:grid;
+    gap:1.15rem;
+    min-width:0;
+    touch-action:pan-y pinch-zoom;
+  }
+  /* Progressive enhancement: without JavaScript, the quotations are all
+     visible and the carousel controls are absent. */
+  .tm-band:not([data-ready]) .tm-content { display:block; }
+  .tm-quote-panel { min-width:0; margin:0; padding:0; text-align:center; }
+  .tm-quote-panel[hidden],.tm-controls[hidden] { display:none !important; }
   .tm-quote {
-    position:relative;
-    margin:0;
-    padding:0 0 0 1.05rem;
-    border-inline-start:2px solid var(--tm-line);
+    max-width:48rem;
+    margin:0 auto;
+    padding:0;
+    border:0;
     color:var(--tm-ink);
-    font-size:clamp(1.03rem,.98rem + .35vw,1.22rem);
+    font-size:clamp(1rem,.97rem + .23vw,1.14rem);
     font-weight:400;
-    line-height:1.7;
+    line-height:1.66;
     overflow-wrap:anywhere;
   }
+  .tm-quote::before,.tm-quote::after {
+    color:var(--tm-accent);
+    font-family:var(--rz-font-heading);
+    font-size:1.35em;
+    font-weight:600;
+    line-height:0;
+    vertical-align:-.05em;
+  }
+  .tm-quote::before { content:"“"; margin-inline-end:.08em; }
+  .tm-quote::after { content:"”"; margin-inline-start:.08em; }
   .tm-profile {
     display:flex;
     flex-wrap:wrap;
+    justify-content:center;
     align-items:baseline;
-    gap:.1rem .75rem;
-    margin: .9rem 0 0 1.2rem;
+    gap:.15rem .6rem;
+    margin:.7rem auto 0;
     min-width:0;
     line-height:1.45;
     overflow-wrap:anywhere;
   }
-  .tm-name { color:var(--tm-accent); font-weight:700; font-size:1rem; }
-  .tm-role { color:var(--tm-muted); font-size:.875rem; }
-  .tm-controls {
-    display:flex;
-    align-items:center;
-    justify-content:flex-start;
-    gap:.35rem;
-    margin-top:.9rem;
-  }
-  .tm-button, .tm-dot {
+  .tm-name { color:var(--tm-accent); font-weight:700; font-size:.96rem; }
+  .tm-role { color:var(--tm-muted); font-size:.85rem; }
+  /* Static buttons are styled at build time, rather than dynamically inserting
+     unscoped dots. Each band has its own navigation and accessible labels. */
+  .tm-controls { display:contents; }
+  .tm-prev { grid-area:prev; }
+  .tm-next { grid-area:next; }
+  .tm-dots { grid-area:dots; display:flex; justify-content:center; align-items:center; gap:0; }
+  .tm-button,.tm-dot {
     appearance:none;
     display:inline-grid;
     place-items:center;
     width:44px;
+    min-width:44px;
     height:44px;
     flex:0 0 44px;
     padding:0;
@@ -201,38 +233,40 @@
     color:var(--tm-accent);
     cursor:pointer;
     touch-action:manipulation;
-    font:600 1.35rem/1 var(--rz-font-body);
+    font:600 1.25rem/1 var(--rz-font-body);
   }
   .tm-button { border:1px solid var(--tm-line); border-radius:50%; }
-  .tm-dots { display:flex; align-items:center; gap:0; }
   .tm-dot { border:0; border-radius:12px; }
-  .tm-dot::before { content:""; display:block; width:8px; height:8px; border-radius:999px; background:var(--tm-accent); opacity:.35; }
-  .tm-dot[aria-current="true"]::before { width:19px; opacity:1; }
+  .tm-dot span { display:block; width:8px; height:8px; border-radius:999px; background:var(--tm-accent); opacity:.38; }
+  .tm-dot[aria-current="true"] span { width:20px; opacity:1; }
   .tm-band button:focus-visible { outline:2px solid var(--tm-accent); outline-offset:3px; }
   @media(hover:hover) { .tm-button:hover,.tm-dot:hover { background:var(--tm-button-hover); } }
-  @media(min-width:900px) {
-    .tm-wrap { width:min(calc(100% - 4rem),1120px); grid-template-columns:minmax(0, .85fr) minmax(0,2.15fr); gap:clamp(1.75rem,4vw,3.5rem); }
-    .tm-head h2 { max-width:13ch; }
-    .tm-controls { margin-top:1.1rem; }
-  }
-  @media(max-width:899px) {
-    .tm-band { padding-block:1.65rem; }
-    .tm-head h2 { max-width:none; }
-    .tm-controls { justify-content:center; }
+  @media(max-width:899px) { .tm-band { max-width:680px; } }
+  @media(max-width:639px) {
+    .tm-section { padding-block:1.25rem; gap:1rem; }
+    .tm-band { padding:1.1rem .85rem .75rem; border-radius:15px; }
+    .tm-head { margin-bottom:.75rem; }
+    .tm-content {
+      grid-template-columns:44px minmax(0,1fr) 44px;
+      grid-template-areas:"slides slides slides" "prev dots next";
+      gap:.55rem .25rem;
+    }
+    .tm-profile { display:grid; gap:.12rem; margin-top:.65rem; }
+    .tm-quote { line-height:1.6; }
   }
   @media(max-width:359px) {
-    .tm-controls { gap:0; }
-    .tm-dots { flex:0 1 auto; min-width:0; }
-    .tm-dot { flex:0 1 36px; width:36px; min-width:32px; }
-    .tm-profile { display:grid; gap:.2rem; }
+    .tm-dots { min-width:0; }
+    .tm-dot { min-width:0; width:36px; flex:0 1 36px; }
   }
+  :global(.dark) .tm-section { background:#17231e; }
   :global(.dark) .tm-band {
     --tm-accent:#c2dec9; --tm-ink:#f3f5f2; --tm-muted:#c6d6cc;
-    --tm-bg:#23352b; --tm-line:#526f5d; --tm-button-hover:#304638;
+    --tm-bg:#202a27; --tm-line:#465c50; --tm-button-hover:#304638;
+    box-shadow:0 6px 21px -12px #00000080;
   }
   :global(.dark) .tm-band--teachers {
     --tm-accent:#efc0c5; --tm-ink:#f5efef; --tm-muted:#e6c6c8;
-    --tm-bg:#3a272d; --tm-line:#80545d; --tm-button-hover:#51343b;
+    --tm-bg:#292527; --tm-line:#65444c; --tm-button-hover:#51343b;
   }
 </style>
 
@@ -250,16 +284,9 @@
       let current = 0;
       let touchStart = null;
 
-      const dots = panels.map((panel, index) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'tm-dot';
-        button.setAttribute('aria-label', 'Show testimonial from ' + panel.querySelector('.tm-name').textContent.trim());
-        button.setAttribute('aria-controls', slides.id);
-        button.addEventListener('click', () => show(index));
-        dotsWrap.appendChild(button);
-        return button;
-      });
+      const dots = Array.from(dotsWrap.querySelectorAll('.tm-dot'));
+      if (dots.length !== panels.length) return;
+      dots.forEach((button,index) => button.addEventListener('click', () => show(index)));
       function show(index) {
         current = (index + panels.length) % panels.length;
         panels.forEach((panel, i) => {
