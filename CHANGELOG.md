@@ -1,3 +1,17 @@
+## 2026-12-29 — Student and teacher testimonials
+
+- Replaced the mixed testimonial card carousel on the homepage with two full-width editorial bands, one for students and one for teachers.
+- Each band has its own previous/next buttons, slide indicators and mobile swipe support; no portraits, avatars, autoplay or fixed card heights.
+- Preserved all seven currently published testimonials and their attribution, without activating dormant sample testimonials.
+- Kept the Ramzunā colour palette, responsive spacing and dark mode. Annual Reports, the 2026 PDF, all scholarships and all other pages are unchanged.
+
+## 2026-12-28 — Annual Reports navigation and 2026 impact report
+
+- Added the Annual Reports dropdown to the site navigation, with a direct link to the 2026 Annual Impact Report PDF.
+- Included the supplied final 15-page PDF unchanged in public/reports/annual-impact-report-2026.pdf.
+- Replaced the request-only report copy on the Transparency page with read and download actions, and added a footer link.
+- Retained all scholarships, resources, homepage design and application status behaviour.
+
 ## 2026-12-27 — Mobile homepage layout correction
 
 - Aligned all homepage learning, involvement and voices sections to one content rail below 900px; reduced adjacent-section padding and heading gaps.

@@ -1,625 +1,296 @@
 ---
 ---
 
-<style>
-  .tm-section,
-  .tm-section * {
-    box-sizing: border-box;
-  }
-
-  .tm-section {
-    width: 100%;
-    padding: var(--rz-section-space) clamp(16px, 3vw, 36px);
-    background: linear-gradient(180deg, #f7f1e8, #fbf8f3);
-    color: #2a2622;
-    font-family: var(--rz-font-body);
-    -webkit-text-size-adjust: 100%;
-  }
-
-  .tm-section .tm-wrap {
-    width: 100%;
-    max-width: 580px;
-    margin: 0 auto;
-  }
-
-  .tm-section .tm-head {
-    margin-bottom: 20px;
-    text-align: center;
-  }
-
-  .tm-section .tm-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    margin: 0 0 16px;
-    padding: 4px 12px;
-    border-radius: 9999px;
-    background: #d9e6da;
-    color: #38664f;
-    font-size: var(--rz-text-small);
-    font-weight: 500;
-    line-height: 1.5;
-  }
-
-  .tm-section .tm-head h2 {
-    margin: 0;
-    color: #38664f;
-    font-family: var(--rz-font-heading);
-    font-size: var(--rz-text-heading);
-    font-weight: 600;
-    line-height: 1.25;
-    text-wrap: balance;
-  }
-
-  @media (min-width: 640px) {
-    .tm-section .tm-head h2 {
-      font-size: var(--rz-text-title);
-    }
-  }
-
-  .tm-section .tm-head::after {
-    content: "";
-    display: block;
-    width: 36px;
-    height: 2px;
-    margin: 14px auto 0;
-    background: #7a222b;
-    opacity: 0.35;
-  }
-
-  .tm-section .tm-slides {
-    display: grid;
-    gap: 16px;
-    min-width: 0;
-  }
-
-  .tm-section .tm-card {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    margin: 0;
-    padding: clamp(18px, 3vw, 28px);
-    border: 1px solid #d3dfd3;
-    border-radius: 16px;
-    background: #eaf0e9;
-    color: #2a2622;
-  }
-
-  .tm-section[data-ready] .tm-slides {
-    gap: 0;
-  }
-
-  .tm-section[data-ready] .tm-card {
-    grid-area: 1 / 1;
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 220ms ease;
-  }
-
-  .tm-section[data-ready] .tm-card.is-active {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .tm-section .tm-quote-mark {
-    margin-bottom: 2px;
-    color: #38664f;
-    font-family: var(--rz-font-heading);
-    font-size: var(--rz-text-title);
-    line-height: 0.9;
-  }
-
-  .tm-section .tm-quote {
-    flex: 1;
-    margin: 0 0 16px;
-    color: inherit;
-    font-family: var(--rz-font-body);
-    font-size: var(--rz-text-body);
-    font-style: normal;
-    font-weight: 400;
-    line-height: 1.65;
-    overflow-wrap: anywhere;
-  }
-
-  .tm-section .tm-profile {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(56, 102, 79, 0.2);
-  }
-
-  .tm-section .tm-avatar {
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: #d9e6da;
-    color: #38664f;
-    font-size: var(--rz-text-body);
-    font-weight: 700;
-  }
-
-  .tm-section .tm-info {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .tm-section .tm-name {
-    display: block;
-    margin-bottom: 4px;
-    color: #38664f;
-    font-size: var(--rz-text-body);
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  .tm-section .tm-role {
-    display: block;
-    color: #514b44;
-    font-size: var(--rz-text-small);
-    line-height: 1.5;
-  }
-
-  .tm-section .tm-card--maroon {
-    border-color: #7a222b;
-    background: #7a222b;
-    color: #fff;
-  }
-
-  .tm-section .tm-card--maroon .tm-quote-mark,
-  .tm-section .tm-card--maroon .tm-name {
-    color: #fff;
-  }
-
-  .tm-section .tm-card--maroon .tm-role {
-    color: #f5e9e9;
-  }
-
-  .tm-section .tm-card--maroon .tm-avatar {
-    background: rgba(255, 255, 255, 0.15);
-    color: #fff;
-  }
-
-  .tm-section .tm-card--maroon .tm-profile {
-    border-top-color: rgba(255, 255, 255, 0.22);
-  }
-
-  .tm-section .tm-controls[hidden] {
-    display: none;
-  }
-
-  .tm-section .tm-controls {
-    margin-top: 20px;
-    text-align: center;
-  }
-
-  .tm-section .tm-navigation,
-  .tm-section .tm-dots {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .tm-section .tm-button {
-    display: inline-grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    padding: 0;
-    border: 1px solid rgba(122, 34, 43, 0.2);
-    border-radius: 50%;
-    background: #fffdfa;
-    color: #7a222b;
-    font: 22px 'Outfit', system-ui, sans-serif;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .tm-section .tm-count {
-    min-width: 64px;
-    color: #514b44;
-    font-size: var(--rz-text-body);
-  }
-
-  .tm-section .tm-dots {
-    gap: 0;
-    margin-top: 8px;
-  }
-
-  .tm-section .tm-dot {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .tm-section .tm-dot::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #c6a5a5;
-  }
-
-  .tm-section .tm-dot[aria-current="true"]::before {
-    width: 11px;
-    height: 11px;
-    background: #7a222b;
-  }
-
-  .tm-section .tm-play {
-    min-height: 44px;
-    max-width: 100%;
-    padding: 10px 16px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: #7a222b;
-    font: 600 14px/1.5 'Outfit', system-ui, sans-serif;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-
-  .tm-section button:focus-visible {
-    outline: 3px solid #38664f;
-    outline-offset: 3px;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .tm-section .tm-button:hover {
-      background: #7a222b;
-      color: #fff;
-    }
-
-    .tm-section .tm-play:hover {
-      background: rgba(122, 34, 43, 0.06);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .tm-section[data-ready] .tm-card {
-      transition: none;
-    }
-  }
-
-  /* Bigger, more prominent testimonials on desktop — mobile stays as-is */
-  @media (min-width: 1280px) {
-    .tm-section .tm-wrap {
-      max-width: 760px;
-    }
-
-    .tm-section .tm-card {
-      padding: 40px;
-      border-radius: 20px;
-    }
-
-    .tm-section .tm-quote-mark {
-      font-size: var(--rz-text-hero);
-    }
-
-    .tm-section .tm-quote {
-      font-size: var(--rz-text-body);
-      line-height: 1.75;
-    }
-
-    .tm-section .tm-avatar {
-      width: 44px;
-      height: 44px;
-      font-size: var(--rz-text-body);
-    }
-
-    .tm-section .tm-name {
-      font-size: var(--rz-text-body);
-    }
-
-    .tm-section .tm-role {
-      font-size: var(--rz-text-small);
-    }
-  }
-</style>
-
-<section class="tm-section" data-testimonials aria-label="What our community says">
-  <div class="tm-wrap">
-    <header class="tm-head">
-      <p class="tm-eyebrow">Impact &amp; Stories</p>
-      <h2>What Our Community Says</h2>
-    </header>
-
-    <div class="tm-slides">
-      <figure class="tm-card">
-        <div class="tm-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote class="tm-quote">
-          I can now speak English with a level of confidence that I
+<section class="tm-section" aria-label="What our community says">
+  <section class="tm-band tm-band--students" data-testimonials aria-labelledby="testimonials-students-title">
+    <div class="tm-wrap">
+      <header class="tm-head"><h2 id="testimonials-students-title">What Our Students Say</h2></header>
+      <div class="tm-content">
+        <div class="tm-slides" id="testimonials-students-slides" aria-live="off" aria-atomic="true">
+          <figure class="tm-quote-panel">
+            <blockquote class="tm-quote">I can now speak English with a level of confidence that I
           previously lacked, and I am truly happy with this progress.
           I feel I have improved the most in my listening and speaking
-          skills, which has made a huge difference in how I express myself.
-        </blockquote>
-        <figcaption class="tm-profile">
-          <span class="tm-avatar" aria-hidden="true">LM</span>
-          <div class="tm-info">
-            <span class="tm-name">Laila</span>
-            <span class="tm-role">English Student, Gaza</span>
-          </div>
-        </figcaption>
-      </figure>
-
-      <figure class="tm-card tm-card--maroon">
-        <div class="tm-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote class="tm-quote">
-          Nelson Mandela once said, &rdquo;Education is the most powerful weapon
-          to change the world." Teaching French to a young Palestinian
-          student at Ramzunā Languages has been incredibly rewarding.
-          Preparing lessons, finding new ways to explain rules, and
-          watching her progress fills me with joy and honour.
-        </blockquote>
-        <figcaption class="tm-profile">
-          <span class="tm-avatar" aria-hidden="true">NF</span>
-          <div class="tm-info">
-            <span class="tm-name">Nour Fassi</span>
-            <span class="tm-role">French Teacher, Morocco</span>
-          </div>
-        </figcaption>
-      </figure>
-
-      <figure class="tm-card">
-        <div class="tm-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote class="tm-quote">
-          One of the best things that happened to me this year was joining
+          skills, which has made a huge difference in how I express myself.</blockquote>
+            <figcaption class="tm-profile">
+              <span class="tm-name">Laila.</span>
+              <span class="tm-role">English Student, Gaza</span>
+            </figcaption>
+          </figure>
+          <figure class="tm-quote-panel">
+            <blockquote class="tm-quote">One of the best things that happened to me this year was joining
           Ramzunā. From the bottom of my heart, thank you.
           I have noticed a big difference in my level. I have improved a
           lot, and I even feel that my level stands out among my classmates
-          at school, especially in speaking and fluency.
-        </blockquote>
-        <figcaption class="tm-profile">
-          <span class="tm-avatar" aria-hidden="true">MK</span>
-          <div class="tm-info">
-            <span class="tm-name">Mais</span>
-            <span class="tm-role">English Student, Group Lessons, Gaza</span>
-          </div>
-        </figcaption>
-      </figure>
-
-      <figure class="tm-card tm-card--maroon">
-        <div class="tm-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote class="tm-quote">
-          Thank you so much to RAMZUNĀ for your support and kindness. My confidence has
+          at school, especially in speaking and fluency.</blockquote>
+            <figcaption class="tm-profile">
+              <span class="tm-name">Mais</span>
+              <span class="tm-role">English Student, Gaza</span>
+            </figcaption>
+          </figure>
+          <figure class="tm-quote-panel">
+            <blockquote class="tm-quote">Thank you so much to RAMZUNĀ for your support and kindness. My confidence has
           improved and I now speak much more naturally. 
           While I still feel nervous sometimes, I am also finding myself thinking more in 
-          English and organising my thoughts more clearly.  
-        </blockquote>
-        <figcaption class="tm-profile">
-          <span class="tm-avatar" aria-hidden="true">MA</span>
-          <div class="tm-info">
-            <span class="tm-name">Meena</span>
-            <span class="tm-role">English Student, Group Lessons, Gaza</span>
-          </div>
-        </figcaption>
-      </figure>
-
-<figure class="tm-card">
-        <div class="tm-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote class="tm-quote">
-         During my job hunt, I came across this beautiful organisation and decided to    
+          English and organising my thoughts more clearly.</blockquote>
+            <figcaption class="tm-profile">
+              <span class="tm-name">Meena</span>
+              <span class="tm-role">English Student, Gaza</span>
+            </figcaption>
+          </figure>
+          <figure class="tm-quote-panel">
+            <blockquote class="tm-quote">MashaAllah, the lessons are wonderful and my teacher’s teaching style is amazing and 
+          truly impressive. We share a strong mutual understanding.</blockquote>
+            <figcaption class="tm-profile">
+              <span class="tm-name">Eman</span>
+              <span class="tm-role">English Student, Gaza</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="tm-controls" role="group" aria-label="Students testimonial navigation" hidden>
+          <button class="tm-button tm-prev" type="button" aria-controls="testimonials-students-slides" aria-label="Previous student testimonial">←</button>
+          <div class="tm-dots" role="group" aria-label="Choose a student testimonial"></div>
+          <button class="tm-button tm-next" type="button" aria-controls="testimonials-students-slides" aria-label="Next student testimonial">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="tm-band tm-band--teachers" data-testimonials aria-labelledby="testimonials-teachers-title">
+    <div class="tm-wrap">
+      <header class="tm-head"><h2 id="testimonials-teachers-title">What Our Teachers Say</h2></header>
+      <div class="tm-content">
+        <div class="tm-slides" id="testimonials-teachers-slides" aria-live="off" aria-atomic="true">
+          <figure class="tm-quote-panel">
+            <blockquote class="tm-quote">Nelson Mandela once said, &rdquo;Education is the most powerful weapon
+          to change the world." Teaching French to a young Palestinian
+          student at Ramzunā Languages has been incredibly rewarding.
+          Preparing lessons, finding new ways to explain rules, and
+          watching her progress fills me with joy and honour.</blockquote>
+            <figcaption class="tm-profile">
+              <span class="tm-name">Nour Fassi</span>
+              <span class="tm-role">French Teacher, Morocco</span>
+            </figcaption>
+          </figure>
+          <figure class="tm-quote-panel">
+            <blockquote class="tm-quote">During my job hunt, I came across this beautiful organisation and decided to    
          help. It is a rewarding part of the week and very little effort on my behalf for what 
          gives an invaluable experience to the students. I have kept up to date with the 
          situation in Palestine, distraught at how little I can do to help. Now, I feel like I 
          am doing 'something' - even if I will always feel I want to do more until Palestinians 
-         are safe again. 
-        </blockquote>
-        <figcaption class="tm-profile">
-          <span class="tm-avatar" aria-hidden="true">AF</span>
-          <div class="tm-info">
-            <span class="tm-name">Anna Froom</span>
-            <span class="tm-role">English Teacher, UK</span>
-          </div>
-        </figcaption>
-      </figure>
-
-<figure class="tm-card tm-card--maroon">
-        <div class="tm-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote class="tm-quote">
-          It is remarkable what Ramzunā has done for me. It transformed my English and
-helped me connect with others after the war in Gaza began. I’ve had plenty of
-group and one-to-one lessons with great teachers, especially in speaking and
-writing.  
-        </blockquote>
-        <figcaption class="tm-profile">
-          <span class="tm-avatar" aria-hidden="true">MA</span>
-          <div class="tm-info">
-            <span class="tm-name">Ahmed S.,</span>
-            <span class="tm-role">English Student, One-to-One Lessons, Gaza</span>
-          </div>
-        </figcaption>
-      </figure>
-
-
-    <figure class="tm-card">
-        <div class="tm-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote class="tm-quote">
-          Being part of Ramzunā has been a beautiful and meaningful experience for me. My teacher's teaching style is truly impressive and we share a strong mutual understanding. I have learned so much about the English language but also about believing in myself and continuing to grow. Thank you Ramzunā for creating such a supportive learning environment and making us feel that we are part of a family. I am looking forward to continuing this journey next term, insha'Allah. 
-        </blockquote>
-        <figcaption class="tm-profile">
-          <span class="tm-avatar" aria-hidden="true">EA</span>
-          <div class="tm-info">
-            <span class="tm-name">Eman</span>
-            <span class="tm-role">English Student, One-to-One Lessons, Gaza</span>
-          </div>
-        </figcaption>
-      </figure>
-
-
-
-      <figure class="tm-card tm-card--maroon">
-        <div class="tm-quote-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote class="tm-quote">
-          An amazing initiative forging meaningful change in Palestine.
+         are safe again.</blockquote>
+            <figcaption class="tm-profile">
+              <span class="tm-name">Anna Froom</span>
+              <span class="tm-role">English Teacher, UK</span>
+            </figcaption>
+          </figure>
+          <figure class="tm-quote-panel">
+            <blockquote class="tm-quote">An amazing initiative forging meaningful change in Palestine.
           Joining Ramzuna was the best decision I have ever made.
-          I urge anyone with teaching or tutoring experience to apply ❤️.
-        </blockquote>
-        <figcaption class="tm-profile">
-          <span class="tm-avatar" aria-hidden="true">DL</span>
-          <div class="tm-info">
-            <span class="tm-name">Daniela Latini</span>
-            <span class="tm-role">English Teacher, UK</span>
-          </div>
-        </figcaption>
-      </figure>
-    </div>
-
-    <div class="tm-controls" hidden>
-      <div class="tm-navigation">
-        <button class="tm-button tm-prev" type="button" aria-label="Previous testimonial">←</button>
-        <span class="tm-count" aria-live="off" aria-atomic="true"></span>
-        <button class="tm-button tm-next" type="button" aria-label="Next testimonial">→</button>
+          I urge anyone with teaching or tutoring experience to apply ❤️.</blockquote>
+            <figcaption class="tm-profile">
+              <span class="tm-name">Daniela Latini</span>
+              <span class="tm-role">English Teacher, UK</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="tm-controls" role="group" aria-label="Teachers testimonial navigation" hidden>
+          <button class="tm-button tm-prev" type="button" aria-controls="testimonials-teachers-slides" aria-label="Previous teacher testimonial">←</button>
+          <div class="tm-dots" role="group" aria-label="Choose a teacher testimonial"></div>
+          <button class="tm-button tm-next" type="button" aria-controls="testimonials-teachers-slides" aria-label="Next teacher testimonial">→</button>
+        </div>
       </div>
-      <div class="tm-dots" role="group" aria-label="Choose a testimonial"></div>
-      <button class="tm-play" type="button">Pause slideshow</button>
     </div>
-  </div>
+  </section>
 </section>
+
+<style>
+  .tm-section, .tm-section * { box-sizing: border-box; }
+  .tm-section { width:100%; min-width:0; font-family:var(--rz-font-body); }
+  .tm-band {
+    --tm-accent:#38664f;
+    --tm-ink:#2a2622;
+    --tm-muted:#4f6256;
+    --tm-bg:#e9efe9;
+    --tm-line:#a9c1b0;
+    --tm-button-hover:#d9e6da;
+    background:var(--tm-bg);
+    color:var(--tm-ink);
+    padding-block:clamp(1.6rem,3.8vw,3rem);
+    border-block-start:1px solid var(--tm-line);
+  }
+  .tm-band--teachers {
+    --tm-accent:#7a222b;
+    --tm-muted:#7a434a;
+    --tm-bg:#f3e7e5;
+    --tm-line:#d8b8b8;
+    --tm-button-hover:#ead6d4;
+  }
+  .tm-wrap {
+    width:min(calc(100% - 2rem),680px);
+    margin-inline:auto;
+    min-width:0;
+    display:grid;
+    gap:1rem;
+    align-items:start;
+  }
+  .tm-head { min-width:0; margin:0; }
+  .tm-head h2 {
+    color:var(--tm-accent);
+    font-family:var(--rz-font-heading);
+    font-size:var(--rz-h2);
+    font-weight:600;
+    line-height:1.2;
+    margin:0;
+    text-wrap:balance;
+    overflow-wrap:break-word;
+  }
+  .tm-head::after {
+    content:"";
+    display:block;
+    width:2.5rem;
+    height:2px;
+    background:var(--tm-accent);
+    margin-top:.7rem;
+    opacity:.55;
+  }
+  .tm-content, .tm-slides { min-width:0; }
+  .tm-slides { display:grid; gap:1.25rem; touch-action:pan-y pinch-zoom; }
+  /* Every quotation remains readable without JavaScript. No boxed cards or
+     fixed testimonial heights; the copy determines each band's natural size. */
+  .tm-quote-panel { min-width:0; margin:0; padding:0; }
+  .tm-quote-panel[hidden], .tm-controls[hidden] { display:none !important; }
+  .tm-quote {
+    position:relative;
+    margin:0;
+    padding:0 0 0 1.05rem;
+    border-inline-start:2px solid var(--tm-line);
+    color:var(--tm-ink);
+    font-size:clamp(1.03rem,.98rem + .35vw,1.22rem);
+    font-weight:400;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+  }
+  .tm-profile {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:.1rem .75rem;
+    margin: .9rem 0 0 1.2rem;
+    min-width:0;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+  }
+  .tm-name { color:var(--tm-accent); font-weight:700; font-size:1rem; }
+  .tm-role { color:var(--tm-muted); font-size:.875rem; }
+  .tm-controls {
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:.35rem;
+    margin-top:.9rem;
+  }
+  .tm-button, .tm-dot {
+    appearance:none;
+    display:inline-grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    flex:0 0 44px;
+    padding:0;
+    background:transparent;
+    color:var(--tm-accent);
+    cursor:pointer;
+    touch-action:manipulation;
+    font:600 1.35rem/1 var(--rz-font-body);
+  }
+  .tm-button { border:1px solid var(--tm-line); border-radius:50%; }
+  .tm-dots { display:flex; align-items:center; gap:0; }
+  .tm-dot { border:0; border-radius:12px; }
+  .tm-dot::before { content:""; display:block; width:8px; height:8px; border-radius:999px; background:var(--tm-accent); opacity:.35; }
+  .tm-dot[aria-current="true"]::before { width:19px; opacity:1; }
+  .tm-band button:focus-visible { outline:2px solid var(--tm-accent); outline-offset:3px; }
+  @media(hover:hover) { .tm-button:hover,.tm-dot:hover { background:var(--tm-button-hover); } }
+  @media(min-width:900px) {
+    .tm-wrap { width:min(calc(100% - 4rem),1120px); grid-template-columns:minmax(0, .85fr) minmax(0,2.15fr); gap:clamp(1.75rem,4vw,3.5rem); }
+    .tm-head h2 { max-width:13ch; }
+    .tm-controls { margin-top:1.1rem; }
+  }
+  @media(max-width:899px) {
+    .tm-band { padding-block:1.65rem; }
+    .tm-head h2 { max-width:none; }
+    .tm-controls { justify-content:center; }
+  }
+  @media(max-width:359px) {
+    .tm-controls { gap:0; }
+    .tm-dots { flex:0 1 auto; min-width:0; }
+    .tm-dot { flex:0 1 36px; width:36px; min-width:32px; }
+    .tm-profile { display:grid; gap:.2rem; }
+  }
+  :global(.dark) .tm-band {
+    --tm-accent:#c2dec9; --tm-ink:#f3f5f2; --tm-muted:#c6d6cc;
+    --tm-bg:#23352b; --tm-line:#526f5d; --tm-button-hover:#304638;
+  }
+  :global(.dark) .tm-band--teachers {
+    --tm-accent:#efc0c5; --tm-ink:#f5efef; --tm-muted:#e6c6c8;
+    --tm-bg:#3a272d; --tm-line:#80545d; --tm-button-hover:#51343b;
+  }
+</style>
 
 <script is:inline>
 (() => {
   function initializeTestimonials() {
-    document.querySelectorAll(
-      '[data-testimonials]:not([data-ready])'
-    ).forEach(section => {
-      const cards = Array.from(section.querySelectorAll('.tm-card'));
+    document.querySelectorAll('[data-testimonials]:not([data-ready])').forEach(section => {
+      const slides = section.querySelector('.tm-slides');
+      const panels = Array.from(section.querySelectorAll('.tm-quote-panel'));
       const controls = section.querySelector('.tm-controls');
       const dotsWrap = section.querySelector('.tm-dots');
-      const count = section.querySelector('.tm-count');
-      const playButton = section.querySelector('.tm-play');
-      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-      if (!cards.length) return;
-
+      const previous = section.querySelector('.tm-prev');
+      const next = section.querySelector('.tm-next');
+      if (!slides || !panels.length || !controls || !dotsWrap || !previous || !next) return;
       let current = 0;
-      let timer = null;
-      let playing = !motion.matches;
-      let hovering = false;
+      let touchStart = null;
 
-      const dots = cards.map((card, index) => {
+      const dots = panels.map((panel, index) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'tm-dot';
-        button.setAttribute(
-          'aria-label',
-          'Show testimonial from ' +
-          card.querySelector('.tm-name').textContent.trim()
-        );
-
-        button.addEventListener('click', () => {
-          pause();
-          show(index);
-        });
-
+        button.setAttribute('aria-label', 'Show testimonial from ' + panel.querySelector('.tm-name').textContent.trim());
+        button.setAttribute('aria-controls', slides.id);
+        button.addEventListener('click', () => show(index));
         dotsWrap.appendChild(button);
         return button;
       });
-
       function show(index) {
-        current = (index + cards.length) % cards.length;
-
-        cards.forEach((card, i) => {
-          const active = i === current;
-          card.classList.toggle('is-active', active);
-          card.setAttribute('aria-hidden', String(!active));
-          dots[i].setAttribute('aria-current', String(active));
+        current = (index + panels.length) % panels.length;
+        panels.forEach((panel, i) => {
+          panel.hidden = i !== current;
+          if (i === current) dots[i].setAttribute('aria-current','true');
+          else dots[i].removeAttribute('aria-current');
         });
-
-        count.textContent = (current + 1) + ' / ' + cards.length;
       }
-
-      function schedule() {
-        window.clearInterval(timer);
-        timer = null;
-
-        if (playing && !hovering && !document.hidden && cards.length > 1) {
-          timer = window.setInterval(() => {
-            if (!section.isConnected) {
-              window.clearInterval(timer);
-              return;
-            }
-            show(current + 1);
-          }, 9000);
-        }
-      }
-
-      function updatePlayback() {
-        playButton.textContent = playing
-          ? 'Pause slideshow'
-          : 'Play slideshow';
-        count.setAttribute('aria-live', playing ? 'off' : 'polite');
-        schedule();
-      }
-
-      function pause() {
-        playing = false;
-        updatePlayback();
-      }
-
-      section.querySelector('.tm-prev').addEventListener('click', () => {
-        pause();
-        show(current - 1);
-      });
-
-      section.querySelector('.tm-next').addEventListener('click', () => {
-        pause();
-        show(current + 1);
-      });
-
-      playButton.addEventListener('click', () => {
-        playing = !playing;
-        updatePlayback();
-      });
-
-      section.addEventListener('focusin', pause);
-
-      section.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') {
-          hovering = true;
-          schedule();
-        }
-      });
-
-      section.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'mouse') {
-          hovering = false;
-          schedule();
-        }
-      });
-
-      document.addEventListener('visibilitychange', schedule);
-      motion.addEventListener('change', () => {
-        if (motion.matches) pause();
-      });
-
+      previous.addEventListener('click', () => show(current - 1));
+      next.addEventListener('click', () => show(current + 1));
+      slides.addEventListener('touchstart', event => {
+        const p = event.touches[0];
+        touchStart = event.touches.length === 1 && p ? { x:p.clientX,y:p.clientY } : null;
+      }, { passive:true });
+      slides.addEventListener('touchcancel', () => { touchStart = null; });
+      slides.addEventListener('touchend', event => {
+        const p = event.changedTouches[0];
+        if (!touchStart || !p) { touchStart = null; return; }
+        const dx = p.clientX - touchStart.x, dy = p.clientY - touchStart.y;
+        touchStart = null;
+        if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.4) show(current + (dx < 0 ? 1 : -1));
+      }, { passive:true });
       show(0);
-      section.setAttribute('data-ready', '');
-      controls.hidden = cards.length < 2;
-      updatePlayback();
+      section.setAttribute('data-ready','');
+      controls.hidden = panels.length < 2;
+      slides.setAttribute('aria-live','polite');
     });
   }
-
   initializeTestimonials();
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeTestimonials, { once: true });
+    document.addEventListener('DOMContentLoaded', initializeTestimonials, { once:true });
   }
 })();
 </script>

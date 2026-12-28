@@ -74,3 +74,7 @@ nav:
         url: /resources/german-async
   - text: Blog
     url: /blog
+  - text: Annual Reports
+    children:
+      - text: 2026 Annual Impact Report (PDF)
+        url: /reports/annual-impact-report-2026.pdf
