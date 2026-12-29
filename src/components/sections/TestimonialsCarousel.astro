@@ -111,114 +111,124 @@
   </section>
 
 <style>
-  /* Each testimonial collection is its own horizontal section, not a card.
-     Neutral full-bleed backgrounds retain the existing Ramzunā identity. */
-  .tm-band,.tm-band * { box-sizing:border-box; }
+  /* Independent editorial bands, with no shared container or quote cards. */
+  .tm-band, .tm-band * { box-sizing:border-box; }
   .tm-band {
     --tm-accent:#38664f;
     --tm-ink:#2a2622;
     --tm-muted:#55645a;
     --tm-line:#d8e2d9;
-    --tm-paper:#f7f1e8;
+    --tm-button-hover:#e8efe9;
     width:100%;
-    margin:0;
-    padding:clamp(1.65rem,3vw,2.5rem) 0;
-    background:var(--tm-paper);
-    color:var(--tm-ink);
-    font-family:var(--rz-font-body);
+    min-width:0;
     border:0;
     border-radius:0;
     box-shadow:none;
-    min-width:0;
+    background:#edf2ed;
+    font-family:var(--rz-font-body);
+    color:var(--tm-ink);
+    padding-block:clamp(1.35rem,2.4vw,2.2rem);
   }
   .tm-band--teachers {
     --tm-accent:#7a222b;
     --tm-muted:#735459;
-    --tm-line:#e4d8d1;
-    --tm-paper:#fffdfa;
+    --tm-line:#eadcdb;
+    --tm-button-hover:#f5eaea;
+    background:#f4eae7;
+    margin-block-start:1.35rem;
+    margin-block-end:1.35rem;
   }
-  .tm-wrap {
-    width:min(calc(100% - 4rem),52rem);
-    min-width:0;
-    margin-inline:auto;
-  }
-  .tm-head { margin:0 0 .85rem; text-align:center; }
+  .tm-wrap { width:min(calc(100% - 2rem),47rem); min-width:0; margin-inline:auto; }
+  .tm-head { margin:0 0 .65rem; text-align:left; }
   .tm-band .tm-head h2 {
-    margin:0;
     color:var(--tm-accent);
     font-family:var(--rz-font-heading);
+    font-size:clamp(1.4rem,1.25rem + .55vw,1.8rem);
     font-weight:600;
-    font-size:clamp(1.4rem,1.22rem + .55vw,1.75rem);
     line-height:1.25;
+    margin:0;
     text-wrap:balance;
     overflow-wrap:break-word;
   }
-  .tm-content { min-width:0; position:relative; }
+  .tm-content { min-width:0; }
   .tm-slides { display:grid; gap:1.1rem; min-width:0; touch-action:pan-y pinch-zoom; }
-  .tm-quote-panel {
-    max-width:39rem; width:100%; min-width:0; margin:0 auto; padding:0;
-    text-align:center; background:transparent; border:0; border-radius:0; box-shadow:none;
-  }
-  .tm-quote-panel[hidden],.tm-controls[hidden] { display:none!important; }
+  .tm-quote-panel { min-width:0; margin:0; padding:0; text-align:left; background:transparent; border:0; border-radius:0; box-shadow:none; }
+  .tm-quote-panel[hidden],.tm-controls[hidden] { display:none !important; }
   .tm-quote {
-    margin:0; padding:0; border:0; color:var(--tm-ink); background:transparent;
-    font-size:clamp(.97rem,.93rem + .21vw,1.07rem);
-    font-weight:400; line-height:1.68; overflow-wrap:anywhere;
+    margin:0;
+    padding:0;
+    border:0;
+    color:var(--tm-ink);
+    font-size:clamp(1rem,.97rem + .24vw,1.12rem);
+    font-weight:400;
+    line-height:1.65;
+    overflow-wrap:anywhere;
   }
-  .tm-quote::before { content:open-quote; color:var(--tm-accent); }
-  .tm-quote::after { content:close-quote; color:var(--tm-accent); }
   .tm-profile {
-    display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline;
-    gap:.15rem .5rem; margin:.7rem 0 0; min-width:0; line-height:1.45; overflow-wrap:anywhere;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    gap:.15rem .6rem;
+    margin:.6rem 0 0;
+    min-width:0;
+    line-height:1.45;
+    overflow-wrap:anywhere;
   }
-  .tm-name { color:var(--tm-accent); font-weight:600; font-size:.9rem; }
-  .tm-role { color:var(--tm-muted); font-size:.8rem; }
-  .tm-controls { display:flex; justify-content:center; align-items:center; gap:0; width:fit-content; max-width:100%; margin:.35rem auto 0; }
-  .tm-dots { display:flex; align-items:center; justify-content:center; min-width:0; gap:0; }
+  .tm-name { color:var(--tm-accent); font-weight:700; font-size:.96rem; }
+  .tm-role { color:var(--tm-muted); font-size:.86rem; }
+  /* The controls always follow the text, even when Safari uses a wider
+     CSS viewport due to page zoom. Buttons remain individually touchable. */
+  .tm-controls { display:flex; align-items:center; justify-content:flex-start; gap:.15rem; width:fit-content; max-width:100%; margin-top:.55rem; }
+  .tm-dots { display:flex; justify-content:center; align-items:center; gap:0; min-width:0; }
   .tm-button,.tm-dot {
-    appearance:none; display:inline-grid; place-items:center;
-    width:44px; min-width:44px; height:44px; flex:0 0 44px;
-    padding:0; background:transparent; color:var(--tm-accent);
-    cursor:pointer; touch-action:manipulation;
+    appearance:none;
+    display:inline-grid;
+    place-items:center;
+    width:44px;
+    min-width:44px;
+    height:44px;
+    flex:0 0 44px;
+    padding:0;
+    background:transparent;
+    color:var(--tm-accent);
+    cursor:pointer;
+    touch-action:manipulation;
     font:600 1.15rem/1 var(--rz-font-body);
   }
-  .tm-button { border:0; border-radius:50%; }
-  .tm-dot { border:0; border-radius:8px; width:30px; min-width:30px; flex-basis:30px; }
-  .tm-dot span { display:block; width:6px; height:6px; border-radius:999px; background:var(--tm-accent); opacity:.35; }
-  .tm-dot[aria-current="true"] span { width:13px; opacity:1; }
-  .tm-band button:focus-visible { outline:2px solid var(--tm-accent); outline-offset:2px; }
-  @media (hover:hover) { .tm-button:hover,.tm-dot:hover { background:#38664f0d; } }
-  /* Desktop arrows sit outside the central reading column. Dots stay below. */
-  @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
-    .tm-content { padding-inline:3.5rem; }
-    .tm-button { position:absolute; top:calc(50% - 1.3rem); transform:translateY(-50%); }
-    .tm-prev { inset-inline-start:0; }
-    .tm-next { inset-inline-end:0; }
-    .tm-controls { margin-top:.5rem; }
-  }
-  /* On phones, arrows and dots occupy one centred row below the quote, not
-     the sides of the text. Same page margins as the surrounding cards. */
+  .tm-button { border:1px solid var(--tm-line); border-radius:50%; }
+  .tm-dot { border:0; border-radius:10px; }
+  .tm-dot span { display:block; width:8px; height:8px; border-radius:999px; background:var(--tm-accent); opacity:.4; }
+  .tm-dot[aria-current="true"] span { width:16px; opacity:1; }
+  .tm-band button:focus-visible { outline:2px solid var(--tm-accent); outline-offset:3px; }
+  @media(hover:hover) { .tm-button:hover,.tm-dot:hover { background:var(--tm-button-hover); } }
   @media (max-width:1023px), (hover:none) and (pointer:coarse) {
-    .tm-band { padding:1.55rem 0 1.25rem; }
+    .tm-band { padding-block:1.5rem; }
+    .tm-band--teachers { margin-block:1rem; }
     .tm-wrap { width:var(--home-rail,min(calc(100% - 3.25rem),30rem)); }
+    .tm-band .tm-head h2 { font-size:1.25rem; line-height:1.25; }
     .tm-head { margin:0 0 .7rem; }
-    .tm-band .tm-head h2 { font-size:1.32rem; line-height:1.25; }
-    .tm-quote { font-size:.91rem; line-height:1.62; }
-    .tm-profile { margin-top:.65rem; }
+    .tm-quote { font-size:.93rem; line-height:1.65; }
+    .tm-profile { margin-top:.65rem; row-gap:.12rem; }
     .tm-name { font-size:.85rem; }
     .tm-role { font-size:.77rem; }
-    .tm-controls { margin-top:.25rem; gap:.1rem; }
-    .tm-button { font-size:1.08rem; }
+    .tm-controls { margin-top:.4rem; gap:0; }
+    .tm-button { border:0; font-size:1.05rem; }
+    .tm-dot { width:34px; min-width:34px; flex-basis:34px; }
+    .tm-dot span { width:6px; height:6px; }
+    .tm-dot[aria-current="true"] span { width:14px; }
   }
-  @media(max-width:350px) {
-    .tm-dot { width:26px; min-width:26px; flex-basis:26px; }
-    .tm-profile { gap:.15rem .45rem; }
+  @media(max-width:359px) {
+    .tm-dot { min-width:0; width:36px; flex:0 1 36px; }
+    .tm-profile { display:grid; gap:.12rem; }
   }
   :global(.dark) .tm-band {
-    --tm-accent:#c2dec9;--tm-ink:#f3f5f2;--tm-muted:#c6d6cc;--tm-line:#465c50;--tm-paper:#17231e;
+    --tm-accent:#c2dec9; --tm-ink:#f3f5f2; --tm-muted:#c6d6cc;
+    --tm-line:#465c50; --tm-button-hover:#304638; background:#24382e;
   }
   :global(.dark) .tm-band--teachers {
-    --tm-accent:#efc0c5;--tm-ink:#f5efef;--tm-muted:#e6c6c8;--tm-line:#65444c;--tm-paper:#202a27;
+    --tm-accent:#efc0c5; --tm-ink:#f5efef; --tm-muted:#e6c6c8;
+    --tm-line:#65444c; --tm-button-hover:#51343b;
+    background:#382b2d;
   }
 </style>
 
