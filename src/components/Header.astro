@@ -138,7 +138,7 @@ interface NavItem {
 
     <!-- Actions -->
     <div class="flex shrink-0 items-center gap-3">
-      <a href="/donate" class="header-desktop-donate hidden rounded-lg bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600 xl:inline-flex">Donate</a>
+      <a href="/donate" class="hidden rounded-lg bg-accent-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-600 xl:inline-flex">Donate</a>
       {
         header.darkMode && (
           <button
@@ -263,16 +263,3 @@ interface NavItem {
     </nav>
   </noscript>
 </header>
-
-<style>
-  @media (max-width:1023px), (hover:none) and (pointer:coarse) {
-    [data-topbar] { display:none!important; }
-    [data-header] > .container { height:3.5rem; padding-inline:clamp(20px,5vw,28px); }
-    [data-header] > .container > div:first-child a > span:last-child { font-size:1rem; }
-    [data-header] > .container > div:first-child a > span:first-child img { width:100%;height:100%;object-fit:contain; }
-    [data-header] nav[aria-label="Main navigation"], .header-desktop-donate { display:none!important; }
-    [data-mobile-toggle] { display:inline-flex!important; }
-    [data-mobile-menu]:not(.hidden) { display:block!important; max-height:calc(100dvh - 3.5rem); overflow-y:auto; }
-    [data-mobile-menu].hidden { display:none!important; }
-  }
-</style>

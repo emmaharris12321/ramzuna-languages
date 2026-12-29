@@ -1,7 +1,7 @@
 ---
 interface Props {
   title: string;
-  badge?: string;
+  badge: string;
   label: string;
   compactTitle?: boolean;
   continuation?: boolean;
@@ -12,7 +12,7 @@ const { title, badge, label, compactTitle = false, continuation = false, orienta
 <section class:list={["home-section", continuation && "continuation"]} aria-label={label}>
   <div class:list={['home-wrap', orientation === 'collection' && 'collection-wrap']}>
     <header class="home-head">
-      {badge && <p class="home-badge">{badge}</p>}
+      <p class="home-badge">{badge}</p>
       <h2 class:list={[compactTitle && 'compact-title']}>{title}</h2>
     </header>
     <slot />
