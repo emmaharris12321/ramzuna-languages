@@ -1,3 +1,10 @@
+## 2026-12-29 — Compact mobile homepage
+
+- Corrected the stretched Get Involved cards and full-width CTA buttons: a bounded reading column, quieter card edges, smaller icons, natural heights, and content-width actions.
+- Removed testimonial boxes, shadows and heavy colour fills. Students and teachers are two plain editorial rows with left-aligned text and controls below the quote at every width, including Safari page zoom.
+- Extended the compact article list to narrow tablets/touch viewports to prevent an orphaned two-column story card, and let the application links wrap naturally.
+- Preserved all seven quotations, About > Annual Reports, the original 2026 report PDF, the full scholarships directory and existing website content.
+
 ## 2026-12-29 — Refined testimonial layout and About navigation
 
 - Replaced oversized pastel testimonial blocks with compact, wide white panels, centred headings and restrained green/burgundy accents.
