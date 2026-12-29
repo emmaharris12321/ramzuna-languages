@@ -46,7 +46,7 @@ const initDesktopMenu = (): void => {
   document.addEventListener('click', event => groups.forEach(group => {
     if (event.target instanceof Node && !group.contains(event.target)) setOpen(group, false);
   }));
-  const wide = window.matchMedia('(min-width: 1280px)');
+  const wide = window.matchMedia('(min-width: 1280px) and (hover: hover) and (pointer: fine)');
   const close = () => groups.forEach(group => setOpen(group, false));
   if (wide.addEventListener) wide.addEventListener('change', close); else wide.addListener(close);
 };
@@ -76,7 +76,7 @@ const initMobileMenu = (): void => {
   menu.addEventListener('click', (event) => {
     if ((event.target as Element).closest('a')) setOpen(false);
   });
-  const wide = window.matchMedia('(min-width: 1280px)');
+  const wide = window.matchMedia('(min-width: 1280px) and (hover: hover) and (pointer: fine)');
   const onWide = (event: MediaQueryListEvent) => { if (event.matches) setOpen(false); };
   if (wide.addEventListener) wide.addEventListener('change', onWide); else wide.addListener(onWide);
   document.addEventListener('click', event => {

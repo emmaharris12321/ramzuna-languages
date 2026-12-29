@@ -79,78 +79,142 @@
 #main-content.rz-home-page .home-cta-actions { margin-top:1.75rem; }
 #main-content.rz-home-page .home-cta-actions a { min-height:48px; text-align:center; }
 #main-content.rz-home-page .home-cta-actions a svg { flex:none; }
-/* Phone and narrow tablet section rhythm, independent of global spacing tokens. */
-@media(max-width:899px) {
-  #main-content.rz-home-page .home-section { padding-block:1.65rem; }
-  #main-content.rz-home-page .home-section + .home-section { padding-top:.55rem; }
-  #main-content.rz-home-page .home-section .home-wrap { width:min(calc(100% - 2rem),680px); max-width:none; }
-  #main-content.rz-home-page .home-head { margin-bottom:1rem; }
-  #main-content.rz-home-page :is(.hub-grid,.poetry-grid) { gap:1rem; }
-  #main-content.rz-home-page .hub-grid .rz-card { padding:1.1rem; }
 
-
-
-  #main-content.rz-home-page .poetry-grid .poem { border-radius:16px; border-block-end-width:1px; }
-}
-@media(max-width:1023px) {
+/* Mobile editorial layout: a common padded reading rail, restrained scale and
+   generous internal spacing, independently of the desktop grid. */
+@media (max-width:1023px), (hover:none) and (pointer:coarse) {
+  #main-content.rz-home-page {
+    --home-gutter:clamp(20px,6.65vw,32px);
+    --home-rail:min(calc(100% - var(--home-gutter) - var(--home-gutter)),30rem);
+    --home-card-pad:1rem;
+    --home-gap:.75rem;
+    --home-radius:10px;
+    --home-shadow:none;
+    --home-body:.91rem;
+    --home-heading:1.32rem;
+  }
   body.rz-home-no-sticky-actions { padding-bottom:env(safe-area-inset-bottom,0px); }
-  body.rz-home-no-sticky-actions #back-to-top { display:none !important; }
+  body.rz-home-no-sticky-actions #back-to-top { display:none!important; }
   html:has(body.rz-home-no-sticky-actions) { scroll-padding-bottom:env(safe-area-inset-bottom,0px); }
-}
-/* Phones: consistent rails, no tiny two-column text panels or obstructed photo controls. */
-@media(max-width:639px) {
-  #main-content.rz-home-page { --home-card-pad:clamp(1rem,4.4vw,1.3rem); --home-gap:1.2rem; }
-  #main-content.rz-home-page .home-hero-inner { padding-block:1.8rem 1.65rem; }
-  #main-content.rz-home-page .home-hero-grid { gap:1.45rem; }
-  #main-content.rz-home-page .hero-copy > div:first-child { margin-bottom:1rem; }
-  #main-content.rz-home-page .hero-copy > p { margin-top:1rem; line-height:1.6; }
-  #main-content.rz-home-page .hero-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:.7rem; margin-top:1.2rem; }
-  #main-content.rz-home-page .hero-actions a { width:100%; padding:.75rem 1rem; }
-  #main-content.rz-home-page .hero-free-badge { position:relative; inset:auto; width:fit-content; max-width:100%; margin:.7rem 0 0; padding:.7rem .9rem; }
-  #main-content.rz-home-page .hero-free-badge > div > div:first-child { width:40px;height:40px; }
-  #main-content.rz-home-page .heritage-controls { bottom:.65rem; right:.65rem; gap:.3rem; }
-  #main-content.rz-home-page .heritage-controls button { min-width:44px; min-height:44px; }
-  #main-content.rz-home-page .home-impact-grid { gap:0; }
-  #main-content.rz-home-page .home-impact-grid li { padding:.85rem .5rem; }
-  #main-content.rz-home-page .home-impact-grid li:nth-child(even) { border-inline-start:1px solid #ffffff25; }
-  #main-content.rz-home-page .home-impact-grid li:nth-child(n+3) { border-block-start:1px solid #ffffff25; }
-  #main-content.rz-home-page .home-impact-grid li > p:last-child { font-size:.8rem; letter-spacing:.015em; }
-  #main-content.rz-home-page .teaching-grid .rz-links { align-items:stretch; }
-  #main-content.rz-home-page .teaching-grid .rz-link { display:flex; justify-content:space-between; width:100%; min-height:46px; gap:.7rem; }
-  #main-content.rz-home-page .teaching-grid .rz-link + .rz-link { border-top:1px solid var(--home-border); }
-  #main-content.rz-home-page :is(.learning-timeline,.term-strip) { width:100%; }
-  #main-content.rz-home-page .learning-timeline p { font-size:.96rem; }
-  #main-content.rz-home-page .hub-grid .footer-link { margin-top:.5rem; padding:.65rem .75rem; border:1px solid var(--home-border); border-radius:10px; min-height:48px; }
-  #main-content.rz-home-page .hub-grid .opportunity-title h4 { font-size:1.06rem; }
-  #main-content.rz-home-page .hub-grid .opportunity-meta { font-size:.875rem; }
-  #main-content.rz-home-page .poetry-grid .poem-content blockquote { font-size:.9rem; line-height:1.6; }
-  #main-content.rz-home-page .poetry-grid .attribution { font-size:.85rem; }
-  #main-content.rz-home-page .quote-section-photo { padding-block:2.7rem; }
-  #main-content.rz-home-page .quote-section-photo p:first-of-type { line-height:1.55; }
-}
-@media (max-width:767px) {
-  #main-content.rz-home-page .poetry-grid { grid-template-columns:minmax(0,1fr); }
-  #main-content.rz-home-page .poem-cover { aspect-ratio:16/9; }
-}
-@media (min-width:480px) and (max-width:639px) {
-  #main-content.rz-home-page .hero-actions { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); }
-}
 
-/* Narrow and touch layouts: compact article list, no orphaned half-width card,
-   and application links sized to their labels. */
-@media (max-width:899px), (max-width:1199px) and (hover:none) and (pointer:coarse) {
-  /* Mobile news becomes a compact, visible list rather than a hidden horizontal swipe row. */
-  #main-content.rz-home-page .home-blog-grid { display:grid !important; grid-template-columns:minmax(0,1fr); gap:.75rem !important; overflow:visible; scroll-snap-type:none; margin:1.05rem auto 0; padding:0; max-width:34rem; }
+  /* Intro: padded, modest typography, one compact primary action. */
+  #main-content.rz-home-page .home-hero-inner { width:var(--home-rail); max-width:none; padding:1.5rem 0 1.4rem; margin-inline:auto; }
+  #main-content.rz-home-page .home-hero-grid { grid-template-columns:minmax(0,1fr); gap:.95rem; }
+  #main-content.rz-home-page .hero-copy > div:first-child {
+    margin:0 0 .65rem; padding:.2rem .55rem; font-size:.72rem; line-height:1.45; gap:.3rem;
+  }
+  #main-content.rz-home-page .hero-copy > div:first-child svg { width:.85rem; height:.85rem; }
+  #main-content.rz-home-page .hero-copy h1 { font-size:1.6rem; line-height:1.18; letter-spacing:-.025em; text-wrap:pretty; }
+  #main-content.rz-home-page .hero-copy h1 .text-gradient { font-size:1.32rem; line-height:1.22; display:inline; }
+  #main-content.rz-home-page .hero-copy > p { font-size:var(--home-body); line-height:1.62; margin-top:.7rem; }
+  #main-content.rz-home-page .hero-actions {
+    display:flex; flex-flow:row wrap; align-items:center; gap:0 .8rem; margin-top:.75rem; 
+  }
+  #main-content.rz-home-page .hero-actions a {
+    width:fit-content; max-width:100%; min-height:44px; padding:.45rem .75rem; box-shadow:none;
+    font-size:.82rem; line-height:1.35; border-radius:6px; transform:none;
+  }
+  #main-content.rz-home-page .hero-actions a svg { width:1rem;height:1rem; }
+  #main-content.rz-home-page .hero-actions a:nth-child(2) {
+    background:transparent; color:#38664f; border:0; padding-inline:0; justify-content:flex-start;
+    text-align:left; text-decoration:underline; text-underline-offset:3px;
+  }
+  .dark #main-content.rz-home-page .hero-actions a:nth-child(2) { color:#b8d5c2; }
+  #main-content.rz-home-page .hero-media { width:100%; max-width:100%; }
+  #main-content.rz-home-page .hero-media > div:first-child { border-radius:10px; box-shadow:none; }
+  #main-content.rz-home-page .heritage-gallery { aspect-ratio:1.9; max-height:min(36vh,13.5rem); }
+  #main-content.rz-home-page .heritage-slide figcaption { padding:.45rem .65rem; font-size:.74rem; }
+  /* The hero's first badge conveys the same information as the floating badge.
+     Keep the latter on desktop, but do not duplicate it on a small screen. */
+  #main-content.rz-home-page .hero-free-badge { display:none; }
+  #main-content.rz-home-page .heritage-controls { bottom:.3rem; right:.3rem; gap:.12rem; }
+  #main-content.rz-home-page .heritage-controls button { min-width:44px; min-height:44px; padding:.2rem .4rem; font-size:.73rem; border-radius:5px; }
+
+  /* Impact: two rows without the oversized desktop numbers or band height. */
+  #main-content.rz-home-page .impact-band { padding-block:.45rem; border-block-width:1px; }
+  #main-content.rz-home-page .impact-band > .container { width:var(--home-rail); max-width:none; margin-inline:auto; padding-inline:0; }
+  #main-content.rz-home-page .home-impact-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; padding:0; gap:0; }
+  #main-content.rz-home-page .home-impact-grid li { padding:.48rem .35rem; border:0!important; }
+  #main-content.rz-home-page .home-impact-grid li:nth-child(even) { border-inline-start:1px solid #ffffff30!important; }
+  #main-content.rz-home-page .home-impact-grid li:nth-child(n+3) { border-block-start:1px solid #ffffff30!important; }
+  #main-content.rz-home-page .home-impact-grid li > p:first-child { font-size:1.38rem; line-height:1.13; }
+  #main-content.rz-home-page .home-impact-grid li > p:last-child { font-size:.70rem; letter-spacing:.025em; line-height:1.4; margin-top:.22rem; }
+  #main-content.rz-home-page .home-wave svg { height:10px; }
+
+  /* Identical gutters across all sections, and independent vertical rhythm. */
+  #main-content.rz-home-page .home-section { padding-block:1.55rem; }
+  #main-content.rz-home-page .home-section + .home-section { padding-top:1.55rem; }
+  #main-content.rz-home-page .home-section .home-wrap { width:var(--home-rail); max-width:none; }
+  #main-content.rz-home-page .home-head { margin:0 0 .85rem; text-align:left; }
+  #main-content.rz-home-page .home-head h2 { font-size:var(--home-heading); line-height:1.25; }
+  #main-content.rz-home-page .home-head .home-badge { display:none; }
+  #main-content.rz-home-page .home-head::after { margin:.45rem 0 0; width:24px; height:1px; }
+  #main-content.rz-home-page :is(.teaching-grid,.hub-grid,.poetry-grid) { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:.75rem; }
+  #main-content.rz-home-page :is(.teaching-grid,.hub-grid) .rz-card {
+    padding:1rem; border-radius:10px; border-width:1px; box-shadow:none; min-height:0;
+  }
+  #main-content.rz-home-page :is(.teaching-grid,.hub-grid) .rz-card h3 {
+    font-size:1.02rem; line-height:1.3;
+  }
+  #main-content.rz-home-page :is(.teaching-grid,.hub-grid) .rz-description { font-size:var(--home-body); line-height:1.55; }
+  #main-content.rz-home-page .teaching-grid .card-heading,
+  #main-content.rz-home-page .hub-grid .hub-heading { gap:.55rem; margin-bottom:.55rem; }
+  #main-content.rz-home-page :is(.teaching-grid,.hub-grid) .rz-icon { width:28px;height:28px;flex:0 0 28px;border-radius:7px;font-size:15px; }
+  #main-content.rz-home-page .hub-grid .rz-icon svg { width:17px;height:17px; }
+  #main-content.rz-home-page .teaching-grid .rz-description { margin:0 0 .4rem; }
+  #main-content.rz-home-page .teaching-grid .rz-links { display:flex; flex-flow:row wrap; gap:0 .75rem; align-items:center; padding-top:.2rem; margin-top:0; }
+  #main-content.rz-home-page .teaching-grid .rz-links::before { width:20px; height:1px; }
+  #main-content.rz-home-page .teaching-grid .rz-link { display:inline-flex; justify-content:flex-start; width:fit-content; max-width:100%; min-height:44px; gap:.35rem; border:0; font-size:.84rem; }
+  #main-content.rz-home-page .teaching-grid .rz-link + .rz-link { border-top:0; }
+  #main-content.rz-home-page .teaching-grid .rz-arrow { font-size:.94rem; }
+  #main-content.rz-home-page .hub-grid .footer-link { margin-top:.3rem; min-height:44px; padding:.5rem 0 0; border:0; font-size:.85rem; }
+  #main-content.rz-home-page .hub-grid .opportunity-title h4 { font-size:.95rem; line-height:1.35; }
+  #main-content.rz-home-page .hub-grid .opportunity-meta { font-size:.81rem; }
+  #main-content.rz-home-page .hub-grid :is(.level summary,.level-copy) { font-size:.87rem; }
+  #main-content.rz-home-page .hub-grid .lesson-title { font-size:.79rem; }
+
+  #main-content.rz-home-page :is(#how-it-works,#terms,.home-blog-section) { padding-block:1.55rem; }
+  #main-content.rz-home-page :is(#how-it-works,#terms,.home-blog-section,.home-cta,.quote-section-photo) > .container {
+    width:var(--home-rail); max-width:none; padding-inline:0; margin-inline:auto;
+  }
+  #main-content.rz-home-page :is(#how-it-works,#terms,.home-blog-section) h2 { font-size:var(--home-heading); line-height:1.25; }
+  #main-content.rz-home-page :is(#how-it-works,#terms,.home-blog-section) h2 + p { font-size:var(--home-body); line-height:1.55; margin-top:.6rem; }
+  #main-content.rz-home-page :is(#how-it-works,#terms,.home-blog-section) > .container > div:first-child { text-align:left; }
+  #main-content.rz-home-page :is(#how-it-works,#terms,.home-blog-section) > .container > div:first-child > span:first-child { display:none; }
+  #main-content.rz-home-page .home-learning-desktop { display:none!important; }
+  #main-content.rz-home-page .learning-timeline { display:block!important; width:100%; margin:1rem auto 0; }
+  #main-content.rz-home-page .learning-timeline h3 { font-size:1rem; }
+  #main-content.rz-home-page .learning-timeline p { font-size:var(--home-body); }
+  #main-content.rz-home-page .term-strip { width:100%; grid-template-columns:minmax(0,1fr); margin:1rem auto 0; }
+  #main-content.rz-home-page .term-strip .term { border-inline-start:0; padding:.65rem 0; align-items:center; }
+  #main-content.rz-home-page .term-strip .term + .term { border-block-start:1px solid #38664f33; }
+  .dark #main-content.rz-home-page .term-strip .term + .term { border-block-start-color:#46534e; }
+
+  #main-content.rz-home-page .poetry-grid .poem { border-radius:10px; border-block-end-width:1px; box-shadow:none; }
+  #main-content.rz-home-page .poem-cover { aspect-ratio:1.9; }
+  #main-content.rz-home-page .poem-content { padding:1rem; }
+  #main-content.rz-home-page .poem-content h3 { font-size:1.04rem; }
+  #main-content.rz-home-page .poetry-grid .poem-content blockquote { font-size:var(--home-body); line-height:1.6; }
+  #main-content.rz-home-page .poetry-grid .attribution { font-size:.79rem; }
+  #main-content.rz-home-page .voices-link { width:fit-content; max-width:100%; justify-content:center; min-height:44px; padding:.45rem .75rem; margin:1rem 0 0; font-size:.85rem; }
+  #main-content.rz-home-page .home-blog-grid { display:grid!important; grid-template-columns:minmax(0,1fr); gap:.75rem!important; overflow:visible; scroll-snap-type:none; margin:.9rem auto 0; padding:0; max-width:100%; }
   #main-content.rz-home-page .home-blog-grid > * { scroll-snap-align:none; flex:none; }
-  #main-content.rz-home-page .home-blog-link { display:grid; grid-template-columns:clamp(86px,29vw,128px) minmax(0,1fr); align-items:stretch; min-height:102px; }
+  #main-content.rz-home-page .home-blog-card { border-radius:10px; border-block-end-width:1px; box-shadow:none; }
+  #main-content.rz-home-page .home-blog-link { display:grid; grid-template-columns:clamp(75px,24vw,105px) minmax(0,1fr); align-items:stretch; min-height:105px; }
   #main-content.rz-home-page .home-blog-image { position:relative; aspect-ratio:auto; min-height:0; }
   #main-content.rz-home-page .home-blog-image img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  #main-content.rz-home-page .home-blog-copy { padding:.7rem; }
-  #main-content.rz-home-page .home-blog-copy h3 { font-size:1.05rem; margin-top:.4rem; }
-  #main-content.rz-home-page .home-blog-copy p { font-size:.875rem; margin-top:.35rem; }
-  #main-content.rz-home-page .home-blog-more { margin-top:1rem; }
-  #main-content.rz-home-page .home-blog-section { padding-block:1.65rem; }
-  #main-content.rz-home-page .home-cta { padding-block:1.75rem; }
-  #main-content.rz-home-page .home-cta-actions { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:center; max-width:34rem; margin:1.1rem auto 0; gap:.65rem; }
-  #main-content.rz-home-page .home-cta-actions a { width:fit-content; max-width:100%; min-height:44px; padding:.65rem .85rem; }
+  #main-content.rz-home-page .home-blog-copy { padding:.8rem; }
+  #main-content.rz-home-page .home-blog-copy h3 { font-size:.96rem; margin-top:.35rem; }
+  #main-content.rz-home-page .home-blog-copy p { font-size:.79rem; margin-top:.3rem; }
+  #main-content.rz-home-page .home-blog-more { margin-top:.9rem; text-align:left; }
+  #main-content.rz-home-page .home-blog-more a { min-height:44px; font-size:.85rem; padding:.45rem .75rem; }
+
+  /* Bottom application callout: readable, but not a screen-filling block. */
+  #main-content.rz-home-page .home-cta { padding-block:1.65rem; }
+  #main-content.rz-home-page .home-cta h2 { font-size:1.3rem; line-height:1.3; }
+  #main-content.rz-home-page .home-cta h2 + p { margin-top:.65rem; font-size:var(--home-body); line-height:1.55; }
+  #main-content.rz-home-page .home-cta-actions { display:flex; flex-direction:column; align-items:center; max-width:100%; margin:.8rem auto 0; gap:.4rem; }
+  #main-content.rz-home-page .home-cta-actions a { width:fit-content; max-width:100%; min-height:44px; padding:.45rem .75rem; box-shadow:none; font-size:.84rem; border-radius:6px; }
+  #main-content.rz-home-page .quote-section-photo { padding-block:1.7rem; }
+  #main-content.rz-home-page .quote-section-photo p:first-of-type { line-height:1.55; font-size:1.02rem; }
 }
