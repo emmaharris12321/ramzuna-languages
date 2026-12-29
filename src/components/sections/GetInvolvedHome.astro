@@ -45,7 +45,7 @@ import { teacherJoiningTeaser, volunteerInvitation, volunteerHeadline, volunteer
 
 </HomeSectionFrame>
 <style>
-  .involvement-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; align-items:start; }
+  .involvement-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; align-items:stretch; }
   .rz-card { --rz-accent:#7a222b; display:flex; flex-direction:column; min-width:0; padding:clamp(1rem,2.5vw,1.5rem); border:1px solid #7a222b1f; border-radius:16px; background:#fffdfa; box-shadow:0 4px 14px #2a262209; }
   .rz-icon { display:grid; place-items:center; flex:none; width:38px; height:38px; margin-bottom:12px; border-radius:11px; background:#7a222b14; font-size:21px; line-height:1; }
   .rz-card h3 { margin:0 0 8px; font-family:var(--rz-font-heading); color:var(--rz-accent); font-size:clamp(1.125rem,1.04rem + .35vw,1.375rem); line-height:1.3; font-weight:600; overflow-wrap:break-word; }
@@ -64,6 +64,13 @@ import { teacherJoiningTeaser, volunteerInvitation, volunteerHeadline, volunteer
   .donation-heading .rz-icon,.donation-heading h3 { margin:0; }
   .rz-button:focus-visible { outline:2px solid var(--rz-accent); outline-offset:3px; }
   .rz-maroon .rz-button:focus-visible { outline-color:#fff; }
+  @media (min-width:360px) and (max-width:899px) {
+    .involvement-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .rz-maroon { grid-column:1/-1; flex-direction:row; flex-wrap:wrap; align-items:center; gap:12px 16px; }
+    .donation-copy { flex:1 1 11rem; }
+    .donation-copy .rz-description { margin:0; }
+    .rz-maroon .rz-button { flex:none; margin:0; align-self:center; }
+  }
   @media (min-width:900px) { .involvement-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; } .donation-heading { display:block; margin:0; } .donation-heading .rz-icon { margin-bottom:12px; } .donation-heading h3 { margin-bottom:8px; } }
   @media (hover:hover) and (pointer:fine) { .rz-button:hover { text-decoration:underline; text-underline-offset:4px; } }
   :global(.dark) .rz-card:not(.rz-maroon) { background:#202a27; border-color:#46534e; --rz-accent:#edb9bf; }
@@ -71,35 +78,4 @@ import { teacherJoiningTeaser, volunteerInvitation, volunteerHeadline, volunteer
   :global(.dark) .rz-card:not(.rz-maroon) .rz-description { color:#d9e0db; }
   :global(.dark) .rz-green .rz-icon { background:#34483b; }
   :global(.dark) .rz-card:not(.rz-maroon) .rz-button { color:#202a27; }
-
-  /* A compact reading column on mobile, including iPhone page zoom.
-     Action links size to their labels; nothing forces a full-width button. */
-  @media (max-width:899px), (max-width:1199px) and (hover:none) and (pointer:coarse) {
-    .involvement-grid { width:min(100%,34rem); margin-inline:auto; grid-template-columns:minmax(0,1fr); align-items:start; gap:.75rem; }
-    .rz-card { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start;
-      align-content:start; gap:.45rem .6rem; background:#fff; border:1px solid #e6dfd8;
-      border-inline-start:2px solid var(--rz-accent); border-radius:12px;
-      box-shadow:0 2px 6px #2a26220b; padding:.85rem 1rem; }
-    .rz-card .rz-icon { width:32px; height:32px; margin:0; align-self:center; font-size:17px; border-radius:8px; }
-    .rz-card h3 { margin:0; align-self:center; font-size:clamp(1.13rem,1.08rem + .3vw,1.3rem); line-height:1.28; }
-    .rz-card .rz-description { grid-column:1/-1; margin:0; line-height:1.55; }
-    .rz-card .rz-button { grid-column:1/-1; width:fit-content; max-width:100%; min-height:44px;
-      margin:.1rem 0 0; align-self:start; justify-self:start; justify-content:flex-start;
-      padding:.47rem .75rem; gap:.55rem; border-radius:7px; }
-    .rz-card.rz-green { background:#fff; border-color:#dbe4dc; border-inline-start-color:var(--rz-accent); }
-    .rz-card.rz-maroon { display:flex; flex-direction:column; align-items:flex-start; gap:.45rem;
-      background:#fff; border-color:#e6dfd8; border-inline-start-color:var(--rz-accent); color:#2a2622; }
-    .rz-maroon h3 { color:var(--rz-accent); }
-    .rz-maroon .rz-description { color:#514b44; }
-    .rz-maroon .rz-icon { background:#7a222b14; }
-    .rz-maroon .rz-button { color:#fff; background:var(--rz-accent); }
-    .rz-maroon .rz-button:focus-visible { outline-color:var(--rz-accent); }
-    .donation-heading { display:flex; align-items:center; gap:.6rem; margin-bottom:.45rem; }
-    .donation-heading .rz-icon,.donation-heading h3 { margin:0; }
-    :global(.dark) .rz-card:not(.rz-maroon), :global(.dark) .rz-card.rz-green,
-    :global(.dark) .rz-card.rz-maroon { background:#202a27; border-color:#46534e; border-inline-start-color:var(--rz-accent); }
-    :global(.dark) .rz-card.rz-maroon { --rz-accent:#edb9bf; color:#f5f5f4; }
-    :global(.dark) .rz-card.rz-maroon .rz-description { color:#d9e0db; }
-    :global(.dark) .rz-card.rz-maroon .rz-button { color:#202a27; }
-  }
 </style>

@@ -35,20 +35,20 @@
 #main-content.rz-home-page .home-impact-grid li > p:first-child { font-variant-numeric:tabular-nums; }
 #main-content.rz-home-page .home-impact-grid li > p:last-child { overflow-wrap:break-word; line-height:1.4; }
 /* Retain the calm green, cream and maroon panels; unify edge depth and spacing. */
-#main-content.rz-home-page :is(.teaching-grid,.hub-grid,.poetry-grid) { gap:var(--home-gap); }
-#main-content.rz-home-page :is(.teaching-grid,.hub-grid) .rz-card {
+#main-content.rz-home-page :is(.teaching-grid,.hub-grid,.involvement-grid,.poetry-grid) { gap:var(--home-gap); }
+#main-content.rz-home-page :is(.teaching-grid,.hub-grid,.involvement-grid) .rz-card {
   border-radius:var(--home-radius); border-block-end-width:3px;
   padding:var(--home-card-pad); box-shadow:var(--home-shadow); min-width:0;
 }
-#main-content.rz-home-page :is(.teaching-grid,.hub-grid) .rz-card h3 { overflow-wrap:anywhere; }
-#main-content.rz-home-page :is(.teaching-grid,.hub-grid) .rz-description { line-height:1.6; }
+#main-content.rz-home-page :is(.teaching-grid,.hub-grid,.involvement-grid) .rz-card h3 { overflow-wrap:anywhere; }
+#main-content.rz-home-page :is(.teaching-grid,.hub-grid,.involvement-grid) .rz-description { line-height:1.6; }
 #main-content.rz-home-page .teaching-grid .rz-card .rz-link-label { overflow-wrap:anywhere; }
 #main-content.rz-home-page .hub-grid .opportunity-title h4 { overflow-wrap:anywhere; }
 #main-content.rz-home-page .hub-grid .opportunity-meta { padding-inline-end:0; }
 #main-content.rz-home-page .hub-grid .opportunity-deadline { font-variant-numeric:tabular-nums; }
 #main-content.rz-home-page .hub-grid .footer-link { gap:.7rem; }
-
-
+#main-content.rz-home-page .involvement-grid .rz-button { min-height:46px; border-radius:10px; overflow-wrap:anywhere; }
+#main-content.rz-home-page .involvement-grid .rz-arrow { flex:none; }
 #main-content.rz-home-page .poetry-grid .poem {
   border-radius:var(--home-radius); border:1px solid var(--home-border); border-block-end-width:3px;
   box-shadow:var(--home-shadow);
@@ -76,30 +76,28 @@
 #main-content.rz-home-page .home-blog-more { margin-top:1.75rem; }
 #main-content.rz-home-page .home-blog-link:focus-visible { outline:2px solid #38664f; outline-offset:-4px; }
 .dark #main-content.rz-home-page .home-blog-link:focus-visible { outline-color:#b8d5c2; }
+/* Keep the existing testimonial carousel, with calmer cards and readable dark mode. */
+#main-content.rz-home-page .tm-section .tm-card { border-radius:var(--home-radius); border-block-end-width:3px; box-shadow:var(--home-shadow); }
+.dark #main-content.rz-home-page .tm-section { background:linear-gradient(180deg,#17231e,#202a27); color:#f5f5f4; }
+.dark #main-content.rz-home-page .tm-section .tm-head h2 { color:#b8d5c2; }
+.dark #main-content.rz-home-page .tm-section .tm-eyebrow { background:#304638; color:#d6e8d9; }
+.dark #main-content.rz-home-page .tm-section .tm-card:not(.tm-card--maroon) { background:#283d31; border-color:#46534e; color:#f5f5f4; }
+.dark #main-content.rz-home-page .tm-section .tm-card:not(.tm-card--maroon) :is(.tm-quote-mark,.tm-name) { color:#b8d5c2; }
+.dark #main-content.rz-home-page .tm-section .tm-card:not(.tm-card--maroon) .tm-role,.dark #main-content.rz-home-page .tm-section .tm-count { color:#d9e0db; }
+.dark #main-content.rz-home-page .tm-section .tm-card:not(.tm-card--maroon) .tm-avatar { background:#34483b; color:#d6e8d9; }
+.dark #main-content.rz-home-page .tm-section .tm-card:not(.tm-card--maroon) .tm-profile { border-color:#46534e; }
+.dark #main-content.rz-home-page .tm-section .tm-button { background:#202a27; border-color:#74515a; color:#efb6bc; }
+.dark #main-content.rz-home-page .tm-section .tm-play { color:#efb6bc; }
+.dark #main-content.rz-home-page .tm-section .tm-dot::before { background:#a98585; }
+.dark #main-content.rz-home-page .tm-section .tm-dot[aria-current="true"]::before { background:#efb6bc; }
+.dark #main-content.rz-home-page .tm-section button:focus-visible { outline-color:#b8d5c2; }
 #main-content.rz-home-page .home-cta-actions { margin-top:1.75rem; }
 #main-content.rz-home-page .home-cta-actions a { min-height:48px; text-align:center; }
 #main-content.rz-home-page .home-cta-actions a svg { flex:none; }
-/* Phone and narrow tablet section rhythm, independent of global spacing tokens. */
-@media(max-width:899px) {
-  #main-content.rz-home-page .home-section { padding-block:1.65rem; }
-  #main-content.rz-home-page .home-section + .home-section { padding-top:.55rem; }
-  #main-content.rz-home-page .home-section .home-wrap { width:min(calc(100% - 2rem),680px); max-width:none; }
-  #main-content.rz-home-page .home-head { margin-bottom:1rem; }
-  #main-content.rz-home-page :is(.hub-grid,.poetry-grid) { gap:1rem; }
-  #main-content.rz-home-page .hub-grid .rz-card { padding:1.1rem; }
-
-
-
-  #main-content.rz-home-page .poetry-grid .poem { border-radius:16px; border-block-end-width:1px; }
-}
-@media(max-width:1023px) {
-  body.rz-home-no-sticky-actions { padding-bottom:env(safe-area-inset-bottom,0px); }
-  body.rz-home-no-sticky-actions #back-to-top { display:none !important; }
-  html:has(body.rz-home-no-sticky-actions) { scroll-padding-bottom:env(safe-area-inset-bottom,0px); }
-}
 /* Phones: consistent rails, no tiny two-column text panels or obstructed photo controls. */
 @media(max-width:639px) {
   #main-content.rz-home-page { --home-card-pad:clamp(1rem,4.4vw,1.3rem); --home-gap:1.2rem; }
+  #main-content.rz-home-page .home-wrap { width:calc(100% - 2rem); }
   #main-content.rz-home-page .home-hero-inner { padding-block:1.8rem 1.65rem; }
   #main-content.rz-home-page .home-hero-grid { gap:1.45rem; }
   #main-content.rz-home-page .hero-copy > div:first-child { margin-bottom:1rem; }
@@ -123,34 +121,40 @@
   #main-content.rz-home-page .hub-grid .footer-link { margin-top:.5rem; padding:.65rem .75rem; border:1px solid var(--home-border); border-radius:10px; min-height:48px; }
   #main-content.rz-home-page .hub-grid .opportunity-title h4 { font-size:1.06rem; }
   #main-content.rz-home-page .hub-grid .opportunity-meta { font-size:.875rem; }
+  #main-content.rz-home-page .involvement-grid { grid-template-columns:minmax(0,1fr); }
+  #main-content.rz-home-page .involvement-grid .rz-card:not(.rz-maroon) { display:grid; grid-template-columns:auto minmax(0,1fr); align-content:start; align-items:center; gap:.65rem .75rem; }
+  #main-content.rz-home-page .involvement-grid .rz-card:not(.rz-maroon) .rz-icon { margin:0; }
+  #main-content.rz-home-page .involvement-grid .rz-card:not(.rz-maroon) h3 { margin:0; }
+  #main-content.rz-home-page .involvement-grid .rz-card:not(.rz-maroon) :is(.rz-description,.rz-button) { grid-column:1/-1; margin:0; }
+  #main-content.rz-home-page .involvement-grid .rz-maroon { grid-column:auto; flex-direction:column; align-items:stretch; gap:.8rem; }
+  #main-content.rz-home-page .involvement-grid .rz-maroon .donation-copy { flex:auto; }
+  #main-content.rz-home-page .involvement-grid .rz-button { display:flex; width:100%; justify-content:space-between; align-self:stretch; min-height:48px; }
   #main-content.rz-home-page .poetry-grid .poem-content blockquote { font-size:.9rem; line-height:1.6; }
   #main-content.rz-home-page .poetry-grid .attribution { font-size:.85rem; }
+  /* Mobile news becomes a compact, visible list rather than a hidden horizontal swipe row. */
+  #main-content.rz-home-page .home-blog-grid { display:grid !important; grid-template-columns:minmax(0,1fr); gap:1rem !important; overflow:visible; scroll-snap-type:none; margin:1.4rem 0 0; padding:0; }
+  #main-content.rz-home-page .home-blog-grid > * { scroll-snap-align:none; flex:none; }
+  #main-content.rz-home-page .home-blog-link { display:grid; grid-template-columns:clamp(86px,29vw,128px) minmax(0,1fr); align-items:stretch; min-height:112px; }
+  #main-content.rz-home-page .home-blog-image { position:relative; aspect-ratio:auto; min-height:0; }
+  #main-content.rz-home-page .home-blog-image img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #main-content.rz-home-page .home-blog-copy { padding:.8rem; }
+  #main-content.rz-home-page .home-blog-copy h3 { font-size:1.05rem; margin-top:.4rem; }
+  #main-content.rz-home-page .home-blog-copy p { font-size:.875rem; margin-top:.35rem; }
+  #main-content.rz-home-page .home-blog-more { margin-top:1.3rem; }
+  #main-content.rz-home-page .tm-section .tm-card { padding:var(--home-card-pad); }
+  #main-content.rz-home-page .tm-section .tm-quote { line-height:1.65; }
+  #main-content.rz-home-page .tm-section .tm-controls { margin-top:.85rem; }
+  #main-content.rz-home-page .tm-section .tm-dots { flex-wrap:nowrap; gap:0; }
+  #main-content.rz-home-page .tm-section .tm-dot { flex:1 1 0; width:auto; min-width:0; max-width:44px; height:44px; }
+  #main-content.rz-home-page .home-cta-actions { align-items:stretch; max-width:28rem; margin-inline:auto; gap:.7rem; }
+  #main-content.rz-home-page .home-cta-actions a { width:100%; padding:.75rem 1rem; }
   #main-content.rz-home-page .quote-section-photo { padding-block:2.7rem; }
   #main-content.rz-home-page .quote-section-photo p:first-of-type { line-height:1.55; }
 }
-@media (max-width:767px) {
+@media (max-width:479px) {
   #main-content.rz-home-page .poetry-grid { grid-template-columns:minmax(0,1fr); }
   #main-content.rz-home-page .poem-cover { aspect-ratio:16/9; }
 }
 @media (min-width:480px) and (max-width:639px) {
   #main-content.rz-home-page .hero-actions { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); }
-}
-
-/* Narrow and touch layouts: compact article list, no orphaned half-width card,
-   and application links sized to their labels. */
-@media (max-width:899px), (max-width:1199px) and (hover:none) and (pointer:coarse) {
-  /* Mobile news becomes a compact, visible list rather than a hidden horizontal swipe row. */
-  #main-content.rz-home-page .home-blog-grid { display:grid !important; grid-template-columns:minmax(0,1fr); gap:.75rem !important; overflow:visible; scroll-snap-type:none; margin:1.05rem auto 0; padding:0; max-width:34rem; }
-  #main-content.rz-home-page .home-blog-grid > * { scroll-snap-align:none; flex:none; }
-  #main-content.rz-home-page .home-blog-link { display:grid; grid-template-columns:clamp(86px,29vw,128px) minmax(0,1fr); align-items:stretch; min-height:102px; }
-  #main-content.rz-home-page .home-blog-image { position:relative; aspect-ratio:auto; min-height:0; }
-  #main-content.rz-home-page .home-blog-image img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  #main-content.rz-home-page .home-blog-copy { padding:.7rem; }
-  #main-content.rz-home-page .home-blog-copy h3 { font-size:1.05rem; margin-top:.4rem; }
-  #main-content.rz-home-page .home-blog-copy p { font-size:.875rem; margin-top:.35rem; }
-  #main-content.rz-home-page .home-blog-more { margin-top:1rem; }
-  #main-content.rz-home-page .home-blog-section { padding-block:1.65rem; }
-  #main-content.rz-home-page .home-cta { padding-block:1.75rem; }
-  #main-content.rz-home-page .home-cta-actions { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:center; max-width:34rem; margin:1.1rem auto 0; gap:.65rem; }
-  #main-content.rz-home-page .home-cta-actions a { width:fit-content; max-width:100%; min-height:44px; padding:.65rem .85rem; }
 }
