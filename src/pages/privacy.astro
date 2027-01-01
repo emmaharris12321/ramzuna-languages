@@ -65,7 +65,7 @@ import Base from '@/layouts/Base.astro';
 
         <h3 class="mt-8 text-[1.1875rem] sm:text-lg font-semibold text-gray-900 dark:text-white">Students</h3>
         <ul class="mt-2 space-y-1.5 text-gray-600 dark:text-gray-400">
-          {['Full name', 'Date of birth', 'Gender', 'Nationality', 'Phone number', 'Email address', 'Country of residence', 'Proficiency level in English, French, or German', 'Education level/status', "Student's objectives"].map((item) => (
+          {['Full name', 'Date of birth', 'Gender', 'Phone number', 'Email address', 'Country of residence', 'Proficiency level in English, French, or German', 'Education level/status', "Motivation Responses and Short Audio Messages"].map((item) => (
             <li class="flex items-start gap-2">
               <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
               {item}
@@ -75,7 +75,7 @@ import Base from '@/layouts/Base.astro';
 
         <h3 class="mt-6 text-[1.1875rem] sm:text-lg font-semibold text-gray-900 dark:text-white">Teachers, Tutors, Team Members</h3>
         <ul class="mt-2 space-y-1.5 text-gray-600 dark:text-gray-400">
-          {['Full name', 'Date of birth', 'Gender', 'Nationality', 'Phone number', 'Email address', 'Country of residence', 'Proficiency in English, French, or German', 'Proficiency in Arabic', 'Education/employment background', 'CV', 'Training answers', 'Background check (when working with minors)'].map((item) => (
+          {['Full name', 'Gender', 'Nationality', 'Phone number', 'Email address', 'Proficiency in English, French, or German', 'CV', 'Short Audio Messages', 'Motivation and Training answers', 'Background check (when working with minors)'].map((item) => (
             <li class="flex items-start gap-2">
               <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
               {item}
@@ -93,15 +93,6 @@ import Base from '@/layouts/Base.astro';
           ))}
         </ul>
 
-        <h3 class="mt-6 text-[1.1875rem] sm:text-lg font-semibold text-gray-900 dark:text-white">General Website Visitors</h3>
-        <ul class="mt-2 space-y-1.5 text-gray-600 dark:text-gray-400">
-          {['Information submitted through contact forms', 'Newsletter subscription details'].map((item) => (
-            <li class="flex items-start gap-2">
-              <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-              {item}
-            </li>
-          ))}
-        </ul>
 
         <h3 class="mt-6 text-[1.1875rem] sm:text-lg font-semibold text-gray-900 dark:text-white">Information Collected Automatically</h3>
         <p class="mt-2 text-gray-600 dark:text-gray-400">When you browse our website, essential cookies may collect:</p>
@@ -118,7 +109,7 @@ import Base from '@/layouts/Base.astro';
         <h2 class="font-display mt-12 text-2xl font-semibold text-gray-900 dark:text-white">3. How We Use Your Information</h2>
         <p class="mt-4 text-gray-600 dark:text-gray-400">We process your information only to:</p>
         <ul class="mt-4 space-y-2 text-gray-600 dark:text-gray-400">
-          {['Respond to inquiries', 'Share updates, newsletters and campaign messages', 'Review volunteer and student applications', 'Facilitate onboarding and orientation', 'Enrol and match students with teachers', 'Manage our linguistic programmes, schedules, updates, and instructions', 'Communicate with our teachers, students, and team members', 'Track attendance and participation', 'Manage internal operations', 'Process donations'].map((item) => (
+          {['Respond to inquiries', 'Share updates, newsletters and campaign messages', 'Review volunteer and student applications', 'Facilitate onboarding and orientation', 'Enrol and match students with teachers', 'Manage our linguistic programmes, schedules, updates, and instructions', 'Communicate with our teachers, students, and team members', 'Track attendance and participation', 'Manage internal operations', 'Deliver our annual reports', 'Process donations'].map((item) => (
             <li class="flex items-start gap-2">
               <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
               {item}
@@ -142,7 +133,7 @@ import Base from '@/layouts/Base.astro';
           </li>
           <li class="flex items-start gap-2">
             <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-            All data is stored on open-source, end-to-end encrypted platforms.
+            All data is stored on end-to-end encrypted and GDRP-compliant platforms.
           </li>
           <li class="flex items-start gap-2">
             <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
@@ -159,23 +150,24 @@ import Base from '@/layouts/Base.astro';
         <ul class="mt-4 space-y-2 text-gray-600 dark:text-gray-400">
           <li class="flex items-start gap-2">
             <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-            <span><strong class="text-gray-900 dark:text-white">Student records:</strong> personal identifying data is permanently erased or irreversibly anonymised immediately upon a student's formal exit from the programme. If participation is temporarily paused, identifiable records are securely retained in restricted access for up to 6 months before erasure or anonymisation.</span>
+            <span><strong class="text-gray-900 dark:text-white">Student records:</strong> personal identifying data is permanently erased or irreversibly anonymised after a year of formal exit from the programme. If participation is temporarily paused, identifiable records are securely retained in restricted access for up to 12 months before erasure or anonymisation.</span>
           </li>
           <li class="flex items-start gap-2">
             <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-            <span><strong class="text-gray-900 dark:text-white">Volunteer records:</strong> 3 years after last engagement.</span>
+            <span><strong class="text-gray-900 dark:text-white">Volunteer records:</strong> 5 years after last engagement.</span>
           </li>
-          <li class="flex items-start gap-2">
-            <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-            <span><strong class="text-gray-900 dark:text-white">Email subscribers:</strong> until unsubscribed.</span>
-          </li>
+          
           <li class="flex items-start gap-2">
             <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
             <span><strong class="text-gray-900 dark:text-white">Website analytics:</strong> retained in accordance with the retention settings of our analytics and hosting services, periodically reviewed.</span>
           </li>
           <li class="flex items-start gap-2">
             <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-            <span><strong class="text-gray-900 dark:text-white">Internal communications:</strong> retained only as long as reasonably necessary for operational, safeguarding, legal, or administrative purposes, and periodically reviewed and deleted when no longer required.</span>
+            <span><strong class="text-gray-900 dark:text-white">Internal communications:</strong> retained only as long as reasonably necessary for operational, safeguarding, legal, or administrative purposes, and are deleted when no longer required.</span>
+          </li>
+  <li class="flex items-start gap-2">
+            <svg class="mt-1.5 h-4 w-4 flex-shrink-0 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            <span><strong class="text-gray-900 dark:text-white">Audio Messages and Application Answers:</strong> Deleted once the term starts.</span>
           </li>
         </ul>
 
@@ -192,7 +184,7 @@ import Base from '@/layouts/Base.astro';
         <p class="mt-4 text-gray-600 dark:text-gray-400">If you would like to exercise any of these rights, please contact us at <a href="mailto:contacteam@ramzunalanguages.org" class="break-all text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300">contacteam@ramzunalanguages.org</a>.</p>
 
         <h2 class="font-display mt-12 text-2xl font-semibold text-gray-900 dark:text-white">8. Communications and Organisational Updates</h2>
-        <p class="mt-4 text-gray-600 dark:text-gray-400">Ramzunā Languages communicates with volunteers, applicants, students, newsletter subscribers, partners, and other participants regarding recruitment, onboarding, training, safeguarding, programme activities, organisational updates, and other matters relevant to their involvement with the organisation. Anyone who subscribes to our newsletters via our website may unsubscribe at any time.</p>
+        <p class="mt-4 text-gray-600 dark:text-gray-400">Ramzunā Languages communicates with volunteers, applicants, students, partners, and other participants regarding recruitment, onboarding, training, safeguarding, programme activities, organisational updates, and other matters relevant to their involvement with the organisation. Anyone who subscribes to our newsletters via our website may unsubscribe at any time.</p>
 
         <h2 class="font-display mt-12 text-2xl font-semibold text-gray-900 dark:text-white">9. Links to Other Websites</h2>
         <p class="mt-4 text-gray-600 dark:text-gray-400">Our website may contain links to other websites that are not owned or controlled by us. Please be aware that we are not responsible for the privacy practices of other websites or third parties. We encourage you to review and read the privacy statements of each website that may collect personal information.</p>
